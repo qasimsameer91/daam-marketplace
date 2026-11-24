@@ -1,8 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ShieldCheck, ShoppingCart, Check, Search } from "lucide-react";
+import { ShieldCheck, ShoppingCart, Check, Search, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ export interface StorePhone {
   priceLabel: string;
   brand: string;
   available: boolean;
+  imageUrl?: string | null;
 }
 
 interface DaamStoreProps {
@@ -209,8 +211,18 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 prefetch={false}
                 className="w-[180px] shrink-0 snap-start border-2 border-ink bg-white"
               >
-                <div className="flex aspect-square items-center justify-center border-b-2 border-ink bg-sand text-[26px] text-ink/40">
-                  ⌁
+                <div className="flex aspect-square items-center justify-center border-b-2 border-ink bg-sand">
+                  {p.imageUrl ? (
+                    <Image
+                      src={p.imageUrl}
+                      alt={p.name}
+                      width={180}
+                      height={180}
+                      className="size-full object-contain p-2"
+                    />
+                  ) : (
+                    <Smartphone aria-hidden className="size-10 text-ink/20" />
+                  )}
                 </div>
                 <div className="p-3">
                   <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
@@ -250,9 +262,19 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 <Link
                   href={p.href}
                   prefetch={false}
-                  className="relative flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-sand outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  ⌁
+                  {p.imageUrl ? (
+                    <Image
+                      src={p.imageUrl}
+                      alt={p.name}
+                      width={300}
+                      height={225}
+                      className="size-full object-contain p-3"
+                    />
+                  ) : (
+                    <Smartphone aria-hidden className="size-12 text-ink/20" />
+                  )}
                   {!p.available ? (
                     <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
                       {t("notAvailable")}

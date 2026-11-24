@@ -4,6 +4,7 @@ import { ListingCard } from "@/components/daam/listing-card";
 import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
 import { listings, daamListings, brands, cities, mockNow } from "@/lib/mock/marketplace";
 import { formatPKR } from "@/lib/domain/pricing";
+import { getPhoneImage } from "@/lib/catalog/phone-images";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,7 @@ export default async function BoxPackedPage({
     priceLabel: formatPKR(l.pricePkr),
     brand: l.brand,
     available: !l.unavailable,
+    imageUrl: getPhoneImage(l.modelName, l.brand),
   }));
 
   const cityLabel = (slug: string) =>

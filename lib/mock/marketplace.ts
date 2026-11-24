@@ -15,6 +15,7 @@ import type {
   WarrantyType,
 } from "@/lib/domain/condition";
 import type { PtaCheckSource, PtaRegType } from "@/lib/domain/pta";
+import { getPhoneImage } from "@/lib/catalog/phone-images";
 import { DESIGN_NOW, sampleListings } from "./design-samples";
 import { EXTRA_PHONES } from "./extra-listings";
 import { DAAM_PHONES } from "./daam-catalog";
@@ -273,12 +274,13 @@ const base = sampleListings.map((listing, i): MockListing => {
   const sellerUsername = SELLERS[i % SELLERS.length]!;
   const slug = slugFor(listing.modelName, listing.variantLabel);
   const shortId = shortIdFor(i + 1);
+  const brand = ["apple", "samsung", "apple", "redmi"][i]!;
   return {
     ...listing,
     slug,
     shortId,
     href: listingHref(slug, shortId),
-    brand: ["apple", "samsung", "apple", "redmi"][i]!,
+    brand,
     model: ["iphone-14-pro", "galaxy-s23-ultra", "iphone-13-pro-max", "redmi-note-13"][i]!,
     citySlug: listing.city.toLowerCase(),
     areaSlug: listing.area?.toLowerCase() ?? "",
@@ -289,7 +291,7 @@ const base = sampleListings.map((listing, i): MockListing => {
     box: i < 2,
     imeiOnFile: true,
     checked: i === 0,
-    imageUrl: null,
+    imageUrl: getPhoneImage(listing.modelName, brand),
     isDemo: true,
     sellerUsername,
     shopSlug: sellerUsername === "hafeez-mobile-hub" ? "hafeez-mobile-hub" : null,
@@ -311,7 +313,7 @@ export const listings: MockListing[] = [
     return {
       ...source,
       id: `mock-${i + 5}`,
-      imageUrl: null,
+      imageUrl: getPhoneImage(modelName, google ? "google" : source.brand),
       isDemo: true,
       slug,
       shortId,
@@ -379,7 +381,7 @@ export const listings: MockListing[] = [
       area: null,
       areaSlug: "",
       publishedAt: new Date(mockNow.getTime() - (i + 1) * 43200000).toISOString(),
-      imageUrl: null,
+      imageUrl: getPhoneImage(p.name, p.brand),
       isDemo: true,
       isFeatured: false,
       isFavorited: false,
@@ -444,7 +446,7 @@ export const daamListings: MockListing[] = DAAM_PHONES.map((p, i): MockListing =
     area: null,
     areaSlug: "",
     publishedAt: new Date(mockNow.getTime() - (i + 1) * 3600000).toISOString(),
-    imageUrl: null,
+    imageUrl: getPhoneImage(p.name, p.brand),
     isDemo: true,
     isFeatured: false,
     isFavorited: false,

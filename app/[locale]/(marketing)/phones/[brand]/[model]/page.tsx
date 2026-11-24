@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getPhoneImage } from "@/lib/catalog/phone-images";
 import { models, listings } from "@/lib/mock/marketplace";
 import { BrowsePage } from "@/components/marketplace/browse-page";
 import { PriceTag } from "@/components/daam/price-tag";
@@ -13,7 +14,9 @@ export default async function Page({ params }: PageProps<"/[locale]/phones/[bran
   const entry = (catalog?.models ?? models).find((m) => m.slug === model && m.brand === brand);
   if (!entry) notFound();
   const t = await getTranslations("Market");
-  const imageUrl = "imageUrl" in entry ? (entry.imageUrl as string | null) : null;
+  const imageUrl =
+    ("imageUrl" in entry ? (entry.imageUrl as string | null) : null) ??
+    getPhoneImage(entry.name, entry.brand);
   const rows = listings.filter((l) => l.model === model);
   const groups = [...new Set(rows.map((l) => `${l.ptaStatus}:${l.condition}`))].map((key) =>
     rows.filter((l) => `${l.ptaStatus}:${l.condition}` === key),

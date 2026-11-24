@@ -267,5 +267,5 @@ export function getPhoneImage(name: string, brand: string): string | null {
     }
   }
 
-  return null;
+  return `/phones/${brand}/${brand}-generic-front.webp`;
 }

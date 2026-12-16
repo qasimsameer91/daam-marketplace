@@ -10,3 +10,11 @@ scripts/
 .husky/
 PROJECT_HANDOFF.md
 AGENTS.md
+public/phones/references/
+
+# GSMArena scraper artifacts (dev-only)
+scripts/gsm-sitemap.xml
+scripts/gsm-index.json
+scripts/scrape-log*.txt
+scripts/scrape-failures.json
+scripts/daam-catalog.json

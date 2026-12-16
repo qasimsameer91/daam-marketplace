@@ -5,6 +5,8 @@ import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
 import { listings, daamListings, brands, cities, mockNow } from "@/lib/mock/marketplace";
 import { formatPKR } from "@/lib/domain/pricing";
 import { getPhoneImage } from "@/lib/catalog/phone-images";
+import { getDaamCatalogueReference } from "@/lib/catalog/daam-catalogue-reference";
+import { getBoxPackedImages } from "@/lib/catalog/box-packed-images";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -23,16 +25,24 @@ export default async function BoxPackedPage({
   // From Daam = Daam's own sealed catalogue (secure store); From sellers = box-packed listings.
   const fromSellers = listings.filter((l) => l.box && l.condition === "like_new" && !l.soldByDaam);
 
-  const storePhones: StorePhone[] = daamListings.map((l) => ({
-    id: l.id,
-    href: l.href,
-    name: l.modelName,
-    price: l.pricePkr,
-    priceLabel: formatPKR(l.pricePkr),
-    brand: l.brand,
-    available: !l.unavailable,
-    imageUrl: getPhoneImage(l.modelName, l.brand),
-  }));
+  const storePhones: StorePhone[] = daamListings.map((l) => {
+    const gsmPics = getBoxPackedImages(l.modelName, l.brand);
+    const match = getDaamCatalogueReference(l.modelName, l.brand);
+    const primary =
+      gsmPics[0] ?? match?.generatedPaths.front ?? getPhoneImage(l.modelName, l.brand);
+    return {
+      id: l.id,
+      href: l.href,
+      name: l.modelName,
+      price: l.pricePkr,
+      priceLabel: formatPKR(l.pricePkr),
+      brand: l.brand,
+      available: !l.unavailable,
+      imageUrl: primary,
+      imageUrls: gsmPics.length > 0 ? gsmPics : undefined,
+      isAiReference: Boolean(match) && gsmPics.length === 0,
+    };
+  });
 
   const cityLabel = (slug: string) =>
     (cities as readonly string[]).includes(slug) ? market(`cities.${slug as "lahore"}`) : slug;

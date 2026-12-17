@@ -16,6 +16,11 @@ import { SellerCard } from "@/components/listing/seller-card";
 import { SpecTable } from "@/components/listing/spec-table";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
+import {
+  getDaamCatalogueReference,
+  getDaamManufacturerColors,
+} from "@/lib/catalog/daam-catalogue-reference";
+import { getBoxPackedImages } from "@/lib/catalog/box-packed-images";
 import { formatPKR } from "@/lib/domain/pricing";
 import { requiresCpidBanner } from "@/lib/domain/pta";
 import { Link } from "@/lib/i18n/navigation";
@@ -44,6 +49,7 @@ const MEETUP_KEYS = [
   "verified_shops",
 ] as const;
 const CHECK_STEPS = [1, 2, 3, 4, 5] as const;
+const REFERENCE_VIEWS = ["front", "back", "side", "three-quarter"] as const;
 
 function cityLabel(t: Awaited<ReturnType<typeof getTranslations<"Market">>>, listing: MockListing) {
   const known = cities.find((c) => c === listing.citySlug);
@@ -68,10 +74,11 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
 
   const locale = await getLocale();
   const appLocale = isAppLocale(locale) ? locale : "en";
-  const [t, market, card, format, copy] = await Promise.all([
+  const [t, market, card, daam, format, copy] = await Promise.all([
     getTranslations("Listing"),
     getTranslations("Market"),
     getTranslations("ListingCard"),
+    getTranslations("DaamStore"),
     getFormatter(),
     getSeedContentBlocks(appLocale),
   ]);
@@ -82,12 +89,31 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   const cityName = cityLabel(market, listing);
   const title = `${listing.modelName} · ${listing.variantLabel}`;
   const d = listing.detail;
-  const images = Array.from({ length: Math.max(d.imageCount, 1) }, (_, i) => ({
-    src: listing.imageUrl ?? "/phone-preview.svg",
-    alt: listing.isDemo
-      ? card("illustrativeImage")
-      : `${title} (${t("gallery.photo", { n: i + 1, total: d.imageCount })})`,
-  }));
+  const gsmPics = listing.soldByDaam ? getBoxPackedImages(listing.modelName, listing.brand) : [];
+  const reference =
+    listing.soldByDaam && gsmPics.length === 0
+      ? getDaamCatalogueReference(listing.modelName, listing.brand)
+      : null;
+  const manufacturerColors = reference
+    ? getDaamManufacturerColors(listing.modelName, listing.brand)
+    : [];
+  const images =
+    gsmPics.length > 0
+      ? gsmPics.map((src, i) => ({
+          src,
+          alt: `${listing.modelName} (${i + 1}/${gsmPics.length})`,
+        }))
+      : reference
+        ? REFERENCE_VIEWS.map((view, i) => ({
+            src: reference.generatedPaths[view],
+            alt: `${listing.modelName}: ${daam("aiReference")} (${i + 1}/4)`,
+          }))
+        : Array.from({ length: Math.max(d.imageCount, 1) }, (_, i) => ({
+            src: listing.imageUrl ?? "/phone-preview.svg",
+            alt: listing.isDemo
+              ? card("illustrativeImage")
+              : `${title} (${t("gallery.photo", { n: i + 1, total: d.imageCount })})`,
+          }));
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-36 md:px-6 md:pb-16 lg:px-8">
@@ -138,7 +164,40 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
         {market("demo")}
       </p>
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
-        <ListingGallery images={images} title={title} />
+        <div>
+          {reference ? (
+            <p className="mb-3 border-s-4 border-lime bg-sand/50 px-3 py-2 text-sm font-medium">
+              {daam("aiReference")}
+            </p>
+          ) : null}
+          <ListingGallery images={images} title={title} contain={Boolean(reference)} />
+          {manufacturerColors.length > 0 ? (
+            <section
+              className="mt-4 rounded-card border border-border bg-surface p-4"
+              aria-label={daam("manufacturerColors")}
+            >
+              <h2 className="text-sm font-semibold">{daam("manufacturerColors")}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">{daam("stockColorUnknown")}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {manufacturerColors.map((color) => (
+                  <span
+                    key={color.name}
+                    className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs"
+                  >
+                    {color.hex ? (
+                      <span
+                        aria-hidden
+                        className="size-3 rounded-full border border-border"
+                        style={{ backgroundColor: color.hex }}
+                      />
+                    ) : null}
+                    {color.name}
+                  </span>
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </div>
 
         <div className="flex flex-col gap-5 self-start rounded-card border border-border bg-surface p-5 md:p-7">
           {requiresCpidBanner(listing.ptaStatus) ? (

@@ -1,691 +1,356 @@
 {
-  "infinix::Infinix Smart 20": [
-    "/phones/box-packed/infinix/infinix-smart-20-1.webp",
-    "/phones/box-packed/infinix/infinix-smart-20-2.webp",
-    "/phones/box-packed/infinix/infinix-smart-20-3.webp"
-  ],
-  "motorola::Motorola Edge 70 Fusion": [
-    "/phones/box-packed/motorola/motorola-edge-70-fusion-1.webp",
-    "/phones/box-packed/motorola/motorola-edge-70-fusion-2.webp"
-  ],
-  "honor::Honor X8d": [
-    "/phones/box-packed/honor/honor-x8d-1.webp",
-    "/phones/box-packed/honor/honor-x8d-2.webp"
-  ],
-  "nothing::Nothing CMF Phone 1 5G": [
-    "/phones/box-packed/nothing/nothing-cmf-phone-1-5g-1.webp",
-    "/phones/box-packed/nothing/nothing-cmf-phone-1-5g-2.webp",
-    "/phones/box-packed/nothing/nothing-cmf-phone-1-5g-3.webp",
-    "/phones/box-packed/nothing/nothing-cmf-phone-1-5g-4.webp"
-  ],
-  "redmi::Xiaomi Redmi 15C": [
-    "/phones/box-packed/redmi/xiaomi-redmi-15c-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-15c-2.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-15c-3.webp"
-  ],
-  "vivo::Vivo Y05": [
-    "/phones/box-packed/vivo/vivo-y05-1.webp",
-    "/phones/box-packed/vivo/vivo-y05-2.webp"
-  ],
-  "realme::Realme C100i": [
-    "/phones/box-packed/realme/realme-c100i-1.webp",
-    "/phones/box-packed/realme/realme-c100i-2.webp",
-    "/phones/box-packed/realme/realme-c100i-3.webp"
-  ],
-  "oppo::Oppo A6": ["/phones/box-packed/oppo/oppo-a6-1.webp"],
-  "tecno::Tecno Spark 50": [
-    "/phones/box-packed/tecno/tecno-spark-50-1.webp",
-    "/phones/box-packed/tecno/tecno-spark-50-2.webp"
-  ],
-  "redmi::Xiaomi Redmi A7 Pro": [
-    "/phones/box-packed/redmi/xiaomi-redmi-a7-pro-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-a7-pro-2.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-a7-pro-3.webp"
-  ],
-  "nothing::Nothing Phone 3A Pro": [
-    "/phones/box-packed/nothing/nothing-phone-3a-pro-1.webp",
-    "/phones/box-packed/nothing/nothing-phone-3a-pro-2.webp"
-  ],
-  "samsung::Samsung Galaxy S23 Ultra": [
-    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-4.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-5.webp"
-  ],
-  "samsung::Samsung Galaxy S25": [
-    "/phones/box-packed/samsung/samsung-galaxy-s25-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s25-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s25-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s25-4.webp"
-  ],
-  "redmi::Xiaomi Redmi A5": [
-    "/phones/box-packed/redmi/xiaomi-redmi-a5-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-a5-2.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-a5-3.webp"
-  ],
-  "nothing::Nothing Phone 4a": [
-    "/phones/box-packed/nothing/nothing-phone-4a-1.webp",
-    "/phones/box-packed/nothing/nothing-phone-4a-2.webp"
-  ],
-  "oppo::Oppo A6s Pro": [
-    "/phones/box-packed/oppo/oppo-a6s-pro-1.webp",
-    "/phones/box-packed/oppo/oppo-a6s-pro-2.webp"
-  ],
-  "samsung::Samsung Galaxy A18": [
-    "/phones/box-packed/samsung/samsung-galaxy-a18-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a18-2.webp"
-  ],
-  "nokia::Nokia 110 2023": [
-    "/phones/box-packed/nokia/nokia-110-2023-1.webp",
-    "/phones/box-packed/nokia/nokia-110-2023-2.webp",
-    "/phones/box-packed/nokia/nokia-110-2023-3.webp"
-  ],
-  "realme::Realme Note 70": ["/phones/box-packed/realme/realme-note-70-1.webp"],
-  "redmi::Xiaomi Redmi 15": [
-    "/phones/box-packed/redmi/xiaomi-redmi-15-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-15-2.webp"
-  ],
-  "oppo::Oppo A6s": ["/phones/box-packed/oppo/oppo-a6s-1.webp"],
-  "nothing::Nothing Phone 4a Pro": [
-    "/phones/box-packed/nothing/nothing-phone-4a-pro-1.webp",
-    "/phones/box-packed/nothing/nothing-phone-4a-pro-2.webp"
-  ],
-  "vivo::Vivo Y31d": ["/phones/box-packed/vivo/vivo-y31d-1.webp"],
-  "itel::Itel A200": [
-    "/phones/box-packed/itel/itel-a200-1.webp",
-    "/phones/box-packed/itel/itel-a200-2.webp"
-  ],
-  "nothing::Nothing CMF Phone 2 Pro": [
-    "/phones/box-packed/nothing/nothing-cmf-phone-2-pro-1.webp",
-    "/phones/box-packed/nothing/nothing-cmf-phone-2-pro-2.webp",
-    "/phones/box-packed/nothing/nothing-cmf-phone-2-pro-3.webp"
-  ],
-  "itel::Itel A100": [
-    "/phones/box-packed/itel/itel-a100-1.webp",
-    "/phones/box-packed/itel/itel-a100-2.webp"
-  ],
-  "poco::Xiaomi POCO X8 Pro 5G": [
-    "/phones/box-packed/poco/xiaomi-poco-x8-pro-5g-1.webp",
-    "/phones/box-packed/poco/xiaomi-poco-x8-pro-5g-2.webp",
-    "/phones/box-packed/poco/xiaomi-poco-x8-pro-5g-3.webp"
-  ],
-  "zte::ZTE Nubia Neo 3 5G": [
-    "/phones/box-packed/zte/zte-nubia-neo-3-5g-1.webp",
-    "/phones/box-packed/zte/zte-nubia-neo-3-5g-2.webp"
-  ],
-  "nokia::Nokia 5710": [
-    "/phones/box-packed/nokia/nokia-5710-1.webp",
-    "/phones/box-packed/nokia/nokia-5710-2.webp"
-  ],
-  "realme::Realme Note 60x": [
-    "/phones/box-packed/realme/realme-note-60x-1.webp",
-    "/phones/box-packed/realme/realme-note-60x-2.webp"
-  ],
-  "nokia::HMD Aura 2": [
-    "/phones/box-packed/nokia/hmd-aura-2-1.webp",
-    "/phones/box-packed/nokia/hmd-aura-2-2.webp"
-  ],
-  "nokia::HMD 102": [
-    "/phones/box-packed/nokia/hmd-102-1.webp",
-    "/phones/box-packed/nokia/hmd-102-2.webp"
-  ],
-  "itel::Itel City 200S": [
-    "/phones/box-packed/itel/itel-city-200s-1.webp",
-    "/phones/box-packed/itel/itel-city-200s-2.webp"
-  ],
-  "samsung::Samsung Galaxy A36 5G": [
-    "/phones/box-packed/samsung/samsung-galaxy-a36-5g-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a36-5g-2.webp"
-  ],
-  "nokia::Nokia 130 Music": ["/phones/box-packed/nokia/nokia-130-music-1.webp"],
-  "realme::Realme 16 5G": [
-    "/phones/box-packed/realme/realme-16-5g-1.webp",
-    "/phones/box-packed/realme/realme-16-5g-2.webp"
-  ],
-  "nokia::HMD 106": [
-    "/phones/box-packed/nokia/hmd-106-1.webp",
-    "/phones/box-packed/nokia/hmd-106-2.webp"
-  ],
-  "realme::Realme C100X": [
-    "/phones/box-packed/realme/realme-c100x-1.webp",
-    "/phones/box-packed/realme/realme-c100x-2.webp"
-  ],
-  "oppo::Oppo Reno 15 Pro": [
-    "/phones/box-packed/oppo/oppo-reno-15-pro-1.webp",
-    "/phones/box-packed/oppo/oppo-reno-15-pro-2.webp"
-  ],
-  "realme::Realme Note 80": [
-    "/phones/box-packed/realme/realme-note-80-1.webp",
-    "/phones/box-packed/realme/realme-note-80-2.webp"
-  ],
-  "motorola::Motorola razr 60 Ultra": [
-    "/phones/box-packed/motorola/motorola-razr-60-ultra-1.webp",
-    "/phones/box-packed/motorola/motorola-razr-60-ultra-2.webp",
-    "/phones/box-packed/motorola/motorola-razr-60-ultra-3.webp",
-    "/phones/box-packed/motorola/motorola-razr-60-ultra-4.webp"
-  ],
-  "samsung::Samsung Galaxy Z Fold 5": [
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-4.webp"
-  ],
-  "samsung::Samsung Galaxy Z Flip 6": [
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-4.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-5.webp"
-  ],
-  "zte::ZTE Blade A35e": [
-    "/phones/box-packed/zte/zte-blade-a35e-1.webp",
-    "/phones/box-packed/zte/zte-blade-a35e-2.webp"
-  ],
-  "itel::Itel A100C": [
-    "/phones/box-packed/itel/itel-a100c-1.webp",
-    "/phones/box-packed/itel/itel-a100c-2.webp"
-  ],
-  "nothing::Nothing Phone 4B": [
-    "/phones/box-packed/nothing/nothing-phone-4b-1.webp",
-    "/phones/box-packed/nothing/nothing-phone-4b-2.webp",
-    "/phones/box-packed/nothing/nothing-phone-4b-3.webp"
-  ],
-  "xiaomi::Xiaomi Mix Flip": [
-    "/phones/box-packed/xiaomi/xiaomi-mix-flip-1.webp",
-    "/phones/box-packed/xiaomi/xiaomi-mix-flip-2.webp",
-    "/phones/box-packed/xiaomi/xiaomi-mix-flip-3.webp"
-  ],
-  "xiaomi::Xiaomi 14": [
-    "/phones/box-packed/xiaomi/xiaomi-14-1.webp",
-    "/phones/box-packed/xiaomi/xiaomi-14-2.webp",
-    "/phones/box-packed/xiaomi/xiaomi-14-3.webp",
-    "/phones/box-packed/xiaomi/xiaomi-14-4.webp",
-    "/phones/box-packed/xiaomi/xiaomi-14-5.webp"
-  ],
-  "samsung::Samsung Galaxy Z Flip 5": [
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-4.webp"
-  ],
-  "nokia::HMD Arc 2": ["/phones/box-packed/nokia/hmd-arc-2-1.webp"],
-  "zte::ZTE Nubia Neo 5 Pro": ["/phones/box-packed/zte/zte-nubia-neo-5-pro-1.webp"],
-  "samsung::Samsung Galaxy S24 Ultra": [
-    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-4.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-5.webp"
-  ],
-  "redmi::Xiaomi Redmi Note 14 Pro": [
-    "/phones/box-packed/redmi/xiaomi-redmi-note-14-pro-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-14-pro-2.webp"
-  ],
-  "honor::Honor X6c": [
-    "/phones/box-packed/honor/honor-x6c-1.webp",
-    "/phones/box-packed/honor/honor-x6c-2.webp"
-  ],
-  "honor::Honor Play 10": [
-    "/phones/box-packed/honor/honor-play-10-1.webp",
-    "/phones/box-packed/honor/honor-play-10-2.webp",
-    "/phones/box-packed/honor/honor-play-10-3.webp",
-    "/phones/box-packed/honor/honor-play-10-4.webp"
-  ],
-  "poco::Xiaomi Poco C85": [
-    "/phones/box-packed/poco/xiaomi-poco-c85-1.webp",
-    "/phones/box-packed/poco/xiaomi-poco-c85-2.webp",
-    "/phones/box-packed/poco/xiaomi-poco-c85-3.webp"
-  ],
-  "realme::Realme C85 Pro": [
-    "/phones/box-packed/realme/realme-c85-pro-1.webp",
-    "/phones/box-packed/realme/realme-c85-pro-2.webp"
-  ],
-  "samsung::Samsung Galaxy S26": [
-    "/phones/box-packed/samsung/samsung-galaxy-s26-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-4.webp"
-  ],
-  "vivo::Vivo V70 FE": [
-    "/phones/box-packed/vivo/vivo-v70-fe-1.webp",
-    "/phones/box-packed/vivo/vivo-v70-fe-2.webp",
-    "/phones/box-packed/vivo/vivo-v70-fe-3.webp",
-    "/phones/box-packed/vivo/vivo-v70-fe-4.webp"
-  ],
-  "oppo::Oppo Reno 16 5G": [
-    "/phones/box-packed/oppo/oppo-reno-16-5g-1.webp",
-    "/phones/box-packed/oppo/oppo-reno-16-5g-2.webp"
-  ],
-  "realme::Realme C100": ["/phones/box-packed/realme/realme-c100-1.webp"],
-  "honor::Honor T10": [
-    "/phones/box-packed/honor/honor-t10-1.webp",
-    "/phones/box-packed/honor/honor-t10-2.webp"
-  ],
-  "zte::ZTE Nubia Air Pro": [
-    "/phones/box-packed/zte/zte-nubia-air-pro-1.webp",
-    "/phones/box-packed/zte/zte-nubia-air-pro-2.webp"
-  ],
-  "motorola::Motorola Moto g37 5G": ["/phones/box-packed/motorola/motorola-moto-g37-5g-1.webp"],
-  "samsung::Samsung Galaxy Z Fold 4": [
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-4.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-5.webp"
-  ],
-  "redmi::Xiaomi Redmi Note 13 Pro": [
-    "/phones/box-packed/redmi/xiaomi-redmi-note-13-pro-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-13-pro-2.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-13-pro-3.webp"
-  ],
-  "realme::Realme C75x": [
-    "/phones/box-packed/realme/realme-c75x-1.webp",
-    "/phones/box-packed/realme/realme-c75x-2.webp",
-    "/phones/box-packed/realme/realme-c75x-3.webp"
-  ],
-  "apple::Apple Iphone 17 Air": [
-    "/phones/box-packed/apple/apple-iphone-17-air-1.webp",
-    "/phones/box-packed/apple/apple-iphone-17-air-2.webp",
-    "/phones/box-packed/apple/apple-iphone-17-air-3.webp"
-  ],
-  "honor::Honor X5c Plus": [
-    "/phones/box-packed/honor/honor-x5c-plus-1.webp",
-    "/phones/box-packed/honor/honor-x5c-plus-2.webp"
-  ],
-  "honor::Honor X5c": [
-    "/phones/box-packed/honor/honor-x5c-1.webp",
-    "/phones/box-packed/honor/honor-x5c-2.webp",
-    "/phones/box-packed/honor/honor-x5c-3.webp"
-  ],
-  "samsung::Samsung Galaxy A57 5G": [
-    "/phones/box-packed/samsung/samsung-galaxy-a57-5g-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a57-5g-2.webp"
-  ],
-  "infinix::Infinix GT 50 Pro": [
-    "/phones/box-packed/infinix/infinix-gt-50-pro-1.webp",
-    "/phones/box-packed/infinix/infinix-gt-50-pro-2.webp"
-  ],
-  "vivo::Vivo Y500": [
-    "/phones/box-packed/vivo/vivo-y500-1.webp",
-    "/phones/box-packed/vivo/vivo-y500-2.webp"
-  ],
-  "motorola::Motorola Moto G47 5G": ["/phones/box-packed/motorola/motorola-moto-g47-5g-1.webp"],
-  "vivo::Vivo Y32": [
-    "/phones/box-packed/vivo/vivo-y32-1.webp",
-    "/phones/box-packed/vivo/vivo-y32-2.webp"
-  ],
-  "samsung::Samsung Galaxy S22 Ultra": [
-    "/phones/box-packed/samsung/samsung-galaxy-s22-ultra-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s22-ultra-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s22-ultra-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s22-ultra-4.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s22-ultra-5.webp"
-  ],
-  "nokia::Nokia 106 2023": [
-    "/phones/box-packed/nokia/nokia-106-2023-1.webp",
-    "/phones/box-packed/nokia/nokia-106-2023-2.webp",
-    "/phones/box-packed/nokia/nokia-106-2023-3.webp"
-  ],
-  "realme::Realme C63": [
-    "/phones/box-packed/realme/realme-c63-1.webp",
-    "/phones/box-packed/realme/realme-c63-2.webp"
-  ],
-  "samsung::Samsung Galaxy Z Fold 6": [
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-6-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-6-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-6-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-fold-6-4.webp"
+  "apple::Apple iPhone 15": [
+    "/phones/box-packed/apple/apple-iphone-15-front.webp",
+    "/phones/box-packed/apple/apple-iphone-15-back.webp",
+    "/phones/box-packed/apple/apple-iphone-15-left.webp",
+    "/phones/box-packed/apple/apple-iphone-15-right.webp"
   ],
   "apple::Apple iPhone 16": [
-    "/phones/box-packed/apple/apple-iphone-16-1.webp",
-    "/phones/box-packed/apple/apple-iphone-16-2.webp",
-    "/phones/box-packed/apple/apple-iphone-16-3.webp"
-  ],
-  "samsung::Samsung Galaxy A56 5G": [
-    "/phones/box-packed/samsung/samsung-galaxy-a56-5g-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a56-5g-2.webp"
-  ],
-  "infinix::Infinix Hot 60i": [
-    "/phones/box-packed/infinix/infinix-hot-60i-1.webp",
-    "/phones/box-packed/infinix/infinix-hot-60i-2.webp"
-  ],
-  "vivo::Vivo X Fold 5": [
-    "/phones/box-packed/vivo/vivo-x-fold-5-1.webp",
-    "/phones/box-packed/vivo/vivo-x-fold-5-2.webp",
-    "/phones/box-packed/vivo/vivo-x-fold-5-3.webp",
-    "/phones/box-packed/vivo/vivo-x-fold-5-4.webp",
-    "/phones/box-packed/vivo/vivo-x-fold-5-5.webp"
-  ],
-  "infinix::Infinix Hot 60 Pro": ["/phones/box-packed/infinix/infinix-hot-60-pro-1.webp"],
-  "samsung::Samsung Galaxy A07": [
-    "/phones/box-packed/samsung/samsung-galaxy-a07-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a07-2.webp"
-  ],
-  "nothing::Nothing Phone 3A": [
-    "/phones/box-packed/nothing/nothing-phone-3a-1.webp",
-    "/phones/box-packed/nothing/nothing-phone-3a-2.webp"
+    "/phones/box-packed/apple/apple-iphone-16-front.webp",
+    "/phones/box-packed/apple/apple-iphone-16-back.webp",
+    "/phones/box-packed/apple/apple-iphone-16-left.webp",
+    "/phones/box-packed/apple/apple-iphone-16-right.webp"
   ],
   "apple::Apple Iphone 17": [
-    "/phones/box-packed/apple/apple-iphone-17-1.webp",
-    "/phones/box-packed/apple/apple-iphone-17-2.webp",
-    "/phones/box-packed/apple/apple-iphone-17-3.webp",
-    "/phones/box-packed/apple/apple-iphone-17-4.webp"
+    "/phones/box-packed/apple/apple-iphone-17-front.webp",
+    "/phones/box-packed/apple/apple-iphone-17-back.webp",
+    "/phones/box-packed/apple/apple-iphone-17-left.webp",
+    "/phones/box-packed/apple/apple-iphone-17-right.webp"
   ],
   "apple::Apple Iphone 17 Pro": [
-    "/phones/box-packed/apple/apple-iphone-17-pro-1.webp",
-    "/phones/box-packed/apple/apple-iphone-17-pro-2.webp",
-    "/phones/box-packed/apple/apple-iphone-17-pro-3.webp",
-    "/phones/box-packed/apple/apple-iphone-17-pro-4.webp"
+    "/phones/box-packed/apple/apple-iphone-17-pro-front.webp",
+    "/phones/box-packed/apple/apple-iphone-17-pro-back.webp",
+    "/phones/box-packed/apple/apple-iphone-17-pro-left.webp",
+    "/phones/box-packed/apple/apple-iphone-17-pro-right.webp"
   ],
   "apple::Apple Iphone 17 Pro Max": [
-    "/phones/box-packed/apple/apple-iphone-17-pro-max-1.webp",
-    "/phones/box-packed/apple/apple-iphone-17-pro-max-2.webp",
-    "/phones/box-packed/apple/apple-iphone-17-pro-max-3.webp",
-    "/phones/box-packed/apple/apple-iphone-17-pro-max-4.webp"
-  ],
-  "samsung::Samsung Galaxy A17": [
-    "/phones/box-packed/samsung/samsung-galaxy-a17-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a17-2.webp"
-  ],
-  "honor::Honor X9d": [
-    "/phones/box-packed/honor/honor-x9d-1.webp",
-    "/phones/box-packed/honor/honor-x9d-2.webp"
-  ],
-  "tecno::Tecno Spark Go 3": [
-    "/phones/box-packed/tecno/tecno-spark-go-3-1.webp",
-    "/phones/box-packed/tecno/tecno-spark-go-3-2.webp",
-    "/phones/box-packed/tecno/tecno-spark-go-3-3.webp"
-  ],
-  "oppo::OPPO Reno 15": [
-    "/phones/box-packed/oppo/oppo-reno-15-1.webp",
-    "/phones/box-packed/oppo/oppo-reno-15-2.webp"
-  ],
-  "zte::ZTE Nubia RedMagic 11 Pro": [
-    "/phones/box-packed/zte/zte-nubia-redmagic-11-pro-1.webp",
-    "/phones/box-packed/zte/zte-nubia-redmagic-11-pro-2.webp"
-  ],
-  "tecno::Tecno Camon 50": [
-    "/phones/box-packed/tecno/tecno-camon-50-1.webp",
-    "/phones/box-packed/tecno/tecno-camon-50-2.webp",
-    "/phones/box-packed/tecno/tecno-camon-50-3.webp"
-  ],
-  "samsung::Samsung Galaxy S26 Ultra": [
-    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-4.webp"
-  ],
-  "oppo::Oppo A6K": ["/phones/box-packed/oppo/oppo-a6k-1.webp"],
-  "vivo::Vivo Y11d": ["/phones/box-packed/vivo/vivo-y11d-1.webp"],
-  "tecno::Tecno Camon 50 Pro": [
-    "/phones/box-packed/tecno/tecno-camon-50-pro-1.webp",
-    "/phones/box-packed/tecno/tecno-camon-50-pro-2.webp",
-    "/phones/box-packed/tecno/tecno-camon-50-pro-3.webp"
-  ],
-  "infinix::Infinix Note 60": [
-    "/phones/box-packed/infinix/infinix-note-60-1.webp",
-    "/phones/box-packed/infinix/infinix-note-60-2.webp",
-    "/phones/box-packed/infinix/infinix-note-60-3.webp"
-  ],
-  "itel::Itel City 200": ["/phones/box-packed/itel/itel-city-200-1.webp"],
-  "redmi::Xiaomi Redmi Note 15": [
-    "/phones/box-packed/redmi/xiaomi-redmi-note-15-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-15-2.webp"
-  ],
-  "redmi::Xiaomi Redmi Note 15 Pro": [
-    "/phones/box-packed/redmi/xiaomi-redmi-note-15-pro-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-15-pro-2.webp"
-  ],
-  "oppo::Oppo A6C": ["/phones/box-packed/oppo/oppo-a6c-1.webp"],
-  "samsung::Samsung Galaxy A37 5G": [
-    "/phones/box-packed/samsung/samsung-galaxy-a37-5g-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a37-5g-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a37-5g-3.webp"
-  ],
-  "xiaomi::Xiaomi 17T": [
-    "/phones/box-packed/xiaomi/xiaomi-17t-1.webp",
-    "/phones/box-packed/xiaomi/xiaomi-17t-2.webp"
-  ],
-  "vivo::Vivo X300 FE": [
-    "/phones/box-packed/vivo/vivo-x300-fe-1.webp",
-    "/phones/box-packed/vivo/vivo-x300-fe-2.webp"
-  ],
-  "tecno::Tecno Spark 50 Pro": ["/phones/box-packed/tecno/tecno-spark-50-pro-1.webp"],
-  "samsung::Samsung Galaxy A17 5G": [
-    "/phones/box-packed/samsung/samsung-galaxy-a17-5g-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a17-5g-2.webp"
-  ],
-  "itel::Itel Power 80": ["/phones/box-packed/itel/itel-power-80-1.webp"],
-  "samsung::Samsung Galaxy A27 5G": [
-    "/phones/box-packed/samsung/samsung-galaxy-a27-5g-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a27-5g-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a27-5g-3.webp"
-  ],
-  "infinix::Infinix Hot 70": [
-    "/phones/box-packed/infinix/infinix-hot-70-1.webp",
-    "/phones/box-packed/infinix/infinix-hot-70-2.webp"
-  ],
-  "motorola::Motorola Moto G77 5G": [
-    "/phones/box-packed/motorola/motorola-moto-g77-5g-1.webp",
-    "/phones/box-packed/motorola/motorola-moto-g77-5g-2.webp"
-  ],
-  "infinix::Infinix Hot 70 Pro 5G": [
-    "/phones/box-packed/infinix/infinix-hot-70-pro-5g-1.webp",
-    "/phones/box-packed/infinix/infinix-hot-70-pro-5g-2.webp",
-    "/phones/box-packed/infinix/infinix-hot-70-pro-5g-3.webp",
-    "/phones/box-packed/infinix/infinix-hot-70-pro-5g-4.webp"
-  ],
-  "vivo::Vivo Y05e": [
-    "/phones/box-packed/vivo/vivo-y05e-1.webp",
-    "/phones/box-packed/vivo/vivo-y05e-2.webp"
-  ],
-  "vivo::Vivo V80 Lite 5G": [
-    "/phones/box-packed/vivo/vivo-v80-lite-5g-1.webp",
-    "/phones/box-packed/vivo/vivo-v80-lite-5g-2.webp",
-    "/phones/box-packed/vivo/vivo-v80-lite-5g-3.webp"
-  ],
-  "oppo::Oppo Reno 16F 5G": [
-    "/phones/box-packed/oppo/oppo-reno-16f-5g-1.webp",
-    "/phones/box-packed/oppo/oppo-reno-16f-5g-2.webp"
+    "/phones/box-packed/apple/apple-iphone-17-pro-max-front.webp",
+    "/phones/box-packed/apple/apple-iphone-17-pro-max-back.webp",
+    "/phones/box-packed/apple/apple-iphone-17-pro-max-left.webp",
+    "/phones/box-packed/apple/apple-iphone-17-pro-max-right.webp"
   ],
   "apple::Apple iPhone 18 Pro": [
-    "/phones/box-packed/apple/apple-iphone-18-pro-1.webp",
-    "/phones/box-packed/apple/apple-iphone-18-pro-2.webp",
-    "/phones/box-packed/apple/apple-iphone-18-pro-3.webp",
-    "/phones/box-packed/apple/apple-iphone-18-pro-4.webp"
+    "/phones/box-packed/apple/apple-iphone-18-pro-front.webp",
+    "/phones/box-packed/apple/apple-iphone-18-pro-back.webp",
+    "/phones/box-packed/apple/apple-iphone-18-pro-left.webp",
+    "/phones/box-packed/apple/apple-iphone-18-pro-right.webp"
   ],
   "apple::Apple iPhone 18 Pro Max": [
-    "/phones/box-packed/apple/apple-iphone-18-pro-max-1.webp",
-    "/phones/box-packed/apple/apple-iphone-18-pro-max-2.webp",
-    "/phones/box-packed/apple/apple-iphone-18-pro-max-3.webp",
-    "/phones/box-packed/apple/apple-iphone-18-pro-max-4.webp"
+    "/phones/box-packed/apple/apple-iphone-18-pro-max-front.webp",
+    "/phones/box-packed/apple/apple-iphone-18-pro-max-back.webp",
+    "/phones/box-packed/apple/apple-iphone-18-pro-max-left.webp",
+    "/phones/box-packed/apple/apple-iphone-18-pro-max-right.webp"
   ],
-  "samsung::Samsung Galaxy S26 FE": [
-    "/phones/box-packed/samsung/samsung-galaxy-s26-fe-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-fe-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s26-fe-3.webp"
+  "apple::Apple iPhone 6s": [
+    "/phones/box-packed/apple/apple-iphone-6s-front.webp",
+    "/phones/box-packed/apple/apple-iphone-6s-back.webp",
+    "/phones/box-packed/apple/apple-iphone-6s-left.webp",
+    "/phones/box-packed/apple/apple-iphone-6s-right.webp"
   ],
-  "zte::ZTE Nubia Neo 5 Max": [
-    "/phones/box-packed/zte/zte-nubia-neo-5-max-1.webp",
-    "/phones/box-packed/zte/zte-nubia-neo-5-max-2.webp",
-    "/phones/box-packed/zte/zte-nubia-neo-5-max-3.webp"
+  "apple::Apple iPhone 5": [
+    "/phones/box-packed/apple/apple-iphone-5-front.webp",
+    "/phones/box-packed/apple/apple-iphone-5-back.webp",
+    "/phones/box-packed/apple/apple-iphone-5-left.webp",
+    "/phones/box-packed/apple/apple-iphone-5-right.webp"
   ],
-  "honor::Honor Play 20C": [
-    "/phones/box-packed/honor/honor-play-20c-1.webp",
-    "/phones/box-packed/honor/honor-play-20c-2.webp",
-    "/phones/box-packed/honor/honor-play-20c-3.webp"
+  "apple::Apple iPhone 6": [
+    "/phones/box-packed/apple/apple-iphone-6-front.webp",
+    "/phones/box-packed/apple/apple-iphone-6-back.webp",
+    "/phones/box-packed/apple/apple-iphone-6-left.webp",
+    "/phones/box-packed/apple/apple-iphone-6-right.webp"
   ],
-  "tecno::Tecno Pova Curve 2 5G": [
-    "/phones/box-packed/tecno/tecno-pova-curve-2-5g-1.webp",
-    "/phones/box-packed/tecno/tecno-pova-curve-2-5g-2.webp"
+  "apple::Apple iPhone 8": [
+    "/phones/box-packed/apple/apple-iphone-8-front.webp",
+    "/phones/box-packed/apple/apple-iphone-8-back.webp",
+    "/phones/box-packed/apple/apple-iphone-8-left.webp",
+    "/phones/box-packed/apple/apple-iphone-8-right.webp"
   ],
-  "zte::ZTE Nubia A57": [
-    "/phones/box-packed/zte/zte-nubia-a57-1.webp",
-    "/phones/box-packed/zte/zte-nubia-a57-2.webp"
+  "apple::Apple iPhone X": [
+    "/phones/box-packed/apple/apple-iphone-x-front.webp",
+    "/phones/box-packed/apple/apple-iphone-x-back.webp",
+    "/phones/box-packed/apple/apple-iphone-x-left.webp",
+    "/phones/box-packed/apple/apple-iphone-x-right.webp"
   ],
-  "vivo::Vivo V80": [
-    "/phones/box-packed/vivo/vivo-v80-1.webp",
-    "/phones/box-packed/vivo/vivo-v80-2.webp"
+  "poco::Poco M6 Pro": [
+    "/phones/box-packed/poco/poco-m6-pro-front.webp",
+    "/phones/box-packed/poco/poco-m6-pro-back.webp",
+    "/phones/box-packed/poco/poco-m6-pro-left.webp",
+    "/phones/box-packed/poco/poco-m6-pro-right.webp"
   ],
-  "samsung::Samsung Galaxy A08": [
-    "/phones/box-packed/samsung/samsung-galaxy-a08-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a08-2.webp"
+  "samsung::Samsung Galaxy A03": [
+    "/phones/box-packed/samsung/samsung-galaxy-a03-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a03-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a03-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a03-right.webp"
   ],
-  "itel::Itel A300C": [
-    "/phones/box-packed/itel/itel-a300c-1.webp",
-    "/phones/box-packed/itel/itel-a300c-2.webp"
-  ],
-  "tecno::Tecno Phantom V Flip 2 5G": [
-    "/phones/box-packed/tecno/tecno-phantom-v-flip-2-5g-1.webp",
-    "/phones/box-packed/tecno/tecno-phantom-v-flip-2-5g-2.webp",
-    "/phones/box-packed/tecno/tecno-phantom-v-flip-2-5g-3.webp"
-  ],
-  "samsung::Samsung Galaxy Z Flip 4": [
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-4-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-4-2.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-4-3.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-4-4.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-z-flip-4-5.webp"
-  ],
-  "nokia::Nokia 130 (2023)": [
-    "/phones/box-packed/nokia/nokia-130-2023-1.webp",
-    "/phones/box-packed/nokia/nokia-130-2023-2.webp"
-  ],
-  "motorola::Motorola Edge 50 Ultra": [
-    "/phones/box-packed/motorola/motorola-edge-50-ultra-1.webp",
-    "/phones/box-packed/motorola/motorola-edge-50-ultra-2.webp"
-  ],
-  "tecno::Tecno Spark Go 2": [
-    "/phones/box-packed/tecno/tecno-spark-go-2-1.webp",
-    "/phones/box-packed/tecno/tecno-spark-go-2-2.webp",
-    "/phones/box-packed/tecno/tecno-spark-go-2-3.webp"
-  ],
-  "tecno::Tecno Camon 50 Ultra 5G": [
-    "/phones/box-packed/tecno/tecno-camon-50-ultra-5g-1.webp",
-    "/phones/box-packed/tecno/tecno-camon-50-ultra-5g-2.webp",
-    "/phones/box-packed/tecno/tecno-camon-50-ultra-5g-3.webp"
-  ],
-  "redmi::Xiaomi Redmi 13": [
-    "/phones/box-packed/redmi/xiaomi-redmi-13-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-13-2.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-13-3.webp"
-  ],
-  "zte::ZTE Nubia Focus Pro 5G": [
-    "/phones/box-packed/zte/zte-nubia-focus-pro-5g-1.webp",
-    "/phones/box-packed/zte/zte-nubia-focus-pro-5g-2.webp"
-  ],
-  "xiaomi::Xiaomi 17T Pro": [
-    "/phones/box-packed/xiaomi/xiaomi-17t-pro-1.webp",
-    "/phones/box-packed/xiaomi/xiaomi-17t-pro-2.webp"
-  ],
-  "apple::Apple iPhone Duo": [
-    "/phones/box-packed/apple/apple-iphone-duo-1.webp",
-    "/phones/box-packed/apple/apple-iphone-duo-2.webp",
-    "/phones/box-packed/apple/apple-iphone-duo-3.webp",
-    "/phones/box-packed/apple/apple-iphone-duo-4.webp",
-    "/phones/box-packed/apple/apple-iphone-duo-5.webp"
-  ],
-  "samsung::Samsung Galaxy S25 FE": [
-    "/phones/box-packed/samsung/samsung-galaxy-s25-fe-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-s25-fe-2.webp"
-  ],
-  "honor::Honor X9e S": [
-    "/phones/box-packed/honor/honor-x9e-s-1.webp",
-    "/phones/box-packed/honor/honor-x9e-s-2.webp"
-  ],
-  "vivo::Vivo X200 FE": [
-    "/phones/box-packed/vivo/vivo-x200-fe-1.webp",
-    "/phones/box-packed/vivo/vivo-x200-fe-2.webp",
-    "/phones/box-packed/vivo/vivo-x200-fe-3.webp"
-  ],
-  "nokia::Nokia 230 Dual SIM": [
-    "/phones/box-packed/nokia/nokia-230-dual-sim-1.webp",
-    "/phones/box-packed/nokia/nokia-230-dual-sim-2.webp"
-  ],
-  "vivo::Vivo X300 Pro": [
-    "/phones/box-packed/vivo/vivo-x300-pro-1.webp",
-    "/phones/box-packed/vivo/vivo-x300-pro-2.webp",
-    "/phones/box-packed/vivo/vivo-x300-pro-3.webp",
-    "/phones/box-packed/vivo/vivo-x300-pro-4.webp"
-  ],
-  "nokia::Nokia 6310 (2024)": [
-    "/phones/box-packed/nokia/nokia-6310-2024-1.webp",
-    "/phones/box-packed/nokia/nokia-6310-2024-2.webp",
-    "/phones/box-packed/nokia/nokia-6310-2024-3.webp"
-  ],
-  "nothing::Nothing Phone 3a Lite 5G": [
-    "/phones/box-packed/nothing/nothing-phone-3a-lite-5g-1.webp",
-    "/phones/box-packed/nothing/nothing-phone-3a-lite-5g-2.webp",
-    "/phones/box-packed/nothing/nothing-phone-3a-lite-5g-3.webp",
-    "/phones/box-packed/nothing/nothing-phone-3a-lite-5g-4.webp"
-  ],
-  "nokia::Nokia 150 (2023)": [
-    "/phones/box-packed/nokia/nokia-150-2023-1.webp",
-    "/phones/box-packed/nokia/nokia-150-2023-2.webp",
-    "/phones/box-packed/nokia/nokia-150-2023-3.webp"
-  ],
-  "oppo::Oppo Reno 13 Pro": [
-    "/phones/box-packed/oppo/oppo-reno-13-pro-1.webp",
-    "/phones/box-packed/oppo/oppo-reno-13-pro-2.webp",
-    "/phones/box-packed/oppo/oppo-reno-13-pro-3.webp"
-  ],
-  "poco::Xiaomi Poco M8 Pro 5G": [
-    "/phones/box-packed/poco/xiaomi-poco-m8-pro-5g-1.webp",
-    "/phones/box-packed/poco/xiaomi-poco-m8-pro-5g-2.webp"
-  ],
-  "motorola::Motorola Razr 50": [
-    "/phones/box-packed/motorola/motorola-razr-50-1.webp",
-    "/phones/box-packed/motorola/motorola-razr-50-2.webp",
-    "/phones/box-packed/motorola/motorola-razr-50-3.webp",
-    "/phones/box-packed/motorola/motorola-razr-50-4.webp",
-    "/phones/box-packed/motorola/motorola-razr-50-5.webp"
-  ],
-  "nokia::Hmd 150 Music": [
-    "/phones/box-packed/nokia/hmd-150-music-1.webp",
-    "/phones/box-packed/nokia/hmd-150-music-2.webp"
-  ],
-  "poco::Xiaomi Poco M8 5G": [
-    "/phones/box-packed/poco/xiaomi-poco-m8-5g-1.webp",
-    "/phones/box-packed/poco/xiaomi-poco-m8-5g-2.webp"
-  ],
-  "redmi::Xiaomi Redmi Note 14": [
-    "/phones/box-packed/redmi/xiaomi-redmi-note-14-1.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-14-2.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-14-3.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-14-4.webp",
-    "/phones/box-packed/redmi/xiaomi-redmi-note-14-5.webp"
-  ],
-  "samsung::Samsung Galaxy A06": [
-    "/phones/box-packed/samsung/samsung-galaxy-a06-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a06-2.webp"
-  ],
-  "oppo::Oppo Reno 13": [
-    "/phones/box-packed/oppo/oppo-reno-13-1.webp",
-    "/phones/box-packed/oppo/oppo-reno-13-2.webp",
-    "/phones/box-packed/oppo/oppo-reno-13-3.webp",
-    "/phones/box-packed/oppo/oppo-reno-13-4.webp"
-  ],
-  "honor::Honor X9e Pro": [
-    "/phones/box-packed/honor/honor-x9e-pro-1.webp",
-    "/phones/box-packed/honor/honor-x9e-pro-2.webp"
-  ],
-  "apple::Apple iPhone 15": [
-    "/phones/box-packed/apple/apple-iphone-15-1.webp",
-    "/phones/box-packed/apple/apple-iphone-15-2.webp",
-    "/phones/box-packed/apple/apple-iphone-15-3.webp",
-    "/phones/box-packed/apple/apple-iphone-15-4.webp"
+  "samsung::Samsung Galaxy A04": [
+    "/phones/box-packed/samsung/samsung-galaxy-a04-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a04-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a04-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a04-right.webp"
   ],
   "samsung::Samsung Galaxy A05": [
-    "/phones/box-packed/samsung/samsung-galaxy-a05-1.webp",
-    "/phones/box-packed/samsung/samsung-galaxy-a05-2.webp"
+    "/phones/box-packed/samsung/samsung-galaxy-a05-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a05-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a05-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a05-right.webp"
   ],
-  "nokia::Nokia 5310 (2020)": [
-    "/phones/box-packed/nokia/nokia-5310-2020-1.webp",
-    "/phones/box-packed/nokia/nokia-5310-2020-2.webp"
+  "samsung::Samsung Galaxy A05s": [
+    "/phones/box-packed/samsung/samsung-galaxy-a05s-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a05s-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a05s-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a05s-right.webp"
   ],
-  "nokia::Nokia 3210": [
-    "/phones/box-packed/nokia/nokia-3210-1.webp",
-    "/phones/box-packed/nokia/nokia-3210-2.webp"
+  "samsung::Samsung Galaxy A06": [
+    "/phones/box-packed/samsung/samsung-galaxy-a06-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a06-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a06-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a06-right.webp"
+  ],
+  "samsung::Samsung Galaxy A12": [
+    "/phones/box-packed/samsung/samsung-galaxy-a12-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a12-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a12-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a12-right.webp"
+  ],
+  "samsung::Samsung Galaxy A13": [
+    "/phones/box-packed/samsung/samsung-galaxy-a13-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a13-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a13-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a13-right.webp"
+  ],
+  "samsung::Samsung Galaxy A14": [
+    "/phones/box-packed/samsung/samsung-galaxy-a14-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a14-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a14-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a14-right.webp"
+  ],
+  "samsung::Samsung Galaxy A15": [
+    "/phones/box-packed/samsung/samsung-galaxy-a15-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a15-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a15-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a15-right.webp"
+  ],
+  "samsung::Samsung Galaxy A22": [
+    "/phones/box-packed/samsung/samsung-galaxy-a22-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a22-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a22-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a22-right.webp"
+  ],
+  "samsung::Samsung Galaxy A23": [
+    "/phones/box-packed/samsung/samsung-galaxy-a23-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a23-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a23-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a23-right.webp"
+  ],
+  "samsung::Samsung Galaxy A32": [
+    "/phones/box-packed/samsung/samsung-galaxy-a32-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a32-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a32-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a32-right.webp"
+  ],
+  "samsung::Samsung Galaxy A33 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a33-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a33-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a33-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a33-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A35 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a35-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a35-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a35-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a35-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A36 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a36-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a36-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a36-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a36-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A52": [
+    "/phones/box-packed/samsung/samsung-galaxy-a52-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a52-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a52-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a52-right.webp"
+  ],
+  "samsung::Samsung Galaxy A52s 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a52s-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a52s-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a52s-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a52s-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A53 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a53-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a53-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a53-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a53-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A54 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a54-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a54-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a54-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a54-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A55 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a55-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a55-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a55-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a55-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A56 5G": [
+    "/phones/box-packed/samsung/samsung-galaxy-a56-5g-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a56-5g-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a56-5g-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a56-5g-right.webp"
+  ],
+  "samsung::Samsung Galaxy A72": [
+    "/phones/box-packed/samsung/samsung-galaxy-a72-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a72-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a72-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-a72-right.webp"
+  ],
+  "samsung::Samsung Galaxy Note 10": [
+    "/phones/box-packed/samsung/samsung-galaxy-note-10-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-note-10-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-note-10-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-note-10-right.webp"
+  ],
+  "samsung::Samsung Galaxy Note 20": [
+    "/phones/box-packed/samsung/samsung-galaxy-note-20-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-note-20-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-note-20-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-note-20-right.webp"
+  ],
+  "samsung::Samsung Galaxy S20 FE": [
+    "/phones/box-packed/samsung/samsung-galaxy-s20-fe-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s20-fe-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s20-fe-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s20-fe-right.webp"
+  ],
+  "samsung::Samsung Galaxy S21": [
+    "/phones/box-packed/samsung/samsung-galaxy-s21-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-right.webp"
+  ],
+  "samsung::Samsung Galaxy S21 FE": [
+    "/phones/box-packed/samsung/samsung-galaxy-s21-fe-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-fe-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-fe-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-fe-right.webp"
+  ],
+  "samsung::Samsung Galaxy S21 Plus": [
+    "/phones/box-packed/samsung/samsung-galaxy-s21-plus-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-plus-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-plus-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s21-plus-right.webp"
+  ],
+  "samsung::Samsung Galaxy S22": [
+    "/phones/box-packed/samsung/samsung-galaxy-s22-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s22-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s22-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s22-right.webp"
+  ],
+  "samsung::Samsung Galaxy S22 Plus": [
+    "/phones/box-packed/samsung/samsung-galaxy-s22-plus-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s22-plus-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s22-plus-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s22-plus-right.webp"
+  ],
+  "samsung::Samsung Galaxy S23": [
+    "/phones/box-packed/samsung/samsung-galaxy-s23-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-right.webp"
+  ],
+  "samsung::Samsung Galaxy S23 FE": [
+    "/phones/box-packed/samsung/samsung-galaxy-s23-fe-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-fe-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-fe-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-fe-right.webp"
+  ],
+  "samsung::Samsung Galaxy S23 Plus": [
+    "/phones/box-packed/samsung/samsung-galaxy-s23-plus-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-plus-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-plus-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-plus-right.webp"
+  ],
+  "samsung::Samsung Galaxy S23 Ultra": [
+    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s23-ultra-right.webp"
+  ],
+  "samsung::Samsung Galaxy S24": [
+    "/phones/box-packed/samsung/samsung-galaxy-s24-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-right.webp"
+  ],
+  "samsung::Samsung Galaxy S24 Plus": [
+    "/phones/box-packed/samsung/samsung-galaxy-s24-plus-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-plus-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-plus-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-plus-right.webp"
+  ],
+  "samsung::Samsung Galaxy S24 Ultra": [
+    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s24-ultra-right.webp"
+  ],
+  "samsung::Samsung Galaxy S25": [
+    "/phones/box-packed/samsung/samsung-galaxy-s25-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s25-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s25-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s25-right.webp"
+  ],
+  "samsung::Samsung Galaxy S25 FE": [
+    "/phones/box-packed/samsung/samsung-galaxy-s25-fe-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s25-fe-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s25-fe-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s25-fe-right.webp"
+  ],
+  "samsung::Samsung Galaxy S26": [
+    "/phones/box-packed/samsung/samsung-galaxy-s26-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-right.webp"
+  ],
+  "samsung::Samsung Galaxy S26 Plus": [
+    "/phones/box-packed/samsung/samsung-galaxy-s26-plus-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-plus-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-plus-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-plus-right.webp"
+  ],
+  "samsung::Samsung Galaxy S26 Ultra": [
+    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-s26-ultra-right.webp"
+  ],
+  "samsung::Samsung Galaxy Z Flip 5": [
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-5-right.webp"
+  ],
+  "samsung::Samsung Galaxy Z Flip 6": [
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-flip-6-right.webp"
+  ],
+  "samsung::Samsung Galaxy Z Fold 4": [
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-4-right.webp"
+  ],
+  "samsung::Samsung Galaxy Z Fold 5": [
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-front.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-back.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-left.webp",
+    "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-right.webp"
   ]
 }

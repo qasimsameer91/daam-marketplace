@@ -1,5 +1,13 @@
 "use client";
-import { LayoutDashboard, ListChecks, Users, Flag, Megaphone, Settings } from "lucide-react";
+import {
+  LayoutDashboard,
+  ListChecks,
+  Smartphone,
+  Users,
+  Flag,
+  Megaphone,
+  Settings,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link, usePathname } from "@/lib/i18n/navigation";
@@ -7,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { key: "overview", href: "/admin", Icon: LayoutDashboard },
+  { key: "catalog", href: "/admin/catalog", Icon: Smartphone },
   { key: "listings", href: "/admin/listings", Icon: ListChecks },
   { key: "users", href: "/admin/users", Icon: Users },
   { key: "reports", href: "/admin/reports", Icon: Flag },

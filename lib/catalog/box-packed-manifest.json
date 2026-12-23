@@ -71,11 +71,105 @@
     "/phones/box-packed/apple/apple-iphone-x-left.webp",
     "/phones/box-packed/apple/apple-iphone-x-right.webp"
   ],
+  "poco::Xiaomi Poco F3": [
+    "/phones/box-packed/poco/xiaomi-poco-f3-front.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f3-back.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f3-left.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f3-right.webp"
+  ],
+  "poco::Xiaomi Poco F5": [
+    "/phones/box-packed/poco/xiaomi-poco-f5-front.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f5-back.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f5-left.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f5-right.webp"
+  ],
   "poco::Poco M6 Pro": [
     "/phones/box-packed/poco/poco-m6-pro-front.webp",
     "/phones/box-packed/poco/poco-m6-pro-back.webp",
     "/phones/box-packed/poco/poco-m6-pro-left.webp",
     "/phones/box-packed/poco/poco-m6-pro-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 10": [
+    "/phones/box-packed/redmi/xiaomi-redmi-10-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 10A": [
+    "/phones/box-packed/redmi/xiaomi-redmi-10a-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10a-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10a-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10a-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 10C": [
+    "/phones/box-packed/redmi/xiaomi-redmi-10c-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10c-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-10c-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 12": [
+    "/phones/box-packed/redmi/xiaomi-redmi-12-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-12-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-12-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-12-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 13": [
+    "/phones/box-packed/redmi/xiaomi-redmi-13-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-13-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-13-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 9A": [
+    "/phones/box-packed/redmi/xiaomi-redmi-9a-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9a-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9a-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9a-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 9C": [
+    "/phones/box-packed/redmi/xiaomi-redmi-9c-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9c-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9c-right.webp"
+  ],
+  "redmi::Xiaomi Redmi 9T": [
+    "/phones/box-packed/redmi/xiaomi-redmi-9t-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9t-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9t-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-9t-right.webp"
+  ],
+  "redmi::Xiaomi Redmi A5": [
+    "/phones/box-packed/redmi/xiaomi-redmi-a5-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-a5-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-a5-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-a5-right.webp"
+  ],
+  "redmi::Xiaomi Redmi Note 10": ["/phones/box-packed/redmi/xiaomi-redmi-note-10-front.webp"],
+  "redmi::Xiaomi Redmi Note 11s": [
+    "/phones/box-packed/redmi/xiaomi-redmi-note-11s-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-11s-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-11s-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-11s-right.webp"
+  ],
+  "redmi::Xiaomi Redmi Note 12": [
+    "/phones/box-packed/redmi/xiaomi-redmi-note-12-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-12-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-12-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-12-right.webp"
+  ],
+  "redmi::Xiaomi Redmi Note 13": [
+    "/phones/box-packed/redmi/xiaomi-redmi-note-13-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-13-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-13-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-13-right.webp"
+  ],
+  "redmi::Xiaomi Redmi Note 15": [
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-right.webp"
+  ],
+  "redmi::Xiaomi Redmi Note 15 Pro": [
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-pro-front.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-pro-back.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-pro-left.webp",
+    "/phones/box-packed/redmi/xiaomi-redmi-note-15-pro-right.webp"
   ],
   "samsung::Samsung Galaxy A03": [
     "/phones/box-packed/samsung/samsung-galaxy-a03-front.webp",
@@ -352,5 +446,167 @@
     "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-back.webp",
     "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-left.webp",
     "/phones/box-packed/samsung/samsung-galaxy-z-fold-5-right.webp"
+  ],
+  "infinix::Infinix Hot 10": [
+    "/phones/box-packed/infinix/infinix-hot-10-front.webp",
+    "/phones/box-packed/infinix/infinix-hot-10-back.webp",
+    "/phones/box-packed/infinix/infinix-hot-10-left.webp",
+    "/phones/box-packed/infinix/infinix-hot-10-right.webp"
+  ],
+  "infinix::Infinix Hot 11S": [
+    "/phones/box-packed/infinix/infinix-hot-11s-front.webp",
+    "/phones/box-packed/infinix/infinix-hot-11s-back.webp",
+    "/phones/box-packed/infinix/infinix-hot-11s-left.webp",
+    "/phones/box-packed/infinix/infinix-hot-11s-right.webp"
+  ],
+  "infinix::Infinix Hot 30": [
+    "/phones/box-packed/infinix/infinix-hot-30-front.webp",
+    "/phones/box-packed/infinix/infinix-hot-30-back.webp",
+    "/phones/box-packed/infinix/infinix-hot-30-left.webp",
+    "/phones/box-packed/infinix/infinix-hot-30-right.webp"
+  ],
+  "infinix::Infinix Note 10": [
+    "/phones/box-packed/infinix/infinix-note-10-front.webp",
+    "/phones/box-packed/infinix/infinix-note-10-back.webp",
+    "/phones/box-packed/infinix/infinix-note-10-left.webp",
+    "/phones/box-packed/infinix/infinix-note-10-right.webp"
+  ],
+  "infinix::Infinix Note 11": [
+    "/phones/box-packed/infinix/infinix-note-11-front.webp",
+    "/phones/box-packed/infinix/infinix-note-11-back.webp",
+    "/phones/box-packed/infinix/infinix-note-11-left.webp",
+    "/phones/box-packed/infinix/infinix-note-11-right.webp"
+  ],
+  "infinix::Infinix Note 12": [
+    "/phones/box-packed/infinix/infinix-note-12-front.webp",
+    "/phones/box-packed/infinix/infinix-note-12-back.webp",
+    "/phones/box-packed/infinix/infinix-note-12-left.webp",
+    "/phones/box-packed/infinix/infinix-note-12-right.webp"
+  ],
+  "infinix::Infinix Smart 6": [
+    "/phones/box-packed/infinix/infinix-smart-6-front.webp",
+    "/phones/box-packed/infinix/infinix-smart-6-back.webp",
+    "/phones/box-packed/infinix/infinix-smart-6-left.webp",
+    "/phones/box-packed/infinix/infinix-smart-6-right.webp"
+  ],
+  "infinix::Infinix Smart 7": [
+    "/phones/box-packed/infinix/infinix-smart-7-front.webp",
+    "/phones/box-packed/infinix/infinix-smart-7-back.webp",
+    "/phones/box-packed/infinix/infinix-smart-7-left.webp",
+    "/phones/box-packed/infinix/infinix-smart-7-right.webp"
+  ],
+  "infinix::Infinix Smart 8": [
+    "/phones/box-packed/infinix/infinix-smart-8-front.webp",
+    "/phones/box-packed/infinix/infinix-smart-8-back.webp",
+    "/phones/box-packed/infinix/infinix-smart-8-left.webp",
+    "/phones/box-packed/infinix/infinix-smart-8-right.webp"
+  ],
+  "oppo::Oppo A54": [
+    "/phones/box-packed/oppo/oppo-a54-front.webp",
+    "/phones/box-packed/oppo/oppo-a54-back.webp",
+    "/phones/box-packed/oppo/oppo-a54-left.webp",
+    "/phones/box-packed/oppo/oppo-a54-right.webp"
+  ],
+  "oppo::Oppo A57": [
+    "/phones/box-packed/oppo/oppo-a57-front.webp",
+    "/phones/box-packed/oppo/oppo-a57-back.webp",
+    "/phones/box-packed/oppo/oppo-a57-left.webp",
+    "/phones/box-packed/oppo/oppo-a57-right.webp"
+  ],
+  "oppo::Oppo A58": [
+    "/phones/box-packed/oppo/oppo-a58-front.webp",
+    "/phones/box-packed/oppo/oppo-a58-back.webp",
+    "/phones/box-packed/oppo/oppo-a58-left.webp",
+    "/phones/box-packed/oppo/oppo-a58-right.webp"
+  ],
+  "oppo::Oppo A74": [
+    "/phones/box-packed/oppo/oppo-a74-front.webp",
+    "/phones/box-packed/oppo/oppo-a74-back.webp",
+    "/phones/box-packed/oppo/oppo-a74-left.webp",
+    "/phones/box-packed/oppo/oppo-a74-right.webp"
+  ],
+  "oppo::Oppo A77s": [
+    "/phones/box-packed/oppo/oppo-a77s-front.webp",
+    "/phones/box-packed/oppo/oppo-a77s-back.webp",
+    "/phones/box-packed/oppo/oppo-a77s-left.webp",
+    "/phones/box-packed/oppo/oppo-a77s-right.webp"
+  ],
+  "oppo::Oppo A78": [
+    "/phones/box-packed/oppo/oppo-a78-front.webp",
+    "/phones/box-packed/oppo/oppo-a78-back.webp",
+    "/phones/box-packed/oppo/oppo-a78-left.webp",
+    "/phones/box-packed/oppo/oppo-a78-right.webp"
+  ],
+  "oppo::Oppo Reno 10": [
+    "/phones/box-packed/oppo/oppo-reno-10-front.webp",
+    "/phones/box-packed/oppo/oppo-reno-10-back.webp",
+    "/phones/box-packed/oppo/oppo-reno-10-left.webp",
+    "/phones/box-packed/oppo/oppo-reno-10-right.webp"
+  ],
+  "oppo::Oppo Reno 13": [
+    "/phones/box-packed/oppo/oppo-reno-13-front.webp",
+    "/phones/box-packed/oppo/oppo-reno-13-back.webp",
+    "/phones/box-packed/oppo/oppo-reno-13-left.webp",
+    "/phones/box-packed/oppo/oppo-reno-13-right.webp"
+  ],
+  "oppo::Oppo Reno 5": [
+    "/phones/box-packed/oppo/oppo-reno-5-front.webp",
+    "/phones/box-packed/oppo/oppo-reno-5-back.webp",
+    "/phones/box-packed/oppo/oppo-reno-5-left.webp",
+    "/phones/box-packed/oppo/oppo-reno-5-right.webp"
+  ],
+  "oppo::Oppo Reno 6": [
+    "/phones/box-packed/oppo/oppo-reno-6-front.webp",
+    "/phones/box-packed/oppo/oppo-reno-6-back.webp",
+    "/phones/box-packed/oppo/oppo-reno-6-left.webp",
+    "/phones/box-packed/oppo/oppo-reno-6-right.webp"
+  ],
+  "oppo::Oppo Reno 7": [
+    "/phones/box-packed/oppo/oppo-reno-7-front.webp",
+    "/phones/box-packed/oppo/oppo-reno-7-back.webp",
+    "/phones/box-packed/oppo/oppo-reno-7-left.webp",
+    "/phones/box-packed/oppo/oppo-reno-7-right.webp"
+  ],
+  "oppo::OPPO Reno 8": [
+    "/phones/box-packed/oppo/oppo-reno-8-front.webp",
+    "/phones/box-packed/oppo/oppo-reno-8-back.webp",
+    "/phones/box-packed/oppo/oppo-reno-8-left.webp",
+    "/phones/box-packed/oppo/oppo-reno-8-right.webp"
+  ],
+  "poco::Xiaomi Poco C65": [
+    "/phones/box-packed/poco/xiaomi-poco-c65-front.webp",
+    "/phones/box-packed/poco/xiaomi-poco-c65-back.webp",
+    "/phones/box-packed/poco/xiaomi-poco-c65-left.webp",
+    "/phones/box-packed/poco/xiaomi-poco-c65-right.webp"
+  ],
+  "poco::Xiaomi Poco F4": [
+    "/phones/box-packed/poco/xiaomi-poco-f4-front.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f4-back.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f4-left.webp",
+    "/phones/box-packed/poco/xiaomi-poco-f4-right.webp"
+  ],
+  "poco::Poco F6": [
+    "/phones/box-packed/poco/poco-f6-front.webp",
+    "/phones/box-packed/poco/poco-f6-back.webp",
+    "/phones/box-packed/poco/poco-f6-left.webp",
+    "/phones/box-packed/poco/poco-f6-right.webp"
+  ],
+  "poco::Xiaomi Poco X3 Pro": [
+    "/phones/box-packed/poco/xiaomi-poco-x3-pro-front.webp",
+    "/phones/box-packed/poco/xiaomi-poco-x3-pro-back.webp",
+    "/phones/box-packed/poco/xiaomi-poco-x3-pro-left.webp",
+    "/phones/box-packed/poco/xiaomi-poco-x3-pro-right.webp"
+  ],
+  "poco::Xiaomi Poco X4 Pro 5G": [
+    "/phones/box-packed/poco/xiaomi-poco-x4-pro-5g-front.webp",
+    "/phones/box-packed/poco/xiaomi-poco-x4-pro-5g-back.webp",
+    "/phones/box-packed/poco/xiaomi-poco-x4-pro-5g-left.webp",
+    "/phones/box-packed/poco/xiaomi-poco-x4-pro-5g-right.webp"
+  ],
+  "poco::Poco X6 Pro 5G": [
+    "/phones/box-packed/poco/poco-x6-pro-5g-front.webp",
+    "/phones/box-packed/poco/poco-x6-pro-5g-back.webp",
+    "/phones/box-packed/poco/poco-x6-pro-5g-left.webp",
+    "/phones/box-packed/poco/poco-x6-pro-5g-right.webp"
   ]
 }

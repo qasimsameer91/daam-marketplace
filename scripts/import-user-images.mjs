@@ -9,8 +9,11 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SRC =
-  "C:/Users/qasim/AppData/Local/Temp/claude/d45ff199fb72b5c7/172c5d58-c7fd-4f16-abe9-8b5b22ab68ec/scratchpad/user-images";
+// Source dirs in priority order (LATER wins — overrides earlier when same model slug appears)
+const SRCS = [
+  "C:/Users/qasim/AppData/Local/Temp/claude/d45ff199fb72b5c7/172c5d58-c7fd-4f16-abe9-8b5b22ab68ec/scratchpad/user-images",
+  "C:/Users/qasim/AppData/Local/Temp/claude/d45ff199fb72b5c7/172c5d58-c7fd-4f16-abe9-8b5b22ab68ec/scratchpad/redo-v2",
+];
 const OUT_DIR = path.join(ROOT, "public", "phones", "box-packed");
 const MANIFEST_PATH = path.join(ROOT, "lib", "catalog", "box-packed-manifest.json");
 const CATALOG_JSON = path.join(ROOT, "scripts", "daam-catalog.json");
@@ -69,18 +72,26 @@ function matchDaamPhone(folderSlug, phones) {
   let best = null;
   let bestScore = 0;
 
+  // Parent-brand prefixes often appear in catalog names (e.g. "Xiaomi Poco X3 Pro")
+  const parentPrefix = { poco: "xiaomi", redmi: "xiaomi" };
+
   for (const p of phones) {
     if (p.name.length > 60) continue;
     const brandL = p.brand.toLowerCase();
+    const parent = parentPrefix[brandL];
     const pTokens = tokens(p.name);
-    const pTokensNoBrand = pTokens.filter((t) => t !== brandL);
+    const pTokensNoBrand = pTokens.filter((t) => t !== brandL && t !== parent);
     // Also strip common extra qualifiers from catalog names that we don't expect in folders
     const pTokensClean = pTokensNoBrand.filter((t) => t !== "5g" && t !== "4g" && t !== "lte");
+    // Folder tokens also minus brand (handles "poco-x3-pro" vs stripped "x3 pro")
+    const fTokensNoBrand = fTokens.filter((t) => t !== brandL && t !== parent);
 
     let score = 0;
     if (setsEqual(fTokens, pTokens)) score = 100;
     else if (setsEqual(fTokens, pTokensNoBrand)) score = 100;
     else if (setsEqual(fTokens, pTokensClean)) score = 95;
+    else if (setsEqual(fTokensNoBrand, pTokensNoBrand)) score = 95;
+    else if (setsEqual(fTokensNoBrand, pTokensClean)) score = 90;
     // Brand alias: folder "pixel-10" vs catalog "Google Pixel 10"
     else if (impliedBrand && brandL === impliedBrand && setsEqual(fTokens, pTokensNoBrand))
       score = 100;
@@ -92,7 +103,7 @@ function matchDaamPhone(folderSlug, phones) {
       best = p;
     }
   }
-  return bestScore >= 95 ? best : null;
+  return bestScore >= 90 ? best : null;
 }
 
 async function copyIfExists(srcPath, dstPath) {
@@ -114,42 +125,54 @@ async function main() {
   }
   await fs.mkdir(OUT_DIR, { recursive: true });
 
-  // Walk user zips
-  const modelFolders = await findModelFolders(SRC);
-  console.log(`Found ${modelFolders.length} model folders with front.webp`);
-
+  // Walk each source in priority order; later sources override earlier on same key
   const manifest = {};
   const matched = [];
   const unmatched = [];
 
-  for (const folder of modelFolders) {
-    const folderSlug = path.basename(folder);
-    const phone = matchDaamPhone(folderSlug, phones);
-    if (!phone) {
-      unmatched.push({ folder: folderSlug, path: folder.substring(SRC.length + 1) });
+  for (const src of SRCS) {
+    if (!existsSync(src)) {
+      console.log(`SKIP: source not found: ${src}`);
       continue;
     }
+    const modelFolders = await findModelFolders(src);
+    console.log(`\n[${path.basename(src)}] Found ${modelFolders.length} model folders`);
 
-    const brandDir = path.join(OUT_DIR, phone.brand);
-    const baseSlug = slugify(phone.name);
-    const paths = [];
-    for (const view of VIEWS) {
-      const srcFile = path.join(folder, `${view}.webp`);
-      const dstName = `${baseSlug}-${view}.webp`;
-      const dstPath = path.join(brandDir, dstName);
-      const relPath = `/phones/box-packed/${phone.brand}/${dstName}`;
-      if (await copyIfExists(srcFile, dstPath)) paths.push(relPath);
+    for (const folder of modelFolders) {
+      const folderSlug = path.basename(folder);
+      const phone = matchDaamPhone(folderSlug, phones);
+      if (!phone) {
+        unmatched.push({
+          folder: folderSlug,
+          path: folder.substring(src.length + 1),
+          source: path.basename(src),
+        });
+        continue;
+      }
+
+      const brandDir = path.join(OUT_DIR, phone.brand);
+      const baseSlug = slugify(phone.name);
+      const paths = [];
+      for (const view of VIEWS) {
+        const srcFile = path.join(folder, `${view}.webp`);
+        const dstName = `${baseSlug}-${view}.webp`;
+        const dstPath = path.join(brandDir, dstName);
+        const relPath = `/phones/box-packed/${phone.brand}/${dstName}`;
+        if (await copyIfExists(srcFile, dstPath)) paths.push(relPath);
+      }
+
+      if (paths.length === 0) continue;
+      const key = `${phone.brand}::${phone.name}`;
+      // Overwrite: later sources win on duplicate keys
+      manifest[key] = paths;
+      matched.push({
+        folder: folderSlug,
+        phone: phone.name,
+        brand: phone.brand,
+        images: paths.length,
+        source: path.basename(src),
+      });
     }
-
-    if (paths.length === 0) continue;
-    const key = `${phone.brand}::${phone.name}`;
-    manifest[key] = paths;
-    matched.push({
-      folder: folderSlug,
-      phone: phone.name,
-      brand: phone.brand,
-      images: paths.length,
-    });
   }
 
   await fs.writeFile(MANIFEST_PATH, JSON.stringify(manifest, null, 2));

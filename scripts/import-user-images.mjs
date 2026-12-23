@@ -13,6 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SRCS = [
   "C:/Users/qasim/AppData/Local/Temp/claude/d45ff199fb72b5c7/172c5d58-c7fd-4f16-abe9-8b5b22ab68ec/scratchpad/user-images",
   "C:/Users/qasim/AppData/Local/Temp/claude/d45ff199fb72b5c7/172c5d58-c7fd-4f16-abe9-8b5b22ab68ec/scratchpad/redo-v2",
+  "C:/Users/qasim/AppData/Local/Temp/claude/d45ff199fb72b5c7/172c5d58-c7fd-4f16-abe9-8b5b22ab68ec/scratchpad/redo-v2-part2",
 ];
 const OUT_DIR = path.join(ROOT, "public", "phones", "box-packed");
 const MANIFEST_PATH = path.join(ROOT, "lib", "catalog", "box-packed-manifest.json");

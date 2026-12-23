@@ -1476,7 +1476,9 @@
     "pageOf": "Page {page} of {total}",
     "storeTab": "New mobiles (box pack)",
     "sellersTab": "From sellers",
-    "sellersNote": "These are listed by shops and people — you can chat with the seller and place a bid."
+    "sellersNote": "These are listed by shops and people — you can chat with the seller and place a bid.",
+    "comingSoon": "Coming soon",
+    "sellersLockedTitle": "From sellers opens once Daam onboards enough verified shops."
   },
   "DaamStore": {
     "manufacturerColors": "Manufacturer colour options",

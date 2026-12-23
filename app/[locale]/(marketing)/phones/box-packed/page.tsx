@@ -17,8 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BoxPackedPage({
   searchParams,
 }: PageProps<"/[locale]/phones/box-packed">) {
+  // "From Sellers" tab is locked until Daam onboards enough sellers.
+  const SELLERS_UNLOCKED = false;
   const { source } = await searchParams;
-  const active: "daam" | "sellers" = source === "sellers" ? "sellers" : "daam";
+  const active: "daam" | "sellers" = SELLERS_UNLOCKED && source === "sellers" ? "sellers" : "daam";
   const [t, market] = await Promise.all([getTranslations("BoxPacked"), getTranslations("Market")]);
 
   // From Daam = Daam's own sealed catalogue (secure store); From sellers = box-packed listings.
@@ -52,20 +54,42 @@ export default async function BoxPackedPage({
     <main className="mx-auto w-full max-w-[1440px] px-5 py-8 md:px-8 lg:px-10">
       {/* TABS: Daam store vs seller listings */}
       <div className="mb-6 flex border-2 border-ink">
-        {tabs.map((tab, i) => (
-          <Link
-            key={tab.key}
-            href={tab.href}
-            aria-current={active === tab.key ? "page" : undefined}
-            className={cn(
-              "flex-1 py-[13px] text-center font-display text-[14px] font-bold md:text-[15px]",
-              i > 0 && "border-s-2 border-ink",
-              active === tab.key ? "bg-lime text-ink" : "bg-white text-ink",
-            )}
-          >
-            {tab.label}
-          </Link>
-        ))}
+        {tabs.map((tab, i) => {
+          const locked = tab.key === "sellers" && !SELLERS_UNLOCKED;
+          const className = cn(
+            "flex-1 py-[13px] text-center font-display text-[14px] font-bold md:text-[15px]",
+            i > 0 && "border-s-2 border-ink",
+            active === tab.key ? "bg-lime text-ink" : "bg-white text-ink",
+            locked && "cursor-not-allowed opacity-60",
+          );
+          if (locked) {
+            return (
+              <span
+                key={tab.key}
+                aria-disabled="true"
+                className={className}
+                title={t("sellersLockedTitle")}
+              >
+                <span className="inline-flex items-center justify-center gap-1.5">
+                  🔒 {tab.label}
+                  <span className="hidden text-[10px] font-semibold tracking-wide text-slate uppercase md:inline">
+                    · {t("comingSoon")}
+                  </span>
+                </span>
+              </span>
+            );
+          }
+          return (
+            <Link
+              key={tab.key}
+              href={tab.href}
+              aria-current={active === tab.key ? "page" : undefined}
+              className={className}
+            >
+              {tab.label}
+            </Link>
+          );
+        })}
       </div>
 
       {active === "daam" ? (

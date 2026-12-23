@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { StaggerChildren } from "@/components/motion/stagger-children";
+import { DaamTicker } from "./daam-ticker";
 
 /** Serializable shape the server page passes down. No seller/contact data on Daam stock. */
 export interface StorePhone {
@@ -138,8 +140,13 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
       </div>
       <p className="mt-3 max-w-[680px] text-[15px] font-medium text-body">{t("intro")}</p>
 
+      {/* TICKER */}
+      <div className="mt-5">
+        <DaamTicker />
+      </div>
+
       {/* SEARCH */}
-      <div className="mt-5 flex items-center gap-[10px] border-2 border-ink bg-white px-4">
+      <div className="mt-3 flex items-center gap-[10px] border-2 border-ink bg-white px-4">
         <Search aria-hidden className="size-[18px] opacity-60" />
         <input
           value={query}
@@ -204,13 +211,17 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
           <h2 className="mb-3 font-display text-[clamp(18px,2.2vw,26px)] font-extrabold tracking-[-0.6px]">
             🔥 {t("hotDeals")}
           </h2>
-          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
+          <StaggerChildren
+            className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0"
+            itemClassName="w-[180px] shrink-0 snap-start"
+            y={12}
+          >
             {hot.map((p) => (
               <Link
                 key={p.id}
                 href={p.href}
                 prefetch={false}
-                className="w-[180px] shrink-0 snap-start border-2 border-ink bg-white"
+                className="block border-2 border-ink bg-white transition-transform duration-200 ease-standard hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:translate-y-0 reduced-motion:hover:shadow-none"
               >
                 <div className="flex aspect-square items-center justify-center border-b-2 border-ink bg-white">
                   {p.imageUrl ? (
@@ -233,7 +244,7 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 </div>
               </Link>
             ))}
-          </div>
+          </StaggerChildren>
         </section>
       ) : null}
 
@@ -251,12 +262,12 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <StaggerChildren className="grid grid-cols-2 gap-4 lg:grid-cols-4" itemClassName="h-full">
             {filtered.slice(0, shown).map((p) => (
               <article
                 key={p.id}
                 className={cn(
-                  "flex flex-col border-2 border-ink bg-white",
+                  "flex h-full flex-col border-2 border-ink bg-white transition-transform duration-200 ease-standard hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:translate-y-0 reduced-motion:hover:shadow-none",
                   !p.available && "opacity-70",
                 )}
               >
@@ -336,7 +347,7 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 </div>
               </article>
             ))}
-          </div>
+          </StaggerChildren>
 
           {shown < filtered.length ? (
             <div className="mt-8 flex justify-center">

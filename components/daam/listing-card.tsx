@@ -115,7 +115,7 @@ export function ListingCard({
       </div>
 
       <div className="flex flex-1 flex-col px-[15px] pt-[14px] pb-4">
-        <Heading className="font-display text-xl font-bold tracking-[-0.4px]">
+        <Heading className="line-clamp-2 font-display text-xl font-bold tracking-[-0.4px]">
           <Link
             href={listing.href}
             prefetch={false}

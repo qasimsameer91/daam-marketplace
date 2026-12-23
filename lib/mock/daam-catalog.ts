@@ -4642,12 +4642,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: true,
   },
   {
-    name: "ispe  15% ka  discount  ;ga  hua ha  jo discountined  nahi ha  just  un mobies  pe bbo so that  k the  prices  like agar discountinued  lga  hua  ho to kia  hota ha or  kaise  karna ha  banda  just  deakh ske  or  uper  not  available  ka  tag  ho + 15% ha  rto tum aisa  karo 2k eCach ma4rgin rakh apna  like % add karna a  or uper 2 dd kana   now Apple iPhone 18 Pro",
-    price: 532645,
-    brand: "apple",
-    available: true,
-  },
-  {
     name: "Apple iPhone 7 Plus",
     price: 82000,
     brand: "apple",

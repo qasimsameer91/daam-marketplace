@@ -1,0 +1,17 @@
+[
+  {
+    "universal": true,
+    "modelId": "spark-50",
+    "brand": "Tecno",
+    "model": "Spark 50",
+    "representativeColor": "Ink Black",
+    "referenceSource": "https://d13pvy8xd75yde.cloudfront.net/global/spark50_kn4_kn4n/800%2A800/ink-black.png",
+    "issue": "Official TECNO Spark 50 model visual and six manufacturer colours https://www.tecno-mobile.com/phones/tech-specs/techspecs/spark-50/ checked. Four AI illustrations show representative Ink Black; exact physical detail and lettering are unverified. From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-df3fd38b-926c-4c9f-9cdd-f05166583d63.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-cd581ceb-0711-4fd4-991f-05c4034d9a8c.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-ad2cb69c-b4a2-4dba-b413-e32034b47115.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-0c9ff04b-a5fb-4242-b832-802c11943cbc.png"
+    }
+  }
+]

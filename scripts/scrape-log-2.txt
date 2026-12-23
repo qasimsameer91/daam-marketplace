@@ -1,0 +1,4 @@
+[scraper] processing 456 phones, 5 images each
+
+[scraper] FINAL: 0 done, 11 skipped, 445 failed
+[scraper] failures → scripts/scrape-failures.json

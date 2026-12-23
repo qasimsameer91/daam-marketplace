@@ -1,0 +1,9488 @@
+[
+  {
+    "name": "Infinix Smart 20",
+    "price": 37995,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Motorola Edge 70 Fusion",
+    "price": 133995,
+    "brand": "motorola",
+    "available": true
+  },
+  {
+    "name": "Infinix Note 60 Edge 5G",
+    "price": 95495,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Honor X8d",
+    "price": 80995,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Nothing CMF Phone 1 5G",
+    "price": 74995,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi 15C",
+    "price": 45995,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Vivo Y05",
+    "price": 43495,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Sego EPICx",
+    "price": 33595,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Realme C100i",
+    "price": 41495,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Oppo A6",
+    "price": 69995,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Tecno Spark 50",
+    "price": 56995,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi A7 Pro",
+    "price": 36495,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Qmobile E1000 Party 2021",
+    "price": 5829,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "me Mobile Power Bold",
+    "price": 4299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO TEL Smart HI-FI",
+    "price": 6399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile X2 Selfie",
+    "price": 4699,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Dabang Plus",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile X1000 Music",
+    "price": 5999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile X3",
+    "price": 4649,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-Tachi iPro",
+    "price": 5699,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xmobile D4 Ultra",
+    "price": 5200,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xmobile G3 Plus",
+    "price": 5299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Qmobile Q150s",
+    "price": 4649,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Itel it2166",
+    "price": 4799,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "XMobile X4 Music",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile QHero",
+    "price": 5349,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Faywa Diamond",
+    "price": 5449,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gresso SILK SLIM",
+    "price": 5150,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Villaon V5606",
+    "price": 4349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Villaon V110",
+    "price": 4295,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Villaon V210",
+    "price": 4699,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "FAYWA F111",
+    "price": 4439,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gfive 15 Pro",
+    "price": 5200,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme C222",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-Tachi Magic E4",
+    "price": 5849,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Villaon V220",
+    "price": 4899,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Power 200",
+    "price": 4499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Zentality B3310",
+    "price": 4449,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile Boom 100",
+    "price": 4550,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "QMobile E4 2025",
+    "price": 4999,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Villaon V200S",
+    "price": 4299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Me Mobile Cammando",
+    "price": 5199,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Vgo tel iMusic Ultra",
+    "price": 5799,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit C2",
+    "price": 4479,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Me Mobile Yorker bold",
+    "price": 4499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Me Mobile E800 pro",
+    "price": 4749,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Spice S7 Power",
+    "price": 4425,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Spice S9 Power",
+    "price": 4349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Spice S10 power",
+    "price": 4500,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Bass Pro",
+    "price": 5249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit D1",
+    "price": 4749,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit Hero 3",
+    "price": 4850,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile QPrime",
+    "price": 5359,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "QMobile QCrystal",
+    "price": 5449,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "LvTel Simba",
+    "price": 4149,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "LvTel Mufasa",
+    "price": 4149,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile QGuru Pro",
+    "price": 4299,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Digit Nova",
+    "price": 4049,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile SL101",
+    "price": 5289,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Chief 100",
+    "price": 4429,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Retro 100 lite",
+    "price": 4519,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile X20",
+    "price": 5019,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Prime 100",
+    "price": 5239,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile Bouncer Pro",
+    "price": 4249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile XL500",
+    "price": 5249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Qmobile Boom300 Cam",
+    "price": 4949,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Digit power king",
+    "price": 4499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Alpha 2431",
+    "price": 5999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Marshall 100",
+    "price": 5999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Marshall 100 Lite",
+    "price": 5949,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gresso E7",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Bontel 8800",
+    "price": 5599,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Bontel B2000 Plus",
+    "price": 5499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Zentality B220",
+    "price": 4849,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile Q101",
+    "price": 4749,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Nothing Phone 3A Pro",
+    "price": 167995,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "Sego Shark Limited Edition",
+    "price": 33395,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "me Mobile L109",
+    "price": 4249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gresso A10",
+    "price": 5300,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "GRESSO 007i",
+    "price": 4349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gresso Turbo 2",
+    "price": 4399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile Q17 Pro",
+    "price": 5149,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Club Mobile 15 pro Metal",
+    "price": 5350,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Club Mobile Winner",
+    "price": 5499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile Power 17",
+    "price": 4799,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Spice S22 Power",
+    "price": 5349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile Boom 400",
+    "price": 5149,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Sego Smart 10 Limited Edition",
+    "price": 25995,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gfive 16 Pro 2G",
+    "price": 5349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile Q5606",
+    "price": 4499,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Calme Ultra Lite S",
+    "price": 4799,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Vgo tel iMusic Pro",
+    "price": 5999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Villaon V230",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Eagle 3",
+    "price": 5249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa F444",
+    "price": 4549,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile Boom 200",
+    "price": 4630,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "VGO TEL Beauty Max",
+    "price": 5649,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile I touch",
+    "price": 5149,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Hello Tech G8",
+    "price": 5050,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit C1",
+    "price": 4249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Magic 6",
+    "price": 4895,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit Neo",
+    "price": 4149,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "MeMobile I16 Pro",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Prime 4",
+    "price": 4399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S23 Ultra",
+    "price": 283999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S25",
+    "price": 267499,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Nokia 125 (2024)",
+    "price": 7188,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi A5",
+    "price": 35995,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Infinix Hot 60 Pro Plus",
+    "price": 83999,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Vgo tel i555",
+    "price": 5699,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Nothing Phone 4a",
+    "price": 170499,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "Oppo A6s Pro",
+    "price": 105995,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Sego Zero 60",
+    "price": 38995,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A18",
+    "price": 93995,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Nokia 110 2023",
+    "price": 7049,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Itel It2165",
+    "price": 4449,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Realme Note 70",
+    "price": 46995,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi 15",
+    "price": 56995,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Oppo A6s",
+    "price": 93495,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Nothing Phone 4a Pro",
+    "price": 236995,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "Vivo Y31d",
+    "price": 76495,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Itel A200",
+    "price": 33345,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "E-Tachi iPro 2",
+    "price": 5699,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Nothing CMF Phone 2 Pro",
+    "price": 99995,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "Itel A100",
+    "price": 34995,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Itel It 2165 Pro",
+    "price": 4749,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Sego Note 80x Pro",
+    "price": 25495,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xiaomi POCO X8 Pro 5G",
+    "price": 182995,
+    "brand": "poco",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia Neo 3 5G",
+    "price": 64995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Nokia 5710",
+    "price": 16549,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Realme Note 60x",
+    "price": 32995,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "HMD Aura 2",
+    "price": 30595,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia V60 Design (8GB-256GB)",
+    "price": 41999,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "HMD 102",
+    "price": 5549,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Itel City 200S",
+    "price": 37995,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A36 5G",
+    "price": 131999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Nokia 130 Music",
+    "price": 8449,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "sego super 4g",
+    "price": 8449,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Dcode Cygnal Ultra",
+    "price": 38999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gfive G95",
+    "price": 5349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Realme 16 5G",
+    "price": 118999,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Itel A200 Plus",
+    "price": 31995,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Itel It 2210",
+    "price": 4750,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "HMD 106",
+    "price": 5279,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Itel Muzik 300",
+    "price": 5399,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Realme C100X",
+    "price": 62495,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Gionee Q27",
+    "price": 4749,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Light 4G",
+    "price": 10069,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO TEL I550",
+    "price": 5599,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Oppo Reno 15 Pro",
+    "price": 236999,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Sego Note 80x",
+    "price": 24845,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Note 80x Limited Edition",
+    "price": 25299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Realme Note 80",
+    "price": 41495,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Motorola razr 60 Ultra",
+    "price": 287995,
+    "brand": "motorola",
+    "available": true
+  },
+  {
+    "name": "VGO TEL iMusic",
+    "price": 5995,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy Z Fold 5",
+    "price": 327999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy Z Flip 6",
+    "price": 306999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Calme C222b",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel it2181",
+    "price": 4849,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia A56",
+    "price": 32495,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "ZTE Blade A35e",
+    "price": 23495,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Calme C150i",
+    "price": 5150,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme SL100",
+    "price": 5399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel A100C",
+    "price": 25499,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Sego Spro",
+    "price": 10245,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel Power 450",
+    "price": 5599,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Dcode Cygnal X",
+    "price": 28499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Dcode Cygnal Prime",
+    "price": 34250,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Dcode Cygnal EVO 2",
+    "price": 33499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Dcode Cygnal Evo",
+    "price": 30500,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel A50C Special Edition",
+    "price": 23495,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Nothing Phone 4B",
+    "price": 147299,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "QMobile Q2165 Music",
+    "price": 4450,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "XMobile X30",
+    "price": 5019,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO TEL i15",
+    "price": 6299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Nexel Infinity",
+    "price": 29599,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa F555",
+    "price": 5299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Neo 20 Pro",
+    "price": 23999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa F6",
+    "price": 4199,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Eagle 4",
+    "price": 5299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Villaon V120",
+    "price": 4599,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Villaon Hyper 100",
+    "price": 37899,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "GRESSO 4sim",
+    "price": 4949,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Qmobile Boom600 Cam",
+    "price": 5150,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "XMobile X3b",
+    "price": 4649,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Mix Flip",
+    "price": 301999,
+    "brand": "xiaomi",
+    "available": true
+  },
+  {
+    "name": "Sego Note 70 Limited Edition",
+    "price": 31499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel Magic 4",
+    "price": 5899,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Sego iPro",
+    "price": 11195,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile QMagic",
+    "price": 7599,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "QMobile Q17",
+    "price": 5049,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "QMobile Q100",
+    "price": 4649,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Digit 260",
+    "price": 3999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xiaomi 14",
+    "price": 287995,
+    "brand": "xiaomi",
+    "available": true
+  },
+  {
+    "name": "Sego Value 200",
+    "price": 4299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Power 200s",
+    "price": 4449,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile E550",
+    "price": 6249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy Z Flip 5",
+    "price": 219999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Villaon V50s",
+    "price": 21749,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit Prime",
+    "price": 4399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobille Retro 100",
+    "price": 4609,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile X1000 Music b",
+    "price": 5999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO Tel New 16 Pro",
+    "price": 28695,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel A100C Special Edition",
+    "price": 21695,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "VGO TEL i12",
+    "price": 6999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "FAYWA F14 Pro (4 Sim)",
+    "price": 4999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "HMD Arc 2",
+    "price": 28995,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia Neo 5 Pro",
+    "price": 114995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "HMD 105 Pure",
+    "price": 4799,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Sego Smart 20 HD",
+    "price": 21995,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gresso SILK SLIM b",
+    "price": 5150,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Orbit O1",
+    "price": 25495,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S24 Ultra",
+    "price": 325999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi Note 14 Pro",
+    "price": 76995,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Memobile I Smart Pro",
+    "price": 5349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO TEL i16",
+    "price": 5999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Honor X6c",
+    "price": 45995,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Honor Play 10",
+    "price": 30895,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Poco C85",
+    "price": 52995,
+    "brand": "poco",
+    "available": true
+  },
+  {
+    "name": "Realme C85 Pro",
+    "price": 75999,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S26",
+    "price": 336495,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S26 Plus",
+    "price": 324995,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Vivo V70 FE",
+    "price": 122995,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Vgo Tel Onyx 2",
+    "price": 16499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Oppo Reno 16 5G",
+    "price": 202995,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Realme C100",
+    "price": 84495,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Honor T10",
+    "price": 32995,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Vgo Tel Onyx 3",
+    "price": 21499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia Air Pro",
+    "price": 105995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Motorola Moto g37 5G",
+    "price": 59495,
+    "brand": "motorola",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy Z Fold 4",
+    "price": 286999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi Note 13 Pro",
+    "price": 89999,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Realme C75x",
+    "price": 55995,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Apple Iphone 17 Air",
+    "price": 414499,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Honor X5c Plus",
+    "price": 37995,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "GFive P70 Max",
+    "price": 4999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Honor X5c",
+    "price": 33995,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Sego Epic",
+    "price": 39495,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia V80 Pro",
+    "price": 51999,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "VGO Tel Smart 8 Go",
+    "price": 27399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Play Tv",
+    "price": 6199,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A57 5G",
+    "price": 158995,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Infinix GT 50 Pro",
+    "price": 160995,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Vivo Y500",
+    "price": 83495,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Sego Smart 20",
+    "price": 26995,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Hot 100",
+    "price": 29495,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Motorola Moto G47 5G",
+    "price": 75745,
+    "brand": "motorola",
+    "available": true
+  },
+  {
+    "name": "Vivo Y32",
+    "price": 76495,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S22 Ultra",
+    "price": 256999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Itel it2166 b",
+    "price": 4799,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Nokia 106 2023",
+    "price": 5979,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Nokia 105 Classic",
+    "price": 5349,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Realme C63",
+    "price": 53499,
+    "brand": "realme",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy Z Fold 6",
+    "price": 471999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Apple iPhone 16",
+    "price": 321595,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Nokia 108 (2024)",
+    "price": 6159,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "GFive Pro 16",
+    "price": 25395,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A56 5G",
+    "price": 151495,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia A36",
+    "price": 29095,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Tecno Spark 40 Pro Plus",
+    "price": 75995,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Infinix Hot 60i",
+    "price": 55495,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Vivo X Fold 5",
+    "price": 461999,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Infinix Hot 60 Pro",
+    "price": 68999,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A07",
+    "price": 39295,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Nothing Phone 3A",
+    "price": 140995,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "Apple Iphone 17",
+    "price": 383999,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Apple Iphone 17 Pro",
+    "price": 442195,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Apple Iphone 17 Pro Max",
+    "price": 474395,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A17",
+    "price": 70995,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "VGO TEL New 17",
+    "price": 29495,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Honor X9d",
+    "price": 141895,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Tecno Spark Go 3",
+    "price": 36895,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "OPPO Reno 15",
+    "price": 157495,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia RedMagic 11 Pro",
+    "price": 304995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Tecno Camon 50",
+    "price": 91295,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S26 Ultra",
+    "price": 398495,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Oppo A6K",
+    "price": 55995,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Vivo Y11d",
+    "price": 53495,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Tecno Camon 50 Pro",
+    "price": 100995,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "VGO TEL Flex 3",
+    "price": 20695,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Infinix Note 60",
+    "price": 106499,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Infinix Note 60 Pro (8GB-256GB)",
+    "price": 120999,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Itel City 200",
+    "price": 37995,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi Note 15",
+    "price": 69495,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi Note 15 Pro",
+    "price": 90995,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia V80 Max",
+    "price": 46995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Oppo A6C",
+    "price": 44995,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A37 5G",
+    "price": 124495,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Xiaomi 17T",
+    "price": 216995,
+    "brand": "xiaomi",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi Note 15 Pro Plus",
+    "price": 162995,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Vivo X300 FE",
+    "price": 253999,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Tecno Spark 50 Pro",
+    "price": 68445,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A17 5G",
+    "price": 89495,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Itel Power 80",
+    "price": 50999,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A27 5G",
+    "price": 108495,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Infinix Hot 70",
+    "price": 61995,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "E-Tachi i17 Pro Max",
+    "price": 16399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Motorola Moto G77 5G",
+    "price": 92495,
+    "brand": "motorola",
+    "available": true
+  },
+  {
+    "name": "Infinix Hot 70 Pro 5G",
+    "price": 82995,
+    "brand": "infinix",
+    "available": true
+  },
+  {
+    "name": "Vivo Y05e",
+    "price": 38995,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Nokia 105 Classic (Power)",
+    "price": 5199,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Vivo V80 Lite 5G",
+    "price": 111995,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Oppo Reno 16F 5G",
+    "price": 149995,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Apple iPhone 18 Pro",
+    "price": 532645,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Apple iPhone 18 Pro Max",
+    "price": 567845,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S26 FE",
+    "price": 230495,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Etachi 130 Lite",
+    "price": 5749,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-Tachi Music 800",
+    "price": 6049,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia Neo 5 Max",
+    "price": 96995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Honor Play 20C",
+    "price": 40995,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Tecno Pova Curve 2 5G",
+    "price": 95445,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Sego Note 80 Ultra",
+    "price": 34595,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia A57",
+    "price": 33995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Vivo V80",
+    "price": 188995,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A08",
+    "price": 53545,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Itel A300C",
+    "price": 36999,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "VGO TEL i252",
+    "price": 5349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "GRESSO Party 1000",
+    "price": 4700,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Champion",
+    "price": 5499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme C251",
+    "price": 4949,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO TEL i102",
+    "price": 4349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa F4",
+    "price": 4499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xmobile Platinum 1000",
+    "price": 5329,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Qmobile QGuru Plus",
+    "price": 4499,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Qmobile Q150",
+    "price": 4779,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "CALME 4G Power",
+    "price": 10849,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme iMax",
+    "price": 4899,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile iPower pro",
+    "price": 4749,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S24 Ultra (12GB-1TB)",
+    "price": 357999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Memobile ismart",
+    "price": 5249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QPhantom",
+    "price": 6099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Tecno Phantom V Flip 2 5G",
+    "price": 176999,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Hello Tech V2",
+    "price": 4399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa F21",
+    "price": 4199,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Hello Tech B100",
+    "price": 4845,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Hello Tech M4",
+    "price": 5099,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO TEL i104",
+    "price": 4499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego music 500",
+    "price": 5449,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Zentality B105",
+    "price": 4349,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Zentality B106",
+    "price": 4399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile q2165",
+    "price": 4180,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Faywa J5 classic",
+    "price": 4849,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gfive G96",
+    "price": 5649,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Club Mobile Grace",
+    "price": 5149,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile Power 300",
+    "price": 4299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Memobile Power Master",
+    "price": 4499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa HD 1",
+    "price": 4999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit D2",
+    "price": 5150,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Note 80",
+    "price": 27949,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO TEL i211",
+    "price": 4699,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "QMobile Q6303 Metal",
+    "price": 5749,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "QMobile Q2165 Eco",
+    "price": 4249,
+    "brand": "qmobile",
+    "available": true
+  },
+  {
+    "name": "Club Mobile Super Hit",
+    "price": 4940,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Vgo Tel Smart 9 Pro",
+    "price": 28999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme 4g Sharp",
+    "price": 9949,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit 6",
+    "price": 18999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit 8",
+    "price": 19999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile X1818",
+    "price": 4249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Power Max 1000",
+    "price": 5829,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "MeMobile IPower Gold",
+    "price": 4249,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "GFive 16 Max",
+    "price": 5149,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VGO Tel I303",
+    "price": 4999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel Power 451",
+    "price": 5450,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "VGO Tel i212",
+    "price": 4999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Bass Power",
+    "price": 4399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile X17 Pro Max",
+    "price": 6299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit Sonic One",
+    "price": 33369,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Sego Smart 20x",
+    "price": 28999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "GRESSO Music King",
+    "price": 3850,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme 4g Max",
+    "price": 9499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit Redone 4G",
+    "price": 10650,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy Z Flip 4",
+    "price": 186999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Faywa NEX1 4G",
+    "price": 9199,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit 4g Edge",
+    "price": 11999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme 4G Super",
+    "price": 9499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme 4g Platinum",
+    "price": 8999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Pro 1 4g",
+    "price": 9299,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Faywa Sound Master",
+    "price": 4899,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Nokia 130 (2023)",
+    "price": 8499,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Calme 4g Premium",
+    "price": 11949,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Motorola Edge 50 Ultra",
+    "price": 187999,
+    "brand": "motorola",
+    "available": true
+  },
+  {
+    "name": "Gfive Note 25 ultra",
+    "price": 24999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Tecno Spark Go 2",
+    "price": 36499,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Tecno Camon 50 Ultra 5G",
+    "price": 121999,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Bontel Honey",
+    "price": 5699,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi 13",
+    "price": 46999,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "ZTE Nubia Focus Pro 5G",
+    "price": 55995,
+    "brand": "zte",
+    "available": true
+  },
+  {
+    "name": "Xiaomi 17T Pro",
+    "price": 271995,
+    "brand": "xiaomi",
+    "available": true
+  },
+  {
+    "name": "Apple iPhone Duo",
+    "price": 101999,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "itel Flip 1",
+    "price": 6199,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S25 FE",
+    "price": 191999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Honor X9e S",
+    "price": 112400,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Vivo X200 FE",
+    "price": 217999,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Nokia 230 Dual SIM",
+    "price": 15449,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Sego Note 60",
+    "price": 24999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Digit4G Energy",
+    "price": 7899,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Vivo X300 Pro",
+    "price": 318999,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Nokia 6310 (2024)",
+    "price": 13449,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Sparx Neo 11",
+    "price": 27499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "VgoTel Easy 200 lite",
+    "price": 4749,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel Neo R60+ 4G",
+    "price": 6699,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Nothing Phone 3a Lite 5G",
+    "price": 108999,
+    "brand": "nothing",
+    "available": true
+  },
+  {
+    "name": "Nokia 150 (2023)",
+    "price": 9449,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "SEGO NEO 20",
+    "price": 23999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Oppo Reno 13 Pro",
+    "price": 145999,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Sego Smart 9 Play",
+    "price": 22499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Gfive Magic Smart",
+    "price": 5050,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme 4G Music",
+    "price": 8799,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Poco M8 Pro 5G",
+    "price": 131995,
+    "brand": "poco",
+    "available": true
+  },
+  {
+    "name": "Dcode Cygnal 2 Lite",
+    "price": 19199,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Motorola Razr 50",
+    "price": 171995,
+    "brand": "motorola",
+    "available": true
+  },
+  {
+    "name": "GFive Magic",
+    "price": 5399,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Hmd 150 Music",
+    "price": 8399,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Digit Note 14s",
+    "price": 22799,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Itel Muzik 400 pro",
+    "price": 5950,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Poco M8 5G",
+    "price": 98995,
+    "brand": "poco",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi Note 14",
+    "price": 63999,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi Note 14 Pro Plus",
+    "price": 141999,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A06",
+    "price": 24499,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Oppo Reno 13",
+    "price": 121999,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "GFive Note 25",
+    "price": 23999,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Honor X9e Pro",
+    "price": 121999,
+    "brand": "honor",
+    "available": true
+  },
+  {
+    "name": "Apple iPhone 15",
+    "price": 266999,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy A05",
+    "price": 33299,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "Nokia 5310 (2020)",
+    "price": 12499,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Itel Neo X30+",
+    "price": 6699,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Nokia 3210",
+    "price": 14449,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Samsung Galaxy S25 Ultra (12GB-256GB)",
+    "price": 334999,
+    "brand": "samsung",
+    "available": true
+  },
+  {
+    "name": "HMD Barbie",
+    "price": 15449,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Tecno spark 40",
+    "price": 51999,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Tecno Spark 40 pro",
+    "price": 70999,
+    "brand": "tecno",
+    "available": true
+  },
+  {
+    "name": "Itel Super S26 Ultra",
+    "price": 56995,
+    "brand": "itel",
+    "available": true
+  },
+  {
+    "name": "Oppo Reno 15F",
+    "price": 120999,
+    "brand": "oppo",
+    "available": true
+  },
+  {
+    "name": "Vivo V70",
+    "price": 181999,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Xiaomi 17 Ultra",
+    "price": 461999,
+    "brand": "xiaomi",
+    "available": true
+  },
+  {
+    "name": "Apple Iphone 17e",
+    "price": 286999,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Nokia 110 Power",
+    "price": 6759,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi 17",
+    "price": 64999,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Xiaomi Redmi 17 5G",
+    "price": 74999,
+    "brand": "redmi",
+    "available": true
+  },
+  {
+    "name": "Calme Classic",
+    "price": 4600,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "X Mobile G3 Plus",
+    "price": 5300,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme M15",
+    "price": 4300,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Calme msuic500",
+    "price": 5300,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-Tachi E7 pro",
+    "price": 5799,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-tachi B13 Vip",
+    "price": 4899,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-tachi Ipro Ultra",
+    "price": 6750,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-tachi Power 1000",
+    "price": 6450,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-tachi Reno Plus",
+    "price": 6650,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "E-tachi Smart Plus",
+    "price": 5499,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "XMobile Mate 1000",
+    "price": 5469,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "Nokia 125",
+    "price": 7999,
+    "brand": "nokia",
+    "available": true
+  },
+  {
+    "name": "E-Tachi E550 mini",
+    "price": 4475,
+    "brand": "other",
+    "available": true
+  },
+  {
+    "name": "vivo Y97",
+    "price": 36500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo Y83 Pro",
+    "price": 29000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo NEX A",
+    "price": 93000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y81",
+    "price": 25999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X21i",
+    "price": 67300,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y83",
+    "price": 39900,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V9",
+    "price": 31999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X21",
+    "price": 70300,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X21 UD",
+    "price": 51999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo U1",
+    "price": 26999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X20 Plus UD",
+    "price": 85500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V9 Youth",
+    "price": 29500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y71",
+    "price": 21999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo NEX S",
+    "price": 108300,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V11 Pro",
+    "price": 55999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Z1 Lite",
+    "price": 27500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y93s",
+    "price": 37400,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y91",
+    "price": 26999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo Y81i",
+    "price": 20700,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo Y71i",
+    "price": 21999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Z1",
+    "price": 41999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo V9 pro",
+    "price": 31999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo V11i",
+    "price": 39500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo X51 5G",
+    "price": 115600,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V7",
+    "price": 26999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y75",
+    "price": 37500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X20",
+    "price": 32000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X20 Plus",
+    "price": 85500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V7 Plus",
+    "price": 37999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y69",
+    "price": 32300,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X9s",
+    "price": 55000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X9s Plus",
+    "price": 69000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V5s",
+    "price": 28999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V5 Plus",
+    "price": 54000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V5 Lite",
+    "price": 15000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y66",
+    "price": 23000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y55s",
+    "price": 18999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y53",
+    "price": 19999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V5",
+    "price": 30500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V3Max",
+    "price": 37500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V3",
+    "price": 31500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X60s",
+    "price": 69999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo iQoo 5 Pro",
+    "price": 126999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X21s",
+    "price": 56500,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo U3x",
+    "price": 22350,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo V20 Pro",
+    "price": 80999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo iQOO U3x 5G",
+    "price": 33999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y30G",
+    "price": 41000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Xplay 7",
+    "price": 42000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y93 Lite",
+    "price": 24999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Z3x",
+    "price": 31999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Z1 Pro",
+    "price": 41999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo Y7s",
+    "price": 40000,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "Vivo X30",
+    "price": 76999,
+    "brand": "vivo",
+    "available": false
+  },
+  {
+    "name": "vivo Y11s",
+    "price": 26999,
+    "brand": "vivo",
+    "available": true
+  },
+  {
+    "name": "Xiaomi 14T",
+    "price": 161999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 14 Ultra",
+    "price": 371599,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Poco F6",
+    "price": 133999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Poco F6 Pro",
+    "price": 171999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi A3",
+    "price": 23999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi A3x",
+    "price": 21899,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 13",
+    "price": 48499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 13 Pro Plus",
+    "price": 128499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Poco X6 Pro 5G",
+    "price": 124099,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Poco M6 Pro",
+    "price": 85999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco C65",
+    "price": 37999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 13C",
+    "price": 31499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 13T",
+    "price": 162999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 13T Pro",
+    "price": 231999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 12S",
+    "price": 71499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 12",
+    "price": 35499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi A2 Plus",
+    "price": 21999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 12 Pro",
+    "price": 83999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 12C",
+    "price": 24999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 12",
+    "price": 41999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco X5 Pro",
+    "price": 98999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi A1+",
+    "price": 17999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10C",
+    "price": 25999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco F4 GT",
+    "price": 140499,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10A",
+    "price": 27999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M4 Pro 4G",
+    "price": 45499,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11 Pro",
+    "price": 47999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11",
+    "price": 31999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12",
+    "price": 201999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12 Pro",
+    "price": 201999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M4 Pro 5G",
+    "price": 40299,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 11T",
+    "price": 71399,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 11 Lite 5G NE",
+    "price": 57899,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10",
+    "price": 29399,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 11T Pro",
+    "price": 106999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9T",
+    "price": 25999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 10",
+    "price": 32099,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M3 Pro",
+    "price": 33399,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 10 Pro",
+    "price": 54999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 10 5G",
+    "price": 33999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 10S",
+    "price": 39499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco X3 Pro",
+    "price": 49699,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco F3",
+    "price": 60199,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11 Lite",
+    "price": 45599,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "POCO F2 Pro",
+    "price": 107600,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9",
+    "price": 24099,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9A",
+    "price": 17099,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco X3 NFC",
+    "price": 40799,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9C",
+    "price": 31999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Note 10 Lite",
+    "price": 59999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9 Pro",
+    "price": 42799,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9",
+    "price": 31499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 8",
+    "price": 24499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 8A",
+    "price": 18499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 8",
+    "price": 31999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 8 Pro",
+    "price": 41999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Note 10",
+    "price": 81999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Note 10 Pro",
+    "price": 91999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11",
+    "price": 146999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10",
+    "price": 150999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9S",
+    "price": 36999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10T",
+    "price": 60799,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10T Lite",
+    "price": 48799,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M3",
+    "price": 27499,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 3S",
+    "price": 121500,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 8 2021",
+    "price": 31999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi A4",
+    "price": 35999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 14 Pro",
+    "price": 185999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 14 Civi",
+    "price": 149299,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M6 4G",
+    "price": 40099,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 12R",
+    "price": 48999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 12R Pro",
+    "price": 77999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi A2",
+    "price": 40999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Civi 3",
+    "price": 99999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "POCO F5 Pro",
+    "price": 158800,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco F5",
+    "price": 81999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 13 Ultra",
+    "price": 249950,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 13 Pro",
+    "price": 216999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 13",
+    "price": 185999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11R",
+    "price": 30999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K50 Ultra",
+    "price": 141999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10 Prime",
+    "price": 27999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco F4",
+    "price": 72000,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M5",
+    "price": 45999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K60 Pro",
+    "price": 96999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K50i",
+    "price": 56999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12T",
+    "price": 126500,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12 Lite",
+    "price": 96499,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12S",
+    "price": 131999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Civi 1S",
+    "price": 67999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11 SE",
+    "price": 34999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco C40",
+    "price": 31999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11T Pro",
+    "price": 111999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10 Power",
+    "price": 36999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K40S",
+    "price": 86999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix 5",
+    "price": 141999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K50",
+    "price": 71999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10 Prime Plus",
+    "price": 31999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Shark 5",
+    "price": 100999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Shark 5 Pro",
+    "price": 101780,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mix Fold 2",
+    "price": 270999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11E",
+    "price": 38999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco X4 Pro 5G",
+    "price": 49999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12 Mini",
+    "price": 101999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11 Pro 5G",
+    "price": 65999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11T",
+    "price": 45999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 11s",
+    "price": 40999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12X",
+    "price": 91999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 12 Ultra",
+    "price": 201999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 11i",
+    "price": 132000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Note 11 Pro Plus",
+    "price": 66000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 4S",
+    "price": 91999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K30S",
+    "price": 62000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10S",
+    "price": 86999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mix 4",
+    "price": 81999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco C31",
+    "price": 21999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Civi",
+    "price": 71999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9A Sport",
+    "price": 19999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9i Sport",
+    "price": 21999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9T",
+    "price": 36999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco F3 GT",
+    "price": 45999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 10T 5G",
+    "price": 67000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10i 5G",
+    "price": 41999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11 Lite 5G",
+    "price": 71999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 10 Pro Max",
+    "price": 49999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K40 Pro",
+    "price": 55999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix Fold",
+    "price": 142000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9 Pro Max",
+    "price": 51999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 12",
+    "price": 165999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K30 Ultra",
+    "price": 98000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi CC10 Pro",
+    "price": 98000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M2 Reloaded",
+    "price": 21999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco M2 Pro",
+    "price": 36999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco C3",
+    "price": 23999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K30i 5G",
+    "price": 46999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K40 Pro Plus",
+    "price": 105999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 4 Pro",
+    "price": 134000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco X2",
+    "price": 50999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9 Prime",
+    "price": 22999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 3 Pro",
+    "price": 55990,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 3",
+    "price": 76999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9 Lite",
+    "price": 53999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9 Pro",
+    "price": 90999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi A3",
+    "price": 35999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi CC9e",
+    "price": 47999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 2 Pro",
+    "price": 73999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K20 Pro",
+    "price": 64999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 7S",
+    "price": 35999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Y3",
+    "price": 27999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 2",
+    "price": 73999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 7 Pro",
+    "price": 35999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 7 Pro",
+    "price": 37999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9 SE",
+    "price": 48000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix 3 5G",
+    "price": 91999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 7",
+    "price": 29999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi X",
+    "price": 31999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 7",
+    "price": 27999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Go",
+    "price": 13699,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9 Explorer",
+    "price": 85700,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 7a",
+    "price": 20999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi CC9",
+    "price": 67999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi CC9 Pro",
+    "price": 64999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K30",
+    "price": 49999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 8T",
+    "price": 37999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix Alpha",
+    "price": 256999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Y4",
+    "price": 22668,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K40",
+    "price": 70000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 20X",
+    "price": 25999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K40 Gaming",
+    "price": 50000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Play",
+    "price": 28999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix 3",
+    "price": 70000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark Helo",
+    "price": 73999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 8 Lite",
+    "price": 35499,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 8 Pro",
+    "price": 41999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 6 Pro",
+    "price": 29999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Pocophone F1",
+    "price": 53999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Max 3",
+    "price": 43100,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi A2",
+    "price": 38999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi A2 Lite",
+    "price": 24999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 6",
+    "price": 23999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 6A",
+    "price": 19999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 7",
+    "price": 27999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi S2",
+    "price": 24499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 8",
+    "price": 66999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 8 Explorer",
+    "price": 66999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 8 SE",
+    "price": 46999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark",
+    "price": 73000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix 2s",
+    "price": 54999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 5",
+    "price": 33999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 5 Plus",
+    "price": 23000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 5 Pro",
+    "price": 33999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Pocophone F2",
+    "price": 61999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Pocophone F2 Pro",
+    "price": 51999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Pocophone X2",
+    "price": 36999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 5",
+    "price": 19499,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 5A Prime",
+    "price": 20999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 5A",
+    "price": 18900,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 5A",
+    "price": 17500,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Y1",
+    "price": 19000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Y1 Lite",
+    "price": 13000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Note 3",
+    "price": 44600,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix 2",
+    "price": 54999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 5X",
+    "price": 27899,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi A1",
+    "price": 31900,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Max 2",
+    "price": 30999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 4 (4X)",
+    "price": 20900,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 6",
+    "price": 45999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Poco F2",
+    "price": 61999,
+    "brand": "poco",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 4X",
+    "price": 19800,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 5c",
+    "price": 33999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 4a",
+    "price": 16500,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 4",
+    "price": 15000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 4 Prime",
+    "price": 17249,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix",
+    "price": 55899,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Note 2",
+    "price": 14500,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 5s Plus",
+    "price": 38299,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 5s",
+    "price": 37999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 4",
+    "price": 20999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 3s Prime",
+    "price": 24900,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Pro",
+    "price": 24799,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 3X",
+    "price": 24900,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 3s",
+    "price": 18990,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Max",
+    "price": 26000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 3 Pro",
+    "price": 29500,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 5",
+    "price": 19499,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 4s",
+    "price": 24499,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 3",
+    "price": 19999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 3",
+    "price": 14300,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note Prime",
+    "price": 20999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 2",
+    "price": 14500,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 2 Prime",
+    "price": 54000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 4",
+    "price": 26249,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10 Ultra",
+    "price": 177999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9i",
+    "price": 20999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 9 Power",
+    "price": 27999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Note 11 Pro",
+    "price": 101999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10X Pro 5G",
+    "price": 56999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi 10X 5G",
+    "price": 41000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11 Pro",
+    "price": 116999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Black Shark 4",
+    "price": 98000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11 Ultra",
+    "price": 171999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi K20",
+    "price": 61999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi 11i HyperCharge",
+    "price": 142000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Pro 2",
+    "price": 54999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 6 Plus",
+    "price": 97000,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 6c",
+    "price": 31500,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9",
+    "price": 71999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Max 4 Pro",
+    "price": 57999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Max 4",
+    "price": 57999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Fold",
+    "price": 141999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9X",
+    "price": 70999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi Mix 4",
+    "price": 81999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi A3 Lite",
+    "price": 35999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9T",
+    "price": 60999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 9T Pro",
+    "price": 71999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi CC9 Meitu Edition",
+    "price": 67999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10 Pro 5G",
+    "price": 166999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10T Pro 5G",
+    "price": 130999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 10 Youth 5G",
+    "price": 66999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9 5G",
+    "price": 33999,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9 Pro 5G",
+    "price": 127000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Redmi Note 9 4G",
+    "price": 27000,
+    "brand": "redmi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11X",
+    "price": 88400,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11i",
+    "price": 65999,
+    "brand": "xiaomi",
+    "available": false
+  },
+  {
+    "name": "Xiaomi Mi 11X Pro",
+    "price": 91999,
+    "brand": "xiaomi",
+    "available": true
+  },
+  {
+    "name": "ispe  15% ka  discount  ;ga  hua ha  jo discountined  nahi ha  just  un mobies  pe bbo so that  k the  prices  like agar discountinued  lga  hua  ho to kia  hota ha or  kaise  karna ha  banda  just  deakh ske  or  uper  not  available  ka  tag  ho + 15% ha  rto tum aisa  karo 2k eCach ma4rgin rakh apna  like % add karna a  or uper 2 dd kana   now Apple iPhone 18 Pro",
+    "price": 532645,
+    "brand": "apple",
+    "available": true
+  },
+  {
+    "name": "Apple iPhone 7 Plus",
+    "price": 82000,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 6s Plus",
+    "price": 40799,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone SE 2022",
+    "price": 99999,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone XS",
+    "price": 160999,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 8",
+    "price": 96999,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 8 Plus",
+    "price": 125299,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone X",
+    "price": 143999,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone SE",
+    "price": 33500,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 6s",
+    "price": 79599,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 6",
+    "price": 45999,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 6 Plus",
+    "price": 44999,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 5c",
+    "price": 30300,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 5s",
+    "price": 27799,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Apple iPhone 5",
+    "price": 27799,
+    "brand": "apple",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 8",
+    "price": 21999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 30 4G",
+    "price": 66999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 30 5G",
+    "price": 96499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 30",
+    "price": 32099,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 30i",
+    "price": 24549,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 30 VIP",
+    "price": 99999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 30 Play",
+    "price": 25499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 30 Pro",
+    "price": 47999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 30",
+    "price": 43399,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 7 HD",
+    "price": 19499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 7",
+    "price": 26499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 20i",
+    "price": 27499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 20",
+    "price": 81999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10S",
+    "price": 25699,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 6 HD",
+    "price": 16999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 12 G88",
+    "price": 40999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 12 G96",
+    "price": 47499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 12 VIP",
+    "price": 91999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 12",
+    "price": 25299,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 12i",
+    "price": 36299,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 12 Play",
+    "price": 30299,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 10",
+    "price": 28099,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 5 Pro",
+    "price": 17199,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 11 Play",
+    "price": 28499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 11",
+    "price": 30199,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 11 Pro",
+    "price": 36799,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 11",
+    "price": 22499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10",
+    "price": 21599,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 11S",
+    "price": 23899,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero X Pro",
+    "price": 51999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero X Neo",
+    "price": 33799,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 5",
+    "price": 16949,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10 Play",
+    "price": 17299,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 10 Pro",
+    "price": 35999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 5G",
+    "price": 48999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart HD",
+    "price": 16599,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 8i",
+    "price": 32199,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 8i",
+    "price": 26699,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 8",
+    "price": 29699,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 8",
+    "price": 36099,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 6",
+    "price": 20799,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10i",
+    "price": 21699,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S5 Pro",
+    "price": 25499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 7",
+    "price": 26999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 7 Lite",
+    "price": 22400,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 9 Play",
+    "price": 17999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S4",
+    "price": 25499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 8",
+    "price": 18999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 8 Lite",
+    "price": 14700,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S5",
+    "price": 22999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S5 Lite",
+    "price": 21999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 4",
+    "price": 12999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 5",
+    "price": 26999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 2",
+    "price": 12999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 3 Plus",
+    "price": 17499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 7 Pro",
+    "price": 21999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 9",
+    "price": 19499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 9 Pro",
+    "price": 23999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero Flip 1",
+    "price": 166999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix GT 10 Pro",
+    "price": 81999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 20 Play",
+    "price": 31999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 12",
+    "price": 56999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 5G 2",
+    "price": 56999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 40s",
+    "price": 51999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 40 5G",
+    "price": 66999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix hot 30 5g",
+    "price": 46999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 12 Pro",
+    "price": 46999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 20s",
+    "price": 47999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 30 5G",
+    "price": 76999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 30i",
+    "price": 61999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero Ultra",
+    "price": 70999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 12 5G",
+    "price": 51999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 12i",
+    "price": 22499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10s NFC",
+    "price": 25999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 11i",
+    "price": 30999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 11S",
+    "price": 42000,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 11 Pro",
+    "price": 41999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10 Lite",
+    "price": 16999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S6 pro",
+    "price": 36999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 6",
+    "price": 31999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot S4",
+    "price": 25500,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 6X",
+    "price": 25500,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 8 Pro",
+    "price": 18999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 7",
+    "price": 16699,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 5 Stylus",
+    "price": 39899,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot S3X",
+    "price": 21600,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot S3 Pro",
+    "price": 20999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 5 Pro",
+    "price": 31999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 2 HD",
+    "price": 12999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 5",
+    "price": 16800,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 4 Pro",
+    "price": 28400,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 4 Lite",
+    "price": 14600,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S2",
+    "price": 17499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 4",
+    "price": 21499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 4 Plus",
+    "price": 28499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 4",
+    "price": 14999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 4 Pro",
+    "price": 18400,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 3",
+    "price": 19999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 3 Pro",
+    "price": 21499,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot S",
+    "price": 16899,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 3",
+    "price": 17999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 2",
+    "price": 19800,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 2",
+    "price": 17999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 3",
+    "price": 12500,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 3 Pro",
+    "price": 17200,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 4c",
+    "price": 17500,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 5A",
+    "price": 16999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10 Pro",
+    "price": 32000,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 10T",
+    "price": 21999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S2 Pro X522",
+    "price": 17999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 4",
+    "price": 20999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart X5010",
+    "price": 10432,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot S3",
+    "price": 20999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Note 5",
+    "price": 34999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 6 Pro",
+    "price": 18000,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 6",
+    "price": 47000,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Zero 6 Pro",
+    "price": 42000,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 3",
+    "price": 13999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot S5",
+    "price": 25999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix S3X",
+    "price": 21600,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 2 Go Edition",
+    "price": 13999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart 2 Pro",
+    "price": 13999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 4 LTE",
+    "price": 14600,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot 6",
+    "price": 16999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot Note",
+    "price": 14600,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Hot Note Pro",
+    "price": 16300,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Infinix Smart",
+    "price": 12999,
+    "brand": "infinix",
+    "available": false
+  },
+  {
+    "name": "Oppo A77s",
+    "price": 76999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A78",
+    "price": 60999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A16e (Activated)",
+    "price": 36199,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A57 (Activated)",
+    "price": 47900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A96 (Activated)",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A54 (Activated)",
+    "price": 54199,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A58",
+    "price": 45999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A57",
+    "price": 35499,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F21 Pro 5G",
+    "price": 141999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F21 Pro 5G (Activated)",
+    "price": 100800,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F21 Pro",
+    "price": 120299,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A96",
+    "price": 93499,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A16e",
+    "price": 30499,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A76",
+    "price": 68999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A53",
+    "price": 28399,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A95",
+    "price": 42100,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 6",
+    "price": 63900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F19 Pro",
+    "price": 50000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 6 Pro 5G",
+    "price": 111499,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A54",
+    "price": 45500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F19",
+    "price": 36600,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A15s",
+    "price": 27000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A15",
+    "price": 24999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5 Pro",
+    "price": 84000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5",
+    "price": 57900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 4 Pro",
+    "price": 83700,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A11k",
+    "price": 19999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A92",
+    "price": 40900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A12e",
+    "price": 21999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A12",
+    "price": 21999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A52",
+    "price": 36100,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 3",
+    "price": 47900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X2 Pro",
+    "price": 172700,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F17",
+    "price": 39200,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F17 Pro",
+    "price": 43100,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 3 Pro",
+    "price": 59500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 2",
+    "price": 69100,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A1k",
+    "price": 18299,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F11",
+    "price": 37300,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F11 Pro",
+    "price": 54700,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A5s",
+    "price": 21999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 2F",
+    "price": 46699,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A9 (2020)",
+    "price": 39200,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A5 (2020)",
+    "price": 29700,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A7",
+    "price": 29700,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R17 Pro",
+    "price": 79700,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 4",
+    "price": 62800,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F15",
+    "price": 40900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A31",
+    "price": 24699,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A16s",
+    "price": 36999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A11s",
+    "price": 51999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F19s",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F27",
+    "price": 91999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A80",
+    "price": 60999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F27 Pro",
+    "price": 96999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F25",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A79 5G",
+    "price": 70999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F23",
+    "price": 101999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A58x",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno Ace",
+    "price": 91999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 11A",
+    "price": 85999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "oppo A85",
+    "price": 17000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 10",
+    "price": 156999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find N Flip",
+    "price": 196999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find N Fold",
+    "price": 226999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A97",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A57s",
+    "price": 46999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 8Z",
+    "price": 81999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F21s Pro",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno8T 5G",
+    "price": 86999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A56s",
+    "price": 61999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 10 Pro Plus",
+    "price": 206999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A1 Pro",
+    "price": 61999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "OPPO Reno 8",
+    "price": 89999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 8 Pro",
+    "price": 108999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 8 Pro Plus",
+    "price": 121999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X5 Pro Plus",
+    "price": 255999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A98",
+    "price": 75999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A57e",
+    "price": 31999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find N2",
+    "price": 256999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 9 Pro",
+    "price": 108999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno6",
+    "price": 61999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 6 5G",
+    "price": 68000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 8 Lite",
+    "price": 51999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A55s",
+    "price": 44999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 7 Lite",
+    "price": 61999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K10",
+    "price": 51999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X5",
+    "price": 191999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K9x",
+    "price": 42100,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X5 Lite",
+    "price": 131999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno7 Pro 5G",
+    "price": 104999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X5 Pro",
+    "price": 146997,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 6 Lite",
+    "price": 43999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A36",
+    "price": 45999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X4 pro",
+    "price": 189999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X4",
+    "price": 171999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 7 5G",
+    "price": 76999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find N",
+    "price": 366999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X3 Lite",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X3 Pro 5G",
+    "price": 187999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X3 Neo",
+    "price": 135999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 7",
+    "price": 82000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A56 5G",
+    "price": 51999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 7 Pro",
+    "price": 113999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo AX7 Pro",
+    "price": 40000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R15 Neo",
+    "price": 30000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "oppo find 9",
+    "price": 38999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A33",
+    "price": 20999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 4Z",
+    "price": 70999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A72 5G",
+    "price": 54999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5 Pro Plus",
+    "price": 86999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A32",
+    "price": 26000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 4 SE",
+    "price": 66999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Ace 2",
+    "price": 101999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A53s",
+    "price": 30800,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A55 5G",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5 Lite",
+    "price": 60999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A93 5G",
+    "price": 51999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5K",
+    "price": 73999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A35",
+    "price": 39999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 6 Pro Plus",
+    "price": 121999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K9 Pro",
+    "price": 52000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F19 Pro Plus 5G",
+    "price": 66999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A93s",
+    "price": 51999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 6 Z",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A94",
+    "price": 44999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A74",
+    "price": 56999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5Z",
+    "price": 76000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find y",
+    "price": 107000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "oppo A30",
+    "price": 40300,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A12s",
+    "price": 25999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F15s",
+    "price": 26999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5F",
+    "price": 57999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 4F",
+    "price": 56999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno5 5G",
+    "price": 76999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A6 2020",
+    "price": 30999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A73",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K7",
+    "price": 59999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K7x",
+    "price": 56999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo X 2021",
+    "price": 291999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A93",
+    "price": 55999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K5",
+    "price": 50999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A11x",
+    "price": 48250,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K3",
+    "price": 47999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 10x Zoom",
+    "price": 111999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A7n",
+    "price": 33999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo AX5",
+    "price": 31000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A9",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A9x",
+    "price": 47999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A9S",
+    "price": 31999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno2",
+    "price": 81999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A8",
+    "price": 31999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A91",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno s",
+    "price": 91999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo RX17 Neo",
+    "price": 55000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K1",
+    "price": 44999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R15x",
+    "price": 55000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A7x",
+    "price": 43000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R17",
+    "price": 81999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A3s",
+    "price": 20999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X",
+    "price": 131999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F7 Youth",
+    "price": 28999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F7",
+    "price": 35000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R15 Pro",
+    "price": 70500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A83",
+    "price": 24000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F9",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A1s",
+    "price": 27999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R19",
+    "price": 53999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R17 Neo",
+    "price": 55900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R15 Plus",
+    "price": 69000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find z",
+    "price": 140000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find X2",
+    "price": 141999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F9 Pro",
+    "price": 46500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A1",
+    "price": 29500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R15",
+    "price": 53500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R11s Plus",
+    "price": 90160,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F5 Youth",
+    "price": 27700,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A79",
+    "price": 18000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F5",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R11s",
+    "price": 60000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A71",
+    "price": 21899,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R11",
+    "price": 42000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R11 Plus",
+    "price": 78000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F3",
+    "price": 29800,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A77",
+    "price": 44560,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F3 Plus",
+    "price": 39699,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "oppo a39",
+    "price": 20000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R9s Plus",
+    "price": 88640,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R9s",
+    "price": 62000,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F1s Selfie Expert",
+    "price": 21900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A37",
+    "price": 19999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F1 Plus",
+    "price": 41900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F1",
+    "price": 25900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A57 OLD",
+    "price": 23499,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R9 Plus",
+    "price": 41500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A59",
+    "price": 32100,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 4 Lite",
+    "price": 60999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Joy 3",
+    "price": 11500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R7s Plus",
+    "price": 53750,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R7s",
+    "price": 41520,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo N3",
+    "price": 71899,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R5",
+    "price": 17950,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo N1 mini",
+    "price": 41299,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo K9",
+    "price": 51999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R1S",
+    "price": 36499,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find 7",
+    "price": 54499,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Find 7a",
+    "price": 31900,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo R2001 Yoyo",
+    "price": 24699,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo F21",
+    "price": 50999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 3A",
+    "price": 66999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno Pro",
+    "price": 59555,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno Plus",
+    "price": 52784,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno Lite",
+    "price": 49999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno Zoom",
+    "price": 111999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 5G",
+    "price": 91999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno Z",
+    "price": 61999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno 2Z",
+    "price": 71999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo Reno A",
+    "price": 41999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A11",
+    "price": 40999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A73s",
+    "price": 37500,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo A83 Pro",
+    "price": 27999,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Oppo AX5s",
+    "price": 24300,
+    "brand": "oppo",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A55 5G",
+    "price": 101999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A35 5G",
+    "price": 85499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S24 Ultra (12GB-256GB)",
+    "price": 316999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A05s",
+    "price": 31500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S24",
+    "price": 209999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A15",
+    "price": 46999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A25",
+    "price": 71999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S23 FE",
+    "price": 111999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A14",
+    "price": 36999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A04s",
+    "price": 29999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A34",
+    "price": 70199,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A04e",
+    "price": 22499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A24 4G",
+    "price": 44999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A54 5G",
+    "price": 82499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S23",
+    "price": 402000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M11",
+    "price": 21099,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A02s",
+    "price": 19499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S22",
+    "price": 172999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A13",
+    "price": 32999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A03",
+    "price": 28699,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A23",
+    "price": 76199,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A04",
+    "price": 21200,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A01",
+    "price": 17999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A53 5G",
+    "price": 67999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A03 Core",
+    "price": 19799,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A33 5G",
+    "price": 102999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A73",
+    "price": 93999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M52",
+    "price": 78199,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A52s 5G",
+    "price": 86999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Z Fold 3 5G",
+    "price": 307999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A52",
+    "price": 62899,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A72",
+    "price": 80299,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A22",
+    "price": 57999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Z Flip 3 5G",
+    "price": 194999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A32",
+    "price": 81999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A31",
+    "price": 36299,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S21 Plus",
+    "price": 174999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S21",
+    "price": 163500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A02",
+    "price": 17699,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A21s",
+    "price": 31999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S21 Ultra",
+    "price": 227499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M31",
+    "price": 45299,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S21 FE",
+    "price": 101999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A12",
+    "price": 26999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S20 Ultra",
+    "price": 215999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S20",
+    "price": 157999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Z Flip",
+    "price": 133999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S20 FE 5G",
+    "price": 102000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A03s",
+    "price": 22999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Z Fold 2",
+    "price": 259499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Fold",
+    "price": 341999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A11",
+    "price": 19999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S20 Plus",
+    "price": 189999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10 Lite",
+    "price": 90800,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 20",
+    "price": 181999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 20 Ultra",
+    "price": 209999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S20 FE",
+    "price": 97999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A20s",
+    "price": 30999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A30s",
+    "price": 39999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A20",
+    "price": 30499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A70",
+    "price": 61999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A10",
+    "price": 23999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A30",
+    "price": 39999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A50",
+    "price": 50999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 Plus",
+    "price": 166999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A80",
+    "price": 116999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A10S",
+    "price": 17899,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10 Plus",
+    "price": 191999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10",
+    "price": 171999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A71",
+    "price": 65299,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A51",
+    "price": 49299,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A01 Core",
+    "price": 15999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 Lite",
+    "price": 109999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S22 Plus",
+    "price": 211999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M32",
+    "price": 34999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F12",
+    "price": 36999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Jump",
+    "price": 46999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F02s",
+    "price": 25999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note10 5G SD855",
+    "price": 191999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S30 Ultra",
+    "price": 226999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S24 Plus",
+    "price": 416999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S22 FE",
+    "price": 246999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Z Fold FE",
+    "price": 326999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S24 OLD",
+    "price": 406999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M34 5G",
+    "price": 71999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F54",
+    "price": 76499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M04",
+    "price": 31999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S23 Plus",
+    "price": 501000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M54",
+    "price": 81999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M24",
+    "price": 66999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M60",
+    "price": 61999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A23e",
+    "price": 56999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A04 Core",
+    "price": 36999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A22e",
+    "price": 35999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F13",
+    "price": 36999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F23",
+    "price": 49599,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M23",
+    "price": 46999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M53",
+    "price": 71999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M13",
+    "price": 61999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A82",
+    "price": 82999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 5G SD855",
+    "price": 203999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F42 5G",
+    "price": 49999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S22 Note",
+    "price": 236999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M42",
+    "price": 40500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 22 Ultra",
+    "price": 239999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A12 Nacho",
+    "price": 27999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A32 5G",
+    "price": 44999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M12",
+    "price": 31999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Xcover 5",
+    "price": 43500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A Quantum 2",
+    "price": 76999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Quantum 2",
+    "price": 99999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M62",
+    "price": 54999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A22 5G",
+    "price": 45999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F62",
+    "price": 55999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A41",
+    "price": 49000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Tab S6 5G",
+    "price": 108200,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A92",
+    "price": 93000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S11e",
+    "price": 146999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M21",
+    "price": 36999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M31s",
+    "price": 58000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M31 Prime",
+    "price": 39999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M51",
+    "price": 60999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M21s",
+    "price": 46999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Xcover Pro",
+    "price": 88000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A21",
+    "price": 32700,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A70e",
+    "price": 47999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S11 Plus",
+    "price": 179600,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy W20 5G",
+    "price": 317000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M10s",
+    "price": 30999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Fold 5G",
+    "price": 325400,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A91",
+    "price": 125999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Xcover FieldPro",
+    "price": 66750,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A90 5G",
+    "price": 101999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M30s",
+    "price": 51999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A90e",
+    "price": 47705,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10e",
+    "price": 131999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A10e",
+    "price": 27392,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A2 Core",
+    "price": 16999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A60",
+    "price": 61999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A20e",
+    "price": 28999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy View 2",
+    "price": 132000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A40",
+    "price": 47000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A70S",
+    "price": 71999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A50S",
+    "price": 58999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M10",
+    "price": 26999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M20",
+    "price": 36999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M2",
+    "price": 39000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M30",
+    "price": 41999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10e",
+    "price": 127000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10",
+    "price": 146999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 5G",
+    "price": 189500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10 Pro",
+    "price": 197999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M40",
+    "price": 53999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S11",
+    "price": 154999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J4 Core",
+    "price": 20499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A9 (2018)",
+    "price": 81999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A6s",
+    "price": 43000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A7 (2018)",
+    "price": 51999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J6 Plus",
+    "price": 32999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J4 Plus",
+    "price": 25499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 9",
+    "price": 141999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Tab S4 10.5",
+    "price": 109400,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 Core",
+    "price": 18799,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy On6",
+    "price": 42000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J3 Prime",
+    "price": 33500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J3 (2018)",
+    "price": 32000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A9 Star",
+    "price": 57300,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 (2018)",
+    "price": 31500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A8 Star",
+    "price": 63200,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J6",
+    "price": 29999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J4",
+    "price": 21999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J8",
+    "price": 42999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A6 (2018)",
+    "price": 44899,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Duo",
+    "price": 30999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Prime 2",
+    "price": 31500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A9 Pro (2019)",
+    "price": 63000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S9",
+    "price": 93000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S9 Plus",
+    "price": 112999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 Pro (2018)",
+    "price": 18500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Grand Prime Pro",
+    "price": 18999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A6 Plus (2018)",
+    "price": 51999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A5 (2018)",
+    "price": 51499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A8 plus (2018)",
+    "price": 61999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A8 (2018)",
+    "price": 40999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 (2017)",
+    "price": 16999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Plus (2017)",
+    "price": 32000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C8",
+    "price": 30999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S8 Active",
+    "price": 85500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 8",
+    "price": 91999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note FE",
+    "price": 79500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Nxt",
+    "price": 25000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J3 (2017)",
+    "price": 22500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Pro",
+    "price": 36999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 (2017)",
+    "price": 28676,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Max",
+    "price": 34499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J5 (2017)",
+    "price": 28500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J5 Pro",
+    "price": 31999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J3 Pro (2017)",
+    "price": 22500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S8",
+    "price": 81999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C5 Pro",
+    "price": 32999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Xcover 4",
+    "price": 36500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S8+",
+    "price": 86999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A3 (2017)",
+    "price": 31999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A7 (2017)",
+    "price": 38600,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C7 Pro",
+    "price": 34500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A5 (2017)",
+    "price": 31000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J3 Emerge",
+    "price": 14999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J1 mini prime",
+    "price": 10349,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 Prime",
+    "price": 15499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Grand Prime Plus",
+    "price": 19700,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M02",
+    "price": 24999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C9",
+    "price": 42000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C9 Pro",
+    "price": 43749,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A8 (2016)",
+    "price": 38999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy On7 (2016)",
+    "price": 26500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy On8",
+    "price": 32700,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J5 Prime",
+    "price": 20999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 7",
+    "price": 94400,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Prime",
+    "price": 30999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 (2016)",
+    "price": 14249,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy On7 Pro",
+    "price": 21000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 Pro (2016)",
+    "price": 18999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J3 Pro",
+    "price": 15999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S7 active",
+    "price": 41499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C7",
+    "price": 34800,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C5",
+    "price": 25499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C7 (2017)",
+    "price": 30300,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Express Prime",
+    "price": 13000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J5 (2016)",
+    "price": 24499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 (2016)",
+    "price": 28999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A9 Pro (2016)",
+    "price": 33999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7 Core",
+    "price": 20999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S7",
+    "price": 59399,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S7 Dual SIM",
+    "price": 50706,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S7 edge Dual SIM",
+    "price": 48499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J1 Mini",
+    "price": 10349,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S7 edge",
+    "price": 50999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J1 (2016)",
+    "price": 13999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A5 (2016)",
+    "price": 34499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A7 (2016)",
+    "price": 34599,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A9 (2016)",
+    "price": 44749,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A3 (2016)",
+    "price": 15999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J3 (2016)",
+    "price": 19499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy W21 5G",
+    "price": 329999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Z Fold Lite",
+    "price": 191999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2",
+    "price": 14249,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J1 Ace",
+    "price": 11999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S6 Edge Plus",
+    "price": 61999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 5 Duos",
+    "price": 27999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 5",
+    "price": 51900,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A8",
+    "price": 40999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S6 Duos",
+    "price": 54900,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J7",
+    "price": 20450,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J5",
+    "price": 25533,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy E02",
+    "price": 25999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S6",
+    "price": 45249,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S6 Edge",
+    "price": 21900,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A7",
+    "price": 51999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy E7",
+    "price": 27000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy E5",
+    "price": 26899,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Grand Max",
+    "price": 12699,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Core Prime",
+    "price": 14999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A5 (2019)",
+    "price": 24999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A5 Dual SIM",
+    "price": 33500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A3",
+    "price": 30499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A3 Duos",
+    "price": 26700,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note Edge",
+    "price": 49249,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 4",
+    "price": 44999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Grand Prime",
+    "price": 18999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Alpha",
+    "price": 36499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Alpha G850",
+    "price": 31999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S5 Duos",
+    "price": 38499,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F52",
+    "price": 66999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S III mini",
+    "price": 22000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A62",
+    "price": 64999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 2",
+    "price": 30000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Ativ S",
+    "price": 22000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S Duos S7562",
+    "price": 22000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Ace Duos",
+    "price": 21399,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S3",
+    "price": 36990,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Beam",
+    "price": 24000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S Blaze 4G",
+    "price": 24000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Y Duos S6102",
+    "price": 17090,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Nexus I9250",
+    "price": 14999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy E62",
+    "price": 60999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 20 FE",
+    "price": 126999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M02s",
+    "price": 23999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F22",
+    "price": 28999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 20 Plus",
+    "price": 101999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M41",
+    "price": 48000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung galaxy S11 Lite",
+    "price": 202000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A42 5G",
+    "price": 59999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy F41",
+    "price": 59999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M01 Core",
+    "price": 22999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 21",
+    "price": 185999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Z Flip Lite",
+    "price": 155999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A013",
+    "price": 15999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S7 mini",
+    "price": 37000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy C10",
+    "price": 67000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S9 Active",
+    "price": 93000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy On5 (2016)",
+    "price": 17999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A8s",
+    "price": 75999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy A40s",
+    "price": 56000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Xcover 4s",
+    "price": 44999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy M20s",
+    "price": 33000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Fold 2",
+    "price": 224800,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Tab Active Pro",
+    "price": 94400,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 Pure",
+    "price": 17725,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Jean2",
+    "price": 35300,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10 5G Exynos",
+    "price": 191999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10 Exynos",
+    "price": 171999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note10 SD855",
+    "price": 171999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note 10 Plus Exynos",
+    "price": 197999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Note10 Plus SD855",
+    "price": 197999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 5G Exynos",
+    "price": 189500,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 Exynos",
+    "price": 141999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 plus Exynos",
+    "price": 221999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10 Plus SD855",
+    "price": 219899,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10e Exynos",
+    "price": 127000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy S10e SD855",
+    "price": 127000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Amp Prime 3",
+    "price": 26050,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy Zero",
+    "price": 212000,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Samsung Galaxy J2 Pro (2019)",
+    "price": 28999,
+    "brand": "samsung",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 5 Pro",
+    "price": 44999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom V Flip",
+    "price": 111999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 10 Pro",
+    "price": 32999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 10",
+    "price": 27999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 7",
+    "price": 21500,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 10C",
+    "price": 25999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova Neo 2",
+    "price": 38499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 20 Premier",
+    "price": 126999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 20",
+    "price": 43999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 20 Pro",
+    "price": 45999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 9T",
+    "price": 29999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom V Fold",
+    "price": 191999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark Go 2023",
+    "price": 24000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 16 SE",
+    "price": 24599,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 19 Pro Mondrian",
+    "price": 66999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 19 Neo",
+    "price": 32499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 19 Pro",
+    "price": 51999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 8C",
+    "price": 21499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 8 Pro",
+    "price": 40199,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova Neo",
+    "price": 24799,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 18T",
+    "price": 43999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 18 Premier",
+    "price": 76999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno POP 5 LTE",
+    "price": 17999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 18P",
+    "price": 47499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 7",
+    "price": 16599,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 17 Pro",
+    "price": 33999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 5",
+    "price": 19299,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 4",
+    "price": 12599,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 7T",
+    "price": 23299,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 17",
+    "price": 25399,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 7 Pro",
+    "price": 21899,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 2",
+    "price": 28699,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 6 Go",
+    "price": 16499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova",
+    "price": 24099,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 16",
+    "price": 33699,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 5 Air",
+    "price": 16499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pouvoir 4 Pro",
+    "price": 23699,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 5 Pro",
+    "price": 19499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 3",
+    "price": 10799,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pouvoir 4",
+    "price": 18999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon i4",
+    "price": 20199,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 2 Pro",
+    "price": 13299,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon i Ace 2",
+    "price": 26640,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 2F",
+    "price": 9300,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 2",
+    "price": 9299,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark Go",
+    "price": 14499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 4",
+    "price": 17999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 12 Air",
+    "price": 21499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 4 Lite",
+    "price": 15499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 16 Premier",
+    "price": 37000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 6",
+    "price": 20299,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon i Sky 3",
+    "price": 17499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 15",
+    "price": 21999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 15 Pro",
+    "price": 27399,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 5P",
+    "price": 20999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom V2 Fold",
+    "price": 336999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom Ultimate",
+    "price": 320999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova Neo 3",
+    "price": 56999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 10 5G",
+    "price": 46999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 7 Pro",
+    "price": 41999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom X2 Pro",
+    "price": 100999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom X2",
+    "price": 85999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 5",
+    "price": 40999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 30 Limited Edition",
+    "price": 57000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 6 Pro",
+    "price": 70999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 30 5G",
+    "price": 69999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 8",
+    "price": 32000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 6 Pro",
+    "price": 30999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 3",
+    "price": 36999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 19 Pro 5G",
+    "price": 67999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 4",
+    "price": 33999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 4 Pro",
+    "price": 33000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pova 5G",
+    "price": 46999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom V Yoga",
+    "price": 310999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 5 Pro",
+    "price": 20000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 9 Pro",
+    "price": 30999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 19",
+    "price": 36999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 8",
+    "price": 25999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 8T",
+    "price": 25999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 18 Pro",
+    "price": 45999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom X",
+    "price": 43999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 5C",
+    "price": 22000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark Go 2020",
+    "price": 17999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 17P",
+    "price": 41999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark Power 2",
+    "price": 21999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark Power 2 Air",
+    "price": 25999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 5",
+    "price": 26999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 16 S",
+    "price": 26999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon CM",
+    "price": 22999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon i Ace2x",
+    "price": 15999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 3 Pro",
+    "price": 21500,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 12",
+    "price": 21499,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 12 Pro",
+    "price": 27500,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 2 Plus",
+    "price": 13999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pouvoir 2 pro",
+    "price": 24500,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 1s",
+    "price": 13999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 1 Pro",
+    "price": 13999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno F2 LTE",
+    "price": 12300,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pouvoir 1",
+    "price": 11800,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pouvoir 2",
+    "price": 15200,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon X",
+    "price": 22999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon X Pro",
+    "price": 30999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno F2",
+    "price": 12300,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 1",
+    "price": 10800,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon CX Air",
+    "price": 17990,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon CX",
+    "price": 22999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 6 Air",
+    "price": 21999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark Go 2021",
+    "price": 19999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon i Sky 2",
+    "price": 17999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon i",
+    "price": 21999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon i Air",
+    "price": 19699,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark Pro",
+    "price": 16999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno WX4",
+    "price": 16999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 11S",
+    "price": 32000,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 3",
+    "price": 13400,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Phantom 9",
+    "price": 41999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 2 Power",
+    "price": 13999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 2S",
+    "price": 9999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Pop 2S Pro",
+    "price": 13999,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Camon 15 Premier",
+    "price": 40500,
+    "brand": "tecno",
+    "available": false
+  },
+  {
+    "name": "Tecno Spark 7P",
+    "price": 26999,
+    "brand": "tecno",
+    "available": true
+  }
+]

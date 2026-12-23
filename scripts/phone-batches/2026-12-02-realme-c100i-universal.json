@@ -1,0 +1,17 @@
+[
+  {
+    "universal": true,
+    "modelId": "c100i",
+    "brand": "Realme",
+    "model": "C100i",
+    "representativeColor": "Midnight Black",
+    "referenceSource": "https://static2.realme.net/images/realme-c100i-in/m-p1.webp",
+    "issue": "Official India realme C100i visual and colour page https://www.realme.com/in/realme-c100i checked. Four AI illustrations show representative Midnight Black; physical accuracy is unverified. Other regional versions may differ and From Daam stock region/colour is unspecified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-e2ccb564-3497-4848-9644-60bea8f73152.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-c059abd6-18eb-4760-8ebd-41a22c89e268.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-a1a47745-39fb-40ee-a494-fc7c1c241e16.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-bb5fc28b-4248-4572-9f5b-fd6942a046cb.png"
+    }
+  }
+]

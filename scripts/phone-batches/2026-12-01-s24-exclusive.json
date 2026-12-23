@@ -1,0 +1,47 @@
+[
+  {
+    "modelId": "galaxy-s24-ultra",
+    "brand": "Samsung",
+    "model": "Galaxy S24 Ultra",
+    "color": "Titanium Blue",
+    "colorHex": "#8997AD",
+    "referenceSource": "https://www.samsung.com/ae/support/mobile-devices/how-many-and-what-colors-are-available-on-the-market-for-the-s24-device/",
+    "issue": "Samsung confirms this online-exclusive colour. AI-generated physical appearance and exact finish are unverified; From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-441194f9-45d6-44bb-982a-72a05c6a97ec.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-8a324b44-0a96-427e-97cd-05c17320a6ad.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-b8b56c29-806a-4dde-92b7-0132f8c6cc62.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-9a589699-e6d8-4237-8032-501823881c75.png"
+    }
+  },
+  {
+    "modelId": "galaxy-s24-ultra",
+    "brand": "Samsung",
+    "model": "Galaxy S24 Ultra",
+    "color": "Titanium Green",
+    "colorHex": "#87917D",
+    "referenceSource": "https://www.samsung.com/ae/support/mobile-devices/how-many-and-what-colors-are-available-on-the-market-for-the-s24-device/",
+    "issue": "Samsung confirms this online-exclusive colour. AI-generated physical appearance and exact finish are unverified; From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-32f1bb10-8848-406f-8b06-f0b272540d08.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-7776b88f-1491-4e9a-a171-1b23ffa338f1.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-5dc6ae62-25ee-4ea3-bd3e-6d8db06f3fee.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-b0df28be-15ac-42f3-99f6-7744630482da.png"
+    }
+  },
+  {
+    "modelId": "galaxy-s24-ultra",
+    "brand": "Samsung",
+    "model": "Galaxy S24 Ultra",
+    "color": "Titanium Orange",
+    "colorHex": "#C77B4C",
+    "referenceSource": "https://www.samsung.com/ae/support/mobile-devices/how-many-and-what-colors-are-available-on-the-market-for-the-s24-device/",
+    "issue": "Samsung confirms this online-exclusive colour. AI-generated physical appearance and exact finish are unverified; From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-4fc9602a-a723-480a-8cd2-1b66c7de53e6.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-a1ea193c-cef5-4a01-9908-66441989ced0.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-5855a7a2-f622-4dda-bceb-6724d77a99e0.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-443f0f9f-240c-4b2a-af0d-819c49177ba7.png"
+    }
+  }
+]

@@ -18,7 +18,6 @@ export interface StorePhone {
   available: boolean;
   imageUrl?: string | null;
   imageUrls?: string[];
-  isAiReference?: boolean;
 }
 
 interface DaamStoreProps {
@@ -227,7 +226,6 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                   )}
                 </div>
                 <div className="p-3">
-                  {p.isAiReference ? <p className="text-xs">{t("aiReference")}</p> : null}
                   <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
                   <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-display text-[14px] font-bold">
                     {p.priceLabel}
@@ -285,7 +283,6 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                   ) : null}
                 </Link>
                 <div className="flex flex-1 flex-col px-[13px] pt-[12px] pb-[13px]">
-                  {p.isAiReference ? <p className="text-xs">{t("aiReference")}</p> : null}
                   <Link
                     href={p.href}
                     prefetch={false}

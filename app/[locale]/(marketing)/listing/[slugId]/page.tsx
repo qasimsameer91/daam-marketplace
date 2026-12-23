@@ -14,12 +14,9 @@ import { PtaSection } from "@/components/listing/pta-section";
 import { ReportListingDialog } from "@/components/listing/report-listing-dialog";
 import { SellerCard } from "@/components/listing/seller-card";
 import { SpecTable } from "@/components/listing/spec-table";
+import { DaamBuyActions } from "@/components/daam/daam-buy-actions";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
-import {
-  getDaamCatalogueReference,
-  getDaamManufacturerColors,
-} from "@/lib/catalog/daam-catalogue-reference";
 import { getBoxPackedImages } from "@/lib/catalog/box-packed-images";
 import { formatPKR } from "@/lib/domain/pricing";
 import { requiresCpidBanner } from "@/lib/domain/pta";
@@ -49,7 +46,6 @@ const MEETUP_KEYS = [
   "verified_shops",
 ] as const;
 const CHECK_STEPS = [1, 2, 3, 4, 5] as const;
-const REFERENCE_VIEWS = ["front", "back", "side", "three-quarter"] as const;
 
 function cityLabel(t: Awaited<ReturnType<typeof getTranslations<"Market">>>, listing: MockListing) {
   const known = cities.find((c) => c === listing.citySlug);
@@ -74,11 +70,10 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
 
   const locale = await getLocale();
   const appLocale = isAppLocale(locale) ? locale : "en";
-  const [t, market, card, daam, format, copy] = await Promise.all([
+  const [t, market, card, format, copy] = await Promise.all([
     getTranslations("Listing"),
     getTranslations("Market"),
     getTranslations("ListingCard"),
-    getTranslations("DaamStore"),
     getFormatter(),
     getSeedContentBlocks(appLocale),
   ]);
@@ -90,30 +85,18 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   const title = `${listing.modelName} · ${listing.variantLabel}`;
   const d = listing.detail;
   const gsmPics = listing.soldByDaam ? getBoxPackedImages(listing.modelName, listing.brand) : [];
-  const reference =
-    listing.soldByDaam && gsmPics.length === 0
-      ? getDaamCatalogueReference(listing.modelName, listing.brand)
-      : null;
-  const manufacturerColors = reference
-    ? getDaamManufacturerColors(listing.modelName, listing.brand)
-    : [];
   const images =
     gsmPics.length > 0
       ? gsmPics.map((src, i) => ({
           src,
           alt: `${listing.modelName} (${i + 1}/${gsmPics.length})`,
         }))
-      : reference
-        ? REFERENCE_VIEWS.map((view, i) => ({
-            src: reference.generatedPaths[view],
-            alt: `${listing.modelName}: ${daam("aiReference")} (${i + 1}/4)`,
-          }))
-        : Array.from({ length: Math.max(d.imageCount, 1) }, (_, i) => ({
-            src: listing.imageUrl ?? "/phone-preview.svg",
-            alt: listing.isDemo
-              ? card("illustrativeImage")
-              : `${title} (${t("gallery.photo", { n: i + 1, total: d.imageCount })})`,
-          }));
+      : Array.from({ length: Math.max(d.imageCount, 1) }, (_, i) => ({
+          src: listing.imageUrl ?? "/phone-preview.svg",
+          alt: listing.isDemo
+            ? card("illustrativeImage")
+            : `${title} (${t("gallery.photo", { n: i + 1, total: d.imageCount })})`,
+        }));
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-36 md:px-6 md:pb-16 lg:px-8">
@@ -163,56 +146,25 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
       <p className="mb-5 rounded-xl border border-border bg-sand/50 px-4 py-3 text-xs text-muted-foreground">
         {market("demo")}
       </p>
-      <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6">
         <div>
-          {reference ? (
-            <p className="mb-3 border-s-4 border-lime bg-sand/50 px-3 py-2 text-sm font-medium">
-              {daam("aiReference")}
-            </p>
-          ) : null}
-          <ListingGallery images={images} title={title} contain={Boolean(reference)} />
-          {manufacturerColors.length > 0 ? (
-            <section
-              className="mt-4 rounded-card border border-border bg-surface p-4"
-              aria-label={daam("manufacturerColors")}
-            >
-              <h2 className="text-sm font-semibold">{daam("manufacturerColors")}</h2>
-              <p className="mt-1 text-xs text-muted-foreground">{daam("stockColorUnknown")}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {manufacturerColors.map((color) => (
-                  <span
-                    key={color.name}
-                    className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs"
-                  >
-                    {color.hex ? (
-                      <span
-                        aria-hidden
-                        className="size-3 rounded-full border border-border"
-                        style={{ backgroundColor: color.hex }}
-                      />
-                    ) : null}
-                    {color.name}
-                  </span>
-                ))}
-              </div>
-            </section>
-          ) : null}
+          <ListingGallery images={images} title={title} contain={listing.soldByDaam} />
         </div>
 
-        <div className="flex flex-col gap-5 self-start rounded-card border border-border bg-surface p-5 md:p-7">
+        <div className="flex flex-col gap-3 self-start rounded-card border border-border bg-surface p-4 md:p-5">
           {requiresCpidBanner(listing.ptaStatus) ? (
             <CpidBanner body={copy.get("cpid.banner") ?? ""} />
           ) : null}
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
             <div>
-              <h1 className="font-display text-[clamp(32px,4vw,52px)] leading-[0.95] font-extrabold tracking-[-1.6px] rtl:leading-[1.3]">
+              <h1 className="font-display text-[clamp(28px,3.6vw,44px)] leading-[0.95] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
                 {listing.modelName}
               </h1>
-              <div className="mt-1 text-lg font-semibold text-body">{listing.variantLabel}</div>
+              <div className="mt-0.5 text-base font-semibold text-body">{listing.variantLabel}</div>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="bg-lime px-3 py-[5px] font-display text-[30px] font-extrabold text-ink">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="bg-lime px-3 py-[4px] font-display text-[28px] font-extrabold text-ink">
                 {formatPKR(listing.pricePkr)}
               </span>
               <DaamMeter band={listing.daamBand} size="md" range={d.daamRange} showUnknown />
@@ -231,6 +183,8 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
               </span>
             </p>
           </div>
+
+          {listing.soldByDaam ? <DaamBuyActions id={listing.id} size="lg" /> : null}
 
           <div className="flex flex-wrap gap-2">
             <ConditionChip condition={listing.condition} size="md" />
@@ -260,16 +214,18 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
             </span>
           </p>
 
-          <div className="hidden flex-col gap-2 md:flex">
-            <h2 className="text-sm font-semibold">{t("contactTitle")}</h2>
-            <ContactActions contact={d.contact} />
-          </div>
+          {listing.soldByDaam ? null : (
+            <div className="hidden flex-col gap-2 md:flex">
+              <h2 className="text-sm font-semibold">{t("contactTitle")}</h2>
+              <ContactActions contact={d.contact} />
+            </div>
+          )}
           <ReportListingDialog />
         </div>
       </div>
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-8">
+      <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="flex flex-col gap-4">
           <section
             aria-labelledby="desc-title"
             className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"

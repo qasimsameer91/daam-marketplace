@@ -1,0 +1,19 @@
+[scraper] processing 456 phones, 5 images each
+[scraper] 10/456 done (0 skip, 2 fail) — latest: Xiaomi Redmi A7 Pro (3 pics)
+[scraper] 20/456 done (0 skip, 98 fail) — latest: Xiaomi Redmi 15 (2 pics)
+[scraper] 30/456 done (0 skip, 101 fail) — latest: Realme Note 60x (2 pics)
+[scraper] 40/456 done (0 skip, 113 fail) — latest: Realme Note 80 (2 pics)
+[scraper] 50/456 done (0 skip, 157 fail) — latest: HMD Arc 2 (1 pics)
+[scraper] 60/456 done (0 skip, 165 fail) — latest: Oppo Reno 16 5G (2 pics)
+[scraper] 70/456 done (0 skip, 167 fail) — latest: Honor X5c (3 pics)
+[scraper] 80/456 done (0 skip, 175 fail) — latest: Apple iPhone 16 (3 pics)
+[scraper] 90/456 done (0 skip, 179 fail) — latest: Samsung Galaxy A17 (2 pics)
+[scraper] 100/456 done (0 skip, 181 fail) — latest: Infinix Note 60 (3 pics)
+[scraper] 110/456 done (0 skip, 184 fail) — latest: Itel Power 80 (1 pics)
+[scraper] 120/456 done (0 skip, 186 fail) — latest: Samsung Galaxy S26 FE (3 pics)
+[scraper] 130/456 done (0 skip, 249 fail) — latest: Nokia 130 (2023) (2 pics)
+[scraper] 140/456 done (0 skip, 253 fail) — latest: Vivo X200 FE (3 pics)
+[scraper] 150/456 done (0 skip, 266 fail) — latest: Xiaomi Poco M8 5G (2 pics)
+
+[scraper] FINAL: 158 done, 0 skipped, 298 failed
+[scraper] failures → scripts/scrape-failures.json

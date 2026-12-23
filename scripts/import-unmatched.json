@@ -1,0 +1,1512 @@
+[
+  {
+    "folder": "iphone-11-pro",
+    "path": "iphone-batch2\\iphone-11-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-12-pro-max",
+    "path": "iphone-batch2\\iphone-12-pro-max",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-13-pro-max",
+    "path": "iphone-batch2\\iphone-13-pro-max",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-14",
+    "path": "iphone-batch2\\iphone-14",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-14-pro-max",
+    "path": "iphone-batch2\\iphone-14-pro-max",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-15-pro",
+    "path": "iphone-batch2\\iphone-15-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-16-pro",
+    "path": "iphone-batch2\\iphone-16-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-xr",
+    "path": "iphone-batch2\\iphone-xr",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-11",
+    "path": "mohit-us-creator-pack\\iphone\\iphone-11",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-12",
+    "path": "mohit-us-creator-pack\\iphone\\iphone-12",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-13",
+    "path": "mohit-us-creator-pack\\iphone\\iphone-13",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-14-pro",
+    "path": "mohit-us-creator-pack\\iphone\\iphone-14-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-15-pro-max",
+    "path": "mohit-us-creator-pack\\iphone\\iphone-15-pro-max",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-16-pro-max",
+    "path": "mohit-us-creator-pack\\iphone\\iphone-16-pro-max",
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-7",
+    "path": "mohit-us-creator-pack\\iphone\\iphone-7",
+    "source": "user-images"
+  },
+  {
+    "folder": "oneplus-8t",
+    "path": "oneplus-batch\\oneplus\\oneplus-8t",
+    "source": "user-images"
+  },
+  {
+    "folder": "oneplus-9-pro",
+    "path": "oneplus-batch\\oneplus\\oneplus-9-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-10",
+    "path": "pixel-batch\\pixel\\pixel-10",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-10-pro",
+    "path": "pixel-batch\\pixel\\pixel-10-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-10-pro-fold",
+    "path": "pixel-batch\\pixel\\pixel-10-pro-fold",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-10-pro-xl",
+    "path": "pixel-batch\\pixel\\pixel-10-pro-xl",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-4-xl",
+    "path": "pixel-batch\\pixel\\pixel-4-xl",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-4a",
+    "path": "pixel-batch\\pixel\\pixel-4a",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-5",
+    "path": "pixel-batch\\pixel\\pixel-5",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-6",
+    "path": "pixel-batch\\pixel\\pixel-6",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-6-pro",
+    "path": "pixel-batch\\pixel\\pixel-6-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-6a",
+    "path": "pixel-batch\\pixel\\pixel-6a",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-7",
+    "path": "pixel-batch\\pixel\\pixel-7",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-7-pro",
+    "path": "pixel-batch\\pixel\\pixel-7-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-7a",
+    "path": "pixel-batch\\pixel\\pixel-7a",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-8",
+    "path": "pixel-batch\\pixel\\pixel-8",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-8-pro",
+    "path": "pixel-batch\\pixel\\pixel-8-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-8a",
+    "path": "pixel-batch\\pixel\\pixel-8a",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-9",
+    "path": "pixel-batch\\pixel\\pixel-9",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-9-pro",
+    "path": "pixel-batch\\pixel\\pixel-9-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-9-pro-fold",
+    "path": "pixel-batch\\pixel\\pixel-9-pro-fold",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-9-pro-xl",
+    "path": "pixel-batch\\pixel\\pixel-9-pro-xl",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-9a",
+    "path": "pixel-batch\\pixel\\pixel-9a",
+    "source": "user-images"
+  },
+  {
+    "folder": "pixel-fold",
+    "path": "pixel-batch\\pixel\\pixel-fold",
+    "source": "user-images"
+  },
+  {
+    "folder": "poco-m4-pro",
+    "path": "poco-batch\\poco\\poco-m4-pro",
+    "source": "user-images"
+  },
+  {
+    "folder": "poco-x7",
+    "path": "poco-batch\\poco\\poco-x7",
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-14c",
+    "path": "redmi-batch\\redmi\\redmi-14c",
+    "source": "user-images"
+  },
+  {
+    "folder": "honor-x8",
+    "path": "remaining-new-batch38\\honor\\honor-x8",
+    "source": "user-images"
+  },
+  {
+    "folder": "motorola-edge-40",
+    "path": "remaining-new-batch38\\motorola\\motorola-edge-40",
+    "source": "user-images"
+  },
+  {
+    "folder": "nokia-g20",
+    "path": "remaining-new-batch38\\nokia\\nokia-g20",
+    "source": "user-images"
+  },
+  {
+    "folder": "nokia-g21",
+    "path": "remaining-new-batch38\\nokia\\nokia-g21",
+    "source": "user-images"
+  },
+  {
+    "folder": "nokia-c21-plus",
+    "path": "remaining-new-batch39\\nokia\\nokia-c21-plus",
+    "source": "user-images"
+  },
+  {
+    "folder": "nokia-c32",
+    "path": "remaining-new-batch39\\nokia\\nokia-c32",
+    "source": "user-images"
+  },
+  {
+    "folder": "sony-xperia-1-iii",
+    "path": "remaining-new-batch39\\sony\\sony-xperia-1-iii",
+    "source": "user-images"
+  },
+  {
+    "folder": "sony-xperia-5-iii",
+    "path": "remaining-new-batch39\\sony\\sony-xperia-5-iii",
+    "source": "user-images"
+  },
+  {
+    "folder": "sony-xperia-1-ii",
+    "path": "remaining-new-batch40\\sony\\sony-xperia-1-ii",
+    "source": "user-images"
+  },
+  {
+    "folder": "sony-xperia-1-iv",
+    "path": "remaining-new-batch40\\sony\\sony-xperia-1-iv",
+    "source": "user-images"
+  },
+  {
+    "folder": "sony-xperia-1-v",
+    "path": "remaining-new-batch40\\sony\\sony-xperia-1-v",
+    "source": "user-images"
+  },
+  {
+    "folder": "sony-xperia-5-ii",
+    "path": "remaining-new-batch40\\sony\\sony-xperia-5-ii",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-v40-thinq",
+    "path": "remaining-new-batch41\\lg\\lg-v40-thinq",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-v50-thinq-5g",
+    "path": "remaining-new-batch41\\lg\\lg-v50-thinq-5g",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-v60-thinq-5g",
+    "path": "remaining-new-batch41\\lg\\lg-v60-thinq-5g",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-velvet",
+    "path": "remaining-new-batch41\\lg\\lg-velvet",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-g7-thinq",
+    "path": "remaining-new-batch42\\lg\\lg-g7-thinq",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-g8-thinq",
+    "path": "remaining-new-batch42\\lg\\lg-g8-thinq",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-v30",
+    "path": "remaining-new-batch42\\lg\\lg-v30",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-v50s-thinq",
+    "path": "remaining-new-batch42\\lg\\lg-v50s-thinq",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-g6",
+    "path": "remaining-new-batch43\\lg\\lg-g6",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-g8x-thinq",
+    "path": "remaining-new-batch43\\lg\\lg-g8x-thinq",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-v35-thinq",
+    "path": "remaining-new-batch43\\lg\\lg-v35-thinq",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-wing",
+    "path": "remaining-new-batch43\\lg\\lg-wing",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-q6",
+    "path": "remaining-new-batch44\\lg\\lg-q6",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-q60",
+    "path": "remaining-new-batch44\\lg\\lg-q60",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-q70",
+    "path": "remaining-new-batch44\\lg\\lg-q70",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-stylo-6",
+    "path": "remaining-new-batch44\\lg\\lg-stylo-6",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-k51s",
+    "path": "remaining-new-batch45\\lg\\lg-k51s",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-k61",
+    "path": "remaining-new-batch45\\lg\\lg-k61",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-q7",
+    "path": "remaining-new-batch45\\lg\\lg-q7",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-stylo-5",
+    "path": "remaining-new-batch45\\lg\\lg-stylo-5",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-k40",
+    "path": "remaining-new-batch46\\lg\\lg-k40",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-k50",
+    "path": "remaining-new-batch46\\lg\\lg-k50",
+    "source": "user-images"
+  },
+  {
+    "folder": "lg-k62",
+    "path": "remaining-new-batch46\\lg\\lg-k62",
+    "source": "user-images"
+  },
+  {
+    "folder": "nothing-phone-2",
+    "path": "remaining-new-batch46\\nothing\\nothing-phone-2",
+    "source": "user-images"
+  },
+  {
+    "folder": "asus-rog-phone-6",
+    "path": "remaining-new-batch47\\asus\\asus-rog-phone-6",
+    "source": "user-images"
+  },
+  {
+    "folder": "asus-rog-phone-7",
+    "path": "remaining-new-batch47\\asus\\asus-rog-phone-7",
+    "source": "user-images"
+  },
+  {
+    "folder": "asus-zenfone-10",
+    "path": "remaining-new-batch47\\asus\\asus-zenfone-10",
+    "source": "user-images"
+  },
+  {
+    "folder": "cmf-phone-1",
+    "path": "remaining-new-batch47\\nothing\\cmf-phone-1",
+    "source": "user-images"
+  },
+  {
+    "folder": "itel-a60",
+    "path": "remaining-new-batch48\\itel\\itel-a60",
+    "source": "user-images"
+  },
+  {
+    "folder": "itel-a70",
+    "path": "remaining-new-batch48\\itel\\itel-a70",
+    "source": "user-images"
+  },
+  {
+    "folder": "itel-p55",
+    "path": "remaining-new-batch48\\itel\\itel-p55",
+    "source": "user-images"
+  },
+  {
+    "folder": "itel-s23",
+    "path": "remaining-new-batch48\\itel\\itel-s23",
+    "source": "user-images"
+  },
+  {
+    "folder": "itel-vision-3",
+    "path": "remaining-new-batch49\\itel\\itel-vision-3",
+    "source": "user-images"
+  },
+  {
+    "folder": "qmobile-z14",
+    "path": "remaining-new-batch49\\qmobile\\qmobile-z14",
+    "source": "user-images"
+  },
+  {
+    "folder": "zte-blade-a73",
+    "path": "remaining-new-batch49\\zte\\zte-blade-a73",
+    "source": "user-images"
+  },
+  {
+    "folder": "zte-nubia-z50",
+    "path": "remaining-new-batch49\\zte\\zte-nubia-z50",
+    "source": "user-images"
+  },
+  {
+    "folder": "lenovo-k14-plus",
+    "path": "remaining-new-batch50\\lenovo\\lenovo-k14-plus",
+    "source": "user-images"
+  },
+  {
+    "folder": "lenovo-legion-y90",
+    "path": "remaining-new-batch50\\lenovo\\lenovo-legion-y90",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a16",
+    "path": "samsung-batch\\samsung\\galaxy-a16",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a24",
+    "path": "samsung-batch\\samsung\\galaxy-a24",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a25-5g",
+    "path": "samsung-batch\\samsung\\galaxy-a25-5g",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a26-5g",
+    "path": "samsung-batch\\samsung\\galaxy-a26-5g",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a34-5g",
+    "path": "samsung-batch\\samsung\\galaxy-a34-5g",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a73-5g",
+    "path": "samsung-batch\\samsung\\galaxy-a73-5g",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s24-fe",
+    "path": "samsung-batch\\samsung\\galaxy-s24-fe",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s25-edge",
+    "path": "samsung-batch\\samsung\\galaxy-s25-edge",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s25-plus",
+    "path": "samsung-batch\\samsung\\galaxy-s25-plus",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s25-ultra",
+    "path": "samsung-batch\\samsung\\galaxy-s25-ultra",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-z-flip3",
+    "path": "samsung-batch\\samsung\\galaxy-z-flip3",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-z-flip7",
+    "path": "samsung-batch\\samsung\\galaxy-z-flip7",
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-z-fold7",
+    "path": "samsung-batch\\samsung\\galaxy-z-fold7",
+    "source": "user-images"
+  },
+  {
+    "folder": "asus-rog-phone-6",
+    "path": "asus\\asus-rog-phone-6",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "asus-rog-phone-7",
+    "path": "asus\\asus-rog-phone-7",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "asus-zenfone-10",
+    "path": "asus\\asus-zenfone-10",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "honor-70",
+    "path": "honor\\honor-70",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "honor-90",
+    "path": "honor\\honor-90",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "honor-magic-v2",
+    "path": "honor\\honor-magic-v2",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "honor-magic6-pro",
+    "path": "honor\\honor-magic6-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "honor-x8",
+    "path": "honor\\honor-x8",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "honor-x9b",
+    "path": "honor\\honor-x9b",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "huawei-nova-11i",
+    "path": "huawei\\huawei-nova-11i",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "huawei-nova-7i",
+    "path": "huawei\\huawei-nova-7i",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "huawei-nova-9",
+    "path": "huawei\\huawei-nova-9",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "huawei-nova-y70",
+    "path": "huawei\\huawei-nova-y70",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "huawei-p30-pro",
+    "path": "huawei\\huawei-p30-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "huawei-p40-pro",
+    "path": "huawei\\huawei-p40-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "huawei-y9a",
+    "path": "huawei\\huawei-y9a",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-20",
+    "path": "infinix\\infinix-hot-20",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-40",
+    "path": "infinix\\infinix-hot-40",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-40i",
+    "path": "infinix\\infinix-hot-40i",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-50",
+    "path": "infinix\\infinix-hot-50",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-50i",
+    "path": "infinix\\infinix-hot-50i",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-60",
+    "path": "infinix\\infinix-hot-60",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-note-40",
+    "path": "infinix\\infinix-note-40",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-note-50",
+    "path": "infinix\\infinix-note-50",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-zero-30",
+    "path": "infinix\\infinix-zero-30",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-11",
+    "path": "iphone\\iphone-11",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-11-pro",
+    "path": "iphone\\iphone-11-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-12",
+    "path": "iphone\\iphone-12",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-12-pro-max",
+    "path": "iphone\\iphone-12-pro-max",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-13",
+    "path": "iphone\\iphone-13",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-13-pro-max",
+    "path": "iphone\\iphone-13-pro-max",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-14",
+    "path": "iphone\\iphone-14",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-14-pro",
+    "path": "iphone\\iphone-14-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-14-pro-max",
+    "path": "iphone\\iphone-14-pro-max",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-15-pro",
+    "path": "iphone\\iphone-15-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-15-pro-max",
+    "path": "iphone\\iphone-15-pro-max",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-16-pro",
+    "path": "iphone\\iphone-16-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-16-pro-max",
+    "path": "iphone\\iphone-16-pro-max",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-7",
+    "path": "iphone\\iphone-7",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-xr",
+    "path": "iphone\\iphone-xr",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "itel-a60",
+    "path": "itel\\itel-a60",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "itel-a70",
+    "path": "itel\\itel-a70",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "itel-p55",
+    "path": "itel\\itel-p55",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "itel-s23",
+    "path": "itel\\itel-s23",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "itel-vision-3",
+    "path": "itel\\itel-vision-3",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lenovo-k14-plus",
+    "path": "lenovo\\lenovo-k14-plus",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lenovo-legion-y90",
+    "path": "lenovo\\lenovo-legion-y90",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-g6",
+    "path": "lg\\lg-g6",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-g7-thinq",
+    "path": "lg\\lg-g7-thinq",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-g8-thinq",
+    "path": "lg\\lg-g8-thinq",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-g8x-thinq",
+    "path": "lg\\lg-g8x-thinq",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-k40",
+    "path": "lg\\lg-k40",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-k50",
+    "path": "lg\\lg-k50",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-k51s",
+    "path": "lg\\lg-k51s",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-k61",
+    "path": "lg\\lg-k61",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-k62",
+    "path": "lg\\lg-k62",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-q6",
+    "path": "lg\\lg-q6",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-q60",
+    "path": "lg\\lg-q60",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-q7",
+    "path": "lg\\lg-q7",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-q70",
+    "path": "lg\\lg-q70",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-stylo-5",
+    "path": "lg\\lg-stylo-5",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-stylo-6",
+    "path": "lg\\lg-stylo-6",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-v30",
+    "path": "lg\\lg-v30",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-v35-thinq",
+    "path": "lg\\lg-v35-thinq",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-v40-thinq",
+    "path": "lg\\lg-v40-thinq",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-v50-thinq-5g",
+    "path": "lg\\lg-v50-thinq-5g",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-v50s-thinq",
+    "path": "lg\\lg-v50s-thinq",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-v60-thinq-5g",
+    "path": "lg\\lg-v60-thinq-5g",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-velvet",
+    "path": "lg\\lg-velvet",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "lg-wing",
+    "path": "lg\\lg-wing",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "motorola-edge-40",
+    "path": "motorola\\motorola-edge-40",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "nokia-c21-plus",
+    "path": "nokia\\nokia-c21-plus",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "nokia-c32",
+    "path": "nokia\\nokia-c32",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "nokia-g20",
+    "path": "nokia\\nokia-g20",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "nokia-g21",
+    "path": "nokia\\nokia-g21",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "cmf-phone-1",
+    "path": "nothing\\cmf-phone-1",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "nothing-phone-2",
+    "path": "nothing\\nothing-phone-2",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-10t",
+    "path": "oneplus\\oneplus-10t",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-11",
+    "path": "oneplus\\oneplus-11",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-12",
+    "path": "oneplus\\oneplus-12",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-12r",
+    "path": "oneplus\\oneplus-12r",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-13",
+    "path": "oneplus\\oneplus-13",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-13r",
+    "path": "oneplus\\oneplus-13r",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-8t",
+    "path": "oneplus\\oneplus-8t",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-9",
+    "path": "oneplus\\oneplus-9",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-9-pro",
+    "path": "oneplus\\oneplus-9-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-nord-3",
+    "path": "oneplus\\oneplus-nord-3",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oneplus-nord-4",
+    "path": "oneplus\\oneplus-nord-4",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a16",
+    "path": "oppo\\oppo-a16",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a18",
+    "path": "oppo\\oppo-a18",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a38",
+    "path": "oppo\\oppo-a38",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a60",
+    "path": "oppo\\oppo-a60",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno10-pro",
+    "path": "oppo\\oppo-reno10-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno11-f",
+    "path": "oppo\\oppo-reno11-f",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno12",
+    "path": "oppo\\oppo-reno12",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno12-f",
+    "path": "oppo\\oppo-reno12-f",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno13-f",
+    "path": "oppo\\oppo-reno13-f",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno8-t",
+    "path": "oppo\\oppo-reno8-t",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-10",
+    "path": "pixel\\pixel-10",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-10-pro",
+    "path": "pixel\\pixel-10-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-10-pro-fold",
+    "path": "pixel\\pixel-10-pro-fold",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-10-pro-xl",
+    "path": "pixel\\pixel-10-pro-xl",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-4-xl",
+    "path": "pixel\\pixel-4-xl",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-4a",
+    "path": "pixel\\pixel-4a",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-5",
+    "path": "pixel\\pixel-5",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-6",
+    "path": "pixel\\pixel-6",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-6-pro",
+    "path": "pixel\\pixel-6-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-6a",
+    "path": "pixel\\pixel-6a",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-7",
+    "path": "pixel\\pixel-7",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-7-pro",
+    "path": "pixel\\pixel-7-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-7a",
+    "path": "pixel\\pixel-7a",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-8",
+    "path": "pixel\\pixel-8",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-8-pro",
+    "path": "pixel\\pixel-8-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-8a",
+    "path": "pixel\\pixel-8a",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-9",
+    "path": "pixel\\pixel-9",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-9-pro",
+    "path": "pixel\\pixel-9-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-9-pro-fold",
+    "path": "pixel\\pixel-9-pro-fold",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-9-pro-xl",
+    "path": "pixel\\pixel-9-pro-xl",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-9a",
+    "path": "pixel\\pixel-9a",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "pixel-fold",
+    "path": "pixel\\pixel-fold",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-m4-pro",
+    "path": "poco\\poco-m4-pro",
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-x6",
+    "path": "redo-v2-part2-1\\poco\\poco-x6",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "poco-x6-pro",
+    "path": "redo-v2-part2-1\\poco\\poco-x6-pro",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "poco-x7",
+    "path": "redo-v2-part2-1\\poco\\poco-x7",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "poco-x7-pro",
+    "path": "redo-v2-part2-1\\poco\\poco-x7-pro",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "qmobile-z14",
+    "path": "redo-v2-part2-1\\qmobile\\qmobile-z14",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-10",
+    "path": "redo-v2-part2-1\\realme\\realme-10",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-11",
+    "path": "redo-v2-part2-1\\realme\\realme-11",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-12",
+    "path": "redo-v2-part2-1\\realme\\realme-12",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-12-pro-plus",
+    "path": "redo-v2-part2-1\\realme\\realme-12-pro-plus",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-8",
+    "path": "redo-v2-part2-1\\realme\\realme-8",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-9i",
+    "path": "redo-v2-part2-1\\realme\\realme-9i",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c21",
+    "path": "redo-v2-part2-1\\realme\\realme-c21",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c25s",
+    "path": "redo-v2-part2-1\\realme\\realme-c25s",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c31",
+    "path": "redo-v2-part2-1\\realme\\realme-c31",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c33",
+    "path": "redo-v2-part2-1\\realme\\realme-c33",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c35",
+    "path": "redo-v2-part2-1\\realme\\realme-c35",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c51",
+    "path": "redo-v2-part2-1\\realme\\realme-c51",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c53",
+    "path": "redo-v2-part2-1\\realme\\realme-c53",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c55",
+    "path": "redo-v2-part2-1\\realme\\realme-c55",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c67",
+    "path": "redo-v2-part2-1\\realme\\realme-c67",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-c75",
+    "path": "redo-v2-part2-1\\realme\\realme-c75",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-note-50",
+    "path": "redo-v2-part2-1\\realme\\realme-note-50",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "realme-note-60",
+    "path": "redo-v2-part2-1\\realme\\realme-note-60",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-14c",
+    "path": "redo-v2-part2-1\\redmi\\redmi-14c",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a16",
+    "path": "redo-v2-part2-1\\samsung\\galaxy-a16",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a24",
+    "path": "redo-v2-part2-1\\samsung\\galaxy-a24",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a25-5g",
+    "path": "redo-v2-part2-1\\samsung\\galaxy-a25-5g",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a26-5g",
+    "path": "redo-v2-part2-1\\samsung\\galaxy-a26-5g",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a34-5g",
+    "path": "redo-v2-part2-1\\samsung\\galaxy-a34-5g",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a73-5g",
+    "path": "redo-v2-part2-1\\samsung\\galaxy-a73-5g",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s24-fe",
+    "path": "redo-v2-part2-2\\samsung\\galaxy-s24-fe",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s25-edge",
+    "path": "redo-v2-part2-2\\samsung\\galaxy-s25-edge",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s25-plus",
+    "path": "redo-v2-part2-2\\samsung\\galaxy-s25-plus",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s25-ultra",
+    "path": "redo-v2-part2-2\\samsung\\galaxy-s25-ultra",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-z-flip3",
+    "path": "redo-v2-part2-2\\samsung\\galaxy-z-flip3",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-z-flip7",
+    "path": "redo-v2-part2-2\\samsung\\galaxy-z-flip7",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-z-fold7",
+    "path": "redo-v2-part2-2\\samsung\\galaxy-z-fold7",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "sony-xperia-1-ii",
+    "path": "redo-v2-part2-2\\sony\\sony-xperia-1-ii",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "sony-xperia-1-iii",
+    "path": "redo-v2-part2-2\\sony\\sony-xperia-1-iii",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "sony-xperia-1-iv",
+    "path": "redo-v2-part2-2\\sony\\sony-xperia-1-iv",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "sony-xperia-1-v",
+    "path": "redo-v2-part2-2\\sony\\sony-xperia-1-v",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "sony-xperia-5-ii",
+    "path": "redo-v2-part2-2\\sony\\sony-xperia-5-ii",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "sony-xperia-5-iii",
+    "path": "redo-v2-part2-2\\sony\\sony-xperia-5-iii",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-camon-30",
+    "path": "redo-v2-part2-2\\tecno\\tecno-camon-30",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-spark-20",
+    "path": "redo-v2-part2-2\\tecno\\tecno-spark-20",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-spark-20c",
+    "path": "redo-v2-part2-2\\tecno\\tecno-spark-20c",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-spark-30",
+    "path": "redo-v2-part2-2\\tecno\\tecno-spark-30",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-spark-30c",
+    "path": "redo-v2-part2-2\\tecno\\tecno-spark-30c",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-spark-9",
+    "path": "redo-v2-part2-2\\tecno\\tecno-spark-9",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-v21",
+    "path": "redo-v2-part2-2\\vivo\\vivo-v21",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-v23e",
+    "path": "redo-v2-part2-2\\vivo\\vivo-v23e",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-v25",
+    "path": "redo-v2-part2-2\\vivo\\vivo-v25",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-v27e",
+    "path": "redo-v2-part2-2\\vivo\\vivo-v27e",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-v29e",
+    "path": "redo-v2-part2-2\\vivo\\vivo-v29e",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-v30e",
+    "path": "redo-v2-part2-2\\vivo\\vivo-v30e",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-v40e",
+    "path": "redo-v2-part2-2\\vivo\\vivo-v40e",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y02",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y02",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y03",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y03",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y100",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y100",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y15s",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y15s",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y16",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y16",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y17s",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y17s",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y18",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y18",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y19s",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y19s",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y20",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y20",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y21",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y21",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y22",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y22",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y27",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y27",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y33s",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y33s",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y35",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y35",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "vivo-y36",
+    "path": "redo-v2-part2-2\\vivo\\vivo-y36",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-12t-pro",
+    "path": "redo-v2-part2-2\\xiaomi\\xiaomi-12t-pro",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-14t-pro",
+    "path": "redo-v2-part2-2\\xiaomi\\xiaomi-14t-pro",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-15-ultra",
+    "path": "redo-v2-part2-2\\xiaomi\\xiaomi-15-ultra",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "zte-blade-a73",
+    "path": "redo-v2-part2-2\\zte\\zte-blade-a73",
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "zte-nubia-z50",
+    "path": "redo-v2-part2-2\\zte\\zte-nubia-z50",
+    "source": "redo-v2-part2"
+  }
+]

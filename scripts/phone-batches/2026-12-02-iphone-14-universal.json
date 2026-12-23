@@ -1,0 +1,17 @@
+[
+  {
+    "universal": true,
+    "modelId": "iphone-14",
+    "brand": "Apple",
+    "model": "iPhone 14",
+    "representativeColor": "Blue",
+    "referenceSource": "https://www.apple.com/la/environment/pdf/products/iphone/iPhone_14_PER_Sept2022.pdf",
+    "issue": "Official Apple product report visual and colour specification https://support.apple.com/en-us/111850 checked. Four AI illustrations show representative Blue; physical accuracy is unverified. From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-75ff1224-e58f-4d22-857e-5e7508f8c197.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-764aa437-f2c0-456f-81f7-7fe6ce381045.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-43e50d3e-52f7-4775-ad29-4ee276cd99ad.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-8415752e-6ad0-4821-9f1b-aa9362e59237.png"
+    }
+  }
+]

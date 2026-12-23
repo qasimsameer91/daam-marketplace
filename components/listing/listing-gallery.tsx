@@ -17,7 +17,15 @@ export interface GalleryImage {
  * Listing photos: swipeable (CSS scroll-snap) on mobile, main image + thumbnails on desktop,
  * and a full-screen viewer with arrow-key navigation. First photo is eager (LCP).
  */
-export function ListingGallery({ images, title }: { images: GalleryImage[]; title: string }) {
+export function ListingGallery({
+  images,
+  title,
+  contain = false,
+}: {
+  images: GalleryImage[];
+  title: string;
+  contain?: boolean;
+}) {
   const t = useTranslations("Listing.gallery");
   const rtl = useLocale() === "ur";
   const [index, setIndex] = useState(0);
@@ -71,7 +79,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
                 fill
                 priority={i === 0}
                 sizes="100vw"
-                className="object-cover"
+                className={contain ? "object-contain" : "object-cover"}
               />
             </button>
           ))}
@@ -98,7 +106,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
             fill
             priority
             sizes="(min-width: 1280px) 600px, 50vw"
-            className="object-cover"
+            className={contain ? "object-contain" : "object-cover"}
           />
           <span className="absolute end-3 top-3 inline-flex size-9 items-center justify-center rounded-full bg-background/85 opacity-0 backdrop-blur transition-opacity duration-(--duration-fast) group-hover:opacity-100 group-focus-visible:opacity-100">
             <Expand aria-hidden className="size-4" />
@@ -118,7 +126,13 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
                   i === index ? "ring-2 ring-foreground" : "opacity-70 hover:opacity-100",
                 )}
               >
-                <Image src={img.src} alt="" fill sizes="96px" className="object-cover" />
+                <Image
+                  src={img.src}
+                  alt=""
+                  fill
+                  sizes="96px"
+                  className={contain ? "object-contain" : "object-cover"}
+                />
               </button>
             ))}
           </div>

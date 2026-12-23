@@ -1,0 +1,62 @@
+[
+  {
+    "modelId": "iphone-xr",
+    "brand": "Apple",
+    "model": "iPhone XR",
+    "color": "Coral",
+    "colorHex": "#F16F67",
+    "referenceSource": "https://support.apple.com/en-euro/108044",
+    "issue": "Apple confirms model and finish. AI-generated appearance and exact finish are unverified; From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-d30f3778-a884-41cc-bed6-26294be40d8c.png",
+      "back": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-30edef0d-dd10-4376-8ebd-f009caba43ea.png",
+      "side": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-d3107ff6-8491-41b9-be9a-575b08f4ea18.png",
+      "three-quarter": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-6252429b-ef8e-441b-9370-313db926a145.png"
+    }
+  },
+  {
+    "modelId": "iphone-xr",
+    "brand": "Apple",
+    "model": "iPhone XR",
+    "color": "(PRODUCT)RED",
+    "colorHex": "#B9002B",
+    "referenceSource": "https://support.apple.com/en-euro/108044",
+    "issue": "Apple confirms model and finish. AI-generated appearance and exact finish are unverified; From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-ff12ddc2-8314-45fe-ba43-e5746fa78da2.png",
+      "back": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-f600e96e-1415-488d-8568-4ea9c8afa5d2.png",
+      "side": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-04d8b3e1-5ae3-47b0-8443-1d940aadc0a6.png",
+      "three-quarter": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-6af0a494-e312-4959-93c2-44ed14b629a0.png"
+    }
+  },
+  {
+    "modelId": "iphone-11",
+    "brand": "Apple",
+    "model": "iPhone 11",
+    "color": "Yellow",
+    "colorHex": "#FADD64",
+    "referenceSource": "https://support.apple.com/en-my/111865",
+    "issue": "Apple confirms model and finish. AI-generated appearance and exact finish are unverified; From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-3563b4e0-1996-41b5-837e-043b78ab6ade.png",
+      "back": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-55e211cd-d543-4500-8e08-674a60984795.png",
+      "side": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-2136e3f1-b3cb-402d-a5ad-828f32b1e914.png",
+      "three-quarter": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-f7248486-8d0b-4a73-9d91-ffebdb8ae30a.png"
+    }
+  },
+  {
+    "modelId": "iphone-11",
+    "brand": "Apple",
+    "model": "iPhone 11",
+    "color": "Purple",
+    "colorHex": "#C7B5D8",
+    "referenceSource": "https://support.apple.com/en-my/111865",
+    "issue": "Apple confirms model and finish. AI-generated appearance and exact finish are unverified; From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-6dd68e45-cc62-4719-bc69-37b11aa22bd3.png",
+      "back": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-c6bb6c46-127d-493a-8590-d02244b3532c.png",
+      "side": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-a4b52207-e9c6-4fcf-968a-0151e7257543.png",
+      "three-quarter": "C:\\Users\\qasim\\.codex\\generated_images\\01a22fe7-22a9-7dc2-9522-d4d3f465cada\\exec-7e72b5c3-39fa-4e2d-be8d-4e2a32dfca33.png"
+    }
+  }
+]

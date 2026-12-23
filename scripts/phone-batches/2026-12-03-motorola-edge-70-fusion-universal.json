@@ -1,0 +1,17 @@
+[
+  {
+    "universal": true,
+    "modelId": "daam-motorola-edge-70-fusion",
+    "brand": "Motorola",
+    "model": "Edge 70 Fusion",
+    "representativeColor": "PANTONE Orient Blue",
+    "referenceSource": "https://www.motorola.com/es/es/p/phones/motorola-edge/pmipmjm44md/pmipmjm44md",
+    "issue": "Official Motorola exact-model front, rear, side and angle renders were checked. Four AI illustrations show representative PANTONE Orient Blue; physical accuracy and Daam stock variant/colour are unverified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-ec58280f-d012-456c-83f6-1df951d9d11b.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-3f5ff854-1f86-491f-a2af-edf3ba590da0.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-d6885122-d6ae-4a7a-aef7-d6d66110f741.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-18132183-fc09-4785-8ecb-a0ae4c1b039b.png"
+    }
+  }
+]

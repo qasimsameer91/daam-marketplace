@@ -1,0 +1,1437 @@
+[
+  {
+    "folder": "iphone-15",
+    "phone": "Apple iPhone 15",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-16",
+    "phone": "Apple iPhone 16",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-17",
+    "phone": "Apple Iphone 17",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-17-pro",
+    "phone": "Apple Iphone 17 Pro",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-17-pro-max",
+    "phone": "Apple Iphone 17 Pro Max",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-18-pro",
+    "phone": "Apple iPhone 18 Pro",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-18-pro-max",
+    "phone": "Apple iPhone 18 Pro Max",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-6s",
+    "phone": "Apple iPhone 6s",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-5",
+    "phone": "Apple iPhone 5",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-6",
+    "phone": "Apple iPhone 6",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-8",
+    "phone": "Apple iPhone 8",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "iphone-x",
+    "phone": "Apple iPhone X",
+    "brand": "apple",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "poco-f3",
+    "phone": "Xiaomi Poco F3",
+    "brand": "poco",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "poco-f5",
+    "phone": "Xiaomi Poco F5",
+    "brand": "poco",
+    "images": 3,
+    "source": "user-images"
+  },
+  {
+    "folder": "poco-m6-pro",
+    "phone": "Poco M6 Pro",
+    "brand": "poco",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-10",
+    "phone": "Xiaomi Redmi 10",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-10a",
+    "phone": "Xiaomi Redmi 10A",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-10c",
+    "phone": "Xiaomi Redmi 10C",
+    "brand": "redmi",
+    "images": 3,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-12",
+    "phone": "Xiaomi Redmi 12",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-13",
+    "phone": "Xiaomi Redmi 13",
+    "brand": "redmi",
+    "images": 3,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-9a",
+    "phone": "Xiaomi Redmi 9A",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-9c",
+    "phone": "Xiaomi Redmi 9C",
+    "brand": "redmi",
+    "images": 3,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-9t",
+    "phone": "Xiaomi Redmi 9T",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-a5",
+    "phone": "Xiaomi Redmi A5",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-note-10",
+    "phone": "Xiaomi Redmi Note 10",
+    "brand": "redmi",
+    "images": 1,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-note-11s",
+    "phone": "Xiaomi Redmi Note 11s",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-note-12",
+    "phone": "Xiaomi Redmi Note 12",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-note-13",
+    "phone": "Xiaomi Redmi Note 13",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-note-15",
+    "phone": "Xiaomi Redmi Note 15",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "redmi-note-15-pro",
+    "phone": "Xiaomi Redmi Note 15 Pro",
+    "brand": "redmi",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a03",
+    "phone": "Samsung Galaxy A03",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a04",
+    "phone": "Samsung Galaxy A04",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a05",
+    "phone": "Samsung Galaxy A05",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a05s",
+    "phone": "Samsung Galaxy A05s",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a06",
+    "phone": "Samsung Galaxy A06",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a12",
+    "phone": "Samsung Galaxy A12",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a13",
+    "phone": "Samsung Galaxy A13",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a14",
+    "phone": "Samsung Galaxy A14",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a15",
+    "phone": "Samsung Galaxy A15",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a22",
+    "phone": "Samsung Galaxy A22",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a23",
+    "phone": "Samsung Galaxy A23",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a32",
+    "phone": "Samsung Galaxy A32",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a33-5g",
+    "phone": "Samsung Galaxy A33 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a35-5g",
+    "phone": "Samsung Galaxy A35 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a36-5g",
+    "phone": "Samsung Galaxy A36 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a52",
+    "phone": "Samsung Galaxy A52",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a52s-5g",
+    "phone": "Samsung Galaxy A52s 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a53-5g",
+    "phone": "Samsung Galaxy A53 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a54-5g",
+    "phone": "Samsung Galaxy A54 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a55-5g",
+    "phone": "Samsung Galaxy A55 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a56-5g",
+    "phone": "Samsung Galaxy A56 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-a72",
+    "phone": "Samsung Galaxy A72",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-note10",
+    "phone": "Samsung Galaxy Note 10",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-note20",
+    "phone": "Samsung Galaxy Note 20",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s20-fe",
+    "phone": "Samsung Galaxy S20 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s21",
+    "phone": "Samsung Galaxy S21",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s21-fe",
+    "phone": "Samsung Galaxy S21 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s21-plus",
+    "phone": "Samsung Galaxy S21 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s22",
+    "phone": "Samsung Galaxy S22",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s22-plus",
+    "phone": "Samsung Galaxy S22 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s23",
+    "phone": "Samsung Galaxy S23",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s23-fe",
+    "phone": "Samsung Galaxy S23 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s23-plus",
+    "phone": "Samsung Galaxy S23 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s23-ultra",
+    "phone": "Samsung Galaxy S23 Ultra",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s24",
+    "phone": "Samsung Galaxy S24",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s24-plus",
+    "phone": "Samsung Galaxy S24 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s24-ultra",
+    "phone": "Samsung Galaxy S24 Ultra",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s25",
+    "phone": "Samsung Galaxy S25",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s25-fe",
+    "phone": "Samsung Galaxy S25 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s26",
+    "phone": "Samsung Galaxy S26",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s26-plus",
+    "phone": "Samsung Galaxy S26 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-s26-ultra",
+    "phone": "Samsung Galaxy S26 Ultra",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-z-flip5",
+    "phone": "Samsung Galaxy Z Flip 5",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-z-flip6",
+    "phone": "Samsung Galaxy Z Flip 6",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-z-fold4",
+    "phone": "Samsung Galaxy Z Fold 4",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "galaxy-z-fold5",
+    "phone": "Samsung Galaxy Z Fold 5",
+    "brand": "samsung",
+    "images": 4,
+    "source": "user-images"
+  },
+  {
+    "folder": "infinix-hot-10",
+    "phone": "Infinix Hot 10",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-11s",
+    "phone": "Infinix Hot 11S",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-hot-30",
+    "phone": "Infinix Hot 30",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-note-10",
+    "phone": "Infinix Note 10",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-note-11",
+    "phone": "Infinix Note 11",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-note-12",
+    "phone": "Infinix Note 12",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-smart-6",
+    "phone": "Infinix Smart 6",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-smart-7",
+    "phone": "Infinix Smart 7",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "infinix-smart-8",
+    "phone": "Infinix Smart 8",
+    "brand": "infinix",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-15",
+    "phone": "Apple iPhone 15",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-16",
+    "phone": "Apple iPhone 16",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-17",
+    "phone": "Apple Iphone 17",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-17-pro",
+    "phone": "Apple Iphone 17 Pro",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-17-pro-max",
+    "phone": "Apple Iphone 17 Pro Max",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-18-pro",
+    "phone": "Apple iPhone 18 Pro",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-18-pro-max",
+    "phone": "Apple iPhone 18 Pro Max",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-5",
+    "phone": "Apple iPhone 5",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-6",
+    "phone": "Apple iPhone 6",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-6s",
+    "phone": "Apple iPhone 6s",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-8",
+    "phone": "Apple iPhone 8",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "iphone-x",
+    "phone": "Apple iPhone X",
+    "brand": "apple",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a54",
+    "phone": "Oppo A54",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a57",
+    "phone": "Oppo A57",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a58",
+    "phone": "Oppo A58",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a74",
+    "phone": "Oppo A74",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a77s",
+    "phone": "Oppo A77s",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-a78",
+    "phone": "Oppo A78",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno10",
+    "phone": "Oppo Reno 10",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno13",
+    "phone": "Oppo Reno 13",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno5",
+    "phone": "Oppo Reno 5",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno6",
+    "phone": "Oppo Reno 6",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno7",
+    "phone": "Oppo Reno 7",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "oppo-reno8",
+    "phone": "OPPO Reno 8",
+    "brand": "oppo",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-c65",
+    "phone": "Xiaomi Poco C65",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-f3",
+    "phone": "Xiaomi Poco F3",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-f4",
+    "phone": "Xiaomi Poco F4",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-f5",
+    "phone": "Xiaomi Poco F5",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-f6",
+    "phone": "Poco F6",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-m6-pro",
+    "phone": "Poco M6 Pro",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-x3-pro",
+    "phone": "Xiaomi Poco X3 Pro",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-x4-pro-5g",
+    "phone": "Xiaomi Poco X4 Pro 5G",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "poco-x5-pro-5g",
+    "phone": "Poco X6 Pro 5G",
+    "brand": "poco",
+    "images": 4,
+    "source": "redo-v2"
+  },
+  {
+    "folder": "realme-c63",
+    "phone": "Realme C63",
+    "brand": "realme",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-10",
+    "phone": "Xiaomi Redmi 10",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-10a",
+    "phone": "Xiaomi Redmi 10A",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-10c",
+    "phone": "Xiaomi Redmi 10C",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-12",
+    "phone": "Xiaomi Redmi 12",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-12c",
+    "phone": "Xiaomi Redmi 12C",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-13",
+    "phone": "Xiaomi Redmi 13",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-13c",
+    "phone": "Xiaomi Redmi 13C",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-9a",
+    "phone": "Xiaomi Redmi 9A",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-9c",
+    "phone": "Xiaomi Redmi 9C",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-9t",
+    "phone": "Xiaomi Redmi 9T",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-a3",
+    "phone": "Xiaomi Redmi A3",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-a5",
+    "phone": "Xiaomi Redmi A5",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-10",
+    "phone": "Xiaomi Redmi Note 10",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-11s",
+    "phone": "Xiaomi Redmi Note 11s",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-12",
+    "phone": "Xiaomi Redmi Note 12",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-12-pro",
+    "phone": "Xiaomi Redmi Note 12 Pro",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-13",
+    "phone": "Xiaomi Redmi Note 13",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-13-pro",
+    "phone": "Xiaomi Redmi Note 13 Pro",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-14",
+    "phone": "Xiaomi Redmi Note 14",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-15",
+    "phone": "Xiaomi Redmi Note 15",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "redmi-note-15-pro",
+    "phone": "Xiaomi Redmi Note 15 Pro",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a03",
+    "phone": "Samsung Galaxy A03",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a04",
+    "phone": "Samsung Galaxy A04",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a05",
+    "phone": "Samsung Galaxy A05",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a05s",
+    "phone": "Samsung Galaxy A05s",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a06",
+    "phone": "Samsung Galaxy A06",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a12",
+    "phone": "Samsung Galaxy A12",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a13",
+    "phone": "Samsung Galaxy A13",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a14",
+    "phone": "Samsung Galaxy A14",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a15",
+    "phone": "Samsung Galaxy A15",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a22",
+    "phone": "Samsung Galaxy A22",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a23",
+    "phone": "Samsung Galaxy A23",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a32",
+    "phone": "Samsung Galaxy A32",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a33-5g",
+    "phone": "Samsung Galaxy A33 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a35-5g",
+    "phone": "Samsung Galaxy A35 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a36-5g",
+    "phone": "Samsung Galaxy A36 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a52",
+    "phone": "Samsung Galaxy A52",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a52s-5g",
+    "phone": "Samsung Galaxy A52s 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a53-5g",
+    "phone": "Samsung Galaxy A53 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a54-5g",
+    "phone": "Samsung Galaxy A54 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a55-5g",
+    "phone": "Samsung Galaxy A55 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a56-5g",
+    "phone": "Samsung Galaxy A56 5G",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-a72",
+    "phone": "Samsung Galaxy A72",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-note10",
+    "phone": "Samsung Galaxy Note 10",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-note20",
+    "phone": "Samsung Galaxy Note 20",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s20-fe",
+    "phone": "Samsung Galaxy S20 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s21",
+    "phone": "Samsung Galaxy S21",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s21-fe",
+    "phone": "Samsung Galaxy S21 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s21-plus",
+    "phone": "Samsung Galaxy S21 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s22",
+    "phone": "Samsung Galaxy S22",
+    "brand": "samsung",
+    "images": 2,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s22-plus",
+    "phone": "Samsung Galaxy S22 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s23",
+    "phone": "Samsung Galaxy S23",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s23-fe",
+    "phone": "Samsung Galaxy S23 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s23-plus",
+    "phone": "Samsung Galaxy S23 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s23-ultra",
+    "phone": "Samsung Galaxy S23 Ultra",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s24",
+    "phone": "Samsung Galaxy S24",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s24-plus",
+    "phone": "Samsung Galaxy S24 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s24-ultra",
+    "phone": "Samsung Galaxy S24 Ultra",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s25",
+    "phone": "Samsung Galaxy S25",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s25-fe",
+    "phone": "Samsung Galaxy S25 FE",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s26",
+    "phone": "Samsung Galaxy S26",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s26-plus",
+    "phone": "Samsung Galaxy S26 Plus",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-s26-ultra",
+    "phone": "Samsung Galaxy S26 Ultra",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-z-flip5",
+    "phone": "Samsung Galaxy Z Flip 5",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-z-flip6",
+    "phone": "Samsung Galaxy Z Flip 6",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-z-fold4",
+    "phone": "Samsung Galaxy Z Fold 4",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "galaxy-z-fold5",
+    "phone": "Samsung Galaxy Z Fold 5",
+    "brand": "samsung",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-camon-17",
+    "phone": "Tecno Camon 17",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-camon-18t",
+    "phone": "Tecno Camon 18T",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-camon-19",
+    "phone": "Tecno Camon 19",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-camon-20",
+    "phone": "Tecno Camon 20",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-pova-4",
+    "phone": "Tecno Pova 4",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-pova-5",
+    "phone": "Tecno Pova 5",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-pova-6-pro",
+    "phone": "Tecno Pova 6 Pro",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "tecno-spark-7",
+    "phone": "Tecno Spark 7",
+    "brand": "tecno",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-11t",
+    "phone": "Xiaomi 11T",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-11t-pro",
+    "phone": "Xiaomi 11T Pro",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-12",
+    "phone": "Xiaomi 12",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-12t",
+    "phone": "Xiaomi 12T",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-13",
+    "phone": "Xiaomi 13",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-13t",
+    "phone": "Xiaomi 13T",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-13t-pro",
+    "phone": "Xiaomi 13T Pro",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-14",
+    "phone": "Xiaomi 14",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-14-ultra",
+    "phone": "Xiaomi 14 Ultra",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-14t",
+    "phone": "Xiaomi 14T",
+    "brand": "xiaomi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  },
+  {
+    "folder": "xiaomi-15",
+    "phone": "Xiaomi Redmi 15",
+    "brand": "redmi",
+    "images": 4,
+    "source": "redo-v2-part2"
+  }
+]

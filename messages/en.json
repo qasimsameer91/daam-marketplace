@@ -426,6 +426,9 @@
     "edit": "Edit",
     "fixErrors": "Check the highlighted fields to continue.",
     "phone": {
+      "referenceTitle": "AI-generated catalogue references",
+      "referenceNotice": "These illustrations are for reference only. You must still upload photos of the actual phone.",
+      "referenceUnverified": "Physical accuracy of this illustration has not been verified.",
       "brandTitle": "Brand",
       "modelTitle": "Model",
       "searchLabel": "Search for your model",
@@ -1476,6 +1479,9 @@
     "sellersNote": "These are listed by shops and people — you can chat with the seller and place a bid."
   },
   "DaamStore": {
+    "manufacturerColors": "Manufacturer colour options",
+    "stockColorUnknown": "These are model colour options, not confirmed Daam stock colours. The images show one representative finish.",
+    "aiReference": "AI-generated reference; colour may vary",
     "title": "New mobiles",
     "intro": "Brand-new, sealed phones sold and backed by Daam. Buy with confidence — every set is official, PTA-approved stock.",
     "searchPlaceholder": "Search new phones…",
@@ -1497,5 +1503,26 @@
     "priceLow": "Price: low to high",
     "priceHigh": "Price: high to low",
     "sortLabel": "Sort"
+  },
+  "DaamBuyTerms": {
+    "title": "Confirm your order",
+    "subtitle": "Before you buy, please read the Daam purchase terms below.",
+    "payment": {
+      "title": "Payment first (mandatory)",
+      "body": "Full payment is required upfront. Your order is not processed until payment is received."
+    },
+    "delivery": {
+      "title": "Delivery in 14–20 days",
+      "body": "Expect your sealed box phone at your door within 14 to 20 days of successful payment."
+    },
+    "video": {
+      "title": "Unboxing video required",
+      "body": "When your phone arrives, record a complete unboxing video and send it to Daam. This protects you — it's your proof the set arrived sealed and genuine."
+    },
+    "note": "By placing this order you accept these terms. If the unboxing video is missing, warranty and return claims may be denied.",
+    "accept": "I have read and accept the terms above.",
+    "cancel": "Cancel",
+    "payAndOrder": "Pay & place order",
+    "orderConfirmed": "Order confirmed — Daam will contact you for payment and delivery."
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { searchModels } from "@/lib/domain/catalog-search";
 import { variantLabel } from "@/lib/domain/variant";
 import { cn } from "@/lib/utils";
 import { OTHER_BRAND } from "@/lib/validation/listing";
+import imageManifest from "@/public/phones/catalog/manifest.json";
 import { ChipGroup } from "./chip-group";
 import { FieldError, errorId } from "./field-error";
 import { useSelectedModel, useSellData, useSellForm, useSetField } from "./sell-form-context";
@@ -25,6 +27,13 @@ export function StepPhone() {
   const ramGb = watch("ramGb");
   const colorName = watch("colorName");
   const model = useSelectedModel();
+  const reference = model
+    ? imageManifest.modelReferences.find(
+        (entry) =>
+          entry.modelId === model.slug &&
+          ["ai-illustrative", "ai-illustrative-unverified"].includes(entry.generationStatus),
+      )
+    : undefined;
   const [query, setQuery] = useState("");
 
   const results = useMemo(
@@ -149,6 +158,29 @@ export function StepPhone() {
               value={colorName}
               onChange={(v) => setField("colorName", v as string)}
             />
+          ) : null}
+          {reference ? (
+            <section aria-label={t("referenceTitle")} className="flex flex-col gap-3">
+              <p className="text-sm font-semibold">{t("referenceTitle")}</p>
+              <p className="text-sm text-muted-foreground">{t("referenceNotice")}</p>
+              {reference.generationStatus === "ai-illustrative-unverified" ? (
+                <p className="text-sm">{t("referenceUnverified")}</p>
+              ) : null}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {Object.entries(reference.generatedPaths).map(([view, src]) => (
+                  <figure key={view}>
+                    <Image
+                      src={src}
+                      alt={`${model.name}, AI catalogue reference, ${view} view; colour may vary`}
+                      width={300}
+                      height={300}
+                      className="w-full border border-input"
+                    />
+                    <figcaption className="text-xs capitalize">{view}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
           ) : null}
         </div>
       ) : (

@@ -7,6 +7,7 @@ import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { SaveStar } from "./save-star";
+import { DaamBuyActions } from "./daam-buy-actions";
 
 /** Public fields a card needs. No phone numbers or IMEI data ever reach this shape. */
 export interface ListingCardData {
@@ -149,7 +150,11 @@ export function ListingCard({
           <span className="opacity-40">|</span>
           <span className="shrink-0">{condition(listing.condition)}</span>
         </div>
-        {listing.unavailable || listing.soldByDaam ? null : (
+        {listing.unavailable ? null : listing.soldByDaam ? (
+          <div className="relative z-10 mt-[9px]">
+            <DaamBuyActions id={listing.id} size="md" />
+          </div>
+        ) : (
           <div className="mt-[9px] flex items-center gap-3 text-[12px] font-semibold text-slate">
             <span>💬 {t("chatsCount", { count: chats })}</span>
             <span>🔨 {t("bidsCount", { count: bids })}</span>

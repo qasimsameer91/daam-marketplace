@@ -1,0 +1,17 @@
+[
+  {
+    "universal": true,
+    "modelId": "phone-3a-pro",
+    "brand": "Nothing",
+    "model": "Phone 3A Pro",
+    "representativeColor": "Grey",
+    "referenceSource": "https://www.pixelstore-eg.com/app/uploads/2025/06/ArcPro1352x1352-White-Back.png",
+    "issue": "Exact-model visual checked against Nothing's product specification https://checkout-eu.nothing.tech/pages/phone-3a-pro. Four AI illustrations show representative Grey; physical accuracy is unverified. From Daam stock colour is unspecified.",
+    "views": {
+      "front": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-0e2d4e66-a49d-4939-b4b7-33002070aa26.png",
+      "back": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-5bb78e1b-dd3e-4180-8136-c962831b5f1e.png",
+      "side": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-7e3a6946-24c1-4545-b283-f77cecc70c00.png",
+      "three-quarter": "C:/Users/qasim/.codex/generated_images/01a22fe7-22a9-7dc2-9522-d4d3f465cada/exec-2084f124-927e-4faa-a79a-212fd75f002e.png"
+    }
+  }
+]

@@ -29,7 +29,7 @@ export function MarketListingCard({ card }: { card: MarketCard }) {
       prefetch={false}
       className="group flex flex-col border-2 border-ink bg-white transition-transform duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:translate-y-0 reduced-motion:hover:shadow-none"
     >
-      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 border-b-2 border-ink bg-sand">
+      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 border-b-2 border-ink bg-white">
         <span className="flex size-12 items-center justify-center rounded-full border-2 border-ink/40 text-[22px] text-ink/50">
           ⌁
         </span>

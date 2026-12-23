@@ -212,14 +212,14 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 prefetch={false}
                 className="w-[180px] shrink-0 snap-start border-2 border-ink bg-white"
               >
-                <div className="flex aspect-square items-center justify-center border-b-2 border-ink bg-sand">
+                <div className="flex aspect-square items-center justify-center border-b-2 border-ink bg-white">
                   {p.imageUrl ? (
                     <Image
                       src={p.imageUrl}
                       alt={p.name}
                       width={180}
                       height={180}
-                      className="size-full object-contain p-2"
+                      className="size-full object-contain"
                     />
                   ) : (
                     <Smartphone aria-hidden className="size-10 text-ink/20" />
@@ -263,7 +263,7 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 <Link
                   href={p.href}
                   prefetch={false}
-                  className="relative flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-sand outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {p.imageUrl ? (
                     <Image
@@ -271,7 +271,7 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                       alt={p.name}
                       width={300}
                       height={225}
-                      className="size-full object-contain p-3"
+                      className="size-full object-contain"
                     />
                   ) : (
                     <Smartphone aria-hidden className="size-12 text-ink/20" />

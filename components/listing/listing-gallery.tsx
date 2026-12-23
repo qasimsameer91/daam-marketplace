@@ -71,7 +71,7 @@ export function ListingGallery({
                 setOpen(true);
               }}
               aria-label={t("open", { n: i + 1 })}
-              className="relative aspect-[4/5] w-full shrink-0 snap-center bg-muted"
+              className="relative aspect-[4/5] w-full shrink-0 snap-center bg-white"
             >
               <Image
                 src={img.src}
@@ -98,7 +98,7 @@ export function ListingGallery({
           type="button"
           onClick={() => setOpen(true)}
           aria-label={t("open", { n: index + 1 })}
-          className="group relative aspect-[4/5] overflow-hidden rounded-card bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group relative aspect-[4/5] overflow-hidden rounded-card bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Image
             src={current.src}
@@ -122,7 +122,7 @@ export function ListingGallery({
                 aria-label={t("photo", { n: i + 1, total })}
                 aria-current={i === index ? "true" : undefined}
                 className={cn(
-                  "relative aspect-square overflow-hidden rounded-button bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "relative aspect-square overflow-hidden rounded-button bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   i === index ? "ring-2 ring-foreground" : "opacity-70 hover:opacity-100",
                 )}
               >
@@ -148,7 +148,7 @@ export function ListingGallery({
           <DialogDescription className="sr-only">
             {t("photo", { n: index + 1, total })}
           </DialogDescription>
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-button bg-muted">
+          <div className="relative min-h-0 flex-1 overflow-hidden rounded-button bg-white">
             <Image
               src={current.src}
               alt={current.alt}

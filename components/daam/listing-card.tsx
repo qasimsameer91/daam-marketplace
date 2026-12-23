@@ -84,7 +84,7 @@ export function ListingCard({
         className,
       )}
     >
-      <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] border-b-2 border-ink bg-sand">
+      <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] border-b-2 border-ink bg-white">
         {listing.imageUrl ? (
           <Image
             src={listing.imageUrl}
@@ -92,7 +92,7 @@ export function ListingCard({
             fill
             loading={priority ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover"
+            className={cn(listing.soldByDaam ? "object-contain" : "object-cover")}
           />
         ) : (
           <>

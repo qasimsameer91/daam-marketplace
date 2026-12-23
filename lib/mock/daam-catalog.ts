@@ -2650,12 +2650,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: true,
   },
   {
-    name: "X Mobile G3 Plus",
-    price: 5300,
-    brand: "other",
-    available: true,
-  },
-  {
     name: "Calme M15",
     price: 4300,
     brand: "other",
@@ -5974,12 +5968,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Oppo Reno6",
-    price: 61999,
-    brand: "oppo",
-    available: false,
-  },
-  {
     name: "Oppo Reno 6 5G",
     price: 68000,
     brand: "oppo",
@@ -6390,12 +6378,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Oppo A9S",
     price: 31999,
-    brand: "oppo",
-    available: false,
-  },
-  {
-    name: "Oppo Reno2",
-    price: 81999,
     brand: "oppo",
     available: false,
   },

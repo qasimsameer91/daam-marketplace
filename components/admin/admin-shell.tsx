@@ -3,6 +3,8 @@ import {
   LayoutDashboard,
   ListChecks,
   Smartphone,
+  Image as ImageIcon,
+  Sliders,
   Users,
   Flag,
   Megaphone,
@@ -16,6 +18,8 @@ import { cn } from "@/lib/utils";
 const links = [
   { key: "overview", href: "/admin", Icon: LayoutDashboard },
   { key: "catalog", href: "/admin/catalog", Icon: Smartphone },
+  { key: "images", href: "/admin/images", Icon: ImageIcon },
+  { key: "site", href: "/admin/site", Icon: Sliders },
   { key: "listings", href: "/admin/listings", Icon: ListChecks },
   { key: "users", href: "/admin/users", Icon: Users },
   { key: "reports", href: "/admin/reports", Icon: Flag },

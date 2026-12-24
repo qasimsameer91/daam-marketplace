@@ -1298,11 +1298,13 @@
     "nav": {
       "overview": "خلاصہ",
       "catalog": "کیٹلاگ",
+      "images": "تصاویر",
+      "site": "سائٹ سیٹنگز",
       "listings": "اشتہارات",
       "users": "صارفین",
       "reports": "رپورٹس",
       "promotions": "پروموشنز",
-      "settings": "سیٹنگز"
+      "settings": "ایڈوانسڈ"
     },
     "catalog": {
       "title": "کیٹلاگ",
@@ -1351,6 +1353,28 @@
     },
     "overview": {
       "statsTitle": "اہم اعداد",
+      "totalPhones": "کل فون",
+      "availablePhones": "دستیاب",
+      "discontinued": "بند شدہ",
+      "brands": "برانڈز",
+      "withImages": "تصاویر کے ساتھ",
+      "missingImages": "تصاویر کم",
+      "totalImages": "کل تصویر فائلیں",
+      "coverPct": "تصویر کوریج",
+      "whatToDo": "آپ کیا کرنا چاہتے ہیں؟",
+      "status": "ایک نظر میں",
+      "availableLine": "{n} فون فروخت کے لیے دستیاب",
+      "discontinuedLine": "{n} فون بند شدہ",
+      "imagesLine": "{n} تصویر فائلیں باکس پیک اسٹور فرنٹ پر",
+      "tile": {
+        "catalog": {
+          "title": "کیٹلاگ ایڈٹ",
+          "help": "باکس پیک کیٹلاگ میں فون شامل، تبدیل یا ہٹائیں۔"
+        },
+        "images": { "title": "تصویر کوریج", "help": "دیکھیں کن فون کی تصاویر ہیں اور کن کی نہیں۔" },
+        "site": { "title": "سائٹ سیٹنگز", "help": "اسٹور کا عنوان، ٹکر پیغامات اور فیچر فلیگز۔" },
+        "promotions": { "title": "پروموشنز", "help": "مہم کے بینرز اور جگہیں۔" }
+      },
       "liveListings": "فعال اشتہارات",
       "pendingReview": "زیرِ جائزہ",
       "openReports": "کھلی رپورٹس",
@@ -1359,6 +1383,55 @@
       "totalUsers": "صارفین",
       "recentModeration": "حالیہ ماڈریشن",
       "viewAll": "سب دیکھیں"
+    },
+    "images": {
+      "title": "تصاویر",
+      "intro": "دام باکس پیک کیٹلاگ میں تصویر کوریج۔",
+      "totalPhones": "دستیاب فون",
+      "phonesWithImages": "تصاویر والے",
+      "imagesOnDisk": "فائلیں",
+      "coverPct": "کوریج",
+      "byBrand": "برانڈ کے حساب سے کوریج",
+      "brand": "برانڈ",
+      "total": "کل",
+      "covered": "تصاویر والے",
+      "pct": "%",
+      "bar": "پیش رفت",
+      "sampleGallery": "نمونہ ({n})",
+      "missingHeading": "تصاویر کم ({count})",
+      "missingHelp": "یہ فون برانڈ-جینرک پلیس ہولڈر دکھائیں گے۔ تصاویر اپ لوڈ کریں تاکہ یہ پوری ہوں۔",
+      "missingMore": "… اور {count} مزید"
+    },
+    "site": {
+      "title": "سائٹ سیٹنگز",
+      "intro": "بدلیں کہ وزیٹرز کو اسٹور فرنٹ پر کیا نظر آئے۔ تبدیلیاں آپ کے براؤزر میں محفوظ ہیں۔",
+      "unsaved": "غیر محفوظ تبدیلیاں",
+      "allSaved": "سب محفوظ",
+      "saveChanges": "تبدیلیاں محفوظ کریں",
+      "resetAll": "ڈیفالٹ پر واپس",
+      "saved": "سیٹنگز محفوظ",
+      "reset": "ڈیفالٹ پر واپس",
+      "confirmReset": "کیا تمام سیٹنگز کو دام کے ڈیفالٹ پر واپس کریں؟",
+      "sectionFlags": "فیچر فلیگز",
+      "sectionStorefront": "اسٹور فرنٹ متن",
+      "sectionCommerce": "کامرس",
+      "sectionTicker": "ٹکر پیغامات",
+      "sellersUnlocked": {
+        "label": "\"سیلرز سے\" ٹیب کھولیں",
+        "help": "آن کرنے پر وزیٹرز باکس پیک پیج پر سیلرز ویو دیکھ سکیں گے۔"
+      },
+      "storeTitle": "اسٹور کا عنوان",
+      "storeIntro": "اسٹور کا تعارف",
+      "secureBadge": "محفوظ بیج کا لیبل",
+      "deliveryDays": "ڈیلیوری ونڈو (دن)",
+      "marginPkr": "ڈیفالٹ مارجن (روپے)",
+      "tickerHelp": "سرچ بار کے اوپر سلائیڈنگ ربن۔ پہلے 8 پیغامات سٹرپ پر دکھائیں گے۔",
+      "addTicker": "پیغام شامل کریں",
+      "newTicker": "نیا دام وعدہ…",
+      "moveUp": "اوپر لے جائیں",
+      "moveDown": "نیچے لے جائیں",
+      "remove": "ہٹائیں",
+      "localNote": "سیٹنگز آپ کے براؤزر میں ہیں۔ جلد ہی لائیو سائٹ تک سنک ہو گا۔"
     },
     "moderationStatus": {
       "pending": "زیرِ التوا",

@@ -1298,11 +1298,13 @@
     "nav": {
       "overview": "Overview",
       "catalog": "Catalog",
+      "images": "Images",
+      "site": "Site settings",
       "listings": "Listings",
       "users": "Users",
       "reports": "Reports",
       "promotions": "Promotions",
-      "settings": "Settings"
+      "settings": "Advanced"
     },
     "catalog": {
       "title": "Catalog",
@@ -1351,6 +1353,34 @@
     },
     "overview": {
       "statsTitle": "Key numbers",
+      "totalPhones": "Total phones",
+      "availablePhones": "Available",
+      "discontinued": "Discontinued",
+      "brands": "Brands",
+      "withImages": "With images",
+      "missingImages": "Missing images",
+      "totalImages": "Total image files",
+      "coverPct": "Image coverage",
+      "whatToDo": "What would you like to do?",
+      "status": "At a glance",
+      "availableLine": "{n} phones available for sale",
+      "discontinuedLine": "{n} phones marked discontinued",
+      "imagesLine": "{n} image files on the box-packed storefront",
+      "tile": {
+        "catalog": {
+          "title": "Edit catalog",
+          "help": "Add, change or remove phones in the box-packed catalog."
+        },
+        "images": {
+          "title": "Images coverage",
+          "help": "See which phones have product images and which are missing."
+        },
+        "site": {
+          "title": "Site settings",
+          "help": "Edit the storefront title, ticker messages and feature flags."
+        },
+        "promotions": { "title": "Promotions", "help": "Campaign banners and placements." }
+      },
       "liveListings": "Live listings",
       "pendingReview": "Pending review",
       "openReports": "Open reports",
@@ -1359,6 +1389,55 @@
       "totalUsers": "Users",
       "recentModeration": "Recent moderation",
       "viewAll": "View all"
+    },
+    "images": {
+      "title": "Images",
+      "intro": "Image coverage across the Daam box-packed catalog.",
+      "totalPhones": "Available phones",
+      "phonesWithImages": "With images",
+      "imagesOnDisk": "Image files",
+      "coverPct": "Coverage",
+      "byBrand": "Coverage by brand",
+      "brand": "Brand",
+      "total": "Total",
+      "covered": "With images",
+      "pct": "%",
+      "bar": "Progress",
+      "sampleGallery": "Sample ({n})",
+      "missingHeading": "Missing images ({count})",
+      "missingHelp": "These phones will fall back to a brand-generic placeholder. Upload a zip to the admin's image pipeline to cover them.",
+      "missingMore": "… and {count} more"
+    },
+    "site": {
+      "title": "Site settings",
+      "intro": "Change what visitors see on the storefront. Saved locally in your browser; later sync to live site is coming.",
+      "unsaved": "You have unsaved changes",
+      "allSaved": "All changes saved",
+      "saveChanges": "Save changes",
+      "resetAll": "Reset to defaults",
+      "saved": "Settings saved",
+      "reset": "Reset to defaults",
+      "confirmReset": "Reset every setting back to the Daam defaults?",
+      "sectionFlags": "Feature flags",
+      "sectionStorefront": "Storefront copy",
+      "sectionCommerce": "Commerce",
+      "sectionTicker": "Ticker messages",
+      "sellersUnlocked": {
+        "label": "Unlock the \"From Sellers\" tab",
+        "help": "When turned on, visitors can switch to the From Sellers view on the box-packed page."
+      },
+      "storeTitle": "Store title",
+      "storeIntro": "Store intro paragraph",
+      "secureBadge": "Secure badge label",
+      "deliveryDays": "Delivery window (days)",
+      "marginPkr": "Default margin (PKR)",
+      "tickerHelp": "The sliding ribbon above the search bar. First 8 lines show on the strip.",
+      "addTicker": "Add message",
+      "newTicker": "New Daam promise…",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove",
+      "localNote": "Settings are kept in your browser. A follow-up patch will sync these to the live site so every visitor sees them."
     },
     "moderationStatus": {
       "pending": "Pending",

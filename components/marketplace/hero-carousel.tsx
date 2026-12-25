@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
@@ -21,17 +21,22 @@ export function HeroCarousel() {
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const count = SLIDES.length;
 
-  const start = useCallback(() => {
+  const stop = useCallback(() => {
     if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+  }, []);
+
+  const start = useCallback(() => {
+    stop();
+    // No auto-advance when the OS asks for reduced motion; the arrows and dots still work.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     timer.current = setInterval(() => setSlide((s) => (s + 1) % count), INTERVAL);
-  }, [count]);
+  }, [count, stop]);
 
   useEffect(() => {
     start();
-    return () => {
-      if (timer.current) clearInterval(timer.current);
-    };
-  }, [start]);
+    return stop;
+  }, [start, stop]);
 
   const go = useCallback(
     (i: number) => {
@@ -42,13 +47,27 @@ export function HeroCarousel() {
   );
 
   return (
-    <div className="relative overflow-hidden bg-[#e9e4f2]">
+    <div
+      className="relative overflow-hidden bg-[#e9e4f2]"
+      // Pause auto-advance while the pointer or keyboard focus is on the carousel.
+      onPointerEnter={stop}
+      onPointerLeave={start}
+      onFocus={stop}
+      onBlur={start}
+    >
+      {/* The track slides by whole slides; in RTL the slides run right to left, so it moves
+          the other way (rtl: variant) instead of sliding off into empty space. */}
       <div
-        className="flex transition-transform duration-[550ms] ease-[cubic-bezier(.4,0,.1,1)] reduced-motion:transition-none"
-        style={{ transform: `translateX(-${slide * 100}%)` }}
+        className="flex [transform:translateX(calc(var(--slide)*-100%))] transition-transform duration-[550ms] ease-[cubic-bezier(.4,0,.1,1)] rtl:[transform:translateX(calc(var(--slide)*100%))] reduced-motion:transition-none"
+        style={{ "--slide": slide } as CSSProperties}
       >
         {SLIDES.map((s, i) => (
-          <div key={s.src} className="aspect-[16/8] shrink-0 grow-0 basis-full">
+          <div
+            key={s.src}
+            data-active={slide === i ? "true" : undefined}
+            aria-hidden={slide === i ? undefined : true}
+            className="browse-slide aspect-[16/8] shrink-0 grow-0 basis-full overflow-hidden"
+          >
             <Image
               src={s.src}
               alt={s.alt}
@@ -56,7 +75,7 @@ export function HeroCarousel() {
               height={720}
               priority={i === 0}
               sizes="(min-width:1440px) 1440px, 100vw"
-              className="block h-full w-full object-cover object-center"
+              className="browse-slide-photo block h-full w-full object-cover object-center"
             />
           </div>
         ))}
@@ -65,7 +84,7 @@ export function HeroCarousel() {
         type="button"
         onClick={() => go(slide - 1)}
         aria-label={t("carouselPrev")}
-        className="absolute start-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
+        className="browse-press absolute start-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
       >
         ‹
       </button>
@@ -73,7 +92,7 @@ export function HeroCarousel() {
         type="button"
         onClick={() => go(slide + 1)}
         aria-label={t("carouselNext")}
-        className="absolute end-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
+        className="browse-press absolute end-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
       >
         ›
       </button>

@@ -18,6 +18,8 @@ export function SaveStar({
   const t = useTranslations("ListingCard");
   const hydrated = useHydrated();
   const [saved, setSaved] = useState(initialSaved);
+  // Bumped on each tap so the glyph re-mounts and bounces (never on first render).
+  const [taps, setTaps] = useState(0);
   return (
     <button
       type="button"
@@ -28,15 +30,18 @@ export function SaveStar({
         e.preventDefault();
         const next = !saved;
         setSaved(next);
+        setTaps((n) => n + 1);
         onToggle?.(next);
       }}
       className={cn(
-        "z-10 flex size-[34px] items-center justify-center border-[1.5px] border-ink text-base text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "browse-press z-10 flex size-[34px] items-center justify-center border-[1.5px] border-ink text-base text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring",
         saved ? "bg-lime" : "bg-paper/90",
         className,
       )}
     >
-      {saved ? "★" : "☆"}
+      <span key={taps} className={taps > 0 ? "browse-star-pop" : undefined}>
+        {saved ? "★" : "☆"}
+      </span>
     </button>
   );
 }

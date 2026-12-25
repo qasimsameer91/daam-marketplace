@@ -2,7 +2,6 @@
 import { useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsBoolean, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
-import { AnimatePresence, m, LazyMotion, domMax } from "motion/react";
 import { SearchX, SlidersHorizontal, X } from "lucide-react";
 import {
   listings,
@@ -30,9 +29,8 @@ import {
   DrawerDescription,
   DrawerClose,
 } from "@/components/ui/drawer";
-import { useDaamMotion } from "@/hooks/use-daam-motion";
 import { Link } from "@/lib/i18n/navigation";
-import { staggerDelay } from "@/lib/motion";
+import { browseReveal, browseStagger, resultsMotionKey } from "@/lib/browse/motion";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/utils";
 
@@ -272,7 +270,6 @@ export function BrowseClient({
   const ready = useHydrated();
   const t = useTranslations("Market");
   const common = useTranslations("Common");
-  const { reduced, variants } = useDaamMotion();
   const [query, setQuery] = useQueryStates(parsers, { history: "push", shallow: true });
   const filters: BrowseFilters = {
     ...query,
@@ -287,160 +284,147 @@ export function BrowseClient({
     (key) => key !== "sort" && Boolean(query[key]) && !(key in scope),
   );
   return (
-    <LazyMotion features={domMax}>
-      <div className="grid gap-8 lg:grid-cols-[224px_minmax(0,1fr)]">
-        <aside className="hidden self-start rounded-card border border-border bg-surface p-5 lg:block">
-          <h2 className="mb-5 border-b border-border pb-5 font-semibold">{t("filters")}</h2>
-          <FilterControls filters={filters} update={update} scope={scope} catalog={catalog} />
-        </aside>
-        <div className="min-w-0">
-          <div
-            className={cn(
-              "flex flex-wrap items-center gap-3",
-              centerSearch && "mx-auto max-w-2xl justify-center",
-            )}
-          >
-            <Input
-              disabled={!ready}
-              aria-label={t("q")}
-              placeholder={t("searchPlaceholder")}
-              value={query.q}
-              onChange={(e) => update({ q: e.target.value })}
-              className={cn("min-w-0 flex-1 basis-40", centerSearch && "h-12 basis-full text-base")}
-            />
-            <Drawer>
-              <DrawerTrigger asChild>
-                <Button variant="outline" className="lg:hidden">
-                  <SlidersHorizontal aria-hidden />
-                  {t("filters")}
-                </Button>
-              </DrawerTrigger>
-              <DrawerContent className="max-h-[85dvh]">
-                <DrawerHeader>
-                  <DrawerTitle>{t("filters")}</DrawerTitle>
-                  <DrawerDescription>{t("demo")}</DrawerDescription>
-                </DrawerHeader>
-                <div className="overflow-y-auto px-4 pb-6">
-                  <FilterControls
-                    filters={filters}
-                    update={update}
-                    scope={scope}
-                    catalog={catalog}
-                  />
-                </div>
-                <DrawerClose asChild>
-                  <Button className="m-4 shrink-0">{common("close")}</Button>
-                </DrawerClose>
-              </DrawerContent>
-            </Drawer>
-            <label className="flex items-center gap-2 text-sm">
-              <span className="sr-only">{t("sort")}</span>
-              <select
-                aria-label={t("sort")}
-                value={filters.sort}
-                onChange={(e) => update({ sort: e.target.value })}
-                className="h-11 max-w-44 rounded-button border border-input bg-background px-3"
-              >
-                {(["relevant", "newest", "low", "high", "deals"] as const).map((value) => (
-                  <option key={value} value={value}>
-                    {t(value)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="my-5 flex flex-wrap items-center gap-2">
-            <p role="status" aria-live="polite" className="me-auto text-sm text-muted-foreground">
-              {t("results", { count: results.length })}
-            </p>
-            {active.map((key) => (
-              <button
-                key={key}
-                type="button"
-                aria-label={t("remove", { filter: t(key) })}
-                onClick={() =>
-                  update({
-                    [key]: boolKeys.includes(key as (typeof boolKeys)[number])
-                      ? false
-                      : numberKeys.includes(key as (typeof numberKeys)[number])
-                        ? 0
-                        : "",
-                  })
-                }
-                className="inline-flex min-h-11 items-center gap-2 rounded-chip border border-border px-3 text-xs"
-              >
-                {t(key)}
-                {typeof query[key] !== "boolean" ? `: ${query[key]}` : ""}
-                <X aria-hidden className="size-3" />
-              </button>
-            ))}
-            {active.length > 0 && (
-              <Button variant="ghost" onClick={() => update(null)}>
-                {t("clear")}
-              </Button>
-            )}
-          </div>
-          {scope.brand && !scope.model && (
-            <div className="mb-6 flex flex-wrap gap-2">
-              {models
-                .filter((m) => m.brand === scope.brand)
-                .map((m) => (
-                  <Link
-                    key={m.slug}
-                    href={`/phones/${m.brand}/${m.slug}`}
-                    className="rounded-chip border border-border px-4 py-3 text-sm"
-                  >
-                    {m.name}
-                  </Link>
-                ))}
-            </div>
+    <div className="grid gap-8 lg:grid-cols-[224px_minmax(0,1fr)]">
+      <aside className="hidden self-start rounded-card border border-border bg-surface p-5 lg:block">
+        <h2 className="mb-5 border-b border-border pb-5 font-semibold">{t("filters")}</h2>
+        <FilterControls filters={filters} update={update} scope={scope} catalog={catalog} />
+      </aside>
+      <div className="min-w-0">
+        <div
+          style={browseStagger(2)}
+          className={cn(
+            "browse-in flex flex-wrap items-center gap-3",
+            centerSearch && "mx-auto max-w-2xl justify-center",
           )}
-          {results.length === 0 ? (
-            <EmptyState
-              icon={SearchX}
-              title={t("noResults")}
-              description={t("noResultsBody")}
-              action={<Button onClick={() => update(null)}>{t("clear")}</Button>}
-            />
-          ) : (
-            <m.div
-              layout={!reduced}
-              className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 xl:grid-cols-3"
+        >
+          <Input
+            disabled={!ready}
+            aria-label={t("q")}
+            placeholder={t("searchPlaceholder")}
+            value={query.q}
+            onChange={(e) => update({ q: e.target.value })}
+            className={cn("min-w-0 flex-1 basis-40", centerSearch && "h-12 basis-full text-base")}
+          />
+          <Drawer>
+            <DrawerTrigger asChild>
+              <Button variant="outline" className="lg:hidden">
+                <SlidersHorizontal aria-hidden />
+                {t("filters")}
+              </Button>
+            </DrawerTrigger>
+            <DrawerContent className="max-h-[85dvh]">
+              <DrawerHeader>
+                <DrawerTitle>{t("filters")}</DrawerTitle>
+                <DrawerDescription>{t("demo")}</DrawerDescription>
+              </DrawerHeader>
+              <div className="overflow-y-auto px-4 pb-6">
+                <FilterControls filters={filters} update={update} scope={scope} catalog={catalog} />
+              </div>
+              <DrawerClose asChild>
+                <Button className="m-4 shrink-0">{common("close")}</Button>
+              </DrawerClose>
+            </DrawerContent>
+          </Drawer>
+          <label className="flex items-center gap-2 text-sm">
+            <span className="sr-only">{t("sort")}</span>
+            <select
+              aria-label={t("sort")}
+              value={filters.sort}
+              onChange={(e) => update({ sort: e.target.value })}
+              className="h-11 max-w-44 rounded-button border border-input bg-background px-3"
             >
-              <AnimatePresence initial={false}>
-                {results.map((listing, index) => (
-                  <m.div
-                    key={listing.id}
-                    layout={!reduced}
-                    initial={index < 4 ? false : "hidden"}
-                    animate="visible"
-                    exit="exit"
-                    variants={{
-                      ...variants.fadeRise,
-                      visible: {
-                        opacity: 1,
-                        ...(reduced ? {} : { y: 0 }),
-                        transition: { duration: 0.2, delay: staggerDelay(index, reduced) },
-                      },
-                    }}
-                    className="min-w-0"
-                  >
-                    <ListingCard
-                      headingLevel={2}
-                      priority={index < 4}
-                      listing={{
-                        ...listing,
-                        city: t(`cities.${listing.citySlug as (typeof cities)[number]}`),
-                      }}
-                      now={mockNow}
-                    />
-                  </m.div>
-                ))}
-              </AnimatePresence>
-            </m.div>
+              {(["relevant", "newest", "low", "high", "deals"] as const).map((value) => (
+                <option key={value} value={value}>
+                  {t(value)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="my-5 flex flex-wrap items-center gap-2">
+          <p role="status" aria-live="polite" className="me-auto text-sm text-muted-foreground">
+            {t("results", { count: results.length })}
+          </p>
+          {active.map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-label={t("remove", { filter: t(key) })}
+              onClick={() =>
+                update({
+                  [key]: boolKeys.includes(key as (typeof boolKeys)[number])
+                    ? false
+                    : numberKeys.includes(key as (typeof numberKeys)[number])
+                      ? 0
+                      : "",
+                })
+              }
+              className="browse-press browse-chip-in inline-flex min-h-11 items-center gap-2 rounded-chip border border-border px-3 text-xs"
+            >
+              {t(key)}
+              {typeof query[key] !== "boolean" ? `: ${query[key]}` : ""}
+              <X aria-hidden className="size-3" />
+            </button>
+          ))}
+          {active.length > 0 && (
+            <Button variant="ghost" onClick={() => update(null)}>
+              {t("clear")}
+            </Button>
           )}
         </div>
+        {scope.brand && !scope.model && (
+          <div className="mb-6 flex flex-wrap gap-2">
+            {models
+              .filter((m) => m.brand === scope.brand)
+              .map((m) => (
+                <Link
+                  key={m.slug}
+                  href={`/phones/${m.brand}/${m.slug}`}
+                  className="browse-press rounded-chip border border-border px-4 py-3 text-sm"
+                >
+                  {m.name}
+                </Link>
+              ))}
+          </div>
+        )}
+        {results.length === 0 ? (
+          <EmptyState
+            icon={SearchX}
+            title={t("noResults")}
+            description={t("noResultsBody")}
+            action={<Button onClick={() => update(null)}>{t("clear")}</Button>}
+          />
+        ) : (
+          // CSS-only motion ("Daam browse motion"): the first 8 cards cascade in, the rest
+          // rise as they scroll into view. A filter or sort change remounts the grid (key), so
+          // the new results cascade in again; while typing, only newly matching cards animate.
+          <div
+            key={resultsMotionKey(filters)}
+            className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 xl:grid-cols-3"
+          >
+            {results.map((listing, index) => {
+              const reveal = browseReveal(index, 3);
+              return (
+                <div
+                  key={listing.id}
+                  style={reveal.style}
+                  className={cn("min-w-0", reveal.className)}
+                >
+                  <ListingCard
+                    headingLevel={2}
+                    priority={index < 4}
+                    listing={{
+                      ...listing,
+                      city: t(`cities.${listing.citySlug as (typeof cities)[number]}`),
+                    }}
+                    now={mockNow}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
-    </LazyMotion>
+    </div>
   );
 }

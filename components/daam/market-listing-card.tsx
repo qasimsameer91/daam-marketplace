@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -19,18 +19,33 @@ export type MarketCard = {
   id: string;
 };
 
-export function MarketListingCard({ card }: { card: MarketCard }) {
+export function MarketListingCard({
+  card,
+  className,
+  style,
+}: {
+  card: MarketCard;
+  /** Entrance/reveal class from lib/browse/motion. */
+  className?: string;
+  style?: CSSProperties;
+}) {
   const t = useTranslations("DaamHome");
   const [saved, setSaved] = useState(false);
+  // Bumped on each tap so the star glyph re-mounts and bounces (not on first render).
+  const [taps, setTaps] = useState(0);
 
   return (
     <Link
       href={card.href}
       prefetch={false}
-      className="group flex flex-col border-2 border-ink bg-white transition-transform duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:translate-y-0 reduced-motion:hover:shadow-none"
+      style={style}
+      className={cn(
+        "browse-lift group flex flex-col border-2 border-ink bg-white hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:shadow-none",
+        className,
+      )}
     >
-      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 border-b-2 border-ink bg-sand">
-        <span className="flex size-12 items-center justify-center rounded-full border-2 border-ink/40 text-[22px] text-ink/50">
+      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden border-b-2 border-ink bg-sand">
+        <span className="browse-photo flex size-12 items-center justify-center rounded-full border-2 border-ink/40 text-[22px] text-ink/50">
           ⌁
         </span>
         <span className="text-xs font-semibold tracking-wide text-ink/50">{t("sellerPhoto")}</span>
@@ -39,15 +54,18 @@ export function MarketListingCard({ card }: { card: MarketCard }) {
           onClick={(e) => {
             e.preventDefault();
             setSaved((v) => !v);
+            setTaps((n) => n + 1);
           }}
           aria-pressed={saved}
           aria-label={card.name}
           className={cn(
-            "absolute end-[10px] top-[10px] flex size-[34px] items-center justify-center border-[1.5px] border-ink text-base text-ink",
+            "browse-press absolute end-[10px] top-[10px] flex size-[34px] items-center justify-center border-[1.5px] border-ink text-base text-ink",
             saved ? "bg-lime" : "bg-paper/90",
           )}
         >
-          {saved ? "★" : "☆"}
+          <span key={taps} className={taps > 0 ? "browse-star-pop" : undefined}>
+            {saved ? "★" : "☆"}
+          </span>
         </button>
         <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-paper px-2 py-[3px] text-[11px] font-bold">
           {card.badge}

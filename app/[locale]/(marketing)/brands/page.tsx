@@ -5,6 +5,7 @@ import { getCatalog } from "@/lib/data/catalog";
 import { brandsWithListings } from "@/lib/domain/brand-counts";
 import { EmptyState } from "@/components/daam/empty-state";
 import { Smartphone } from "lucide-react";
+import { browseReveal, browseStagger } from "@/lib/browse/motion";
 export default async function Page() {
   const t = await getTranslations("Market");
   const brandT = await getTranslations("Brands");
@@ -12,8 +13,12 @@ export default async function Page() {
   const shown = brandsWithListings(listings, catalog?.brands ?? brands);
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 lg:px-8">
-      <h1 className="mb-3 text-4xl font-semibold">{t("allBrands")}</h1>
-      <p className="mb-8 text-sm text-muted-foreground">{t("demo")}</p>
+      <h1 style={browseStagger(0)} className="browse-in mb-3 text-4xl font-semibold">
+        {t("allBrands")}
+      </h1>
+      <p style={browseStagger(1)} className="browse-in mb-8 text-sm text-muted-foreground">
+        {t("demo")}
+      </p>
       {shown.length === 0 ? (
         <EmptyState
           icon={Smartphone}
@@ -22,10 +27,14 @@ export default async function Page() {
         />
       ) : null}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-        {shown.map(({ brand: b, count }) => {
+        {shown.map(({ brand: b, count }, index) => {
           const key = `taglines.${b.slug}` as "taglines.apple";
+          // Tiles cascade in after the heading (offset 2), the rest rise in on scroll.
+          const reveal = browseReveal(index + 2, 6);
           return (
             <BrandTile
+              className={reveal.className}
+              style={reveal.style}
               key={b.slug}
               name={b.name}
               href={`/phones/${b.slug}`}

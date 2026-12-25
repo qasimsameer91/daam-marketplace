@@ -22,6 +22,9 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
   const rtl = useLocale() === "ur";
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
+  // Set once a thumbnail is picked, so the main photo cross-fades on later changes but the
+  // first (LCP) photo is never faded in.
+  const [picked, setPicked] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const total = images.length;
 
@@ -90,15 +93,16 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
           type="button"
           onClick={() => setOpen(true)}
           aria-label={t("open", { n: index + 1 })}
-          className="group relative aspect-[4/5] overflow-hidden rounded-card bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="browse-zoom group relative aspect-[4/5] overflow-hidden rounded-card bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <CatalogImage
+            key={picked ? index : undefined}
             src={current.src}
             alt={current.alt}
             fill
             priority
             sizes="(min-width: 1280px) 600px, 50vw"
-            className="object-cover"
+            className={cn("browse-photo object-cover", picked && "browse-fade-in")}
           />
           <span className="absolute end-3 top-3 inline-flex size-9 items-center justify-center rounded-full bg-background/85 opacity-0 backdrop-blur transition-opacity duration-(--duration-fast) group-hover:opacity-100 group-focus-visible:opacity-100">
             <Expand aria-hidden className="size-4" />
@@ -110,11 +114,14 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
               <button
                 key={i}
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => {
+                  setPicked(true);
+                  setIndex(i);
+                }}
                 aria-label={t("photo", { n: i + 1, total })}
                 aria-current={i === index ? "true" : undefined}
                 className={cn(
-                  "relative aspect-square overflow-hidden rounded-button bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "browse-press relative aspect-square overflow-hidden rounded-button bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   i === index ? "ring-2 ring-foreground" : "opacity-70 hover:opacity-100",
                 )}
               >

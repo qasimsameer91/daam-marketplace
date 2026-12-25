@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { useTranslations } from "next-intl";
 import type { PhoneCondition } from "@/lib/domain/condition";
@@ -46,6 +47,8 @@ interface ListingCardProps {
   /** Eager-load the image (first row above the fold). */
   priority?: boolean;
   className?: string;
+  /** CSS custom properties for the entrance/reveal class (lib/browse/motion). */
+  style?: CSSProperties;
   onFavoriteToggle?: (value: boolean) => void;
   headingLevel?: 2 | 3;
 }
@@ -59,6 +62,7 @@ export function ListingCard({
   listing,
   priority = false,
   className,
+  style,
   onFavoriteToggle,
   headingLevel = 3,
 }: ListingCardProps) {
@@ -75,15 +79,16 @@ export function ListingCard({
   return (
     <article
       data-slot="listing-card"
+      style={style}
       className={cn(
         "group relative flex flex-col border-2 border-ink bg-white",
-        "transition-transform duration-200 ease-standard hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-ink)]",
-        "reduced-motion:transition-none reduced-motion:hover:translate-y-0 reduced-motion:hover:shadow-none",
+        // Lift + slow photo zoom on mouse/trackpad hover: "Daam browse motion" in globals.css.
+        "browse-lift hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:shadow-none",
         listing.unavailable && "opacity-70",
         className,
       )}
     >
-      <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] border-b-2 border-ink bg-sand">
+      <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] overflow-hidden border-b-2 border-ink bg-sand">
         {listing.imageUrl ? (
           <CatalogImage
             src={listing.imageUrl}
@@ -91,7 +96,7 @@ export function ListingCard({
             fill
             loading={priority ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover"
+            className="browse-photo object-cover"
           />
         ) : (
           <>

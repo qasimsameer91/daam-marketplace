@@ -34,6 +34,7 @@ import { productOfferJsonLd } from "@/lib/seo/json-ld";
 import { absoluteUrl } from "@/lib/site";
 import { Suspense } from "react";
 import { CampaignBanner } from "@/components/marketplace/campaign-placement";
+import { browseScrollReveal, browseStagger } from "@/lib/browse/motion";
 
 const MEETUP_KEYS = [
   "public_place",
@@ -151,7 +152,10 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
         <ListingGallery images={images} title={title} />
 
-        <div className="flex flex-col gap-5 self-start rounded-card border border-border bg-surface p-5 md:p-7">
+        <div
+          style={browseStagger(1)}
+          className="browse-in flex flex-col gap-5 self-start rounded-card border border-border bg-surface p-5 md:p-7"
+        >
           {requiresCpidBanner(listing.ptaStatus) ? (
             <CpidBanner body={copy.get("cpid.banner") ?? ""} />
           ) : null}
@@ -164,7 +168,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
               <div className="mt-1 text-lg font-semibold text-body">{listing.variantLabel}</div>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="bg-lime px-3 py-[5px] font-display text-[30px] font-extrabold text-ink">
+              <span className="browse-price-swing bg-lime px-3 py-[5px] font-display text-[30px] font-extrabold text-ink">
                 {priceUnknown ? store("priceSoon") : formatPKR(listing.pricePkr)}
               </span>
               {listing.comingSoon ? (
@@ -230,7 +234,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
         <div className="flex flex-col gap-8">
           <section
             aria-labelledby="desc-title"
-            className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
+            className="browse-scroll-in flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
           >
             <h2 id="desc-title" className="text-xl font-semibold">
               {t("description")}
@@ -241,7 +245,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
           </section>
           <section
             aria-labelledby="spec-title"
-            className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
+            className="browse-scroll-in flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
           >
             <h2 id="spec-title" className="text-xl font-semibold">
               {t("specs")}
@@ -250,7 +254,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
           </section>
         </div>
 
-        <aside className="flex flex-col gap-6">
+        <aside className="browse-scroll-in flex flex-col gap-6">
           {profile ? <SellerCard profile={profile} shop={shop} cityName={cityName} /> : null}
           <SafetyCard
             title={t("checkTitle")}
@@ -272,11 +276,14 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
           {t("similar")}
         </h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-          {similarListings(listing).map((l) => {
+          {similarListings(listing).map((l, index) => {
             const known = cities.find((c) => c === l.citySlug);
+            const reveal = browseScrollReveal(index);
             return (
               <ListingCard
                 key={l.id}
+                className={reveal.className}
+                style={reveal.style}
                 listing={{ ...l, city: known ? market(`cities.${known}`) : l.city }}
                 now={mockNow}
               />

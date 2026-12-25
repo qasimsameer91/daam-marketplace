@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
@@ -13,10 +14,20 @@ interface BrandTileProps {
   /** Short factual one-liner about the brand; omit to hide. */
   tagline?: string;
   className?: string;
+  /** CSS custom properties for the entrance/reveal class (lib/browse/motion). */
+  style?: CSSProperties;
 }
 
 /** Brand shortcut tile; the name stays legible when an official logo is unavailable. */
-export function BrandTile({ name, href, logoUrl, count, tagline, className }: BrandTileProps) {
+export function BrandTile({
+  name,
+  href,
+  logoUrl,
+  count,
+  tagline,
+  className,
+  style,
+}: BrandTileProps) {
   const t = useTranslations("BrandTile");
   const identity = {
     Apple: { mark: "a", color: "bg-pearl" },
@@ -32,11 +43,12 @@ export function BrandTile({ name, href, logoUrl, count, tagline, className }: Br
     <Link
       href={href}
       data-slot="brand-tile"
+      style={style}
       className={cn(
         "group relative flex min-h-36 flex-col items-start justify-between gap-2 overflow-hidden rounded-card border border-border/60 p-5 text-start outline-none",
         identity.color,
-        "transition-transform duration-(--duration-base) ease-standard hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-ring",
-        "reduced-motion:transition-none reduced-motion:hover:translate-y-0",
+        // Lift on mouse/trackpad hover: "Daam browse motion" in globals.css.
+        "browse-lift hover:shadow-lift focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
@@ -56,7 +68,7 @@ export function BrandTile({ name, href, logoUrl, count, tagline, className }: Br
         )}
         <ArrowUpRight
           aria-hidden
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:rotate-90"
+          className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 reduced-motion:transition-none"
         />
       </span>
       {logoUrl ? <span className="text-sm font-semibold">{name}</span> : null}

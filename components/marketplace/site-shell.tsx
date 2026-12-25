@@ -9,6 +9,7 @@ import {
   Heart,
   Menu,
 } from "lucide-react";
+import { useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { tabTravel } from "@/lib/browse/motion";
 
 export function SiteHeader() {
   const t = useTranslations("Market");
@@ -165,13 +167,23 @@ export function MobileNav() {
     { href: "/messages", key: "messages", Icon: MessageCircle },
     { href: "/dashboard", key: "account", Icon: UserRound },
   ] as const;
+  const isActive = (href: string) => path === href || (href !== "/" && path.startsWith(`${href}/`));
+  // The sand pill marks the active tab (Sell keeps its own primary fill, so it has none).
+  const pillIndex = links.findIndex(({ href, key }) => key !== "sell" && isActive(href));
+  // Remember the previous pill tab so the new pill can slide over from it (CSS-only,
+  // "browse-tab-pill" in globals.css). Adjusting state during render is React's pattern for
+  // "value from the previous render"; it re-renders once before paint.
+  const [pill, setPill] = useState({ index: pillIndex, from: 0 });
+  if (pill.index !== pillIndex)
+    setPill({ index: pillIndex, from: tabTravel(pill.index, pillIndex) });
   return (
     <nav
       aria-label={t("mobileNav")}
       className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       {links.map(({ href, key, Icon }) => {
-        const active = path === href || (href !== "/" && path.startsWith(`${href}/`));
+        const active = isActive(href);
+        const sliding = active && key !== "sell" && pill.index === pillIndex && pill.from !== 0;
         return (
           <Link
             key={key}
@@ -179,18 +191,30 @@ export function MobileNav() {
             prefetch={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-16 flex-col items-center justify-center gap-1 text-[0.65rem] text-muted-foreground",
+              "browse-press flex min-h-16 flex-col items-center justify-center gap-1 text-[0.65rem] text-muted-foreground",
               active && "font-semibold text-foreground",
             )}
           >
             <span
               className={cn(
-                "grid h-7 w-11 place-items-center rounded-full",
+                "relative grid h-7 w-11 place-items-center rounded-full",
                 key === "sell" && "bg-primary text-primary-foreground",
-                active && key !== "sell" && "bg-sand",
               )}
             >
-              <Icon aria-hidden className="size-[19px]" strokeWidth={1.6} />
+              {active && key !== "sell" ? (
+                <span
+                  aria-hidden
+                  // Re-keyed per travel so the slide replays on every tab change; only the
+                  // sand fill slides, the icon stays put.
+                  key={sliding ? `pill-${pill.from}-${pillIndex}` : "pill"}
+                  style={sliding ? ({ "--from": pill.from } as CSSProperties) : undefined}
+                  className={cn(
+                    "absolute inset-0 rounded-full bg-sand",
+                    sliding && "browse-tab-pill",
+                  )}
+                />
+              ) : null}
+              <Icon aria-hidden className="relative size-[19px]" strokeWidth={1.6} />
             </span>
             {t(key)}
           </Link>

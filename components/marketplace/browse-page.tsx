@@ -5,6 +5,7 @@ import { BrowseClient, type BrowseScope } from "./browse-client";
 import { ListingCardSkeleton } from "@/components/daam/listing-card-skeleton";
 import { getCatalog } from "@/lib/data/catalog";
 import { getSeedBrowseCatalog } from "@/lib/catalog/seed-catalog";
+import { browseStagger } from "@/lib/browse/motion";
 
 async function BrowseResults({
   scope,
@@ -40,10 +41,18 @@ export async function BrowsePage({
         <h1 className="sr-only">{title ?? r("browseTitle")}</h1>
       ) : (
         <>
-          <h1 className="font-display text-[clamp(38px,5vw,64px)] leading-[0.95] font-extrabold tracking-[-2px] rtl:leading-[1.3]">
+          <h1
+            style={browseStagger(0)}
+            className="browse-in font-display text-[clamp(38px,5vw,64px)] leading-[0.95] font-extrabold tracking-[-2px] rtl:leading-[1.3]"
+          >
             {title ?? r("browseTitle")}
           </h1>
-          <p className="mt-2 mb-7 text-[17px] font-medium text-body">{r("browseBody")}</p>
+          <p
+            style={browseStagger(1)}
+            className="browse-in mt-2 mb-7 text-[17px] font-medium text-body"
+          >
+            {r("browseBody")}
+          </p>
         </>
       )}
       <Suspense

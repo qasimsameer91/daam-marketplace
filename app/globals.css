@@ -693,6 +693,140 @@
 [data-reduced-motion="true"] :is(.store-lift, .store-photo, .store-press) {
   transform: none;
 }
+/* ---- Daam browse motion (marketplace home, /phones, /brands, listing pages, bottom nav) ----
+ * Same system as "Daam Store motion" above: CSS-only, so browse pages don't need a motion runtime
+ * for it; same tokens (--duration-*, --ease-standard), 30ms stagger capped at 8 items
+ * (lib/browse/motion.ts), and the store keyframes are reused (store-enter, store-rise, store-pop,
+ * store-tag-swing, store-badge-bump). Only transform/opacity (and the individual
+ * `translate`/`scale` properties) are animated; entrances use `backwards` fill so nothing keeps a
+ * transform once they finish. Everything is off under prefers-reduced-motion and the
+ * data-reduced-motion override. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Fade + rise on load (search bars, headings, first 8 cards). Starts at 0.3 opacity like the
+   * store, so above-the-fold text still counts for LCP at first paint. */
+  .browse-in {
+    animation: store-enter var(--duration-slow) var(--ease-standard) backwards;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+  /* Fade + rise as an element scrolls into view; --col makes a row cascade.
+   * Browsers without scroll-driven animations simply show the content. */
+  @supports (animation-timeline: view()) {
+    .browse-scroll-in {
+      animation: store-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry calc(var(--col, 0) * 6%) entry calc(35% + var(--col, 0) * 6%);
+    }
+  }
+
+  /* Hero carousel: the active slide's photo settles from a slight zoom. Scale only, no opacity,
+   * so the LCP image is painted at full strength from the first frame. */
+  .browse-slide[data-active="true"] .browse-slide-photo {
+    animation: browse-hero-settle 1200ms var(--ease-standard) backwards;
+  }
+
+  /* Hover lift on cards and a slow photo zoom inside them (mouse/trackpad only);
+   * .browse-zoom is the zoom without the lift (listing gallery). */
+  .browse-lift {
+    transition: transform var(--duration-slow) var(--ease-standard);
+  }
+  .browse-photo {
+    transition: transform var(--duration-hero) var(--ease-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .browse-lift:hover,
+    .browse-lift:focus-visible,
+    .browse-lift:has(:focus-visible) {
+      transform: translateY(-4px);
+    }
+    .browse-lift:hover .browse-photo,
+    .browse-zoom:hover .browse-photo {
+      transform: scale(1.045);
+    }
+  }
+
+  /* Small press-down on browse buttons and links (ui/Button already has its own). */
+  .browse-press {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+  .browse-press:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  /* Listing gallery: the main photo cross-fades when a thumbnail is picked. */
+  .browse-fade-in {
+    animation: browse-fade var(--duration-slow) var(--ease-standard) backwards;
+  }
+
+  /* Active filter chips pop in when added. */
+  .browse-chip-in {
+    animation: store-pop var(--duration-base) var(--ease-standard) backwards;
+  }
+
+  /* Save star: the glyph bounces when toggled (like the store cart badge). */
+  .browse-star-pop {
+    display: inline-block;
+    animation: store-badge-bump 520ms var(--ease-standard);
+  }
+
+  /* Listing price tag swings into place (the price-tag motif); mirrored in RTL. */
+  .browse-price-swing {
+    transform-origin: 0 0;
+    animation: store-tag-swing var(--duration-hero) var(--ease-standard) 120ms backwards;
+  }
+  .browse-price-swing:where([dir="rtl"], [dir="rtl"] *) {
+    --swing: -1;
+    transform-origin: 100% 0;
+  }
+
+  /* Bottom nav: the active pill slides over from the previous tab. --from is the number of
+   * columns it travels (lib/browse/motion.ts tabTravel); each of the 5 columns is 20vw wide
+   * because the bar spans the viewport. Mirrored in RTL, where the columns run right to left. */
+  .browse-tab-pill {
+    animation: browse-tab-slide var(--duration-slow) var(--ease-standard) backwards;
+  }
+  .browse-tab-pill:where([dir="rtl"], [dir="rtl"] *) {
+    --dir: -1;
+  }
+
+  @keyframes browse-hero-settle {
+    from {
+      scale: 1.04;
+    }
+  }
+  @keyframes browse-fade {
+    from {
+      opacity: 0.4;
+    }
+  }
+  @keyframes browse-tab-slide {
+    from {
+      translate: calc(var(--from, 0) * 20vw * var(--dir, 1)) 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .browse-star-pop {
+    animation: store-badge-blink var(--duration-slow) var(--ease-standard);
+  }
+}
+[data-reduced-motion="true"]
+  :is(
+    .browse-in,
+    .browse-scroll-in,
+    .browse-slide-photo,
+    .browse-fade-in,
+    .browse-chip-in,
+    .browse-price-swing,
+    .browse-tab-pill
+  ) {
+  animation: none;
+}
+[data-reduced-motion="true"] :is(.browse-lift, .browse-photo, .browse-press) {
+  transform: none;
+}
+[data-reduced-motion="true"] .browse-star-pop {
+  animation: store-badge-blink var(--duration-slow) var(--ease-standard);
+}
 @media (max-width: 1023px) and (min-width: 768px) {
   .editorial-hero-copy {
     width: 57%;

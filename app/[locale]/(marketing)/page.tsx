@@ -5,6 +5,7 @@ import { listings } from "@/lib/mock/marketplace";
 import { formatPKR } from "@/lib/domain/pricing";
 import { HeroCarousel } from "@/components/marketplace/hero-carousel";
 import { MarketListingCard, type MarketCard } from "@/components/daam/market-listing-card";
+import { browseScrollReveal, browseStagger } from "@/lib/browse/motion";
 
 const CITY_LABEL: Record<string, string> = {
   lahore: "Lahore",
@@ -51,10 +52,16 @@ export default async function HomePage() {
       <section className="border-b-2 border-ink">
         <HeroCarousel />
         <div className="flex flex-wrap items-center gap-4 border-t-2 border-ink px-5 py-5 md:px-10">
-          <h1 className="font-display text-[clamp(22px,2.4vw,30px)] font-extrabold tracking-[-0.8px] md:me-auto">
+          <h1
+            style={browseStagger(1)}
+            className="browse-in font-display text-[clamp(22px,2.4vw,30px)] font-extrabold tracking-[-0.8px] md:me-auto"
+          >
             {t("heroHeading")}
           </h1>
-          <form className="flex min-w-full flex-1 gap-3 md:max-w-[620px] md:min-w-[320px]">
+          <form
+            style={browseStagger(2)}
+            className="browse-in flex min-w-full flex-1 gap-3 md:max-w-[620px] md:min-w-[320px]"
+          >
             <div className="flex flex-1 items-center gap-[10px] border-2 border-ink bg-white px-4">
               <span className="text-[17px] opacity-60">⌕</span>
               <input
@@ -64,7 +71,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/phones"
-              className="flex items-center border-2 border-ink bg-lime px-6 font-display text-base font-bold whitespace-nowrap text-ink"
+              className="browse-press flex items-center border-2 border-ink bg-lime px-6 font-display text-base font-bold whitespace-nowrap text-ink"
             >
               {t("findPhones")}
             </Link>
@@ -79,7 +86,7 @@ export default async function HomePage() {
             <Link
               key={tab.label}
               href={tab.href}
-              className={`flex-1 py-[14px] text-center font-display text-[15px] font-bold md:flex-none md:px-[26px] ${i > 0 ? "border-s-2 border-ink" : ""} ${i === 0 ? "bg-lime" : "bg-transparent"} text-ink`}
+              className={`browse-press flex-1 py-[14px] text-center font-display text-[15px] font-bold md:flex-none md:px-[26px] ${i > 0 ? "border-s-2 border-ink" : ""} ${i === 0 ? "bg-lime" : "bg-transparent"} text-ink`}
             >
               {tab.label}
             </Link>
@@ -129,15 +136,23 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-6">
-          {cards.map((card) => (
-            <MarketListingCard key={card.id} card={card} />
-          ))}
+          {cards.map((card, index) => {
+            const reveal = browseScrollReveal(index);
+            return (
+              <MarketListingCard
+                key={card.id}
+                card={card}
+                className={reveal.className}
+                style={reveal.style}
+              />
+            );
+          })}
         </div>
       </section>
 
       {/* CAMPAIGN STRIP */}
       <section className="mb-[54px] px-5 md:px-10">
-        <div className="grid min-h-[300px] grid-cols-1 overflow-hidden border-2 border-ink md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="browse-scroll-in grid min-h-[300px] grid-cols-1 overflow-hidden border-2 border-ink md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="flex flex-col justify-center gap-4 bg-ink px-11 py-[46px] text-paper">
             <div className="text-[13px] font-bold tracking-[2px] text-lime">{t("forSellers")}</div>
             <h3 className="font-display text-[clamp(28px,3.4vw,42px)] leading-none font-extrabold tracking-[-1px]">
@@ -147,7 +162,7 @@ export default async function HomePage() {
             <Link
               href="/sell"
               prefetch={false}
-              className="self-start border-2 border-lime bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink"
+              className="browse-press self-start border-2 border-lime bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink"
             >
               {t("startSelling")}
             </Link>

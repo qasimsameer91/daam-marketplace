@@ -1117,7 +1117,10 @@
       "nextPending": "One listing is waiting for review",
       "nextVerify": "Verify your ID to rank higher in search",
       "sell": "Sell another phone",
-      "editProfile": "Edit profile"
+      "editProfile": "Edit profile",
+      "sample": "Sample data",
+      "shopStats": "Shop dashboard: your views",
+      "shopStatsBody": "Free: see how many people view your phones and which one is viewed most."
     },
     "listings": {
       "title": "My listings",
@@ -1220,10 +1223,48 @@
       "shopCta": "Learn about shop verification"
     },
     "shop": {
-      "title": "My shop",
+      "title": "Shop dashboard",
       "noShop": "You don't have a shop yet",
       "noShopBody": "Shops can list up to 50 phones for free, get a storefront and a Verified Shop badge after checks.",
-      "createCta": "Open a shop (coming soon)"
+      "createCta": "Open a shop (coming soon)",
+      "intro": "See how many people look at your phones and which one they like most. Free for every seller on Daam.",
+      "sampleChip": "Sample data",
+      "sampleNote": "Counts start when your listings get visits. Until then, the numbers below are sample data that only show how this page will look.",
+      "privacy": "Only you can see these numbers. Daam counts visits, not who visited.",
+      "rangeLabel": "Time range",
+      "rangeDays": "{days} days",
+      "totalViews": "Total views",
+      "inLastDays": "Last {days} days",
+      "perDay": "Views per day",
+      "chartLabel": "{count, plural, one {# view} other {# views}} in the last {days} days",
+      "liveListings": "{count, plural, =0 {No listings live} one {# listing live on Daam} other {# listings live on Daam}}",
+      "mostViewed": "Most viewed phone",
+      "viewsCount": "{count, plural, one {# view} other {# views}}",
+      "noTop": "No views yet. Share your listing link to get the first visits.",
+      "trend": {
+        "up": "{percent}% more than the week before",
+        "down": "{percent}% fewer than the week before",
+        "flat": "Same as the week before",
+        "new": "New views this week",
+        "none": "No views yet"
+      },
+      "tableTitle": "Views per listing",
+      "tableCaption": "Your listings, most viewed in the last {days} days first",
+      "colPhone": "Phone",
+      "colStatus": "Status",
+      "colViews": "Views",
+      "colTrend": "Trend",
+      "notLive": "Not live yet",
+      "tipsTitle": "Get more views",
+      "tips": {
+        "photos": "Add at least 4 clear photos: front, back, sides and the box.",
+        "price": "Keep your price inside the Daam Meter range for that phone.",
+        "battery": "Show the battery health screen on iPhone listings.",
+        "reply": "Reply to buyers fast. Quick replies get more chats."
+      },
+      "tipFits": "{count, plural, one {Fits # of your listings} other {Fits # of your listings}}",
+      "emptyTitle": "No listings yet",
+      "emptyBody": "List a phone and its views will show here."
     }
   },
   "Messages": {
@@ -1832,5 +1873,10 @@
       "body": "Phone Doctor gives you a rough price range for your phone.",
       "cta": "Check its value"
     }
+  },
+  "SellerTools": {
+    "ownShop": "Is this your shop? See how many people view your phones, for free.",
+    "ownProfile": "Selling on Daam? See how many people view your phones, for free.",
+    "cta": "Open shop dashboard"
   }
 }

@@ -18,3 +18,16 @@ export const previewThreads = [
     lastSeenMinutes: 42,
   },
 ] as const;
+
+/** The preview account's seller id (the fake login always signs in as this account). */
+export const PREVIEW_SELLER_ID = "ayesha.k";
+
+export type PreviewOwnedStatus = "active" | "pending" | "drafts" | "sold" | "expired";
+
+/** Listings owned by the preview account, with their status. Shared by "My listings" and the shop dashboard. */
+export const previewOwnedListings: readonly { id: string; status: PreviewOwnedStatus }[] = listings
+  .slice(0, 5)
+  .map((l, i) => ({
+    id: l.id,
+    status: (["active", "pending", "drafts", "sold", "expired"] as const)[i]!,
+  }));

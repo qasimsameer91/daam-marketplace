@@ -10,6 +10,7 @@ import { StarRating } from "@/components/listing/star-rating";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cities, listingsBySeller } from "@/lib/mock/marketplace";
 import { findProfile, reviewsFor } from "@/lib/mock/people";
+import { SellerDashboardLink } from "@/components/shop-stats/seller-dashboard-link";
 
 export async function generateMetadata({
   params,
@@ -82,6 +83,8 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/u/[us
         </h2>
         <ListingGrid listings={items} />
       </section>
+
+      <SellerDashboardLink kind="seller" />
 
       <section aria-labelledby="reviews-title" className="mt-12 max-w-3xl">
         <h2 id="reviews-title" className="mb-5 text-xl font-semibold">

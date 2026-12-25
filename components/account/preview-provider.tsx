@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { listings } from "@/lib/mock/marketplace";
+import { PREVIEW_SELLER_ID, previewOwnedListings } from "@/lib/mock/account";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 export type PreviewStatus = "active" | "pending" | "drafts" | "sold" | "expired";
@@ -69,7 +70,7 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
   const ready = useHydrated();
   const [profile, setProfile] = useState<PreviewProfile>({
     name: "Ayesha",
-    username: "ayesha.k",
+    username: PREVIEW_SELLER_ID,
     city: "karachi",
     bio: "",
     whatsapp: true,
@@ -84,11 +85,8 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
     notifEmail: true,
     notifChat: true,
   });
-  const [owned, setOwned] = useState<PreviewListing[]>(
-    listings.slice(0, 5).map((l, i) => ({
-      id: l.id,
-      status: (["active", "pending", "drafts", "sold", "expired"] as const)[i]!,
-    })),
+  const [owned, setOwned] = useState<PreviewListing[]>(() =>
+    previewOwnedListings.map((l) => ({ ...l })),
   );
   const [favorites, setFavorites] = useState(listings.slice(0, 2).map((l) => l.id));
   const [messages, setMessages] = useState<PreviewMessage[]>([]);

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isCatalogPhoto } from "@/lib/catalog/catalog-photo";
 import { useTranslations } from "next-intl";
 import type { PhoneCondition } from "@/lib/domain/condition";
 import type { DaamBand } from "@/lib/domain/daam-meter";
@@ -87,6 +88,7 @@ export function ListingCard({
         {listing.imageUrl ? (
           <Image
             src={listing.imageUrl}
+            unoptimized={isCatalogPhoto(listing.imageUrl)}
             alt={listing.isDemo ? t("illustrativeImage") : listing.modelName}
             fill
             loading={priority ? "eager" : "lazy"}

@@ -1496,6 +1496,9 @@
     "loadMore": "Show more",
     "priceLow": "Price: low to high",
     "priceHigh": "Price: high to low",
-    "sortLabel": "Sort"
+    "sortLabel": "Sort",
+    "comingSoon": "Coming soon",
+    "availableSoon": "Will be available soon",
+    "priceSoon": "Price soon"
   }
 }

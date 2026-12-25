@@ -2,6 +2,25 @@
 
 This is the shared handoff for Codex, Claude and the project owner. Read the latest entry before starting work. After each work session, add a dated entry at the top describing who worked, what changed, actual checks and their results, unfinished work, relevant commits/uncommitted files, and the next concrete step. Mark information reported by another agent separately from what you verified. Never record secrets, phone numbers or full IMEIs.
 
+## 2026-12-25 — Claude (Opus 5.5): studio photos on the box-packed Daam store
+
+**What changed (branch `feat/daam-store-catalog-images`, preview only, not merged to main).**
+
+- 129 store phones in `DAAM_PHONES` now show 4 studio photos each (hero, camera, profile, pedestal), 492 files in `public/phones/catalog/<brand>/<model>/0N-*.webp`. The source is the owner's Muse studio set (10 zips, 321 models), not new generations.
+- Photos are lossless WebP. Every file was checked pixel-identical to its source PNG at conversion time; 0 PNG fallbacks. I re-checked a random sample afterwards (all identical). About 300 MB in total.
+- `lib/mock/daam-store-images.ts` (generated): maps the exact store phone name to its 4 paths. `lib/mock/marketplace.ts` uses it for `imageUrl`, `gallery` and `imageCount`.
+- `components/daam/daam-store.tsx` and `app/[locale]/(marketing)/phones/box-packed/page.tsx` render the photo instead of the placeholder glyph. The listing detail page uses `gallery`.
+- Next's image optimizer would re-encode with loss, so `lib/catalog/catalog-photo.ts` (`isCatalogPhoto`) sets `unoptimized` on `/phones/catalog/*` in `listing-card.tsx` and `listing-gallery.tsx`.
+- The other 192 Muse models (LG, older OnePlus/ZTE and others) are not in the store list, so they are not added.
+
+**Checks I ran myself.** `pnpm typecheck` is clean and `pnpm lint` is clean. `pnpm test`: 157 pass and 1 fails. The failing test is `lib/data/catalog.test.ts` (ZodError, `image_url` undefined in the model rows mock). **It already fails on HEAD 47b1397 without these changes** (checked with `git stash`), so this branch did not cause it. Not checked: a production build, 360px, RTL and screenshots. Use the Vercel preview for those.
+
+**Update, same day: photos moved to Cloudflare R2.** The 492 photos now live in the owner's R2 bucket `daam-phones`. The `daam-photos` Worker serves them at `https://daam-photos.qzm-daam.workers.dev/phones/...` with year-long immutable caching; writes need a bearer token that is kept outside the repo. `public/phones/catalog/` was removed from the branch, and `lib/catalog/catalog-photo.ts` now accepts the R2 base. New test: `lib/catalog/catalog-photo.test.ts` (3 tests pass). Muse is making the missing 1,432 models (4 photos each) and delivers them as `DAAM-MISSING-*.zip`. The workspace script `ingest.py` does the lossless conversion with a pixel check, uploads to R2 and regenerates `lib/mock/daam-store-images.ts`. Later: serve the photos from a custom domain instead of workers.dev once Daam has a domain on Cloudflare.
+
+**Update 2: "coming soon" phones + more matches.** A bug stopped names ending in 5G/4G from matching. After fixing it I kept only the safe matches (9 more store phones), because some 4G and 5G variants look different. The 185 Muse models Daam doesn't stock are now in the store (`lib/mock/daam-coming-soon.ts`) with a lime "Coming soon" badge (clock icon), a "Will be available soon" button and no buy actions. Their prices are the market price from whatmobile.com.pk on 2026-12-25 plus the owner's margin tiers: under 10k +2,000, 10k +3,000, 30k +3,500, 40k +4,500, 50k +5,000, 70k +6,500, 90k +9,000, 100k +10,000, 200k +13,000, 400k +16,000. 94 have no current market price and show "Price soon". All 323 store phones now have photos on R2. I also fixed `lib/data/catalog.test.ts`: its mock lacked `image_url`. With that, `pnpm test`, typecheck and lint all pass. The margin tiers apply only to the coming-soon phones; the owner's existing catalogue prices are unchanged.
+
+**Next step.** The owner reviews the preview. Merge to main only on his go-ahead. Optional: fix the catalog test mock (add `image_url`), and later move `models.image_url` to these photos via a Supabase migration.
+
 ## 2026-11-13 — Claude (Opus): CONFIRMED design direction = the hard-edge `.dc.html` pack
 
 **Important for anyone touching the visual design.** There are TWO design packages in play and they are NOT the same:

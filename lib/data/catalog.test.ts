@@ -33,7 +33,7 @@ describe("public catalog", () => {
       const rows = url.pathname.endsWith("/brands")
         ? [{ id: 1, slug: "apple", name: "Apple" }]
         : url.pathname.endsWith("/models")
-          ? [{ id: 11, brand_id: 1, slug: "iphone-x", name: "iPhone X" }]
+          ? [{ id: 11, brand_id: 1, slug: "iphone-x", name: "iPhone X", image_url: null }]
           : url.pathname.endsWith("/cities")
             ? [{ id: 5, slug: "lahore", name_en: "Lahore", name_ur: "لاہور" }]
             : url.pathname.endsWith("/areas")

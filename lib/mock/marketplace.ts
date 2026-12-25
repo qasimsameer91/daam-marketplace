@@ -18,6 +18,8 @@ import type { PtaCheckSource, PtaRegType } from "@/lib/domain/pta";
 import { DESIGN_NOW, sampleListings } from "./design-samples";
 import { EXTRA_PHONES } from "./extra-listings";
 import { DAAM_PHONES } from "./daam-catalog";
+import { DAAM_STORE_IMAGES } from "./daam-store-images";
+import { DAAM_COMING_SOON } from "./daam-coming-soon";
 
 export const mockNow = DESIGN_NOW;
 export const brands = [
@@ -160,6 +162,10 @@ export interface MockListing extends ListingCardData {
   shopSlug: string | null;
   /** Box-packed phones sold by Daam itself (official stock) vs listed by sellers. */
   soldByDaam?: boolean;
+  /** Studio catalog photos (hero, camera, profile, pedestal) for Daam store phones. */
+  gallery?: readonly string[];
+  /** Daam store phone not stocked yet: shown with a "Will be available soon" tag, can't be bought. */
+  comingSoon?: boolean;
   detail: MockListingDetail;
 }
 
@@ -422,10 +428,28 @@ const DAAM_CITIES = [
  * PTA-approved stock sold by Daam itself. Shown only in the "From Daam" box-packed category;
  * images are placeholders (no third-party photos are shipped).
  */
-export const daamListings: MockListing[] = DAAM_PHONES.map((p, i): MockListing => {
+/** Stocked catalogue first, then "coming soon" phones (price 0 = price not announced yet). */
+const DAAM_STORE_PHONES = [
+  ...DAAM_PHONES.map((p) => ({ ...p, comingSoon: false })),
+  ...DAAM_COMING_SOON.map((p) => ({
+    ...p,
+    price: p.price ?? 0,
+    available: false,
+    comingSoon: true,
+  })),
+];
+
+/** Store order: in stock, then coming soon, then discontinued. */
+function storeRank(l: MockListing): number {
+  if (l.comingSoon) return 1;
+  return l.unavailable ? 2 : 0;
+}
+
+export const daamListings: MockListing[] = DAAM_STORE_PHONES.map((p, i): MockListing => {
   const slug = slugFor(p.name, "box");
   const shortId = shortIdFor(i + 5000);
   const storageMatch = p.name.match(/(\d+)\s?GB\)/i) ?? p.name.match(/(\d+)\s?TB\)/i);
+  const gallery = DAAM_STORE_IMAGES[p.name];
   return {
     id: `daam-${i}`,
     slug,
@@ -444,7 +468,7 @@ export const daamListings: MockListing[] = DAAM_PHONES.map((p, i): MockListing =
     area: null,
     areaSlug: "",
     publishedAt: new Date(mockNow.getTime() - (i + 1) * 3600000).toISOString(),
-    imageUrl: null,
+    imageUrl: gallery?.[0] ?? null,
     isDemo: true,
     isFeatured: false,
     isFavorited: false,
@@ -460,17 +484,19 @@ export const daamListings: MockListing[] = DAAM_PHONES.map((p, i): MockListing =
     checked: true,
     soldByDaam: true,
     unavailable: !p.available,
+    comingSoon: p.comingSoon,
     sellerUsername: "daam-official",
     shopSlug: null,
+    gallery,
     detail: {
       ...DETAILS[0]!,
-      imageCount: 1,
+      imageCount: gallery?.length ?? 1,
       ptaCheckSource: "seller_declared",
       ptaCheckedAt: null,
       ptaRegType: "official_import",
     },
   };
-}).sort((a, b) => Number(a.unavailable) - Number(b.unavailable));
+}).sort((a, b) => storeRank(a) - storeRank(b));
 
 /** Resolve `/listing/[slug]-[shortId]`: the short id is the last dash-separated segment. */
 export function findListingBySlugId(slugId: string): MockListing | undefined {

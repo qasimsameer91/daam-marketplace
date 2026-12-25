@@ -2332,12 +2332,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: true,
   },
   {
-    name: "Apple iPhone Duo",
-    price: 101999,
-    brand: "apple",
-    available: true,
-  },
-  {
     name: "itel Flip 1",
     price: 6199,
     brand: "itel",
@@ -3004,12 +2998,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Vivo Xplay 7",
-    price: 42000,
-    brand: "vivo",
-    available: false,
-  },
-  {
     name: "Vivo Y93 Lite",
     price: 24999,
     brand: "vivo",
@@ -3616,12 +3604,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Xiaomi Mi Mix 5",
-    price: 141999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
     name: "Xiaomi Redmi K50",
     price: 71999,
     brand: "redmi",
@@ -3664,12 +3646,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Xiaomi 12 Mini",
-    price: 101999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
     name: "Xiaomi Redmi Note 11 Pro 5G",
     price: 65999,
     brand: "redmi",
@@ -3690,12 +3666,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Xiaomi 12X",
     price: 91999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi 12 Ultra",
-    price: 201999,
     brand: "xiaomi",
     available: false,
   },
@@ -3823,12 +3793,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     name: "Xiaomi Redmi K30 Ultra",
     price: 98000,
     brand: "redmi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Mi CC10 Pro",
-    price: 98000,
-    brand: "xiaomi",
     available: false,
   },
   {
@@ -3976,12 +3940,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Xiaomi Redmi X",
-    price: 31999,
-    brand: "redmi",
-    available: false,
-  },
-  {
     name: "Xiaomi Redmi 7",
     price: 27999,
     brand: "redmi",
@@ -4033,12 +3991,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     name: "Xiaomi Mi Mix Alpha",
     price: 256999,
     brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Redmi Y4",
-    price: 22668,
-    brand: "redmi",
     available: false,
   },
   {
@@ -4132,12 +4084,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Xiaomi Mi 7",
-    price: 27999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
     name: "Xiaomi Redmi S2",
     price: 24499,
     brand: "redmi",
@@ -4189,12 +4135,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     name: "Xiaomi Redmi Note 5 Pro",
     price: 33999,
     brand: "redmi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Pocophone F2",
-    price: 61999,
-    brand: "poco",
     available: false,
   },
   {
@@ -4285,12 +4225,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     name: "Xiaomi Mi 6",
     price: 45999,
     brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Poco F2",
-    price: 61999,
-    brand: "poco",
     available: false,
   },
   {
@@ -4456,12 +4390,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Xiaomi Mi Note 11 Pro",
-    price: 101999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
     name: "Xiaomi Redmi 10X Pro 5G",
     price: 56999,
     brand: "redmi",
@@ -4504,62 +4432,14 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Xiaomi Redmi Pro 2",
-    price: 54999,
-    brand: "redmi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Mi 6 Plus",
-    price: 97000,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Mi 6c",
-    price: 31500,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
     name: "Xiaomi Mi 9",
     price: 71999,
     brand: "xiaomi",
     available: false,
   },
   {
-    name: "Xiaomi Mi Max 4 Pro",
-    price: 57999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Mi Max 4",
-    price: 57999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Mi Fold",
-    price: 141999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Mi 9X",
-    price: 70999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
     name: "Xiaomi Mi Mix 4",
     price: 81999,
-    brand: "xiaomi",
-    available: false,
-  },
-  {
-    name: "Xiaomi Mi A3 Lite",
-    price: 35999,
     brand: "xiaomi",
     available: false,
   },
@@ -5866,18 +5746,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Oppo Find N Flip",
-    price: 196999,
-    brand: "oppo",
-    available: false,
-  },
-  {
-    name: "Oppo Find N Fold",
-    price: 226999,
-    brand: "oppo",
-    available: false,
-  },
-  {
     name: "Oppo A97",
     price: 71999,
     brand: "oppo",
@@ -5940,12 +5808,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Oppo Reno 8 Pro Plus",
     price: 121999,
-    brand: "oppo",
-    available: false,
-  },
-  {
-    name: "Oppo Find X5 Pro Plus",
-    price: 255999,
     brand: "oppo",
     available: false,
   },
@@ -6052,18 +5914,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Oppo Find X4 pro",
-    price: 189999,
-    brand: "oppo",
-    available: false,
-  },
-  {
-    name: "Oppo Find X4",
-    price: 171999,
-    brand: "oppo",
-    available: false,
-  },
-  {
     name: "Oppo Reno 7 5G",
     price: 76999,
     brand: "oppo",
@@ -6120,12 +5970,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Oppo R15 Neo",
     price: 30000,
-    brand: "oppo",
-    available: false,
-  },
-  {
-    name: "oppo find 9",
-    price: 38999,
     brand: "oppo",
     available: false,
   },
@@ -6256,12 +6100,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Oppo Find y",
-    price: 107000,
-    brand: "oppo",
-    available: false,
-  },
-  {
     name: "oppo A30",
     price: 40300,
     brand: "oppo",
@@ -6318,12 +6156,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Oppo K7x",
     price: 56999,
-    brand: "oppo",
-    available: false,
-  },
-  {
-    name: "Oppo X 2021",
-    price: 291999,
     brand: "oppo",
     available: false,
   },
@@ -6496,12 +6328,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Oppo R19",
-    price: 53999,
-    brand: "oppo",
-    available: false,
-  },
-  {
     name: "Oppo R17 Neo",
     price: 55900,
     brand: "oppo",
@@ -6510,12 +6336,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Oppo R15 Plus",
     price: 69000,
-    brand: "oppo",
-    available: false,
-  },
-  {
-    name: "Oppo Find z",
-    price: 140000,
     brand: "oppo",
     available: false,
   },
@@ -7300,26 +7120,8 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy S30 Ultra",
-    price: 226999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy S24 Plus",
     price: 416999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy S22 FE",
-    price: 246999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy Z Fold FE",
-    price: 326999,
     brand: "samsung",
     available: false,
   },
@@ -7372,20 +7174,8 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy A23e",
-    price: 56999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy A04 Core",
     price: 36999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy A22e",
-    price: 35999,
     brand: "samsung",
     available: false,
   },
@@ -7438,20 +7228,8 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy S22 Note",
-    price: 236999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy M42",
     price: 40500,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy Note 22 Ultra",
-    price: 239999,
     brand: "samsung",
     available: false,
   },
@@ -7522,18 +7300,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy A92",
-    price: 93000,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy S11e",
-    price: 146999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy M21",
     price: 36999,
     brand: "samsung",
@@ -7576,18 +7342,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy A70e",
-    price: 47999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy S11 Plus",
-    price: 179600,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy W20 5G",
     price: 317000,
     brand: "samsung",
@@ -7606,12 +7360,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy A91",
-    price: 125999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy Xcover FieldPro",
     price: 66750,
     brand: "samsung",
@@ -7626,18 +7374,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Samsung Galaxy M30s",
     price: 51999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy A90e",
-    price: 47705,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy Note 10e",
-    price: 131999,
     brand: "samsung",
     available: false,
   },
@@ -7702,12 +7438,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy M2",
-    price: 39000,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy M30",
     price: 41999,
     brand: "samsung",
@@ -7732,20 +7462,8 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy Note 10 Pro",
-    price: 197999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy M40",
     price: 53999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy S11",
-    price: 154999,
     brand: "samsung",
     available: false,
   },
@@ -8290,12 +8008,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy Z Fold Lite",
-    price: 191999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy J2",
     price: 14249,
     brand: "samsung",
@@ -8398,12 +8110,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy A5 (2019)",
-    price: 24999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy A5 Dual SIM",
     price: 33500,
     brand: "samsung",
@@ -8470,12 +8176,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy A62",
-    price: 64999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy Note 2",
     price: 30000,
     brand: "samsung",
@@ -8536,12 +8236,6 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy Note 20 FE",
-    price: 126999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy M02s",
     price: 23999,
     brand: "samsung",
@@ -8550,24 +8244,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Samsung Galaxy F22",
     price: 28999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy Note 20 Plus",
-    price: 101999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy M41",
-    price: 48000,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung galaxy S11 Lite",
-    price: 202000,
     brand: "samsung",
     available: false,
   },
@@ -8590,38 +8266,8 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: false,
   },
   {
-    name: "Samsung Galaxy Note 21",
-    price: 185999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy Z Flip Lite",
-    price: 155999,
-    brand: "samsung",
-    available: false,
-  },
-  {
     name: "Samsung Galaxy A013",
     price: 15999,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy S7 mini",
-    price: 37000,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy C10",
-    price: 67000,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy S9 Active",
-    price: 93000,
     brand: "samsung",
     available: false,
   },
@@ -8748,12 +8394,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Samsung Galaxy Amp Prime 3",
     price: 26050,
-    brand: "samsung",
-    available: false,
-  },
-  {
-    name: "Samsung Galaxy Zero",
-    price: 212000,
     brand: "samsung",
     available: false,
   },
@@ -9096,12 +8736,6 @@ export const DAAM_PHONES: DaamPhone[] = [
   {
     name: "Tecno Phantom V2 Fold",
     price: 336999,
-    brand: "tecno",
-    available: false,
-  },
-  {
-    name: "Tecno Phantom Ultimate",
-    price: 320999,
     brand: "tecno",
     available: false,
   },

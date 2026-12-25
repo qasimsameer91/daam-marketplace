@@ -1,5 +1,10 @@
 # Daam project handoff
 
+## 2026-12-25 (late night) — Claude (Opus 5.5): removed never-released store phones; owner pricing note recorded
+
+- Owner said on a call to remove store phones that never launched. Removed 61 names from `lib/mock/daam-catalog.ts` that I'm confident never shipped (e.g. Galaxy S11/S11 Plus/S11e, Note 22 Ultra, Note 20 Plus, S30 Ultra, Z Fold Lite, Oppo Find X4, Find N Flip, Xiaomi Mi 7, Mi Mix 5, Poco F2, iPhone Duo, Tecno Phantom Ultimate). Names I wasn't sure about stay (e.g. Redmi 7 Pro, Oppo A6 2020, Infinix Hot 11 Pro, Galaxy C9, Galaxy M20s) — owner to confirm.
+- **Owner pricing note — recorded only, NOT applied to any price** (owner: "likh do, lagana nahi hai"). The note that had been pasted as a product name said: phones that are not discontinued carry a 15% discount; discontinued phones show a "Not available" tag; keep a Rs 2,000 margin on each. On the 25 Dec call the owner said "fifty" percent; the written note says 15%. Confirm the figure before anything is built. Showing a struck-through "was" price that was never charged would be a misleading discount claim, so any discount display should use a real previous price.
+
 ## 2026-12-25 (night) — Claude (Opus 5.5): store product pages, fast lossless photos, live trending
 
 Branch `feat/store-page-fast-photos` (commit 072fec3, preview dpl_81UiSSseG2c4JdA4ftPPaL7fB4qJ READY).

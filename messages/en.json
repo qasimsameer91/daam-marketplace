@@ -1609,7 +1609,10 @@
     "qtyFor": "Quantity of {name}",
     "qtyLabel": "Quantity",
     "maxQty": "Up to {max} per phone",
-    "removeItem": "Remove {name} from cart"
+    "removeItem": "Remove {name} from cart",
+    "soundToggle": "Add-to-cart sound",
+    "soundOn": "Sound on — tap to mute",
+    "soundOff": "Sound off — tap to turn on"
   },
   "Brands": {
     "taglines": {

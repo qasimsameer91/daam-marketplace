@@ -3,12 +3,17 @@
 import { Check, Clock, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import { addToCart, type CartItem } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 
-/** Buy / Add-to-cart for one Daam Store phone. Buy now adds it and opens the cart. */
+/**
+ * Buy / Add-to-cart for one Daam Store phone. Buy now adds it and opens the cart (no flight:
+ * the page changes straight away). Add to cart plays the Daam signature; the product page wraps
+ * the gallery and this box in `data-signature-card`.
+ */
 export function StoreBuyBox({
   item,
   available,
@@ -21,6 +26,7 @@ export function StoreBuyBox({
   const t = useTranslations("DaamStore");
   const router = useRouter();
   const inCart = useStoreCart().some((i) => i.id === item.id);
+  const signature = useAddToCartSignature();
 
   if (!available) {
     return (
@@ -49,10 +55,13 @@ export function StoreBuyBox({
       ) : (
         <button
           type="button"
-          onClick={() => {
-            addToCart(item);
-            toast.success(t("addedToCart"));
-          }}
+          onClick={(e) =>
+            // Daam signature: the gallery photo flies into the cart, the price shines.
+            signature(e.currentTarget, () => {
+              addToCart(item);
+              toast.success(t("addedToCart"));
+            })
+          }
           className="store-press inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink bg-white text-[15px] font-bold hover:bg-sand"
         >
           <ShoppingCart aria-hidden className="size-4" />

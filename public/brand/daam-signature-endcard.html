@@ -1,0 +1,324 @@
+<!doctype html>
+<!--
+  Daam signature end-card for reels (1080×1920, 2 s loop). Self-contained: no scripts from
+  elsewhere, no images. See docs/motion-signature.md for timing and how to record it.
+
+  URL options (all optional):
+    ?bg=ivory        ivory ground (default)
+    ?bg=ink          dark plum ground
+    ?bg=transparent  no ground (for a browser/recorder that keeps alpha)
+    ?bg=key          chroma-key green ground, to key out in CapCut / Premiere / ffmpeg
+    ?once            play one time and hold the last frame (no loop)
+    ?t=0.85          freeze at 0.85 s (frame-exact capture, see the README)
+    ?tagline=0       hide the "Sahi phone. Sahi daam." line
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1" />
+    <title>Daam signature end-card</title>
+    <style>
+      :root {
+        --ink: #2b0f1c;
+        --paper: #f4efe4;
+        --lime: #d8f500;
+        --key: #00ff00;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+        --loop: 2s;
+        --ground: var(--paper);
+        --fg: var(--ink);
+      }
+      html[data-bg="ink"] {
+        --ground: var(--ink);
+        --fg: var(--paper);
+      }
+      html[data-bg="transparent"] {
+        --ground: transparent;
+      }
+      html[data-bg="key"] {
+        --ground: var(--key);
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      .stage {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 56px;
+        color: var(--fg);
+        font-family: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 800;
+      }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 300px;
+        line-height: 1;
+        direction: ltr;
+      }
+      .bracket,
+      .word {
+        display: inline-block;
+      }
+      .bracket {
+        letter-spacing: -0.04em;
+      }
+      .word {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 0.06em 0.05em;
+        font-size: 0.5em;
+        letter-spacing: 0.12em;
+      }
+      .shine {
+        position: absolute;
+        inset: -20% auto -20% 0;
+        z-index: -1;
+        width: 46%;
+        background: var(--lime);
+        opacity: 0;
+        transform: translateX(-120%) skewX(-16deg);
+      }
+      .tagline {
+        font-size: 64px;
+        letter-spacing: -0.02em;
+        opacity: 0.9;
+      }
+      .tagline b {
+        background: var(--lime);
+        color: var(--ink);
+        padding: 0 0.18em;
+        font-weight: 800;
+      }
+
+      /* One 2 s cycle: snap-in 0–0.38 s · word 0.12–0.42 s · shine 0.38–0.84 s ·
+         tagline 0.5–0.82 s · hold · everything eases out 1.7–2.0 s, then it repeats. */
+      .l {
+        animation: snap-l var(--loop) var(--ease) infinite;
+      }
+      .r {
+        animation: snap-r var(--loop) var(--ease) infinite;
+      }
+      .word {
+        animation: word var(--loop) var(--ease) infinite;
+      }
+      .shine {
+        animation: shine var(--loop) var(--ease) infinite;
+      }
+      .tagline {
+        animation: tagline var(--loop) var(--ease) infinite;
+      }
+      html[data-once] * {
+        animation-iteration-count: 1 !important;
+        animation-fill-mode: forwards !important;
+      }
+      html[data-once] .l {
+        animation-name: snap-l-once;
+      }
+      html[data-once] .r {
+        animation-name: snap-r-once;
+      }
+      html[data-once] .word {
+        animation-name: word-once;
+      }
+      html[data-once] .tagline {
+        animation-name: tagline-once;
+      }
+
+      @keyframes snap-l {
+        0% {
+          opacity: 0;
+          transform: translateX(-0.6em);
+        }
+        11.4% {
+          opacity: 1;
+          transform: translateX(0.07em);
+        }
+        15.2% {
+          transform: translateX(-0.02em);
+        }
+        19%,
+        85% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(-0.25em);
+        }
+      }
+      @keyframes snap-r {
+        0% {
+          opacity: 0;
+          transform: translateX(0.6em);
+        }
+        11.4% {
+          opacity: 1;
+          transform: translateX(-0.07em);
+        }
+        15.2% {
+          transform: translateX(0.02em);
+        }
+        19%,
+        85% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(0.25em);
+        }
+      }
+      @keyframes word {
+        0%,
+        6% {
+          opacity: 0;
+          transform: scale(0.86);
+        }
+        21%,
+        85% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+      }
+      @keyframes shine {
+        0%,
+        19% {
+          opacity: 1;
+          transform: translateX(-120%) skewX(-16deg);
+        }
+        42%,
+        100% {
+          opacity: 1;
+          transform: translateX(250%) skewX(-16deg);
+        }
+      }
+      @keyframes tagline {
+        0%,
+        25% {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        41%,
+        85% {
+          opacity: 0.9;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(0);
+        }
+      }
+      /* ?once: same timing, but ends on the settled frame instead of easing out. */
+      @keyframes snap-l-once {
+        0% {
+          opacity: 0;
+          transform: translateX(-0.6em);
+        }
+        11.4% {
+          opacity: 1;
+          transform: translateX(0.07em);
+        }
+        15.2% {
+          transform: translateX(-0.02em);
+        }
+        19%,
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes snap-r-once {
+        0% {
+          opacity: 0;
+          transform: translateX(0.6em);
+        }
+        11.4% {
+          opacity: 1;
+          transform: translateX(-0.07em);
+        }
+        15.2% {
+          transform: translateX(0.02em);
+        }
+        19%,
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes word-once {
+        0%,
+        6% {
+          opacity: 0;
+          transform: scale(0.86);
+        }
+        21%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes tagline-once {
+        0%,
+        25% {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        41%,
+        100% {
+          opacity: 0.9;
+          transform: translateY(0);
+        }
+      }
+    </style>
+    <script>
+      // Options only; the animation itself is pure CSS.
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var root = document.documentElement;
+        var bg = q.get("bg");
+        if (bg === "ink" || bg === "transparent" || bg === "key") root.dataset.bg = bg;
+        if (q.has("once")) root.dataset.once = "";
+        if (q.get("tagline") === "0") root.dataset.noTagline = "";
+        var t = parseFloat(q.get("t") || "");
+        if (isFinite(t)) {
+          // Freeze every animation at t seconds: negative delay + paused.
+          var s = document.createElement("style");
+          s.textContent =
+            "*{animation-play-state:paused!important;animation-delay:-" + t + "s!important}";
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
+    <style>
+      html[data-no-tagline] .tagline {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" aria-label="Daam">
+      <div class="mark" aria-hidden="true">
+        <span class="bracket l">[</span>
+        <span class="word"><span class="shine"></span>DAAM</span>
+        <span class="bracket r">]</span>
+      </div>
+      <p class="tagline">Sahi phone. <b>Sahi daam.</b></p>
+    </main>
+  </body>
+</html>

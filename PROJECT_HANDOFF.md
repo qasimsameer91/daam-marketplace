@@ -1,5 +1,14 @@
 # Daam project handoff
 
+## 2026-12-26 — Claude (Opus 5.5): admin console locked; honest login/dashboard copy
+
+Branch `fix/admin-lock-honest-login` (pushed, no PR).
+
+- **Admin lock.** `/[locale]/admin/**` now needs a real Supabase session whose `profiles.role` is moderator, admin or super_admin and not suspended (DB function `public.is_moderator()`). Checked in two places: `proxy.ts` (every request, incl. RSC segment fetches) and `app/[locale]/(app)/admin/layout.tsx` (Suspense gate with skeleton). Signed out → `/[locale]/login`; signed-in non-staff → localized 404; any error fails closed. Shared logic in `lib/auth/admin-gate.ts` (+ `admin-gate.test.ts`, 17 tests); server helper `lib/auth/staff-access.ts`. Since login is still the fake preview OTP, **nobody can open /admin until real Supabase sign-in exists** — intended.
+- **Honest copy.** Login perk "40+ sheher, hazaron verified listings" replaced (en + ur) with "Abhi shuruaat hai — Daam abhi preview mein hai aur listings sample hain". Dashboard overview: removed invented "128 views this week" and "2 unread"; tiles now count the sample state (active, waiting for review, favourites) under a "Sample data" chip + note; "one listing waiting for review" only shows when there is one.
+- **Checks run:** lint ✓, typecheck ✓, 180 unit tests ✓. Dev server (no Supabase env): `/en/admin`, `/ur/admin/users` and an RSC request → 307 to login; `/admin` → `/en/admin` → login; login copy verified en + ur. **Not verified:** signed-in non-staff and staff paths (needs Supabase env + real accounts), 360px/RTL screenshots.
+- **Open:** login perk 2 still describes chat with voice notes, which is demo-only today.
+
 ## 2026-12-25 (23:55) — Claude (Opus 5.5): new margin tiers on coming-soon prices
 
 Owner gave new tiers on a call (market price → added): under 10k +1,500; 10k +2,000; 20k +3,000; 30k +4,000; 40k +5,000; 50k +6,000; 60k +7,000; 90k +11,000; 150k +12,500; 200k +14,000; 250k +16,000; 300k +22,000; 400k +25,000; 500k +30,000; 600k +37,500 (owner said 35–40k). Gaps between the spoken points were filled by holding the lower tier. Applied to the 91 coming-soon phones that have a whatmobile market price (`lib/mock/daam-coming-soon.ts`; script `/home/claude/r2/new_margin.py`). The owner's own catalogue prices (`lib/mock/daam-catalog.ts`) are unchanged: there is no market price on file for them, and it is not yet known whether they are market or final prices.

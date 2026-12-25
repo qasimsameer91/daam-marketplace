@@ -80,8 +80,8 @@
     "perk1Body": "PTA status, battery health aur condition — sab upfront.",
     "perk2Title": "Direct chat",
     "perk2Body": "Sellers aur shops se photos aur voice notes ke sath baat karein.",
-    "perk3Title": "Poora Pakistan",
-    "perk3Body": "40+ sheher, hazaron verified listings aur shops."
+    "perk3Title": "Abhi shuruaat hai",
+    "perk3Body": "Daam abhi preview mein hai aur listings sample hain. Pehle sellers aur shops ko khush-aamdeed."
   },
   "AdminCampaigns": {
     "title": "Promotional banners",
@@ -1111,9 +1111,11 @@
     "greeting": "Assalam o Alaikum, {name}",
     "overview": {
       "active": "Active listings",
+      "pending": "Waiting for review",
+      "favorites": "Favourites",
+      "sampleData": "Sample data",
+      "sampleNote": "This dashboard shows a sample account. Numbers come from the sample listings above, not from real activity.",
       "activeOf": "{count} of {max}",
-      "views": "Views this week",
-      "unread": "Unread messages",
       "limitNote": "Individuals can have up to {max} active listings. Selling more? Open a shop.",
       "verificationTitle": "Verification",
       "phoneVerified": "Phone number verified",

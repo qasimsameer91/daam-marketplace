@@ -693,6 +693,220 @@
 [data-reduced-motion="true"] :is(.store-lift, .store-photo, .store-press) {
   transform: none;
 }
+
+/* ---- Daam signature (docs/motion-signature.md) ----
+ * One short, recognisable motion used everywhere: the `[ DAAM ]` brackets snap in and a lime
+ * shine sweeps across; on add-to-cart the phone photo turns slightly, flies into the cart icon
+ * and the price tag shines. Timing: brackets 0–380ms, word 120–420ms, shine 380–840ms.
+ * Ease: --ease-signature (Daam standard cubic-bezier(0.2,0,0,1)); snap uses a small overshoot.
+ * Only transform/opacity animate. Reduced motion: static mark, loop = opacity pulse. */
+:root {
+  --ease-signature: cubic-bezier(0.2, 0, 0, 1);
+}
+.daam-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.daam-mark-bracket,
+.daam-mark-word {
+  display: inline-block;
+}
+.daam-mark-word {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.daam-mark-shine {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  z-index: -1;
+  width: 46%;
+  background: var(--color-lime);
+  opacity: 0;
+  transform: translateX(-120%) skewX(-16deg);
+}
+/* Price tag shine (added by the add-to-cart signature) and the flying photo copy. */
+.daam-shine-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.daam-shine-streak {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    color-mix(in oklab, var(--color-paper) 85%, transparent) 50%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+}
+.daam-flight {
+  position: fixed;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+  border: 2px solid var(--color-ink);
+  background: var(--color-sand);
+  box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--color-ink) 55%, transparent);
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.daam-flight > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daam-mark[data-play="once"] .daam-mark-l {
+    animation: daam-snap-l 380ms var(--ease-signature) backwards;
+  }
+  .daam-mark[data-play="once"] .daam-mark-r {
+    animation: daam-snap-r 380ms var(--ease-signature) backwards;
+  }
+  .daam-mark[data-play="once"] .daam-mark-word {
+    animation: daam-word-in 300ms var(--ease-signature) 120ms backwards;
+  }
+  .daam-mark[data-play="once"] .daam-mark-shine {
+    animation: daam-shine 460ms var(--ease-signature) 380ms;
+  }
+  .daam-mark-tag {
+    display: inline-block;
+    animation: daam-tag-in 320ms var(--ease-signature) 520ms backwards;
+  }
+  .daam-mark[data-play="loop"] .daam-mark-l {
+    animation: daam-snap-l-loop 1600ms var(--ease-signature) infinite;
+  }
+  .daam-mark[data-play="loop"] .daam-mark-r {
+    animation: daam-snap-r-loop 1600ms var(--ease-signature) infinite;
+  }
+  .daam-mark[data-play="loop"] .daam-mark-shine {
+    animation: daam-shine-loop 1600ms var(--ease-signature) infinite;
+  }
+
+  @keyframes daam-snap-l {
+    0% {
+      opacity: 0;
+      transform: translateX(-0.6em);
+    }
+    60% {
+      opacity: 1;
+      transform: translateX(0.07em);
+    }
+    80% {
+      transform: translateX(-0.02em);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes daam-snap-r {
+    0% {
+      opacity: 0;
+      transform: translateX(0.6em);
+    }
+    60% {
+      opacity: 1;
+      transform: translateX(-0.07em);
+    }
+    80% {
+      transform: translateX(0.02em);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes daam-word-in {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+  }
+  @keyframes daam-shine {
+    from {
+      opacity: 1;
+      transform: translateX(-120%) skewX(-16deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(250%) skewX(-16deg);
+    }
+  }
+  @keyframes daam-tag-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+  @keyframes daam-snap-l-loop {
+    0% {
+      opacity: 0.2;
+      transform: translateX(-0.45em);
+    }
+    22% {
+      opacity: 1;
+      transform: translateX(0.06em);
+    }
+    30%,
+    82% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    100% {
+      opacity: 0.2;
+      transform: translateX(-0.45em);
+    }
+  }
+  @keyframes daam-snap-r-loop {
+    0% {
+      opacity: 0.2;
+      transform: translateX(0.45em);
+    }
+    22% {
+      opacity: 1;
+      transform: translateX(-0.06em);
+    }
+    30%,
+    82% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    100% {
+      opacity: 0.2;
+      transform: translateX(0.45em);
+    }
+  }
+  @keyframes daam-shine-loop {
+    0%,
+    24% {
+      opacity: 1;
+      transform: translateX(-120%) skewX(-16deg);
+    }
+    56%,
+    100% {
+      opacity: 1;
+      transform: translateX(250%) skewX(-16deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daam-mark[data-play="loop"] {
+    animation: daam-mark-pulse 1600ms ease-in-out infinite;
+  }
+}
+[data-reduced-motion="true"] :is(.daam-mark, .daam-mark *, .daam-mark-tag) {
+  animation: none;
+}
+@keyframes daam-mark-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
 @media (max-width: 1023px) and (min-width: 768px) {
   .editorial-hero-copy {
     width: 57%;

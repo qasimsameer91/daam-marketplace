@@ -1,7 +1,11 @@
 import { useTranslations } from "next-intl";
+import { DaamSignatureMark } from "@/components/motion/daam-signature/daam-signature-mark";
 import { Skeleton } from "@/components/ui/skeleton";
 
-/** Product page placeholder: gallery on one side, the buy panel on the other (shimmer). */
+/**
+ * Product page placeholder: the looping Daam signature mark, then the gallery on one side and the
+ * buy panel on the other (shimmer).
+ */
 export default function StoreProductLoading() {
   const t = useTranslations("Common");
   return (
@@ -10,7 +14,10 @@ export default function StoreProductLoading() {
       aria-label={t("loading")}
       className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 md:px-8 lg:px-10"
     >
-      <Skeleton className="mb-5 h-11 w-40 rounded-none" />
+      <div className="mb-5 flex items-center justify-between">
+        <Skeleton className="h-11 w-40 rounded-none" />
+        <DaamSignatureMark play="loop" className="text-[1.5rem] text-foreground" />
+      </div>
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
         <Skeleton className="aspect-square w-full rounded-none" />
         <div className="flex flex-col gap-5 self-start border-2 border-ink/20 bg-white p-5 md:p-7">

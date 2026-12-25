@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useCartBump } from "@/hooks/use-cart-bump";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
+import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
 import { cartCount } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 import { StoreLogo } from "./store-logo";
@@ -25,7 +26,11 @@ function CartLink({ className }: { className?: string }) {
         className,
       )}
     >
-      <span key={`bell-${bump}`} className={cn("inline-flex", bump > 0 && "store-bell")}>
+      <span
+        key={`bell-${bump}`}
+        data-cart-target="1"
+        className={cn("inline-flex", bump > 0 && "store-bell")}
+      >
         <ShoppingCart aria-hidden className="size-[18px]" />
       </span>
       <span className="hidden sm:inline">{t("cart")}</span>
@@ -68,7 +73,7 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
           aria-label={t("storeHome")}
           className="shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <StoreLogo />
+          <StoreLogo signature />
         </Link>
         {headerSearch ? (
           <StoreSearch
@@ -91,6 +96,7 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
               <Search aria-hidden className="size-[18px]" />
             </Link>
           ) : null}
+          <SignatureSoundToggle className="hidden sm:grid" />
           <Link
             href={path}
             locale={locale === "en" ? "ur" : "en"}
@@ -156,7 +162,11 @@ export function StoreMobileNav() {
             )}
           >
             {href === "/store/cart" ? (
-              <span key={`bell-${bump}`} className={cn("inline-flex", bump > 0 && "store-bell")}>
+              <span
+                key={`bell-${bump}`}
+                data-cart-target="2"
+                className={cn("inline-flex", bump > 0 && "store-bell")}
+              >
                 <Icon aria-hidden className="size-[19px]" strokeWidth={1.7} />
               </span>
             ) : (
@@ -187,7 +197,7 @@ export function StoreFooter() {
     <footer className="mt-16 border-t border-border bg-muted px-4 pt-8 pb-28 text-foreground md:px-8 md:pb-10 lg:px-10">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
-          <StoreLogo />
+          <StoreLogo label={t("storeName")} />
           <p className="mt-3 text-[13px] text-muted-foreground">{t("footerTagline")}</p>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold">
@@ -230,7 +240,10 @@ export function StoreFooter() {
   );
 }
 
-/** Brief Daam Store logo on entering the store (once per visit; none with reduced motion). */
+/**
+ * Brief Daam Store logo on entering the store (once per visit; none with reduced motion): the
+ * Daam signature — brackets snap in, lime shine, STORE tag — then the cover fades away.
+ */
 export function StoreIntro() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -242,7 +255,7 @@ export function StoreIntro() {
       return;
     }
     const raf = window.requestAnimationFrame(() => setShow(true));
-    const id = window.setTimeout(() => setShow(false), 900);
+    const id = window.setTimeout(() => setShow(false), 1100);
     return () => {
       window.cancelAnimationFrame(raf);
       window.clearTimeout(id);
@@ -252,11 +265,9 @@ export function StoreIntro() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[60] grid animate-[store-intro-out_900ms_cubic-bezier(0.2,0,0,1)_forwards] place-items-center bg-background text-foreground"
+      className="pointer-events-none fixed inset-0 z-[60] grid animate-[store-intro-out_1100ms_cubic-bezier(0.2,0,0,1)_forwards] place-items-center bg-background text-foreground"
     >
-      <div className="animate-[store-intro-in_500ms_cubic-bezier(0.2,0,0,1)_both]">
-        <StoreLogo large />
-      </div>
+      <StoreLogo large signature />
     </div>
   );
 }

@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { addToCart as addItem } from "@/lib/store/cart";
 import { storeReveal, storeStagger } from "@/lib/store/motion";
 import { useStoreCart } from "@/hooks/use-store-cart";
+import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
+import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
 import { StoreSearch } from "@/components/store/store-search";
 import { pickHotPhones } from "@/lib/store/hot";
 import { matchesSearch, rankPhones } from "@/lib/store/search";
@@ -62,6 +64,7 @@ export function DaamStore({
   const [sort, setSort] = useState<"default" | "low" | "high">("default");
   const [shown, setShown] = useState(PAGE);
   const cart = useStoreCart();
+  const signature = useAddToCartSignature();
 
   useEffect(() => {
     if (focusSearch) searchRef.current?.focus();
@@ -104,6 +107,11 @@ export function DaamStore({
   function addToCart(p: StorePhone, silent = false) {
     addItem({ id: p.id, name: p.name, price: p.price, image: p.image, href: p.href });
     if (!silent) toast.success(t("addedToCart"));
+  }
+
+  // Add-to-cart tap: the Daam signature (photo flies into the cart, price shines, soft tick).
+  function addWithSignature(p: StorePhone, button: HTMLElement) {
+    signature(button, () => addToCart(p));
   }
 
   function buyNow(p: StorePhone) {
@@ -168,7 +176,8 @@ export function DaamStore({
             ))}
           </div>
         ) : null}
-        <label className="ms-auto flex items-center gap-2 text-[13px] font-semibold">
+        <SignatureSoundToggle className="ms-auto border-2 border-ink bg-white text-ink sm:hidden" />
+        <label className="flex items-center gap-2 text-[13px] font-semibold sm:ms-auto">
           {t("sortLabel")}:
           <select
             value={sort}
@@ -240,6 +249,7 @@ export function DaamStore({
               return (
                 <article
                   key={p.id}
+                  data-signature-card
                   style={reveal.style}
                   className={cn(
                     "store-lift flex flex-col border-2 border-ink bg-white text-ink",
@@ -250,6 +260,7 @@ export function DaamStore({
                   <Link
                     href={p.href}
                     prefetch={false}
+                    data-signature-image
                     className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {p.image ? (
@@ -284,7 +295,10 @@ export function DaamStore({
                       {p.name}
                     </Link>
                     <div className="mt-[9px]">
-                      <span className="bg-lime [box-decoration-break:clone] px-[7px] py-[3px] font-display text-[16px] font-bold">
+                      <span
+                        data-signature-price
+                        className="daam-shine-host inline-block bg-lime px-[7px] py-[3px] font-display text-[16px] font-bold"
+                      >
                         {p.priceLabel}
                       </span>
                     </div>
@@ -293,7 +307,7 @@ export function DaamStore({
                         <>
                           <button
                             type="button"
-                            onClick={() => addToCart(p)}
+                            onClick={(e) => addWithSignature(p, e.currentTarget)}
                             disabled={inCart(p.id)}
                             className={cn(
                               "store-press inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-ink text-[12px] font-bold disabled:opacity-60",

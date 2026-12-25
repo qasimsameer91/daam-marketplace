@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
+import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
 import { StoreBuyBox } from "@/components/store/store-buy-box";
 import { StoreViewBeacon } from "@/components/store/store-view-beacon";
 import { formatPKR } from "@/lib/domain/pricing";
@@ -106,8 +107,13 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
         </ol>
       </nav>
 
-      <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
-        <ListingGallery images={images} title={phone.modelName} />
+      <div
+        data-signature-card
+        className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12"
+      >
+        <div data-signature-image className="min-w-0">
+          <ListingGallery images={images} title={phone.modelName} />
+        </div>
 
         <div
           style={storeStagger(1)}
@@ -126,10 +132,14 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
           <h1 className="font-display text-[clamp(28px,3.6vw,46px)] leading-[0.98] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
             {phone.modelName}
           </h1>
-          <div>
-            <span className="store-price-swing bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink">
+          <div className="flex items-center justify-between gap-3">
+            <span
+              data-signature-price
+              className="store-price-swing daam-shine-host inline-block bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
+            >
               {priceUnknown ? t("priceSoon") : formatPKR(phone.pricePkr)}
             </span>
+            <SignatureSoundToggle className="border-2 border-ink text-ink sm:hidden" />
           </div>
 
           <StoreBuyBox

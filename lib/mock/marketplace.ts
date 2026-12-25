@@ -515,17 +515,37 @@ export function findStorePhone(slugId: string): MockListing | undefined {
   return daamListings.find((l) => l.shortId === shortId);
 }
 
-/** Other store phones: same brand first, in stock before coming soon; never marketplace listings. */
+/**
+ * "More from Daam Store": phones in the same price band (closest price first). Mostly the same
+ * brand, plus two from other brands so a buyer comparing an iPhone also sees e.g. a Samsung at
+ * that price. In stock with photos only; never marketplace listings.
+ */
 export function moreFromStore(phone: MockListing, limit = 8): MockListing[] {
-  return daamListings
-    .filter((l) => l.id !== phone.id && l.imageUrl && !l.unavailable)
-    .sort(
-      (a, b) =>
-        Number(b.brand === phone.brand) - Number(a.brand === phone.brand) ||
-        Number(a.comingSoon === true) - Number(b.comingSoon === true) ||
-        Math.abs(a.pricePkr - phone.pricePkr) - Math.abs(b.pricePkr - phone.pricePkr),
-    )
-    .slice(0, limit);
+  const pool = daamListings.filter(
+    (l) => l.id !== phone.id && l.imageUrl && !l.unavailable && l.pricePkr > 0,
+  );
+  const base = phone.pricePkr > 0 ? phone.pricePkr : 0;
+  const gap = (l: MockListing) => (base ? Math.abs(l.pricePkr - base) / base : 0);
+  const byPrice = (a: MockListing, b: MockListing) => gap(a) - gap(b);
+  const pick = (list: MockListing[], n: number) => {
+    // Prefer the ±20% band; widen only if the band is short.
+    const near = list.filter((l) => gap(l) <= 0.2).sort(byPrice);
+    const far = list.filter((l) => gap(l) > 0.2).sort(byPrice);
+    return [...near, ...far].slice(0, n);
+  };
+  const others = pick(
+    pool.filter((l) => l.brand !== phone.brand),
+    2,
+  );
+  const same = pick(
+    pool.filter((l) => l.brand === phone.brand),
+    limit - others.length,
+  );
+  const result = [...same];
+  // Put the other brands 3rd and 6th so they are seen, not buried at the end.
+  if (others[0]) result.splice(Math.min(2, result.length), 0, others[0]);
+  if (others[1]) result.splice(Math.min(5, result.length), 0, others[1]);
+  return result.slice(0, limit);
 }
 
 /** Same model first, then same brand; never the listing itself. */

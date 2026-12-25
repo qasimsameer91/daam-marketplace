@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import {
   StoreFooter,
@@ -23,7 +23,9 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <StoreIntro />
-      <StoreTopBar brands={storeBrands} />
+      <Suspense>
+        <StoreTopBar brands={storeBrands} />
+      </Suspense>
       <StoreNotice />
       <div
         id="store-content"
@@ -34,7 +36,9 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
       </div>
       <StoreFooter />
       <Toaster position="top-center" />
-      <StoreMobileNav />
+      <Suspense>
+        <StoreMobileNav />
+      </Suspense>
     </>
   );
 }

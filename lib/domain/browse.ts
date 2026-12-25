@@ -23,6 +23,19 @@ export interface BrowseFilters {
   days: number;
   sort: string;
 }
+/**
+ * Sub-brands that a parent brand filter also includes (master plan §5: Redmi and Poco have
+ * `parent_brand_id = Xiaomi`, so "Xiaomi" includes them).
+ */
+export const CHILD_BRANDS: Readonly<Record<string, readonly string[]>> = {
+  xiaomi: ["redmi", "poco"],
+};
+
+/** True when a listing of `listingBrand` belongs under the brand filter `brand`. */
+export function matchesBrand(listingBrand: string, brand: string): boolean {
+  return listingBrand === brand || (CHILD_BRANDS[brand]?.includes(listingBrand) ?? false);
+}
+
 export function filterListings(
   items: MockListing[],
   f: BrowseFilters,
@@ -38,9 +51,7 @@ export function filterListings(
       (!query ||
         `${l.modelName} ${l.brand} ${l.variantLabel}`.toLowerCase().includes(query) ||
         matches.includes(l.model)) &&
-      (!f.brand ||
-        l.brand === f.brand ||
-        (f.brand === "xiaomi" && ["redmi", "poco"].includes(l.brand))) &&
+      (!f.brand || matchesBrand(l.brand, f.brand)) &&
       (!f.model || l.model === f.model) &&
       (!f.city || l.citySlug === f.city) &&
       (!f.area || l.areaSlug === f.area) &&

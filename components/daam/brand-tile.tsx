@@ -10,22 +10,23 @@ interface BrandTileProps {
   logoUrl?: string | null;
   /** Active listing count; omit to hide. */
   count?: number;
+  /** Short factual one-liner about the brand; omit to hide. */
+  tagline?: string;
   className?: string;
 }
 
 /** Brand shortcut tile; the name stays legible when an official logo is unavailable. */
-export function BrandTile({ name, href, logoUrl, count, className }: BrandTileProps) {
+export function BrandTile({ name, href, logoUrl, count, tagline, className }: BrandTileProps) {
   const t = useTranslations("BrandTile");
   const identity = {
-    Apple: { mark: "a", color: "bg-pearl", copy: "apple" },
-    Samsung: { mark: "S", color: "bg-info/5", copy: "samsung" },
-    "Google Pixel": { mark: "G", color: "bg-success/5", copy: "google" },
-    OnePlus: { mark: "1+", color: "bg-clay/10", copy: "oneplus" },
-    Xiaomi: { mark: "mi", color: "bg-warning/5", copy: "xiaomi" },
+    Apple: { mark: "a", color: "bg-pearl" },
+    Samsung: { mark: "S", color: "bg-info/5" },
+    "Google Pixel": { mark: "G", color: "bg-success/5" },
+    OnePlus: { mark: "1+", color: "bg-clay/10" },
+    Xiaomi: { mark: "mi", color: "bg-warning/5" },
   }[name] ?? {
     mark: name === "All brands" ? "↗" : name.charAt(0),
     color: "bg-sand/70",
-    copy: "other",
   };
   return (
     <Link
@@ -59,9 +60,11 @@ export function BrandTile({ name, href, logoUrl, count, className }: BrandTilePr
         />
       </span>
       {logoUrl ? <span className="text-sm font-semibold">{name}</span> : null}
-      <span className="z-10 max-w-32 text-xs leading-relaxed text-muted-foreground">
-        {t(`descriptions.${identity.copy as "apple"}`)}
-      </span>
+      {tagline ? (
+        <span className="z-10 max-w-32 text-xs leading-relaxed text-muted-foreground">
+          {tagline}
+        </span>
+      ) : null}
       <span
         aria-hidden
         dir="ltr"

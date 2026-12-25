@@ -14,6 +14,7 @@ import {
 } from "@/lib/mock/marketplace";
 import type { Catalog } from "@/lib/data/catalog";
 import { filterListings, type BrowseFilters } from "@/lib/domain/browse";
+import { countBrandListings } from "@/lib/domain/brand-counts";
 import { PTA_STATUSES, NETWORK_LOCKS } from "@/lib/domain/pta";
 import { PHONE_CONDITIONS } from "@/lib/domain/condition";
 import { ListingCard } from "@/components/daam/listing-card";
@@ -118,19 +119,19 @@ function FilterControls({
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label} (
-            {
-              filterListings(
-                listings,
-                {
-                  ...filters,
-                  [key]: numberKeys.includes(key as (typeof numberKeys)[number])
-                    ? Number(o.value)
-                    : o.value,
-                },
-                mockNow,
-                models,
-              ).length
-            }
+            {key === "brand"
+              ? countBrandListings(listings, o.value, { filters, now: mockNow, aliases: models })
+              : filterListings(
+                  listings,
+                  {
+                    ...filters,
+                    [key]: numberKeys.includes(key as (typeof numberKeys)[number])
+                      ? Number(o.value)
+                      : o.value,
+                  },
+                  mockNow,
+                  models,
+                ).length}
             )
           </option>
         ))}

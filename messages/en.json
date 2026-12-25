@@ -1489,7 +1489,7 @@
     "inCart": "In cart",
     "addedToCart": "Added to cart",
     "notAvailable": "Not available",
-    "orderPlaced": "Order request sent — Daam will confirm your order shortly.",
+    "orderPlaced": "Saved to your cart. Online ordering is not open yet — nothing has been ordered or charged.",
     "cart": "Cart",
     "official": "Daam Official Store",
     "secureBadge": "Secure checkout",
@@ -1499,6 +1499,30 @@
     "sortLabel": "Sort",
     "comingSoon": "Coming soon",
     "availableSoon": "Will be available soon",
-    "priceSoon": "Price soon"
+    "priceSoon": "Price soon",
+    "storeName": "Daam Store",
+    "allNewMobiles": "All new mobiles",
+    "breadcrumb": "Breadcrumb",
+    "boxPackedNew": "Box packed · Brand new",
+    "hlSealed": "Brand new in a sealed box",
+    "hlPta": "PTA approved stock",
+    "hlSoldByDaam": "Sold and backed by Daam",
+    "specsTitle": "Specifications",
+    "specBrand": "Brand",
+    "specModel": "Model",
+    "specCondition": "Condition",
+    "specPta": "PTA status",
+    "specNetwork": "Network",
+    "conditionNew": "Brand new (sealed box)",
+    "ptaApproved": "PTA approved",
+    "factoryUnlocked": "Factory unlocked",
+    "moreFromStore": "More from Daam Store",
+    "trendingNote": "Most viewed this week",
+    "shot": {
+      "hero": "front and back",
+      "camera": "camera close-up",
+      "profile": "side profile",
+      "pedestal": "studio view"
+    }
   }
 }

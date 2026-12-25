@@ -1,15 +1,18 @@
 "use client";
-import Image from "next/image";
+import { CatalogImage } from "@/components/daam/catalog-image";
 import { useMemo, useState } from "react";
 import { ShieldCheck, ShoppingCart, Check, Search, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { readCart, writeCart } from "@/lib/store/cart";
 
 /** Serializable shape the server page passes down. No seller/contact data on Daam stock. */
 export interface StorePhone {
   id: string;
+  /** Stable store slug (used by the view counter). */
+  slug: string;
   href: string;
   name: string;
   price: number;
@@ -25,34 +28,16 @@ export interface StorePhone {
 interface DaamStoreProps {
   phones: StorePhone[];
   brands: { slug: string; name: string }[];
+  /** Store slugs, most viewed this week first (from the view counter). */
+  trending?: string[];
 }
 
 const PAGE = 24;
-const CART_KEY = "daam-cart";
-
-function readCart(): string[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(CART_KEY);
-    return raw ? (JSON.parse(raw) as string[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeCart(ids: string[]) {
-  try {
-    window.localStorage.setItem(CART_KEY, JSON.stringify(ids));
-  } catch {
-    /* private mode / blocked storage — cart stays in-memory only */
-  }
-}
-
 /**
  * Daam's own "New mobiles" store — a secure, buy-direct experience (no chat, no bidding).
  * Search, brand categories, a hot strip, then a Buy / Add-to-cart grid.
  */
-export function DaamStore({ phones, brands }: DaamStoreProps) {
+export function DaamStore({ phones, brands, trending = [] }: DaamStoreProps) {
   const t = useTranslations("DaamStore");
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState<string>("all");
@@ -78,15 +63,19 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
     return list;
   }, [phones, query, brand, sort]);
 
-  // "Hot right now" — a few premium, in-stock sets, shown only on the default view.
-  const hot = useMemo(
-    () =>
-      [...phones]
-        .filter((p) => p.available)
-        .sort((a, b) => b.price - a.price)
-        .slice(0, 8),
-    [phones],
-  );
+  // "Hot right now": the most viewed in-stock phones this week, topped up with premium sets
+  // while there is little view data.
+  const hot = useMemo(() => {
+    const bySlug = new Map(phones.map((p) => [p.slug, p]));
+    const picked = trending
+      .map((s) => bySlug.get(s))
+      .filter((p): p is StorePhone => p !== undefined && p.available && p.image !== null);
+    const seen = new Set(picked.map((p) => p.id));
+    const fill = [...phones]
+      .filter((p) => p.available && p.image !== null && !seen.has(p.id))
+      .sort((a, b) => b.price - a.price);
+    return [...picked, ...fill].slice(0, 8);
+  }, [phones, trending]);
   const showHot = query.trim() === "" && brand === "all" && sort === "default";
 
   const inCart = (id: string) => cart.includes(id);
@@ -129,10 +118,6 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
           </h1>
         </div>
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-2 border border-paper/30 px-3 py-2 text-[13px] font-semibold">
-            <ShieldCheck aria-hidden className="size-4 text-lime" />
-            {t("secureBadge")}
-          </span>
           <span className="inline-flex items-center gap-2 border border-paper/30 px-3 py-2 text-[13px] font-semibold">
             <ShoppingCart aria-hidden className="size-4" />
             {t("cart")} · {cart.length}
@@ -217,11 +202,10 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
               >
                 <div className="relative flex aspect-square items-center justify-center border-b-2 border-ink bg-sand text-[26px] text-ink/40">
                   {p.image ? (
-                    <Image
+                    <CatalogImage
                       src={p.image}
                       alt={p.name}
                       fill
-                      unoptimized
                       sizes="180px"
                       className="object-cover"
                     />
@@ -270,11 +254,10 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                   className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {p.image ? (
-                    <Image
+                    <CatalogImage
                       src={p.image}
                       alt={p.name}
                       fill
-                      unoptimized
                       loading="lazy"
                       sizes="(min-width: 1024px) 25vw, 50vw"
                       className="object-cover"

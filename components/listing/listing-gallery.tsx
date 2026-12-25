@@ -1,8 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
-import Image from "next/image";
-import { isCatalogPhoto } from "@/lib/catalog/catalog-photo";
+import { CatalogImage } from "@/components/daam/catalog-image";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -66,9 +65,8 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
               aria-label={t("open", { n: i + 1 })}
               className="relative aspect-[4/5] w-full shrink-0 snap-center bg-muted"
             >
-              <Image
+              <CatalogImage
                 src={img.src}
-                unoptimized={isCatalogPhoto(img.src)}
                 alt={img.alt}
                 fill
                 priority={i === 0}
@@ -94,9 +92,8 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
           aria-label={t("open", { n: index + 1 })}
           className="group relative aspect-[4/5] overflow-hidden rounded-card bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <Image
+          <CatalogImage
             src={current.src}
-            unoptimized={isCatalogPhoto(current.src)}
             alt={current.alt}
             fill
             priority
@@ -121,14 +118,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
                   i === index ? "ring-2 ring-foreground" : "opacity-70 hover:opacity-100",
                 )}
               >
-                <Image
-                  src={img.src}
-                  unoptimized={isCatalogPhoto(img.src)}
-                  alt=""
-                  fill
-                  sizes="96px"
-                  className="object-cover"
-                />
+                <CatalogImage src={img.src} alt="" fill sizes="96px" className="object-cover" />
               </button>
             ))}
           </div>
@@ -145,9 +135,8 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
             {t("photo", { n: index + 1, total })}
           </DialogDescription>
           <div className="relative min-h-0 flex-1 overflow-hidden rounded-button bg-muted">
-            <Image
+            <CatalogImage
               src={current.src}
-              unoptimized={isCatalogPhoto(current.src)}
               alt={current.alt}
               fill
               sizes="100vw"

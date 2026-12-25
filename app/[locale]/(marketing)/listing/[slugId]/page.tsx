@@ -18,12 +18,13 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
 import { formatPKR } from "@/lib/domain/pricing";
 import { requiresCpidBanner } from "@/lib/domain/pta";
-import { Link } from "@/lib/i18n/navigation";
+import { Link, redirect } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
 import {
   brands,
   cities,
   findListingBySlugId,
+  findStorePhone,
   mockNow,
   similarListings,
   type MockListing,
@@ -67,9 +68,14 @@ export async function generateMetadata({
 export default async function ListingPage({ params }: PageProps<"/[locale]/listing/[slugId]">) {
   const { slugId } = await params;
   const listing = findListingBySlugId(slugId);
-  if (!listing) notFound();
-
   const locale = await getLocale();
+  if (!listing) {
+    // Old links to Daam Store phones now live under /store.
+    const storePhone = findStorePhone(slugId);
+    if (storePhone) redirect({ href: storePhone.href, locale });
+    notFound();
+  }
+
   const appLocale = isAppLocale(locale) ? locale : "en";
   const [t, market, card, format, copy, store] = await Promise.all([
     getTranslations("Listing"),

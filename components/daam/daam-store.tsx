@@ -57,6 +57,8 @@ export function DaamStore({
   const [brand, setBrand] = useState<string>(initialBrand);
   const [sort, setSort] = useState<"default" | "low" | "high">("default");
   const [shown, setShown] = useState(PAGE);
+  // Brand chips stay tucked away until the shopper uses search (or picked a brand).
+  const [searching, setSearching] = useState(focusSearch || initialBrand !== "all");
   const cart = useStoreCart();
 
   useEffect(() => {
@@ -115,6 +117,7 @@ export function DaamStore({
         <Search aria-hidden className="size-[18px] opacity-60" />
         <input
           ref={searchRef}
+          onFocus={() => setSearching(true)}
           id="store-search"
           type="search"
           value={query}
@@ -128,37 +131,41 @@ export function DaamStore({
         />
       </div>
 
-      {/* CATEGORY CHIPS + SORT */}
+      {/* BRAND CHIPS (only once the shopper uses search) + SORT */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            setBrand("all");
-            setShown(PAGE);
-          }}
-          className={cn(
-            "min-h-11 border-2 border-ink px-4 text-[13px] font-bold",
-            brand === "all" ? "bg-lime" : "bg-white",
-          )}
-        >
-          {t("allBrands")}
-        </button>
-        {brandsPresent.map((b) => (
-          <button
-            key={b.slug}
-            type="button"
-            onClick={() => {
-              setBrand(b.slug);
-              setShown(PAGE);
-            }}
-            className={cn(
-              "min-h-11 border-2 border-ink px-4 text-[13px] font-bold",
-              brand === b.slug ? "bg-lime" : "bg-white",
-            )}
-          >
-            {b.name}
-          </button>
-        ))}
+        {searching ? (
+          <div className="flex animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] flex-wrap gap-2 motion-reduce:animate-none">
+            <button
+              type="button"
+              onClick={() => {
+                setBrand("all");
+                setShown(PAGE);
+              }}
+              className={cn(
+                "min-h-11 border-2 border-ink px-4 text-[13px] font-bold",
+                brand === "all" ? "bg-lime" : "bg-white",
+              )}
+            >
+              {t("allBrands")}
+            </button>
+            {brandsPresent.map((b) => (
+              <button
+                key={b.slug}
+                type="button"
+                onClick={() => {
+                  setBrand(b.slug);
+                  setShown(PAGE);
+                }}
+                className={cn(
+                  "min-h-11 border-2 border-ink px-4 text-[13px] font-bold",
+                  brand === b.slug ? "bg-lime" : "bg-white",
+                )}
+              >
+                {b.name}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <label className="ms-auto flex items-center gap-2 text-[13px] font-semibold">
           {t("sortLabel")}:
           <select

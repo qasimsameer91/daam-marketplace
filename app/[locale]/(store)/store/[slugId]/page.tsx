@@ -12,9 +12,25 @@ import { Link } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
 import { brands, findStorePhone, moreFromStore } from "@/lib/mock/marketplace";
 import { productOfferJsonLd } from "@/lib/seo/json-ld";
+import { DAAM_STORE_SPECS, type StoreSpecs } from "@/lib/mock/daam-store-specs";
 import { absoluteUrl } from "@/lib/site";
 
 const SHOTS = ["hero", "camera", "profile", "pedestal"] as const;
+
+type SpecKey = Exclude<keyof StoreSpecs, "source">;
+
+const SPEC_GROUPS: {
+  group: "performance" | "display" | "camera" | "battery" | "connectivity" | "body" | "warranty";
+  keys: SpecKey[];
+}[] = [
+  { group: "performance", keys: ["os", "chipset", "cpu", "gpu", "ram", "storage"] },
+  { group: "display", keys: ["display"] },
+  { group: "camera", keys: ["main_camera", "front_camera"] },
+  { group: "battery", keys: ["battery", "charging"] },
+  { group: "connectivity", keys: ["sim", "network", "wifi", "bluetooth", "nfc"] },
+  { group: "body", keys: ["fingerprint", "dimensions", "weight", "colors", "launch_date"] },
+  { group: "warranty", keys: ["warranty"] },
+];
 
 export async function generateMetadata({
   params,
@@ -47,6 +63,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
         }))
       : [{ src: "/phone-preview.svg", alt: phone.modelName }];
   const more = moreFromStore(phone, 8);
+  const full = DAAM_STORE_SPECS[phone.modelName];
 
   const highlights = [
     { icon: PackageCheck, label: t("hlSealed") },
@@ -136,7 +153,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
 
       <section
         aria-labelledby="store-specs"
-        className="mt-12 max-w-3xl border-2 border-ink bg-white p-6"
+        className="mt-12 max-w-4xl border-2 border-ink bg-white p-6"
       >
         <h2 id="store-specs" className="mb-4 font-display text-xl font-extrabold">
           {t("specsTitle")}
@@ -149,6 +166,37 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             </div>
           ))}
         </dl>
+        {full ? (
+          <>
+            {SPEC_GROUPS.map(({ group, keys }) => {
+              const rows = keys.filter((k) => full[k]);
+              if (rows.length === 0) return null;
+              return (
+                <div key={group} className="mt-6">
+                  <h3 className="border-b-2 border-ink pb-2 font-display text-[16px] font-extrabold">
+                    {t(`specGroups.${group}`)}
+                  </h3>
+                  <dl className="divide-y divide-border">
+                    {rows.map((k) => (
+                      <div
+                        key={k}
+                        className="grid grid-cols-[minmax(110px,35%)_1fr] gap-4 py-3 text-[15px]"
+                      >
+                        <dt className="text-muted-foreground">{t(`specLabels.${k}`)}</dt>
+                        <dd className="font-mono text-[14px] font-semibold break-words">
+                          {full[k]}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              );
+            })}
+            <p className="mt-5 text-[12px] text-muted-foreground">{t("specSource")}</p>
+          </>
+        ) : (
+          <p className="mt-4 text-[13px] text-muted-foreground">{t("specsPending")}</p>
+        )}
       </section>
 
       {more.length > 0 ? (

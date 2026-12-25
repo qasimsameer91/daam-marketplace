@@ -1516,7 +1516,7 @@
     "conditionNew": "بالکل نیا (سیل شدہ باکس)",
     "ptaApproved": "پی ٹی اے منظور شدہ",
     "factoryUnlocked": "فیکٹری اَن لاکڈ",
-    "moreFromStore": "دام اسٹور سے مزید",
+    "moreFromStore": "اسی قیمت کے ملتے جلتے فون",
     "trendingNote": "اس ہفتے سب سے زیادہ دیکھے گئے",
     "shot": {
       "hero": "آگے اور پیچھے",
@@ -1548,6 +1548,44 @@
     "itemsCount": "{count, plural, one {# چیز} other {# چیزیں}}",
     "cartTotal": "کل",
     "checkout": "چیک آؤٹ",
-    "checkoutSoon": "آن لائن ادائیگی جڑتے ہی چیک آؤٹ کھل جائے گا۔ آپ کی کارٹ اسی ڈیوائس پر محفوظ رہتی ہے۔"
+    "checkoutSoon": "آن لائن ادائیگی جڑتے ہی چیک آؤٹ کھل جائے گا۔ آپ کی کارٹ اسی ڈیوائس پر محفوظ رہتی ہے۔",
+    "specGroups": {
+      "performance": "کارکردگی",
+      "display": "اسکرین",
+      "camera": "کیمرا",
+      "battery": "بیٹری",
+      "connectivity": "کنیکٹیویٹی",
+      "body": "باڈی",
+      "warranty": "وارنٹی"
+    },
+    "specLabels": {
+      "os": "آپریٹنگ سسٹم",
+      "chipset": "چپ سیٹ",
+      "cpu": "سی پی یو",
+      "gpu": "جی پی یو",
+      "ram": "ریم",
+      "storage": "اسٹوریج",
+      "display": "اسکرین",
+      "main_camera": "مین کیمرا",
+      "front_camera": "فرنٹ کیمرا",
+      "battery": "بیٹری",
+      "charging": "چارجنگ",
+      "sim": "سم",
+      "network": "نیٹ ورک",
+      "wifi": "وائی فائی",
+      "bluetooth": "بلوٹوتھ",
+      "nfc": "این ایف سی",
+      "fingerprint": "فنگر پرنٹ",
+      "dimensions": "سائز",
+      "weight": "وزن",
+      "colors": "رنگ",
+      "warranty": "وارنٹی",
+      "launch_date": "لانچ"
+    },
+    "specSource": "تفصیلات whatmobile.com.pk سے۔ اگر کوئی بات اہم ہو تو خریدنے سے پہلے دام سے تصدیق کر لیں۔",
+    "specsPending": "اس فون کی مکمل تفصیلات شامل کی جا رہی ہیں۔",
+    "navBrands": "برانڈز",
+    "brandsTitle": "برانڈ کے حساب سے خریدیں",
+    "brandCount": "{count, plural, one {# فون} other {# فون}}"
   }
 }

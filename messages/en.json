@@ -1516,7 +1516,7 @@
     "conditionNew": "Brand new (sealed box)",
     "ptaApproved": "PTA approved",
     "factoryUnlocked": "Factory unlocked",
-    "moreFromStore": "More from Daam Store",
+    "moreFromStore": "Similar phones at this price",
     "trendingNote": "Most viewed this week",
     "shot": {
       "hero": "front and back",
@@ -1548,6 +1548,44 @@
     "itemsCount": "{count, plural, one {# item} other {# items}}",
     "cartTotal": "Total",
     "checkout": "Checkout",
-    "checkoutSoon": "Checkout opens once online payment is connected. Your cart stays saved on this device."
+    "checkoutSoon": "Checkout opens once online payment is connected. Your cart stays saved on this device.",
+    "specGroups": {
+      "performance": "Performance",
+      "display": "Display",
+      "camera": "Camera",
+      "battery": "Battery",
+      "connectivity": "Connectivity",
+      "body": "Body",
+      "warranty": "Warranty"
+    },
+    "specLabels": {
+      "os": "OS",
+      "chipset": "Chipset",
+      "cpu": "CPU",
+      "gpu": "GPU",
+      "ram": "RAM",
+      "storage": "Storage",
+      "display": "Screen",
+      "main_camera": "Main camera",
+      "front_camera": "Front camera",
+      "battery": "Battery",
+      "charging": "Charging",
+      "sim": "SIM",
+      "network": "Network",
+      "wifi": "Wi-Fi",
+      "bluetooth": "Bluetooth",
+      "nfc": "NFC",
+      "fingerprint": "Fingerprint",
+      "dimensions": "Dimensions",
+      "weight": "Weight",
+      "colors": "Colours",
+      "warranty": "Warranty",
+      "launch_date": "Launched"
+    },
+    "specSource": "Specifications from whatmobile.com.pk. Check with Daam before buying if a detail matters to you.",
+    "specsPending": "Full specifications for this phone are being added.",
+    "navBrands": "Brands",
+    "brandsTitle": "Shop by brand",
+    "brandCount": "{count, plural, one {# phone} other {# phones}}"
   }
 }

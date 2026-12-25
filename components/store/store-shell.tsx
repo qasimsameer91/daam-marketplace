@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, Home, Search, ShoppingCart, Store } from "lucide-react";
+import { ArrowLeftRight, Home, LayoutGrid, Search, ShoppingCart, Store } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useStoreCart } from "@/hooks/use-store-cart";
@@ -40,6 +40,7 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
   const path = usePathname();
   const router = useRouter();
   const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 bg-ink text-paper">
@@ -64,7 +65,11 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
             const value = q.trim();
             router.push(value ? `/store?q=${encodeURIComponent(value)}` : "/store");
           }}
-          className="mx-auto hidden w-full max-w-[520px] items-center gap-2 border border-paper/25 bg-paper/5 px-3 md:flex"
+          onFocus={() => setOpen(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+          }}
+          className="relative mx-auto hidden w-full max-w-[520px] items-center gap-2 border border-paper/25 bg-paper/5 px-3 md:flex"
         >
           <Search aria-hidden className="size-4 opacity-70" />
           <input
@@ -74,6 +79,26 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
             aria-label={t("searchPlaceholder")}
             className="w-full bg-transparent py-[11px] text-[14px] text-paper outline-none placeholder:text-paper/50"
           />
+          {open ? (
+            <div className="absolute inset-x-0 top-full z-50 mt-2 animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] border-2 border-ink bg-paper p-3 text-ink shadow-[6px_6px_0_var(--color-ink)] motion-reduce:animate-none">
+              <p className="mb-2 text-[12px] font-bold tracking-[1px] uppercase">
+                {t("brandsMenu")}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {brands.map((b) => (
+                  <Link
+                    key={b.slug}
+                    href={`/store?brand=${b.slug}`}
+                    prefetch={false}
+                    onClick={() => setOpen(false)}
+                    className="inline-flex min-h-11 items-center border-2 border-ink px-3 text-[13px] font-bold hover:bg-lime"
+                  >
+                    {b.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </form>
         <div className="ms-auto flex items-center gap-2 md:ms-0">
           <Link
@@ -86,26 +111,6 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
           <CartLink />
         </div>
       </div>
-      <nav aria-label={t("brandsMenu")} className="border-t border-paper/15">
-        <div className="mx-auto flex max-w-[1440px] [scrollbar-width:none] gap-1 overflow-x-auto px-4 md:px-8 lg:px-10">
-          <Link
-            href="/store"
-            className="inline-flex min-h-11 shrink-0 items-center px-3 text-[13px] font-bold whitespace-nowrap text-lime"
-          >
-            {t("allBrands")}
-          </Link>
-          {brands.map((b) => (
-            <Link
-              key={b.slug}
-              href={`/store?brand=${b.slug}`}
-              prefetch={false}
-              className="inline-flex min-h-11 shrink-0 items-center px-3 text-[13px] font-semibold whitespace-nowrap hover:text-lime"
-            >
-              {b.name}
-            </Link>
-          ))}
-        </div>
-      </nav>
     </header>
   );
 }
@@ -127,6 +132,12 @@ export function StoreMobileNav() {
   const count = cartCount(useStoreCart());
   const items = [
     { href: "/store", label: t("navStore"), Icon: Home, active: path === "/store" },
+    {
+      href: "/store/brands",
+      label: t("navBrands"),
+      Icon: LayoutGrid,
+      active: path === "/store/brands",
+    },
     { href: "/store?focus=search", label: t("navSearch"), Icon: Search, active: false },
     { href: "/store/cart", label: t("cart"), Icon: ShoppingCart, active: path === "/store/cart" },
     { href: "/", label: t("navMarketplace"), Icon: ArrowLeftRight, active: false },
@@ -134,7 +145,7 @@ export function StoreMobileNav() {
   return (
     <nav
       aria-label={t("storeNav")}
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t-2 border-ink bg-ink pb-[env(safe-area-inset-bottom)] text-paper md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t-2 border-ink bg-ink pb-[env(safe-area-inset-bottom)] text-paper md:hidden"
     >
       {items.map(({ href, label, Icon, active }) => (
         <Link

@@ -16,6 +16,7 @@ const APP_ONLY = [
   "Notifications",
   "AdminCampaigns",
   "Admin",
+  "AdminAuth",
 ] as const;
 
 export function pickClientMessages(

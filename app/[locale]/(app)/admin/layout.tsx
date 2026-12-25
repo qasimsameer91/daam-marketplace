@@ -3,17 +3,18 @@ import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ADMIN_LOGIN_PATH } from "@/lib/auth/admin-gate";
 import { getStaffAccess } from "@/lib/auth/staff-access";
 import { redirect } from "@/lib/i18n/navigation";
 
 /**
  * Staff-only. `proxy.ts` already blocks non-staff requests; this repeats the check where the
- * console renders, so nothing from the admin tree is sent unless the database says the signed-in
- * user is a moderator, admin or super admin.
+ * console renders, so nothing from the admin tree is sent unless the signed-in user is the claimed
+ * Daam admin or the database says they are a moderator, admin or super admin.
  */
 async function AdminGate({ children }: { children: ReactNode }) {
   const access = await getStaffAccess();
-  if (access === "signed_out") redirect({ href: "/login", locale: await getLocale() });
+  if (access === "signed_out") redirect({ href: ADMIN_LOGIN_PATH, locale: await getLocale() });
   if (access !== "staff") notFound();
   return <AdminShell>{children}</AdminShell>;
 }

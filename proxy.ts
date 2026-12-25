@@ -1,7 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
-import { matchAdminPath, resolveStaffAccess, supabaseConfigured } from "@/lib/auth/admin-gate";
+import {
+  ADMIN_LOGIN_PATH,
+  matchAdminPath,
+  resolveStaffAccess,
+  supabaseConfigured,
+} from "@/lib/auth/admin-gate";
 import { routing } from "@/lib/i18n/routing";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -14,7 +19,8 @@ type PendingCookie = {
 };
 
 /**
- * Locale routing for every page, plus a server-side lock on the admin console. The lock runs here
+ * Locale routing for every page, plus a server-side lock on the admin console (signed out →
+ * `/[locale]/admin-login`, which itself is outside the lock). The lock runs here
  * (not only in the admin layout) so it also covers RSC requests that fetch a page segment without
  * re-rendering the layout.
  */
@@ -45,7 +51,7 @@ export default async function proxy(request: NextRequest) {
 
   let response: NextResponse;
   if (access === "signed_out") {
-    response = NextResponse.redirect(new URL(`/${locale}/login`, request.url));
+    response = NextResponse.redirect(new URL(`/${locale}${ADMIN_LOGIN_PATH}`, request.url));
   } else if (access === "forbidden") {
     // Unknown path under the locale → the localized 404 page; the admin console is never rendered.
     response = NextResponse.rewrite(new URL(`/${locale}/not-found`, request.url), { status: 404 });

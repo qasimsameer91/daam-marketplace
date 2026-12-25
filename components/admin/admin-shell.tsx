@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { AdminSignOutButton } from "./auth/admin-sign-out-button";
 
 const links = [
   { key: "overview", href: "/admin", Icon: LayoutDashboard },
@@ -29,13 +30,16 @@ export function AdminShell({ children }: { children: ReactNode }) {
             {t("title")}
           </h1>
         </div>
-        <span
-          className={cn(
-            "inline-flex items-center gap-2 rounded-chip border border-border bg-warning/20 px-3 py-1 text-xs font-medium text-warning-ink",
-          )}
-        >
-          {t("previewBadge")}
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span
+            className={cn(
+              "inline-flex items-center gap-2 rounded-chip border border-border bg-warning/20 px-3 py-1 text-xs font-medium text-warning-ink",
+            )}
+          >
+            {t("previewBadge")}
+          </span>
+          <AdminSignOutButton />
+        </div>
       </div>
       <p className="mt-4 rounded-card border border-border bg-muted/50 p-4 text-sm text-muted-foreground">
         {t("previewNotice")}

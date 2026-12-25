@@ -6,6 +6,7 @@ import { listings, daamListings, brands, cities, mockNow } from "@/lib/mock/mark
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { getTrendingSlugs } from "@/lib/store/trending";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DaamStore");
@@ -17,10 +18,11 @@ export default async function BoxPackedPage({
 }: PageProps<"/[locale]/phones/box-packed">) {
   const { source } = await searchParams;
   const active: "daam" | "sellers" = source === "sellers" ? "sellers" : "daam";
-  const [t, market, store] = await Promise.all([
+  const [t, market, store, trending] = await Promise.all([
     getTranslations("BoxPacked"),
     getTranslations("Market"),
     getTranslations("DaamStore"),
+    getTrendingSlugs(),
   ]);
 
   // From Daam = Daam's own sealed catalogue (secure store); From sellers = box-packed listings.
@@ -28,6 +30,7 @@ export default async function BoxPackedPage({
 
   const storePhones: StorePhone[] = daamListings.map((l) => ({
     id: l.id,
+    slug: l.slug,
     href: l.href,
     name: l.modelName,
     price: l.pricePkr,
@@ -67,7 +70,7 @@ export default async function BoxPackedPage({
       </div>
 
       {active === "daam" ? (
-        <DaamStore phones={storePhones} brands={brands} />
+        <DaamStore phones={storePhones} brands={brands} trending={trending} />
       ) : (
         <section>
           <h1 className="font-display text-[clamp(30px,4vw,48px)] leading-[0.95] font-extrabold tracking-[-1.5px] rtl:leading-[1.25]">

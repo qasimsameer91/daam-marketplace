@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATALOG_PHOTO_BASE, isCatalogPhoto } from "./catalog-photo";
+import { CATALOG_PHOTO_BASE, catalogPhotoUrl, isCatalogPhoto } from "./catalog-photo";
 import { DAAM_STORE_IMAGES } from "@/lib/mock/daam-store-images";
 
 describe("isCatalogPhoto", () => {
@@ -17,5 +17,24 @@ describe("isCatalogPhoto", () => {
       expect(urls).toHaveLength(4);
       for (const u of urls) expect(isCatalogPhoto(u)).toBe(true);
     }
+  });
+});
+
+describe("catalogPhotoUrl", () => {
+  const src = `${CATALOG_PHOTO_BASE}apple/iphone-17/01-hero.webp`;
+  it("picks the smallest lossless copy that covers the slot", () => {
+    expect(catalogPhotoUrl(src, 256)).toBe(
+      `${CATALOG_PHOTO_BASE}w480/apple/iphone-17/01-hero.webp`,
+    );
+    expect(catalogPhotoUrl(src, 480)).toBe(
+      `${CATALOG_PHOTO_BASE}w480/apple/iphone-17/01-hero.webp`,
+    );
+    expect(catalogPhotoUrl(src, 750)).toBe(
+      `${CATALOG_PHOTO_BASE}w960/apple/iphone-17/01-hero.webp`,
+    );
+  });
+  it("uses the full original for wide slots and leaves other images alone", () => {
+    expect(catalogPhotoUrl(src, 1920)).toBe(src);
+    expect(catalogPhotoUrl("/phone-preview.svg", 480)).toBe("/phone-preview.svg");
   });
 });

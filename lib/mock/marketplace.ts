@@ -275,6 +275,11 @@ export function listingHref(slug: string, shortId: string): string {
   return `/listing/${slug}-${shortId}`;
 }
 
+/** Daam Store product pages live under /store, apart from marketplace listings. */
+export function storeHref(slug: string, shortId: string): string {
+  return `/store/${slug}-${shortId}`;
+}
+
 const base = sampleListings.map((listing, i): MockListing => {
   const sellerUsername = SELLERS[i % SELLERS.length]!;
   const slug = slugFor(listing.modelName, listing.variantLabel);
@@ -454,7 +459,7 @@ export const daamListings: MockListing[] = DAAM_STORE_PHONES.map((p, i): MockLis
     id: `daam-${i}`,
     slug,
     shortId,
-    href: listingHref(slug, shortId),
+    href: storeHref(slug, shortId),
     modelName: p.name,
     variantLabel: "Box packed · New",
     pricePkr: p.price,
@@ -501,9 +506,26 @@ export const daamListings: MockListing[] = DAAM_STORE_PHONES.map((p, i): MockLis
 /** Resolve `/listing/[slug]-[shortId]`: the short id is the last dash-separated segment. */
 export function findListingBySlugId(slugId: string): MockListing | undefined {
   const shortId = slugId.slice(slugId.lastIndexOf("-") + 1);
-  return (
-    listings.find((l) => l.shortId === shortId) ?? daamListings.find((l) => l.shortId === shortId)
-  );
+  return listings.find((l) => l.shortId === shortId);
+}
+
+/** A Daam Store phone by `/store/[slug]-[shortId]`. */
+export function findStorePhone(slugId: string): MockListing | undefined {
+  const shortId = slugId.slice(slugId.lastIndexOf("-") + 1);
+  return daamListings.find((l) => l.shortId === shortId);
+}
+
+/** Other store phones: same brand first, in stock before coming soon; never marketplace listings. */
+export function moreFromStore(phone: MockListing, limit = 8): MockListing[] {
+  return daamListings
+    .filter((l) => l.id !== phone.id && l.imageUrl && !l.unavailable)
+    .sort(
+      (a, b) =>
+        Number(b.brand === phone.brand) - Number(a.brand === phone.brand) ||
+        Number(a.comingSoon === true) - Number(b.comingSoon === true) ||
+        Math.abs(a.pricePkr - phone.pricePkr) - Math.abs(b.pricePkr - phone.pricePkr),
+    )
+    .slice(0, limit);
 }
 
 /** Same model first, then same brand; never the listing itself. */

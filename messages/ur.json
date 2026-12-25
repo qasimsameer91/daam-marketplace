@@ -1489,7 +1489,7 @@
     "inCart": "کارٹ میں",
     "addedToCart": "کارٹ میں شامل ہو گیا",
     "notAvailable": "دستیاب نہیں",
-    "orderPlaced": "آرڈر کی درخواست بھیج دی گئی — دام جلد آپ کے آرڈر کی تصدیق کرے گا۔",
+    "orderPlaced": "آپ کی کارٹ میں محفوظ ہو گیا۔ آن لائن آرڈر ابھی شروع نہیں ہوا — کوئی آرڈر نہیں ہوا اور نہ کوئی رقم لی گئی۔",
     "cart": "کارٹ",
     "official": "دام آفیشل اسٹور",
     "secureBadge": "محفوظ چیک آؤٹ",
@@ -1499,6 +1499,30 @@
     "sortLabel": "ترتیب",
     "comingSoon": "جلد آ رہا ہے",
     "availableSoon": "جلد دستیاب ہوگا",
-    "priceSoon": "قیمت جلد"
+    "priceSoon": "قیمت جلد",
+    "storeName": "دام اسٹور",
+    "allNewMobiles": "تمام نئے موبائل",
+    "breadcrumb": "راستہ",
+    "boxPackedNew": "باکس پیک · بالکل نیا",
+    "hlSealed": "سیل شدہ باکس میں بالکل نیا",
+    "hlPta": "پی ٹی اے منظور شدہ اسٹاک",
+    "hlSoldByDaam": "دام کی طرف سے فروخت اور ضمانت",
+    "specsTitle": "تفصیلات",
+    "specBrand": "برانڈ",
+    "specModel": "ماڈل",
+    "specCondition": "حالت",
+    "specPta": "پی ٹی اے",
+    "specNetwork": "نیٹ ورک",
+    "conditionNew": "بالکل نیا (سیل شدہ باکس)",
+    "ptaApproved": "پی ٹی اے منظور شدہ",
+    "factoryUnlocked": "فیکٹری اَن لاکڈ",
+    "moreFromStore": "دام اسٹور سے مزید",
+    "trendingNote": "اس ہفتے سب سے زیادہ دیکھے گئے",
+    "shot": {
+      "hero": "آگے اور پیچھے",
+      "camera": "کیمرے کا قریبی منظر",
+      "profile": "سائیڈ منظر",
+      "pedestal": "اسٹوڈیو منظر"
+    }
   }
 }

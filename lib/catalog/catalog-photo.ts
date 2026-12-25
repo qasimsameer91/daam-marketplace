@@ -11,3 +11,17 @@ export function isCatalogPhoto(src: string | null | undefined): boolean {
     (src.startsWith(CATALOG_PHOTO_BASE) || src.startsWith("/phones/catalog/"))
   );
 }
+
+/** Lossless copies stored next to every catalog photo: phones/w480/…, phones/w960/… */
+export const CATALOG_WIDTHS = [480, 960] as const;
+
+/**
+ * next/image loader for catalog photos. Picks the smallest lossless copy that is at least as
+ * wide as the slot needs; anything wider than 960px gets the full 1600px original. Pixels are
+ * never re-encoded lossily — a smaller copy is just the same photo at the size the screen shows.
+ */
+export function catalogPhotoUrl(src: string, width: number): string {
+  if (!src.startsWith(CATALOG_PHOTO_BASE)) return src;
+  const size = CATALOG_WIDTHS.find((w) => width <= w);
+  return size ? `${CATALOG_PHOTO_BASE}w${size}/${src.slice(CATALOG_PHOTO_BASE.length)}` : src;
+}

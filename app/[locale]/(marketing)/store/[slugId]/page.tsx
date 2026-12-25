@@ -1,0 +1,190 @@
+import { BadgeCheck, ChevronRight, PackageCheck, ShieldCheck, Smartphone } from "lucide-react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { CatalogImage } from "@/components/daam/catalog-image";
+import { ListingGallery } from "@/components/listing/listing-gallery";
+import { JsonLd } from "@/components/seo/json-ld";
+import { StoreBuyBox } from "@/components/store/store-buy-box";
+import { StoreHeader } from "@/components/store/store-header";
+import { StoreViewBeacon } from "@/components/store/store-view-beacon";
+import { formatPKR } from "@/lib/domain/pricing";
+import { Link } from "@/lib/i18n/navigation";
+import { isAppLocale } from "@/lib/i18n/routing";
+import { brands, findStorePhone, moreFromStore } from "@/lib/mock/marketplace";
+import { productOfferJsonLd } from "@/lib/seo/json-ld";
+import { absoluteUrl } from "@/lib/site";
+
+const SHOTS = ["hero", "camera", "profile", "pedestal"] as const;
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/store/[slugId]">): Promise<Metadata> {
+  const { slugId } = await params;
+  const phone = findStorePhone(slugId);
+  if (!phone) return {};
+  const t = await getTranslations("DaamStore");
+  const price = phone.comingSoon && phone.pricePkr === 0 ? "" : ` · ${formatPKR(phone.pricePkr)}`;
+  return { title: `${phone.modelName}${price} | ${t("storeName")}` };
+}
+
+export default async function StoreProductPage({ params }: PageProps<"/[locale]/store/[slugId]">) {
+  const { slugId } = await params;
+  const phone = findStorePhone(slugId);
+  if (!phone) notFound();
+
+  const locale = await getLocale();
+  const appLocale = isAppLocale(locale) ? locale : "en";
+  const t = await getTranslations("DaamStore");
+  const brandName = brands.find((b) => b.slug === phone.brand)?.name ?? phone.brand;
+  const priceUnknown = phone.comingSoon === true && phone.pricePkr === 0;
+  const available = !phone.unavailable;
+  const photos = phone.gallery ?? (phone.imageUrl ? [phone.imageUrl] : []);
+  const images =
+    photos.length > 0
+      ? photos.map((src, i) => ({
+          src,
+          alt: `${phone.modelName} · ${t(`shot.${SHOTS[i] ?? "hero"}`)}`,
+        }))
+      : [{ src: "/phone-preview.svg", alt: phone.modelName }];
+  const more = moreFromStore(phone, 8);
+
+  const highlights = [
+    { icon: PackageCheck, label: t("hlSealed") },
+    { icon: BadgeCheck, label: t("hlPta") },
+    { icon: ShieldCheck, label: t("hlSoldByDaam") },
+  ];
+  const specs: [string, string][] = [
+    [t("specBrand"), brandName],
+    [t("specModel"), phone.modelName],
+    [t("specCondition"), t("conditionNew")],
+    [t("specPta"), t("ptaApproved")],
+    [t("specNetwork"), t("factoryUnlocked")],
+  ];
+
+  return (
+    <main className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 md:px-8 lg:px-10">
+      <JsonLd
+        data={productOfferJsonLd({
+          name: phone.modelName,
+          brand: brandName,
+          url: absoluteUrl(appLocale, phone.href),
+          image: photos[0] ?? null,
+          pricePkr: phone.pricePkr,
+          condition: "brand_new",
+          sold: !available,
+        })}
+      />
+      <StoreViewBeacon slug={phone.slug} />
+      <StoreHeader />
+
+      <nav aria-label={t("breadcrumb")} className="mt-4 mb-5 text-sm text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-1">
+          <li>
+            <Link
+              href="/phones/box-packed"
+              className="inline-flex min-h-11 items-center hover:text-foreground"
+            >
+              {t("storeName")}
+            </Link>
+          </li>
+          <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
+          <li className="inline-flex min-h-11 items-center">{brandName}</li>
+        </ol>
+      </nav>
+
+      <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
+        <ListingGallery images={images} title={phone.modelName} />
+
+        <div className="flex flex-col gap-5 self-start border-2 border-ink bg-white p-5 md:p-7">
+          <div className="flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
+              <PackageCheck aria-hidden className="size-[14px]" />
+              {t("boxPackedNew")}
+            </span>
+            <span className="inline-flex items-center gap-1 border-[1.5px] border-ink px-2 py-[3px] text-[12px] font-bold">
+              <Smartphone aria-hidden className="size-[14px]" />
+              {brandName}
+            </span>
+          </div>
+          <h1 className="font-display text-[clamp(28px,3.6vw,46px)] leading-[0.98] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
+            {phone.modelName}
+          </h1>
+          <div>
+            <span className="bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink">
+              {priceUnknown ? t("priceSoon") : formatPKR(phone.pricePkr)}
+            </span>
+          </div>
+
+          <StoreBuyBox id={phone.id} available={available} comingSoon={phone.comingSoon === true} />
+
+          <ul className="flex flex-col gap-3 border-t-2 border-ink pt-5">
+            {highlights.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 text-[15px] font-semibold">
+                <Icon aria-hidden className="size-5 shrink-0" />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <section
+        aria-labelledby="store-specs"
+        className="mt-12 max-w-3xl border-2 border-ink bg-white p-6"
+      >
+        <h2 id="store-specs" className="mb-4 font-display text-xl font-extrabold">
+          {t("specsTitle")}
+        </h2>
+        <dl className="divide-y divide-border">
+          {specs.map(([k, v]) => (
+            <div key={k} className="flex justify-between gap-4 py-3 text-[15px]">
+              <dt className="text-muted-foreground">{k}</dt>
+              <dd className="text-end font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {more.length > 0 ? (
+        <section aria-labelledby="store-more" className="mt-14">
+          <h2
+            id="store-more"
+            className="mb-5 font-display text-2xl font-extrabold tracking-[-0.6px]"
+          >
+            {t("moreFromStore")}
+          </h2>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {more.map((p) => (
+              <Link
+                key={p.id}
+                href={p.href}
+                prefetch={false}
+                className="flex flex-col border-2 border-ink bg-white outline-none hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:hover:translate-y-0"
+              >
+                <div className="relative aspect-[4/3] border-b-2 border-ink bg-sand">
+                  {p.imageUrl ? (
+                    <CatalogImage
+                      src={p.imageUrl}
+                      alt={p.modelName}
+                      fill
+                      loading="lazy"
+                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                      className="object-cover"
+                    />
+                  ) : null}
+                </div>
+                <div className="p-3">
+                  <div className="truncate font-display text-[15px] font-bold">{p.modelName}</div>
+                  <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold">
+                    {p.comingSoon && p.pricePkr === 0 ? t("priceSoon") : formatPKR(p.pricePkr)}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </main>
+  );
+}

@@ -15,6 +15,8 @@ This is the shared handoff for Codex, Claude and the project owner. Read the lat
 
 **Checks I ran myself.** `pnpm typecheck` is clean and `pnpm lint` is clean. `pnpm test`: 157 pass and 1 fails. The failing test is `lib/data/catalog.test.ts` (ZodError, `image_url` undefined in the model rows mock). **It already fails on HEAD 47b1397 without these changes** (checked with `git stash`), so this branch did not cause it. Not checked: a production build, 360px, RTL and screenshots. Use the Vercel preview for those.
 
+**Update, same day: photos moved to Cloudflare R2.** The 492 photos now live in the owner's R2 bucket `daam-phones`. The `daam-photos` Worker serves them at `https://daam-photos.qzm-daam.workers.dev/phones/...` with year-long immutable caching; writes need a bearer token that is kept outside the repo. `public/phones/catalog/` was removed from the branch, and `lib/catalog/catalog-photo.ts` now accepts the R2 base. New test: `lib/catalog/catalog-photo.test.ts` (3 tests pass). Muse is making the missing 1,432 models (4 photos each) and delivers them as `DAAM-MISSING-*.zip`. The workspace script `ingest.py` does the lossless conversion with a pixel check, uploads to R2 and regenerates `lib/mock/daam-store-images.ts`. Later: serve the photos from a custom domain instead of workers.dev once Daam has a domain on Cloudflare.
+
 **Next step.** The owner reviews the preview. Merge to main only on his go-ahead. Optional: fix the catalog test mock (add `image_url`), and later move `models.image_url` to these photos via a Supabase migration.
 
 ## 2026-11-13 — Claude (Opus): CONFIRMED design direction = the hard-edge `.dc.html` pack

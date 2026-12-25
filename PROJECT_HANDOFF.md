@@ -1,5 +1,9 @@
 # Daam project handoff
 
+## 2026-12-25 (23:55) — Claude (Opus 5.5): new margin tiers on coming-soon prices
+
+Owner gave new tiers on a call (market price → added): under 10k +1,500; 10k +2,000; 20k +3,000; 30k +4,000; 40k +5,000; 50k +6,000; 60k +7,000; 90k +11,000; 150k +12,500; 200k +14,000; 250k +16,000; 300k +22,000; 400k +25,000; 500k +30,000; 600k +37,500 (owner said 35–40k). Gaps between the spoken points were filled by holding the lower tier. Applied to the 91 coming-soon phones that have a whatmobile market price (`lib/mock/daam-coming-soon.ts`; script `/home/claude/r2/new_margin.py`). The owner's own catalogue prices (`lib/mock/daam-catalog.ts`) are unchanged: there is no market price on file for them, and it is not yet known whether they are market or final prices.
+
 ## 2026-12-25 (late night) — Claude (Opus 5.5): removed never-released store phones; owner pricing note recorded
 
 - Owner said on a call to remove store phones that never launched. Removed 61 names from `lib/mock/daam-catalog.ts` that I'm confident never shipped (e.g. Galaxy S11/S11 Plus/S11e, Note 22 Ultra, Note 20 Plus, S30 Ultra, Z Fold Lite, Oppo Find X4, Find N Flip, Xiaomi Mi 7, Mi Mix 5, Poco F2, iPhone Duo, Tecno Phantom Ultimate). Names I wasn't sure about stay (e.g. Redmi 7 Pro, Oppo A6 2020, Infinix Hot 11 Pro, Galaxy C9, Galaxy M20s) — owner to confirm.

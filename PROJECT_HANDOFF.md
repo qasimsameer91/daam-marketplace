@@ -2,6 +2,10 @@
 
 This is the shared handoff for Codex, Claude and the project owner. Read the latest entry before starting work. After each work session, add a dated entry at the top describing who worked, what changed, actual checks and their results, unfinished work, relevant commits/uncommitted files, and the next concrete step. Mark information reported by another agent separately from what you verified. Never record secrets, phone numbers or full IMEIs.
 
+## 2026-12-25 (later) — Claude (Opus 5.5): removed non-studio catalog photos
+
+The owner flagged some photos as not studio-looking (iPhone 17 / 17 Pro). I reviewed all 316 hero photos on contact sheets and removed 78 model sets. 5 were cartoon-like 3D renders (iPhone 17, 17 Pro, 17 Pro Max, 16 Pro, 16 Pro Max). 73 were flat mockups on a pasted white base: most LG, Sony, Huawei, Honor and itel, Asus, Nokia C/G, Galaxy S20 FE–S23 and others. Their 312 files were deleted from R2. The `daam-photos` Worker cache namespace moved to `/v2/`, so deleted files now return 404 and writes clear the cache. 79 store names lost their photos and show the placeholder until Muse remakes them; the list is in the workspace `removed_entries.json`, and the brief is on the QZM board under `daam-missing-photos`. 244 store names keep photos. Typecheck and all 161 tests pass. Only hero photos were reviewed, not angles 02–04.
+
 ## 2026-12-25 — Claude (Opus 5.5): studio photos on the box-packed Daam store
 
 **What changed (branch `feat/daam-store-catalog-images`, preview only, not merged to main).**

@@ -53,7 +53,7 @@ export function StoreBuyBox({
             addToCart(item);
             toast.success(t("addedToCart"));
           }}
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink bg-white text-[15px] font-bold hover:bg-sand"
+          className="store-press inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink bg-white text-[15px] font-bold hover:bg-sand"
         >
           <ShoppingCart aria-hidden className="size-4" />
           {t("addToCart")}
@@ -65,7 +65,7 @@ export function StoreBuyBox({
           addToCart(item);
           router.push("/store/cart");
         }}
-        className="inline-flex min-h-12 flex-1 items-center justify-center border-2 border-ink bg-lime text-[15px] font-bold text-ink"
+        className="store-press inline-flex min-h-12 flex-1 items-center justify-center border-2 border-ink bg-lime text-[15px] font-bold text-ink"
       >
         {t("buyNow")}
       </button>

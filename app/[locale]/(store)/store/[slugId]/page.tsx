@@ -12,6 +12,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
 import { brands, findStorePhone, moreFromStore } from "@/lib/mock/marketplace";
 import { productOfferJsonLd } from "@/lib/seo/json-ld";
+import { storeColumn, storeStagger } from "@/lib/store/motion";
 import { DAAM_STORE_SPECS, type StoreSpecs } from "@/lib/mock/daam-store-specs";
 import { absoluteUrl } from "@/lib/site";
 
@@ -108,7 +109,10 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
         <ListingGallery images={images} title={phone.modelName} />
 
-        <div className="flex flex-col gap-5 self-start border-2 border-ink bg-white p-5 md:p-7">
+        <div
+          style={storeStagger(1)}
+          className="store-in flex flex-col gap-5 self-start border-2 border-ink bg-white p-5 md:p-7"
+        >
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
               <PackageCheck aria-hidden className="size-[14px]" />
@@ -123,7 +127,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             {phone.modelName}
           </h1>
           <div>
-            <span className="bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink">
+            <span className="store-price-swing bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink">
               {priceUnknown ? t("priceSoon") : formatPKR(phone.pricePkr)}
             </span>
           </div>
@@ -153,7 +157,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
 
       <section
         aria-labelledby="store-specs"
-        className="mt-12 max-w-4xl border-2 border-ink bg-white p-6"
+        className="store-scroll-in mt-12 max-w-4xl border-2 border-ink bg-white p-6"
       >
         <h2 id="store-specs" className="mb-4 font-display text-xl font-extrabold">
           {t("specsTitle")}
@@ -208,14 +212,15 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             {t("moreFromStore")}
           </h2>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {more.map((p) => (
+            {more.map((p, i) => (
               <Link
                 key={p.id}
                 href={p.href}
                 prefetch={false}
-                className="flex flex-col border-2 border-ink bg-white outline-none hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:hover:translate-y-0"
+                style={storeColumn(i)}
+                className="store-scroll-in store-lift flex flex-col border-2 border-ink bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <div className="relative aspect-[4/3] border-b-2 border-ink bg-sand">
+                <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-ink bg-sand">
                   {p.imageUrl ? (
                     <CatalogImage
                       src={p.imageUrl}
@@ -223,7 +228,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
                       fill
                       loading="lazy"
                       sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className="object-cover"
+                      className="store-photo object-cover"
                     />
                   ) : null}
                 </div>

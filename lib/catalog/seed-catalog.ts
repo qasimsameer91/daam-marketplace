@@ -14,6 +14,8 @@ export interface CatalogModel {
   brandSlug: string;
   name: string;
   popularity: number;
+  /** Launch year from the seed (used by the Phone Doctor estimate); null when unknown. */
+  releaseYear: number | null;
   supportsBatteryHealth: boolean;
   aliases: string[];
   variants: { ramGb: number | null; storageGb: number }[];
@@ -22,7 +24,7 @@ export interface CatalogModel {
 }
 
 export interface SellCatalog {
-  brands: { slug: string; name: string }[];
+  brands: { slug: string; name: string; parentSlug: string | null }[];
   models: CatalogModel[];
   cities: { slug: string; nameEn: string; nameUr: string }[];
   areas: { citySlug: string; slug: string; nameEn: string; nameUr: string }[];
@@ -60,7 +62,7 @@ export async function getSellCatalog(): Promise<SellCatalog> {
   return {
     brands: [...brands]
       .sort((a, b) => Number(a.sort_order) - Number(b.sort_order))
-      .map((b) => ({ slug: b.slug ?? "", name: b.name ?? "" })),
+      .map((b) => ({ slug: b.slug ?? "", name: b.name ?? "", parentSlug: b.parent_slug || null })),
     models: models.map((m) => {
       const slug = m.slug ?? "";
       return {
@@ -68,6 +70,7 @@ export async function getSellCatalog(): Promise<SellCatalog> {
         brandSlug: m.brand_slug ?? "",
         name: m.name ?? "",
         popularity: Number(m.popularity ?? 0),
+        releaseYear: m.release_year ? Number(m.release_year) || null : null,
         supportsBatteryHealth: m.supports_battery_health === "true",
         aliases: (aliasesBy.get(slug) ?? []).map((a) => a.alias ?? ""),
         variants: (variantsBy.get(slug) ?? [])

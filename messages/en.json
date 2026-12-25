@@ -1642,5 +1642,192 @@
       "title": "No brands have listings yet",
       "body": "Brands appear here once phones are listed."
     }
+  },
+  "PhoneDoctor": {
+    "metaTitle": "Phone Doctor: what's my phone worth?",
+    "metaDescription": "Pick your phone, add three photos and answer a few questions to get a rough price range. Estimate only, not an offer.",
+    "eyebrow": "PHONE DOCTOR",
+    "title": "What's your old phone worth?",
+    "intro": "Pick your phone, add three photos and answer a few questions. You get a rough price range in about a minute. Free.",
+    "estimateBadge": "Estimate only. Not an offer from Daam.",
+    "privacyTitle": "Your photos stay private",
+    "privacyBody": "Photos are used only for this check. They are processed in memory and then thrown away: not saved, not shown to anyone and not added to a listing.",
+    "privacyBodyOff": "The AI photo check isn't switched on yet, so your photos are not sent anywhere. Nothing is saved.",
+    "steps": {
+      "phone": "Your phone",
+      "photos": "Photos",
+      "questions": "A few questions",
+      "result": "Your estimate"
+    },
+    "back": "Back",
+    "next": "Next",
+    "check": "Check my phone",
+    "checking": "Checking your phone…",
+    "phone": {
+      "searchLabel": "Search your phone model",
+      "searchPlaceholder": "e.g. iPhone 13, S23 Ultra, Redmi Note 13",
+      "popular": "Popular models",
+      "noModels": "No model found. Try a shorter name.",
+      "change": "Change",
+      "selected": "Your phone",
+      "storageTitle": "Storage",
+      "storageHint": "You can see it in Settings → About phone.",
+      "noPrice": "Daam doesn't have a price for this model yet, so we can't estimate it. You can still list it for sale.",
+      "pickModel": "Pick your phone model first.",
+      "pickStorage": "Pick the storage size."
+    },
+    "photos": {
+      "intro": "Take three clear photos in good light. Wipe the phone first and switch the screen off so cracks and scratches show.",
+      "slots": {
+        "front": "Front",
+        "back": "Back",
+        "sides": "Sides"
+      },
+      "tips": {
+        "front": "Screen off, straight on. Show any cracks.",
+        "back": "Whole back and the camera bump.",
+        "sides": "Edges and corners, where dents show."
+      },
+      "add": "Add {slot} photo",
+      "replace": "Replace {slot} photo",
+      "remove": "Remove {slot} photo",
+      "preparing": "Getting the photo ready…",
+      "tooBig": "This photo is over 10 MB. Try another one.",
+      "notImage": "That file isn't a photo. Use a JPG, PNG or WebP picture.",
+      "failed": "We couldn't use that photo. Try another one.",
+      "needAll": "Add all three photos so the AI can check the phone.",
+      "aiOffTitle": "The AI photo check isn't switched on yet",
+      "aiOffBody": "You don't need photos for now. On the next step, tell us about the screen and body yourself.",
+      "skip": "Continue without photos"
+    },
+    "questions": {
+      "selfTitle": "Screen and body (your own check)",
+      "selfIntro": "Look at the phone under a bright light and choose what fits best.",
+      "aiFailed": "The AI photo check didn't work this time. Please tell us about the screen and body yourself.",
+      "screen": "Screen",
+      "body": "Body (back and sides)",
+      "screenValues": {
+        "flawless": "No marks",
+        "minor_scratches": "Light scratches",
+        "visible_scratches": "Clear scratches",
+        "cracked": "Cracked",
+        "replaced": "Screen replaced"
+      },
+      "bodyValues": {
+        "flawless": "No marks",
+        "minor_marks": "Small marks",
+        "visible_marks": "Clear scuffs",
+        "dents_or_cracks": "Dents or cracks"
+      },
+      "battery": "Battery health (%)",
+      "batteryHint": "iPhone: Settings → Battery → Battery Health. Leave it empty if you don't know.",
+      "batteryPlaceholder": "e.g. 88",
+      "batteryInvalid": "Enter a number from 40 to 100, or leave it empty.",
+      "pta": "PTA status",
+      "ptaValues": {
+        "pta_approved": "PTA approved",
+        "non_pta": "Non-PTA",
+        "cpid_patched": "CPID / patched",
+        "unknown": "Not sure"
+      },
+      "ptaHelp": "How to check PTA status",
+      "box": "Box",
+      "boxValues": {
+        "box_matching_imei": "Box, IMEI matches",
+        "box_not_matching": "Box, IMEI doesn't match",
+        "no_box": "No box"
+      },
+      "charger": "Original charger",
+      "chargerValues": {
+        "yes": "Included",
+        "no": "Not included"
+      },
+      "age": "How long have you used it?",
+      "ageValues": {
+        "under_1": "Under 1 year",
+        "1_2": "1–2 years",
+        "2_3": "2–3 years",
+        "3_plus": "3+ years",
+        "unknown": "Not sure"
+      },
+      "required": "Please choose one."
+    },
+    "errors": {
+      "rate_limited": "Too many checks in a short time. Please wait {minutes} min and try again.",
+      "too_large": "One of the photos is too big. Try a smaller one.",
+      "bad_photo": "We couldn't read one of the photos. Try taking it again.",
+      "unknown_model": "We couldn't find that model. Please pick it again.",
+      "bad_request": "Something was missing. Please check your answers.",
+      "network": "We couldn't reach Daam. Check your connection and try again."
+    },
+    "result": {
+      "notOffer": "This is an estimate, not an offer.",
+      "notOfferBody": "Daam is not buying your phone. Real prices depend on the buyer, your city and the phone in hand.",
+      "rangeLabel": "Rough value of your {model}",
+      "range": "{low} – {high}",
+      "gradeTitle": "Condition",
+      "gradeAi": "Checked by AI from your photos",
+      "gradeSelf": "From your own answers (no AI check)",
+      "screen": "Screen",
+      "body": "Body",
+      "confidence": "AI confidence: {percent}%",
+      "aiNotes": "What the AI noticed (in English)",
+      "aiOff": "The AI photo check isn't switched on yet, so this uses your own answers.",
+      "aiFailed": "The AI photo check didn't work this time, so this uses your own answers.",
+      "whyTitle": "What moved the price",
+      "startFrom": "Starting point: Daam's current price for a new {model}, {price}.",
+      "startFromComingSoon": "Starting point: the current market price Daam lists for a new {model}, {price}.",
+      "stepsNote": "Each step applies to the amount after the step before it.",
+      "factors": {
+        "used": "Used phone (compared with new)",
+        "age": "About {years} years of use",
+        "ageRelease": "Age from its launch year (about {years} years)",
+        "ageAssumed": "Age not known (we assumed {years} years)",
+        "screen": "Screen: {value}",
+        "body": "Body: {value}",
+        "battery": "Battery: {value}",
+        "pta": "PTA: {value}",
+        "box": "Box: {value}",
+        "charger": "Charger: {value}"
+      },
+      "batteryValues": {
+        "90_plus": "90% or more",
+        "85_89": "85–89%",
+        "80_84": "80–84%",
+        "70_79": "70–79%",
+        "under_70": "under 70%",
+        "unknown": "not known"
+      },
+      "noChange": "no change",
+      "notesTitle": "Good to know",
+      "notes": {
+        "variant_not_priced": "Daam's price is for another storage size of this model, so the range is wider.",
+        "battery_unknown": "Battery health isn't known, so the range is wider.",
+        "pta_unknown": "PTA status isn't known, so the range is wider.",
+        "cpid_warning": "Buyers pay much less for CPID / patched phones, and many won't buy one at all.",
+        "low_confidence": "The AI wasn't very sure about your photos. Clearer photos give a better estimate.",
+        "self_assessed": "Screen and body are based on your own description.",
+        "age_assumed": "We didn't know the phone's age, so we assumed about 1.5 years.",
+        "capped_at_new": "The top of the range is capped at Daam's new price."
+      },
+      "noEstimateTitle": "No estimate for this model yet",
+      "noEstimateBody": "Daam doesn't have a current price for the {model}, so we can't estimate it fairly.",
+      "sellTitle": "Ready to sell?",
+      "sellBody": "List it on Daam in about two minutes. You set the price.",
+      "sellCta": "Sell it on Daam",
+      "again": "Check another phone"
+    },
+    "home": {
+      "eyebrow": "NEW · PHONE DOCTOR",
+      "title": "What's your old phone worth?",
+      "body": "Three photos and a few questions. Get a rough price range in about a minute. Free.",
+      "cta": "Check my phone",
+      "note": "Estimate only, not an offer."
+    },
+    "sellLink": {
+      "title": "Not sure what price to ask?",
+      "body": "Phone Doctor gives you a rough price range for your phone.",
+      "cta": "Check its value"
+    }
   }
 }

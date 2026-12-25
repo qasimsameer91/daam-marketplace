@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Check, Eye, RotateCcw } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -21,6 +22,7 @@ import {
   type WizardStep,
 } from "@/lib/validation/listing";
 import { variantLabel } from "@/lib/domain/variant";
+import { parseSellPrefill } from "@/lib/phone-doctor/sell-link";
 import { SellFormProvider, type SellData } from "./sell-form-context";
 import { SellPreview } from "./sell-preview";
 import { SellSuccess } from "./sell-success";
@@ -49,7 +51,15 @@ export function SellWizard(data: SellData) {
   const common = useTranslations("Common");
   const rtl = useLocale() === "ur";
   const reduced = usePrefersReducedMotion();
-  const form = useForm<ListingInput>({ defaultValues: emptyListingDraft() });
+  // `/sell?model=<slug>&storage=<gb>` (from Phone Doctor) pre-picks the phone. A saved draft,
+  // if there is one, still wins: the seller sees "draft restored" and can start over.
+  const searchParams = useSearchParams();
+  const form = useForm<ListingInput>({
+    defaultValues: {
+      ...emptyListingDraft(),
+      ...parseSellPrefill(searchParams, data.catalog.models),
+    },
+  });
   const [screen, setScreen] = useState<Screen>(0);
   const [direction, setDirection] = useState(1);
   const [publishedTitle, setPublishedTitle] = useState("");

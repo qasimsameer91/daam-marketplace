@@ -4,6 +4,7 @@ import { Lock, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DaamMeterLive } from "@/components/daam/daam-meter-live";
+import { DoctorSellLink } from "@/components/phone-doctor/doctor-sell-link";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -58,6 +59,7 @@ export function StepPrice() {
 
   return (
     <div className="flex flex-col gap-8">
+      <DoctorSellLink />
       <div className="flex flex-col gap-3">
         <label htmlFor="field-pricePkr" className="text-sm font-semibold">
           {t("priceTitle")}

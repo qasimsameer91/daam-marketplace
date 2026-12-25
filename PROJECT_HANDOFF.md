@@ -1,5 +1,11 @@
 # Daam project handoff
 
+## 2026-12-26 — Claude (Opus 5.5): brands + admin-lock combined on `feat/finish-store-run`
+
+- Merged `fix/brands-page` and `fix/admin-lock-honest-login` onto current main (after #10). `messages/en.json` and `messages/ur.json` conflicted; resolved key by key, keeping both sides' strings (no key had two different values). This handoff file kept both entries.
+- **Checks run:** lint ✓, typecheck ✓, 188 unit tests ✓, prettier ✓ on changed files. Not merged to main; waiting for the owner's OK.
+- **Still open from the 25 Dec worker run:** `lib/mock/daam-store-specs.ts` is still empty (the whatmobile specs + warranty workers' results never reached the repo; whatmobile is not reachable from this sandbox). The market-price results and the store motion work are not in any branch. Owner decisions still open: store "Buy now" destination (WhatsApp vs COD form) and the new margin table on the ~1,400 catalogue phones. `deploy/daam-live` is an older line (17 ahead, 10 behind main) and was left alone.
+
 ## 2026-12-26 — Claude (Opus 5.5): All brands page fixes (branch `fix/brands-page`)
 
 - **One shared count.** New `lib/domain/brand-counts.ts`: `countBrandListings()` (wraps `filterListings`, so Redmi + Poco count under Xiaomi per master plan §5) and `brandsWithListings()`. The `/brands` page and the browse brand dropdown (`components/marketplace/browse-client.tsx`) both use it, so Xiaomi now shows 60 on both (was 15 vs 60). `matchesBrand`/`CHILD_BRANDS` moved into `lib/domain/browse.ts`. Tests: `lib/domain/brand-counts.test.ts`.

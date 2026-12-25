@@ -83,7 +83,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   const title = `${listing.modelName} · ${listing.variantLabel}`;
   const d = listing.detail;
   const images = Array.from({ length: Math.max(d.imageCount, 1) }, (_, i) => ({
-    src: listing.imageUrl ?? "/phone-preview.svg",
+    src: listing.gallery?.[i] ?? listing.imageUrl ?? "/phone-preview.svg",
     alt: listing.isDemo
       ? card("illustrativeImage")
       : `${title} (${t("gallery.photo", { n: i + 1, total: d.imageCount })})`,

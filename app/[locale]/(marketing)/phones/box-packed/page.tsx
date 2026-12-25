@@ -30,6 +30,7 @@ export default async function BoxPackedPage({
     priceLabel: formatPKR(l.pricePkr),
     brand: l.brand,
     available: !l.unavailable,
+    image: l.imageUrl,
   }));
 
   const cityLabel = (slug: string) =>

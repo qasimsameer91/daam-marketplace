@@ -18,6 +18,7 @@ import type { PtaCheckSource, PtaRegType } from "@/lib/domain/pta";
 import { DESIGN_NOW, sampleListings } from "./design-samples";
 import { EXTRA_PHONES } from "./extra-listings";
 import { DAAM_PHONES } from "./daam-catalog";
+import { DAAM_STORE_IMAGES } from "./daam-store-images";
 
 export const mockNow = DESIGN_NOW;
 export const brands = [
@@ -160,6 +161,8 @@ export interface MockListing extends ListingCardData {
   shopSlug: string | null;
   /** Box-packed phones sold by Daam itself (official stock) vs listed by sellers. */
   soldByDaam?: boolean;
+  /** Studio catalog photos (hero, camera, profile, pedestal) for Daam store phones. */
+  gallery?: readonly string[];
   detail: MockListingDetail;
 }
 
@@ -426,6 +429,7 @@ export const daamListings: MockListing[] = DAAM_PHONES.map((p, i): MockListing =
   const slug = slugFor(p.name, "box");
   const shortId = shortIdFor(i + 5000);
   const storageMatch = p.name.match(/(\d+)\s?GB\)/i) ?? p.name.match(/(\d+)\s?TB\)/i);
+  const gallery = DAAM_STORE_IMAGES[p.name];
   return {
     id: `daam-${i}`,
     slug,
@@ -444,7 +448,7 @@ export const daamListings: MockListing[] = DAAM_PHONES.map((p, i): MockListing =
     area: null,
     areaSlug: "",
     publishedAt: new Date(mockNow.getTime() - (i + 1) * 3600000).toISOString(),
-    imageUrl: null,
+    imageUrl: gallery?.[0] ?? null,
     isDemo: true,
     isFeatured: false,
     isFavorited: false,
@@ -462,9 +466,10 @@ export const daamListings: MockListing[] = DAAM_PHONES.map((p, i): MockListing =
     unavailable: !p.available,
     sellerUsername: "daam-official",
     shopSlug: null,
+    gallery,
     detail: {
       ...DETAILS[0]!,
-      imageCount: 1,
+      imageCount: gallery?.length ?? 1,
       ptaCheckSource: "seller_declared",
       ptaCheckedAt: null,
       ptaRegType: "official_import",

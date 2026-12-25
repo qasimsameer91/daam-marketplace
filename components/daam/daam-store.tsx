@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { ShieldCheck, ShoppingCart, Check, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -15,6 +16,8 @@ export interface StorePhone {
   priceLabel: string;
   brand: string;
   available: boolean;
+  /** Studio hero photo (lossless WebP, served as-is), or null for the placeholder. */
+  image: string | null;
 }
 
 interface DaamStoreProps {
@@ -209,8 +212,19 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 prefetch={false}
                 className="w-[180px] shrink-0 snap-start border-2 border-ink bg-white"
               >
-                <div className="flex aspect-square items-center justify-center border-b-2 border-ink bg-sand text-[26px] text-ink/40">
-                  ⌁
+                <div className="relative flex aspect-square items-center justify-center border-b-2 border-ink bg-sand text-[26px] text-ink/40">
+                  {p.image ? (
+                    <Image
+                      src={p.image}
+                      alt={p.name}
+                      fill
+                      unoptimized
+                      sizes="180px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    "⌁"
+                  )}
                 </div>
                 <div className="p-3">
                   <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
@@ -250,9 +264,21 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 <Link
                   href={p.href}
                   prefetch={false}
-                  className="relative flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  ⌁
+                  {p.image ? (
+                    <Image
+                      src={p.image}
+                      alt={p.name}
+                      fill
+                      unoptimized
+                      loading="lazy"
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    "⌁"
+                  )}
                   {!p.available ? (
                     <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
                       {t("notAvailable")}

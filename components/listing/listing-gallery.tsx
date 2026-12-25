@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import Image from "next/image";
+import { isCatalogPhoto } from "@/lib/catalog/catalog-photo";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -67,6 +68,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
             >
               <Image
                 src={img.src}
+                unoptimized={isCatalogPhoto(img.src)}
                 alt={img.alt}
                 fill
                 priority={i === 0}
@@ -94,6 +96,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
         >
           <Image
             src={current.src}
+            unoptimized={isCatalogPhoto(current.src)}
             alt={current.alt}
             fill
             priority
@@ -118,7 +121,14 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
                   i === index ? "ring-2 ring-foreground" : "opacity-70 hover:opacity-100",
                 )}
               >
-                <Image src={img.src} alt="" fill sizes="96px" className="object-cover" />
+                <Image
+                  src={img.src}
+                  unoptimized={isCatalogPhoto(img.src)}
+                  alt=""
+                  fill
+                  sizes="96px"
+                  className="object-cover"
+                />
               </button>
             ))}
           </div>
@@ -137,6 +147,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
           <div className="relative min-h-0 flex-1 overflow-hidden rounded-button bg-muted">
             <Image
               src={current.src}
+              unoptimized={isCatalogPhoto(current.src)}
               alt={current.alt}
               fill
               sizes="100vw"

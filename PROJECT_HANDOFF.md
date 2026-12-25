@@ -1,5 +1,16 @@
 # Daam project handoff
 
+## 2026-12-25 (night) — Claude (Opus 5.5): store product pages, fast lossless photos, live trending
+
+Branch `feat/store-page-fast-photos` (commit 072fec3, preview dpl_81UiSSseG2c4JdA4ftPPaL7fB4qJ READY).
+
+- **Store vs marketplace split.** Daam Store phones now link to `/store/[slug]-[shortId]` (`app/[locale]/(marketing)/store/[slugId]/page.tsx`): store header (`components/store/store-header.tsx`), gallery, buy box (`components/store/store-buy-box.tsx`, shared cart in `lib/store/cart.ts`), specs and "More from Daam Store" (`moreFromStore`). No city, listed time, views, seller, IMEI, meetup safety or marketplace "similar". Old `/listing/...` links to store phones redirect. `findListingBySlugId` no longer returns store phones.
+- **Photo speed.** Cards were downloading the 1600px original (~0.6–1.6 MB each). `/home/claude/r2/gen_variants.py` makes pixel-checked lossless WebP copies at `phones/w480/...` and `phones/w960/...` on R2. `components/daam/catalog-image.tsx` + `catalogPhotoUrl()` pick the copy that fits the slot; full-screen viewer still gets the original. Hero copy is ~130 KB vs ~616 KB.
+- **Trending.** New Cloudflare Worker `daam-stats` (https://daam-stats.qzm-daam.workers.dev) + D1 `daam-stats` (table `views(day, pid, n)`). `StoreViewBeacon` posts one view per session per store slug; the worker counts at most one view per IP-hash per phone per hour and stores no personal data. `/trending?days=7` feeds "Hot right now"; while data is thin it tops up with premium in-stock phones.
+- **Fixes.** `proxy.ts` matcher was `.*\..*` inside a JS string (= any char), so every non-root URL without `/en` or `/ur` 404'd; now escaped. Removed a duplicate "Apple iPhone 18 Pro" entry whose name was a pasted owner note (pricing rule: 15% discount on non-discontinued phones + 2k margin — NOT applied, owner to confirm). Removed the fake "Secure checkout" badge; "Buy now" no longer says an order was sent.
+- **Checks run:** lint ✓, typecheck ✓, 163 unit tests ✓, preview: store grid serves `w480` photos and `/en/store/...` links, product page renders store layout, bare `/phones/box-packed` returns 200.
+- **Not done / open:** whole-site audit (forked, read-only) found: login is fake OTP, sell flow saves nothing, messages and notifications are demo, `/admin` open without login, store has no orders table or checkout, every page carries the "Frontend preview" banner (correctly, since listings are sample data). Go-live order: SMS provider + real OTP → create-listing action with R2 photo upload → read pages from Supabase → store orders → remove preview banners. ~100 never-released store names (Galaxy S11 etc.) still listed, pending owner OK.
+
 This is the shared handoff for Codex, Claude and the project owner. Read the latest entry before starting work. After each work session, add a dated entry at the top describing who worked, what changed, actual checks and their results, unfinished work, relevant commits/uncommitted files, and the next concrete step. Mark information reported by another agent separately from what you verified. Never record secrets, phone numbers or full IMEIs.
 
 ## 2026-12-25 (evening) — Claude (Opus 5.5): Muse photo batch 1 + studio remakes live

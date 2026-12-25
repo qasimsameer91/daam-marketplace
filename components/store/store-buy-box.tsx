@@ -2,34 +2,25 @@
 
 import { Check, Clock, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { toast } from "sonner";
-import { readCart, writeCart } from "@/lib/store/cart";
+import { useStoreCart } from "@/hooks/use-store-cart";
+import { Link, useRouter } from "@/lib/i18n/navigation";
+import { addToCart, type CartItem } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 
-/** Buy / Add-to-cart for one Daam Store phone. Same cart as the store grid. */
+/** Buy / Add-to-cart for one Daam Store phone. Buy now adds it and opens the cart. */
 export function StoreBuyBox({
-  id,
+  item,
   available,
   comingSoon,
 }: {
-  id: string;
+  item: Omit<CartItem, "qty">;
   available: boolean;
   comingSoon: boolean;
 }) {
   const t = useTranslations("DaamStore");
-  const [cart, setCart] = useState<string[]>(() => readCart());
-  const inCart = cart.includes(id);
-
-  function add(silent: boolean) {
-    setCart((prev) => {
-      if (prev.includes(id)) return prev;
-      const next = [...prev, id];
-      writeCart(next);
-      return next;
-    });
-    toast.success(silent ? t("orderPlaced") : t("addedToCart"));
-  }
+  const router = useRouter();
+  const inCart = useStoreCart().some((i) => i.id === item.id);
 
   if (!available) {
     return (
@@ -47,25 +38,33 @@ export function StoreBuyBox({
 
   return (
     <div className="flex gap-3">
-      <button
-        type="button"
-        onClick={() => add(false)}
-        disabled={inCart}
-        className={cn(
-          "inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink text-[15px] font-bold disabled:opacity-70",
-          inCart ? "bg-success" : "bg-white hover:bg-sand",
-        )}
-      >
-        {inCart ? (
+      {inCart ? (
+        <Link
+          href="/store/cart"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink bg-success text-[15px] font-bold"
+        >
           <Check aria-hidden className="size-4" />
-        ) : (
+          {t("inCart")}
+        </Link>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            addToCart(item);
+            toast.success(t("addedToCart"));
+          }}
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink bg-white text-[15px] font-bold hover:bg-sand"
+        >
           <ShoppingCart aria-hidden className="size-4" />
-        )}
-        {inCart ? t("inCart") : t("addToCart")}
-      </button>
+          {t("addToCart")}
+        </button>
+      )}
       <button
         type="button"
-        onClick={() => add(true)}
+        onClick={() => {
+          addToCart(item);
+          router.push("/store/cart");
+        }}
         className="inline-flex min-h-12 flex-1 items-center justify-center border-2 border-ink bg-lime text-[15px] font-bold text-ink"
       >
         {t("buyNow")}

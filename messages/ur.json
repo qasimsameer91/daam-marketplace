@@ -1523,6 +1523,31 @@
       "camera": "کیمرے کا قریبی منظر",
       "profile": "سائیڈ منظر",
       "pedestal": "اسٹوڈیو منظر"
-    }
+    },
+    "skipToContent": "مواد پر جائیں",
+    "storeHome": "دام اسٹور ہوم",
+    "brandsMenu": "برانڈ کے حساب سے خریدیں",
+    "storeNav": "اسٹور مینو",
+    "navStore": "اسٹور",
+    "navSearch": "تلاش",
+    "navMarketplace": "دام مارکیٹ پلیس",
+    "orderingNotice": "آن لائن آرڈر جلد شروع ہوں گے۔ آپ ابھی فون کارٹ میں ڈال سکتے ہیں؛ ابھی نہ کوئی آرڈر ہوتا ہے نہ رقم لی جاتی ہے۔",
+    "footerTagline": "نئے، سیل شدہ، پی ٹی اے منظور شدہ فون جو دام فروخت کرتا اور ضمانت دیتا ہے۔",
+    "footerPta": "پی ٹی اے گائیڈ",
+    "footerHelp": "مدد",
+    "footerContact": "رابطہ",
+    "heroTitle": "نئے فون۔ سیل باکس۔ دام کی قیمت۔",
+    "inStockCount": "{count, plural, one {# فون اسٹاک میں} other {# فون اسٹاک میں}}",
+    "cartWithCount": "کارٹ، {count, plural, =0 {خالی} one {# چیز} other {# چیزیں}}",
+    "cartTitle": "آپ کی کارٹ",
+    "cartEmpty": "آپ کی کارٹ خالی ہے۔",
+    "continueShopping": "اسٹور دیکھیں",
+    "qtyLess": "ایک کم",
+    "qtyMore": "ایک زیادہ",
+    "remove": "ہٹائیں",
+    "itemsCount": "{count, plural, one {# چیز} other {# چیزیں}}",
+    "cartTotal": "کل",
+    "checkout": "چیک آؤٹ",
+    "checkoutSoon": "آن لائن ادائیگی جڑتے ہی چیک آؤٹ کھل جائے گا۔ آپ کی کارٹ اسی ڈیوائس پر محفوظ رہتی ہے۔"
   }
 }

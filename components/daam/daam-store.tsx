@@ -1,12 +1,13 @@
 "use client";
 import { CatalogImage } from "@/components/daam/catalog-image";
-import { useMemo, useState } from "react";
-import { ShieldCheck, ShoppingCart, Check, Search, Clock } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ShoppingCart, Check, Search, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Link } from "@/lib/i18n/navigation";
+import { Link, useRouter } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { readCart, writeCart } from "@/lib/store/cart";
+import { addToCart as addItem } from "@/lib/store/cart";
+import { useStoreCart } from "@/hooks/use-store-cart";
 
 /** Serializable shape the server page passes down. No seller/contact data on Daam stock. */
 export interface StorePhone {
@@ -30,6 +31,10 @@ interface DaamStoreProps {
   brands: { slug: string; name: string }[];
   /** Store slugs, most viewed this week first (from the view counter). */
   trending?: string[];
+  initialQuery?: string;
+  initialBrand?: string;
+  /** Put the cursor in the search box (store bottom bar "Search"). */
+  focusSearch?: boolean;
 }
 
 const PAGE = 24;
@@ -37,13 +42,26 @@ const PAGE = 24;
  * Daam's own "New mobiles" store — a secure, buy-direct experience (no chat, no bidding).
  * Search, brand categories, a hot strip, then a Buy / Add-to-cart grid.
  */
-export function DaamStore({ phones, brands, trending = [] }: DaamStoreProps) {
+export function DaamStore({
+  phones,
+  brands,
+  trending = [],
+  initialQuery = "",
+  initialBrand = "all",
+  focusSearch = false,
+}: DaamStoreProps) {
   const t = useTranslations("DaamStore");
-  const [query, setQuery] = useState("");
-  const [brand, setBrand] = useState<string>("all");
+  const router = useRouter();
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState(initialQuery);
+  const [brand, setBrand] = useState<string>(initialBrand);
   const [sort, setSort] = useState<"default" | "low" | "high">("default");
   const [shown, setShown] = useState(PAGE);
-  const [cart, setCart] = useState<string[]>(() => readCart());
+  const cart = useStoreCart();
+
+  useEffect(() => {
+    if (focusSearch) searchRef.current?.focus();
+  }, [focusSearch]);
 
   const brandsPresent = useMemo(() => {
     const set = new Set(phones.map((p) => p.brand));
@@ -78,58 +96,27 @@ export function DaamStore({ phones, brands, trending = [] }: DaamStoreProps) {
   }, [phones, trending]);
   const showHot = query.trim() === "" && brand === "all" && sort === "default";
 
-  const inCart = (id: string) => cart.includes(id);
+  const inCart = (id: string) => cart.some((i) => i.id === id);
 
-  function addToCart(id: string) {
-    setCart((prev) => {
-      if (prev.includes(id)) return prev;
-      const next = [...prev, id];
-      writeCart(next);
-      return next;
-    });
-    toast.success(t("addedToCart"));
+  function addToCart(p: StorePhone, silent = false) {
+    addItem({ id: p.id, name: p.name, price: p.price, image: p.image, href: p.href });
+    if (!silent) toast.success(t("addedToCart"));
   }
 
-  function buyNow(id: string) {
-    addToCartSilent(id);
-    toast.success(t("orderPlaced"));
-  }
-
-  function addToCartSilent(id: string) {
-    setCart((prev) => {
-      if (prev.includes(id)) return prev;
-      const next = [...prev, id];
-      writeCart(next);
-      return next;
-    });
+  function buyNow(p: StorePhone) {
+    addToCart(p, true);
+    router.push("/store/cart");
   }
 
   return (
     <div>
-      {/* STORE HEADER */}
-      <div className="flex flex-col gap-3 border-2 border-ink bg-ink px-5 py-5 text-paper md:flex-row md:items-center md:justify-between md:px-7">
-        <div>
-          <div className="flex items-center gap-2 text-[12px] font-bold tracking-[2px] text-lime uppercase">
-            <ShieldCheck aria-hidden className="size-4" />
-            {t("official")}
-          </div>
-          <h1 className="mt-1 font-display text-[clamp(26px,3.2vw,40px)] leading-none font-extrabold tracking-[-1px]">
-            {t("title")}
-          </h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-2 border border-paper/30 px-3 py-2 text-[13px] font-semibold">
-            <ShoppingCart aria-hidden className="size-4" />
-            {t("cart")} · {cart.length}
-          </span>
-        </div>
-      </div>
-      <p className="mt-3 max-w-[680px] text-[15px] font-medium text-body">{t("intro")}</p>
-
       {/* SEARCH */}
       <div className="mt-5 flex items-center gap-[10px] border-2 border-ink bg-white px-4">
         <Search aria-hidden className="size-[18px] opacity-60" />
         <input
+          ref={searchRef}
+          id="store-search"
+          type="search"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -294,7 +281,7 @@ export function DaamStore({ phones, brands, trending = [] }: DaamStoreProps) {
                       <>
                         <button
                           type="button"
-                          onClick={() => addToCart(p.id)}
+                          onClick={() => addToCart(p)}
                           disabled={inCart(p.id)}
                           className={cn(
                             "inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-ink text-[12px] font-bold disabled:opacity-60",
@@ -315,7 +302,7 @@ export function DaamStore({ phones, brands, trending = [] }: DaamStoreProps) {
                         </button>
                         <button
                           type="button"
-                          onClick={() => buyNow(p.id)}
+                          onClick={() => buyNow(p)}
                           className="inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink bg-lime text-[12px] font-bold text-ink"
                         >
                           {t("buyNow")}

@@ -6,7 +6,6 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
 import { StoreBuyBox } from "@/components/store/store-buy-box";
-import { StoreHeader } from "@/components/store/store-header";
 import { StoreViewBeacon } from "@/components/store/store-view-beacon";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
@@ -76,15 +75,11 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
         })}
       />
       <StoreViewBeacon slug={phone.slug} />
-      <StoreHeader />
 
-      <nav aria-label={t("breadcrumb")} className="mt-4 mb-5 text-sm text-muted-foreground">
+      <nav aria-label={t("breadcrumb")} className="mb-5 text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
-            <Link
-              href="/phones/box-packed"
-              className="inline-flex min-h-11 items-center hover:text-foreground"
-            >
+            <Link href="/store" className="inline-flex min-h-11 items-center hover:text-foreground">
               {t("storeName")}
             </Link>
           </li>
@@ -116,7 +111,17 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             </span>
           </div>
 
-          <StoreBuyBox id={phone.id} available={available} comingSoon={phone.comingSoon === true} />
+          <StoreBuyBox
+            item={{
+              id: phone.id,
+              name: phone.modelName,
+              price: phone.pricePkr,
+              image: phone.imageUrl,
+              href: phone.href,
+            }}
+            available={available}
+            comingSoon={phone.comingSoon === true}
+          />
 
           <ul className="flex flex-col gap-3 border-t-2 border-ink pt-5">
             {highlights.map(({ icon: Icon, label }) => (

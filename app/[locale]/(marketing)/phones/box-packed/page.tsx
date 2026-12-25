@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ListingCard } from "@/components/daam/listing-card";
 import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
 import { listings, daamListings, brands, cities, mockNow } from "@/lib/mock/marketplace";
 import { formatPKR } from "@/lib/domain/pricing";
-import { Link } from "@/lib/i18n/navigation";
+import { Link, redirect } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { getTrendingSlugs } from "@/lib/store/trending";
 
@@ -18,6 +18,8 @@ export default async function BoxPackedPage({
 }: PageProps<"/[locale]/phones/box-packed">) {
   const { source } = await searchParams;
   const active: "daam" | "sellers" = source === "sellers" ? "sellers" : "daam";
+  // New mobiles live in the Daam Store; this page keeps only sellers' box-packed listings.
+  if (active === "daam") redirect({ href: "/store", locale: await getLocale() });
   const [t, market, store, trending] = await Promise.all([
     getTranslations("BoxPacked"),
     getTranslations("Market"),
@@ -45,7 +47,7 @@ export default async function BoxPackedPage({
     (cities as readonly string[]).includes(slug) ? market(`cities.${slug as "lahore"}`) : slug;
 
   const tabs = [
-    { key: "daam" as const, label: t("storeTab"), href: "/phones/box-packed" },
+    { key: "daam" as const, label: t("storeTab"), href: "/store" },
     { key: "sellers" as const, label: t("sellersTab"), href: "/phones/box-packed?source=sellers" },
   ];
 

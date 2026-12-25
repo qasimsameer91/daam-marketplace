@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { STORE_STATS_URL } from "@/lib/store/trending";
+import { STORE_STATS_URL } from "@/lib/store/stats-url";
 
 /** Counts one view of a store phone per browser session; feeds "Hot right now". */
 export function StoreViewBeacon({ slug }: { slug: string }) {

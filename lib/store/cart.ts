@@ -9,6 +9,8 @@ export interface CartItem {
 }
 
 export const CART_KEY = "daam-cart-v2";
+/** Most of one phone per order line. */
+export const MAX_QTY = 5;
 export const CART_EVENT = "daam-cart-change";
 
 export function readCart(): CartItem[] {
@@ -40,7 +42,7 @@ export function addToCart(item: Omit<CartItem, "qty">) {
 export function setQty(id: string, qty: number) {
   writeCart(
     readCart()
-      .map((i) => (i.id === id ? { ...i, qty: Math.max(0, Math.min(5, qty)) } : i))
+      .map((i) => (i.id === id ? { ...i, qty: Math.max(0, Math.min(MAX_QTY, qty)) } : i))
       .filter((i) => i.qty > 0),
   );
 }
@@ -51,4 +53,39 @@ export function cartCount(items: CartItem[]): number {
 
 export function cartTotal(items: CartItem[]): number {
   return items.reduce((n, i) => n + i.price * i.qty, 0);
+}
+
+export interface CartSummary {
+  /** Phones in the cart (sum of quantities). */
+  count: number;
+  /** Sum of price × quantity. Delivery is not known until checkout, so it is not added. */
+  subtotal: number;
+}
+
+export function cartSummary(items: CartItem[]): CartSummary {
+  return { count: cartCount(items), subtotal: cartTotal(items) };
+}
+
+export function lineTotal(item: Pick<CartItem, "price" | "qty">): number {
+  return item.price * item.qty;
+}
+
+/** Put `item` back at `index` (for Undo after a remove). Replaces a line with the same id. */
+export function insertCartItem(items: CartItem[], item: CartItem, index: number): CartItem[] {
+  const rest = items.filter((i) => i.id !== item.id);
+  const at = Math.max(0, Math.min(Math.trunc(index), rest.length));
+  return [...rest.slice(0, at), item, ...rest.slice(at)];
+}
+
+/** Remove a line; returns what was removed and where, so it can be restored. */
+export function removeFromCart(id: string): { item: CartItem; index: number } | null {
+  const items = readCart();
+  const index = items.findIndex((i) => i.id === id);
+  if (index === -1) return null;
+  writeCart(items.filter((i) => i.id !== id));
+  return { item: items[index]!, index };
+}
+
+export function restoreCartItem(item: CartItem, index: number) {
+  writeCart(insertCartItem(readCart(), item, index));
 }

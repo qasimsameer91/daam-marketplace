@@ -42,7 +42,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   return (
     <main className="mx-auto w-full max-w-[1440px] px-5 py-7 md:px-8 lg:px-10">
       {q === "" && brand === "all" ? (
-        <section className="mb-7 grid gap-5 border-2 border-ink bg-white p-5 md:grid-cols-[1.3fr_1fr] md:items-center md:p-8">
+        <section className="mb-7 grid gap-5 border-2 border-ink bg-white p-5 text-ink md:grid-cols-[1.3fr_1fr] md:items-center md:p-8">
           <div>
             <h1
               style={storeStagger(0)}

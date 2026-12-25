@@ -1,7 +1,7 @@
 "use client";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ShoppingCart, Check, Search, Clock } from "lucide-react";
+import { ShoppingCart, Check, Clock, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link, useRouter } from "@/lib/i18n/navigation";
@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 import { addToCart as addItem } from "@/lib/store/cart";
 import { storeReveal, storeStagger } from "@/lib/store/motion";
 import { useStoreCart } from "@/hooks/use-store-cart";
+import { StoreSearch } from "@/components/store/store-search";
+import { pickHotPhones } from "@/lib/store/hot";
+import { matchesSearch, rankPhones } from "@/lib/store/search";
 
 /** Serializable shape the server page passes down. No seller/contact data on Daam stock. */
 export interface StorePhone {
@@ -58,8 +61,6 @@ export function DaamStore({
   const [brand, setBrand] = useState<string>(initialBrand);
   const [sort, setSort] = useState<"default" | "low" | "high">("default");
   const [shown, setShown] = useState(PAGE);
-  // Brand chips stay tucked away until the shopper uses search (or picked a brand).
-  const [searching, setSearching] = useState(focusSearch || initialBrand !== "all");
   const cart = useStoreCart();
 
   useEffect(() => {
@@ -71,13 +72,22 @@ export function DaamStore({
     return brands.filter((b) => set.has(b.slug));
   }, [phones, brands]);
 
+  // Brand chips in the search panel: the brands with the most phones in stock first.
+  const popularBrands = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of phones) if (p.available) counts.set(p.brand, (counts.get(p.brand) ?? 0) + 1);
+    return [...brandsPresent]
+      .filter((b) => (counts.get(b.slug) ?? 0) > 0)
+      .sort((a, b) => (counts.get(b.slug) ?? 0) - (counts.get(a.slug) ?? 0))
+      .slice(0, 10);
+  }, [phones, brandsPresent]);
+
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    let list = phones.filter((p) => {
-      if (brand !== "all" && p.brand !== brand) return false;
-      if (q && !p.name.toLowerCase().includes(q)) return false;
-      return true;
-    });
+    let list = phones.filter(
+      (p) => (brand === "all" || p.brand === brand) && matchesSearch(p.name, query),
+    );
+    // Same ranking as the search suggestions, so the grid's first cards match the dropdown.
+    if (sort === "default") list = rankPhones(list, query);
     if (sort === "low")
       list = [...list].sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
     if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
@@ -86,17 +96,7 @@ export function DaamStore({
 
   // "Hot right now": the most viewed in-stock phones this week, topped up with premium sets
   // while there is little view data.
-  const hot = useMemo(() => {
-    const bySlug = new Map(phones.map((p) => [p.slug, p]));
-    const picked = trending
-      .map((s) => bySlug.get(s))
-      .filter((p): p is StorePhone => p !== undefined && p.available && p.image !== null);
-    const seen = new Set(picked.map((p) => p.id));
-    const fill = [...phones]
-      .filter((p) => p.available && p.image !== null && !seen.has(p.id))
-      .sort((a, b) => b.price - a.price);
-    return [...picked, ...fill].slice(0, 8);
-  }, [phones, trending]);
+  const hot = useMemo(() => pickHotPhones(phones, trending, 8), [phones, trending]);
   const showHot = query.trim() === "" && brand === "all" && sort === "default";
 
   const inCart = (id: string) => cart.some((i) => i.id === id);
@@ -113,28 +113,29 @@ export function DaamStore({
 
   return (
     <div>
-      {/* SEARCH */}
-      <div className="mt-5 flex items-center gap-[10px] border-2 border-ink bg-white px-4">
-        <Search aria-hidden className="size-[18px] opacity-60" />
-        <input
-          ref={searchRef}
-          onFocus={() => setSearching(true)}
-          id="store-search"
-          type="search"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setShown(PAGE);
-          }}
-          placeholder={t("searchPlaceholder")}
-          aria-label={t("searchPlaceholder")}
-          className="w-full border-none bg-transparent py-[13px] text-[15px] text-ink outline-none"
-        />
-      </div>
+      {/* SEARCH: instant suggestions, recent searches and brand chips on focus */}
+      <StoreSearch
+        variant="hero"
+        inputRef={searchRef}
+        className="mt-5"
+        phones={phones}
+        brands={popularBrands}
+        value={query}
+        onValueChange={(v) => {
+          setQuery(v);
+          setShown(PAGE);
+        }}
+        onSubmit={() => searchRef.current?.blur()}
+        onPick={(p) => router.push(p.href)}
+        onBrand={(slug) => {
+          setBrand(slug);
+          setShown(PAGE);
+        }}
+      />
 
-      {/* BRAND CHIPS (only once the shopper uses search) + SORT */}
+      {/* BRAND CHIPS (once a brand is picked, to switch or clear) + SORT */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        {searching ? (
+        {brand !== "all" ? (
           <div className="flex animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] flex-wrap gap-2 motion-reduce:animate-none">
             <button
               type="button"
@@ -142,23 +143,23 @@ export function DaamStore({
                 setBrand("all");
                 setShown(PAGE);
               }}
-              className={cn(
-                "min-h-11 border-2 border-ink px-4 text-[13px] font-bold",
-                brand === "all" ? "bg-lime" : "bg-white",
-              )}
+              aria-label={t("clearBrand")}
+              className="inline-flex min-h-11 items-center gap-1 border-2 border-ink bg-white px-3 text-[13px] font-bold text-ink"
             >
+              <X aria-hidden className="size-4" />
               {t("allBrands")}
             </button>
             {brandsPresent.map((b) => (
               <button
                 key={b.slug}
                 type="button"
+                aria-pressed={brand === b.slug}
                 onClick={() => {
                   setBrand(b.slug);
                   setShown(PAGE);
                 }}
                 className={cn(
-                  "min-h-11 border-2 border-ink px-4 text-[13px] font-bold",
+                  "min-h-11 border-2 border-ink px-4 text-[13px] font-bold text-ink",
                   brand === b.slug ? "bg-lime" : "bg-white",
                 )}
               >
@@ -172,9 +173,9 @@ export function DaamStore({
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as "default" | "low" | "high")}
-            className="min-h-11 border-2 border-ink bg-white px-3 text-[13px] font-semibold"
+            className="min-h-11 border-2 border-ink bg-white px-3 text-[13px] font-semibold text-ink"
           >
-            <option value="default">{t("hotDeals")}</option>
+            <option value="default">{query.trim() ? t("bestMatch") : t("hotDeals")}</option>
             <option value="low">{t("priceLow")}</option>
             <option value="high">{t("priceHigh")}</option>
           </select>
@@ -194,7 +195,7 @@ export function DaamStore({
                 href={p.href}
                 prefetch={false}
                 style={storeStagger(i)}
-                className="store-in store-lift w-[180px] shrink-0 snap-start border-2 border-ink bg-white"
+                className="store-in store-lift w-[180px] shrink-0 snap-start border-2 border-ink bg-white text-ink"
               >
                 <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40">
                   {p.image ? (
@@ -230,9 +231,7 @@ export function DaamStore({
       </h2>
 
       {filtered.length === 0 ? (
-        <p className="border-2 border-ink bg-white p-6 text-sm text-muted-foreground">
-          {t("noResults")}
-        </p>
+        <p className="border-2 border-ink bg-white p-6 text-sm text-slate">{t("noResults")}</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -243,7 +242,7 @@ export function DaamStore({
                   key={p.id}
                   style={reveal.style}
                   className={cn(
-                    "store-lift flex flex-col border-2 border-ink bg-white",
+                    "store-lift flex flex-col border-2 border-ink bg-white text-ink",
                     reveal.className,
                     !p.available && !p.comingSoon && "opacity-70",
                   )}
@@ -343,7 +342,7 @@ export function DaamStore({
               <button
                 type="button"
                 onClick={() => setShown((n) => n + PAGE)}
-                className="store-press border-2 border-ink bg-white px-6 py-3 font-display font-bold hover:bg-lime"
+                className="store-press border-2 border-ink bg-white px-6 py-3 font-display font-bold text-ink hover:bg-lime"
               >
                 {t("loadMore")}
               </button>

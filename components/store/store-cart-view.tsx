@@ -1,39 +1,63 @@
 "use client";
 
-import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Lock,
+  Minus,
+  PackageCheck,
+  Plus,
+  ShieldCheck,
+  ShoppingCart,
+  Trash2,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+import { toast } from "sonner";
 import { CatalogImage } from "@/components/daam/catalog-image";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
-import { cartCount, cartTotal, setQty } from "@/lib/store/cart";
+import {
+  MAX_QTY,
+  cartSummary,
+  lineTotal,
+  removeFromCart,
+  restoreCartItem,
+  setQty,
+  type CartItem,
+} from "@/lib/store/cart";
 import { storeStagger } from "@/lib/store/motion";
+import { splitVariant } from "@/lib/store/search";
 
-/** Cart: items, quantities and total. Checkout opens once online payment is connected. */
-export function StoreCartView() {
+/**
+ * Cart: photo, name/variant, quantity stepper and line subtotal per phone; an order summary
+ * (sticky on desktop) and a sticky checkout bar on phones. Checkout stays off until online
+ * payment exists, and nothing here sends an order.
+ */
+export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
   const t = useTranslations("DaamStore");
   const hydrated = useHydrated();
   const items = useStoreCart();
 
-  if (!hydrated) {
-    return (
-      <div
-        aria-busy
-        className="h-64 animate-pulse border-2 border-ink/20 bg-sand motion-reduce:animate-none"
-      />
-    );
-  }
+  if (!hydrated) return <CartSkeleton />;
 
-  return (
-    <>
-      <h1 className="mb-6 font-display text-[clamp(28px,3.6vw,44px)] font-extrabold tracking-[-1px]">
-        {t("cartTitle")}
-      </h1>
-      {items.length === 0 ? (
-        <div className="store-in flex flex-col items-center gap-4 border-2 border-ink bg-white px-6 py-12 text-center">
-          <ShoppingCart aria-hidden className="size-10" strokeWidth={1.5} />
-          <p className="text-[16px] font-semibold">{t("cartEmpty")}</p>
+  if (items.length === 0) {
+    return (
+      <>
+        <h1 className="mb-6 font-display text-[clamp(28px,3.6vw,44px)] font-extrabold tracking-[-1px]">
+          {t("cartTitle")}
+        </h1>
+        <div className="store-in flex flex-col items-center gap-4 border-2 border-ink bg-white px-6 py-12 text-center text-ink">
+          <span className="grid size-16 place-items-center border-2 border-ink bg-lime">
+            <ShoppingCart aria-hidden className="size-8" strokeWidth={1.6} />
+          </span>
+          <p className="font-display text-[22px] font-extrabold tracking-[-0.4px]">
+            {t("cartEmpty")}
+          </p>
+          <p className="max-w-[420px] text-[14px] text-body">{t("cartEmptyHint")}</p>
           <Link
             href="/store"
             className="store-press inline-flex min-h-12 items-center border-2 border-ink bg-lime px-6 font-bold text-ink"
@@ -41,94 +65,272 @@ export function StoreCartView() {
             {t("continueShopping")}
           </Link>
         </div>
-      ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <ul className="flex flex-col gap-3">
-            {items.map((i, n) => (
-              <li
-                key={i.id}
-                style={storeStagger(n)}
-                className="store-in flex gap-4 border-2 border-ink bg-white p-3"
-              >
-                <Link
-                  href={i.href}
-                  className="relative size-24 shrink-0 border-2 border-ink bg-sand"
-                >
-                  {i.image ? (
-                    <CatalogImage
-                      src={i.image}
-                      alt={i.name}
-                      fill
-                      sizes="96px"
-                      className="object-cover"
-                    />
-                  ) : null}
-                </Link>
-                <div className="flex min-w-0 flex-1 flex-col gap-2">
-                  <Link
-                    href={i.href}
-                    className="font-display text-[16px] leading-tight font-bold hover:underline"
-                  >
-                    {i.name}
-                  </Link>
-                  <span className="font-mono text-[15px] font-bold">{formatPKR(i.price)}</span>
-                  <div className="mt-auto flex items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label={t("qtyLess")}
-                      onClick={() => setQty(i.id, i.qty - 1)}
-                      className="store-press grid size-11 place-items-center border-2 border-ink bg-white"
-                    >
-                      <Minus aria-hidden className="size-4" />
-                    </button>
-                    <span className="min-w-6 text-center font-mono font-bold" aria-live="polite">
-                      {i.qty}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={t("qtyMore")}
-                      onClick={() => setQty(i.id, i.qty + 1)}
-                      disabled={i.qty >= 5}
-                      className="store-press grid size-11 place-items-center border-2 border-ink bg-white disabled:opacity-40"
-                    >
-                      <Plus aria-hidden className="size-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setQty(i.id, 0)}
-                      className="ms-auto inline-flex min-h-11 items-center gap-1 px-2 text-[13px] font-semibold text-danger"
-                    >
-                      <Trash2 aria-hidden className="size-4" />
-                      {t("remove")}
-                    </button>
-                  </div>
-                </div>
+        {suggestions}
+      </>
+    );
+  }
+
+  const { count, subtotal } = cartSummary(items);
+
+  return (
+    <>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-display text-[clamp(28px,3.6vw,44px)] leading-none font-extrabold tracking-[-1px]">
+          {t("cartTitle")}{" "}
+          <span className="align-middle font-sans text-[15px] font-semibold tracking-normal text-muted-foreground">
+            ({t("itemsCount", { count })})
+          </span>
+        </h1>
+        <Link
+          href="/store"
+          className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold underline-offset-4 hover:underline"
+        >
+          <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" />
+          {t("keepShopping")}
+        </Link>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)] lg:items-start">
+        <ul aria-label={t("cartItems")} className="flex flex-col gap-3">
+          {items.map((item, n) => (
+            <CartLine key={item.id} item={item} index={n} />
+          ))}
+        </ul>
+
+        {/* Order summary: sticky beside the list on desktop. */}
+        <aside
+          aria-labelledby="cart-summary-title"
+          style={storeStagger(1)}
+          className="store-in flex flex-col gap-4 border-2 border-ink bg-white p-5 text-ink lg:sticky lg:top-24"
+        >
+          <h2 id="cart-summary-title" className="font-display text-[20px] font-extrabold">
+            {t("orderSummary")}
+          </h2>
+          <dl className="flex flex-col gap-3 text-[15px]">
+            <div className="flex justify-between gap-4">
+              <dt>{t("subtotalItems", { count })}</dt>
+              <dd className="font-mono font-bold">{formatPKR(subtotal)}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt>{t("delivery")}</dt>
+              <dd className="text-end text-[14px] text-slate">{t("deliveryAtCheckout")}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 border-t-2 border-ink pt-4">
+              <dt className="text-[17px] font-extrabold">{t("totalBeforeDelivery")}</dt>
+              <dd className="bg-lime px-2 py-0.5 font-mono text-[20px] font-extrabold">
+                {formatPKR(subtotal)}
+              </dd>
+            </div>
+          </dl>
+          <CheckoutButton />
+          <p className="text-[13px] text-slate">{t("checkoutSoon")}</p>
+          <ul className="flex flex-col gap-2 border-t-2 border-ink/15 pt-4 text-[13px] font-semibold">
+            {[
+              { Icon: PackageCheck, label: t("hlSealed") },
+              { Icon: BadgeCheck, label: t("hlPta") },
+              { Icon: ShieldCheck, label: t("hlSoldByDaam") },
+            ].map(({ Icon, label }) => (
+              <li key={label} className="flex items-center gap-2">
+                <Icon aria-hidden className="size-4 shrink-0" />
+                {label}
               </li>
             ))}
           </ul>
-          <aside
-            style={storeStagger(1)}
-            className="store-in flex flex-col gap-4 self-start border-2 border-ink bg-white p-5"
+        </aside>
+      </div>
+
+      {/* Phones: total + checkout stay in reach, above the store bottom bar. */}
+      <div
+        role="region"
+        aria-label={t("checkoutBar")}
+        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 -mx-5 mt-6 flex items-center gap-3 border-t-2 border-ink bg-surface/95 px-5 py-3 backdrop-blur-md md:bottom-0 md:-mx-8 md:px-8 lg:hidden"
+      >
+        <div className="min-w-0 flex-1">
+          <p className="text-[12px] text-muted-foreground">
+            {t("totalBeforeDelivery")} · {t("itemsCount", { count })}
+          </p>
+          <p className="font-mono text-[19px] font-extrabold">{formatPKR(subtotal)}</p>
+        </div>
+        <CheckoutButton compact />
+      </div>
+    </>
+  );
+}
+
+function CheckoutButton({ compact = false }: { compact?: boolean }) {
+  const t = useTranslations("DaamStore");
+  return (
+    <button
+      type="button"
+      disabled
+      title={t("checkoutSoonShort")}
+      className={
+        compact
+          ? "inline-flex min-h-12 shrink-0 flex-col items-center justify-center border-2 border-ink bg-lime px-4 leading-tight font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70"
+          : "inline-flex min-h-12 items-center justify-center gap-2 border-2 border-ink bg-lime font-bold text-ink disabled:cursor-not-allowed disabled:opacity-60"
+      }
+    >
+      {compact ? (
+        <>
+          <span className="inline-flex items-center gap-1.5 text-[14px]">
+            <Lock aria-hidden className="size-3.5" />
+            {t("checkout")}
+          </span>
+          <span className="text-[10px] font-semibold">{t("checkoutSoonShort")}</span>
+        </>
+      ) : (
+        <>
+          <Lock aria-hidden className="size-4" />
+          {t("checkout")}
+          <span className="sr-only">· {t("checkoutSoonShort")}</span>
+        </>
+      )}
+    </button>
+  );
+}
+
+function CartLine({ item, index }: { item: CartItem; index: number }) {
+  const t = useTranslations("DaamStore");
+  const { model, variant } = splitVariant(item.name);
+
+  function remove() {
+    const removed = removeFromCart(item.id);
+    if (!removed) return;
+    toast(t("removedFromCart", { name: model }), {
+      action: {
+        label: t("undo"),
+        onClick: () => restoreCartItem(removed.item, removed.index),
+      },
+    });
+  }
+
+  return (
+    <li
+      style={storeStagger(index)}
+      className="store-in flex gap-3 border-2 border-ink bg-white p-3 text-ink sm:gap-4"
+    >
+      <Link
+        href={item.href}
+        tabIndex={-1}
+        aria-hidden
+        className="store-lift relative size-24 shrink-0 overflow-hidden border-2 border-ink bg-sand sm:size-28"
+      >
+        {item.image ? (
+          <CatalogImage
+            src={item.image}
+            alt=""
+            fill
+            sizes="112px"
+            className="store-photo object-cover"
+          />
+        ) : (
+          <span className="grid size-full place-items-center text-[24px] text-ink/40">⌁</span>
+        )}
+      </Link>
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <Link
+              href={item.href}
+              className="font-display text-[16px] leading-tight font-bold hover:underline sm:text-[17px]"
+            >
+              {model}
+            </Link>
+            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px]">
+              {variant ? (
+                <span
+                  dir="ltr"
+                  className="border-[1.5px] border-ink bg-sand px-1.5 py-px font-semibold"
+                >
+                  {variant}
+                </span>
+              ) : null}
+              <span className="text-slate">{t("boxPackedNew")}</span>
+            </div>
+          </div>
+          <div className="shrink-0 text-end">
+            <p className="sr-only">{t("lineSubtotal")}</p>
+            <p className="font-mono text-[16px] font-extrabold sm:text-[17px]">
+              {formatPKR(lineTotal(item))}
+            </p>
+            {item.qty > 1 ? (
+              <p className="font-mono text-[12px] text-slate">
+                {t("eachPrice", { price: formatPKR(item.price) })}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+          <div
+            role="group"
+            aria-label={t("qtyFor", { name: model })}
+            className="inline-flex items-center border-2 border-ink"
           >
-            <div className="flex justify-between text-[15px]">
-              <span>{t("itemsCount", { count: cartCount(items) })}</span>
-              <span className="font-mono font-bold">{formatPKR(cartTotal(items))}</span>
-            </div>
-            <div className="flex justify-between border-t-2 border-ink pt-4 text-[18px] font-extrabold">
-              <span>{t("cartTotal")}</span>
-              <span className="font-mono">{formatPKR(cartTotal(items))}</span>
-            </div>
             <button
               type="button"
-              disabled
-              className="min-h-12 border-2 border-ink bg-lime font-bold text-ink disabled:opacity-60"
+              aria-label={t("qtyLess")}
+              onClick={() => setQty(item.id, item.qty - 1)}
+              disabled={item.qty <= 1}
+              className="store-press grid size-11 place-items-center hover:bg-sand disabled:opacity-35"
             >
-              {t("checkout")}
+              <Minus aria-hidden className="size-4" />
             </button>
-            <p className="text-[13px] text-muted-foreground">{t("checkoutSoon")}</p>
-          </aside>
+            <output
+              aria-live="polite"
+              aria-label={t("qtyLabel")}
+              className="grid h-11 min-w-10 place-items-center border-x-2 border-ink font-mono text-[15px] font-bold"
+            >
+              {item.qty}
+            </output>
+            <button
+              type="button"
+              aria-label={t("qtyMore")}
+              onClick={() => setQty(item.id, item.qty + 1)}
+              disabled={item.qty >= MAX_QTY}
+              className="store-press grid size-11 place-items-center hover:bg-sand disabled:opacity-35"
+            >
+              <Plus aria-hidden className="size-4" />
+            </button>
+          </div>
+          {item.qty >= MAX_QTY ? (
+            <span className="text-[12px] text-slate">{t("maxQty", { max: MAX_QTY })}</span>
+          ) : null}
+          <button
+            type="button"
+            onClick={remove}
+            aria-label={t("removeItem", { name: model })}
+            className="ms-auto inline-flex min-h-11 items-center gap-1 px-2 text-[13px] font-semibold text-danger-ink underline-offset-4 hover:underline"
+          >
+            <Trash2 aria-hidden className="size-4" />
+            {t("remove")}
+          </button>
         </div>
-      )}
-    </>
+      </div>
+    </li>
+  );
+}
+
+function CartSkeleton() {
+  const t = useTranslations("Common");
+  return (
+    <div role="status" aria-label={t("loading")} aria-busy>
+      <Skeleton className="mb-6 h-11 w-56 rounded-none" />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]">
+        <div className="flex flex-col gap-3">
+          {[0, 1].map((i) => (
+            <div key={i} className="flex gap-4 border-2 border-ink/20 bg-white p-3">
+              <Skeleton className="size-24 shrink-0 rounded-none sm:size-28" />
+              <div className="flex flex-1 flex-col gap-2">
+                <Skeleton className="h-5 w-2/3 rounded-none" />
+                <Skeleton className="h-4 w-1/3 rounded-none" />
+                <Skeleton className="mt-auto h-11 w-36 rounded-none" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <Skeleton className="h-72 rounded-none" />
+      </div>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import { StarRating } from "@/components/listing/star-rating";
 import { Link } from "@/lib/i18n/navigation";
 import { cities, listingsByShop } from "@/lib/mock/marketplace";
 import { findShop, reviewsFor, type ShopDay } from "@/lib/mock/people";
+import { SellerDashboardLink } from "@/components/shop-stats/seller-dashboard-link";
 
 const DAYS: ShopDay[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const TILE_BG = ["#5a1f36", "#223042", "#2f5130", "#1f3a5a", "#2b2b33", "#3a2740"];
@@ -155,6 +156,8 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shop/[sl
       {shop.tier !== "none" ? (
         <p className="mt-6 text-sm text-muted-foreground">{t("verifiedNote")}</p>
       ) : null}
+
+      <SellerDashboardLink kind="shop" />
 
       <section aria-labelledby="reviews-title" className="mt-12 max-w-3xl">
         <h2

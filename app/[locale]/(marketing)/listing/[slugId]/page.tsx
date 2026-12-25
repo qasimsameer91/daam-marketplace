@@ -10,6 +10,7 @@ import { SafetyCard } from "@/components/daam/safety-card";
 import { ContactActions } from "@/components/listing/contact-actions";
 import { CpidBanner } from "@/components/listing/cpid-banner";
 import { ListingGallery } from "@/components/listing/listing-gallery";
+import { ListingViewBeacon } from "@/components/listing/listing-view-beacon";
 import { PtaSection } from "@/components/listing/pta-section";
 import { ReportListingDialog } from "@/components/listing/report-listing-dialog";
 import { SellerCard } from "@/components/listing/seller-card";
@@ -32,6 +33,7 @@ import {
 import { findProfile, findShop } from "@/lib/mock/people";
 import { productOfferJsonLd } from "@/lib/seo/json-ld";
 import { absoluteUrl } from "@/lib/site";
+import { LISTING_VIEW_BEACON_ENABLED } from "@/lib/stats/listing-beacon";
 import { Suspense } from "react";
 import { CampaignBanner } from "@/components/marketplace/campaign-placement";
 
@@ -102,6 +104,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-36 md:px-6 md:pb-16 lg:px-8">
+      {LISTING_VIEW_BEACON_ENABLED ? <ListingViewBeacon shortId={listing.shortId} /> : null}
       <JsonLd
         data={productOfferJsonLd({
           name: `${listing.modelName} ${listing.variantLabel}`,

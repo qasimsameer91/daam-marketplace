@@ -1,9 +1,19 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { ShieldCheck, Eye, MessageCircle, Smartphone, ArrowUpRight, Pencil } from "lucide-react";
+import {
+  ShieldCheck,
+  Eye,
+  MessageCircle,
+  Smartphone,
+  ArrowUpRight,
+  Pencil,
+  BarChart3,
+  FlaskConical,
+} from "lucide-react";
 import { usePreviewAccount } from "./preview-provider";
 import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 export function Overview() {
   const t = useTranslations("Dashboard");
   const shell = useTranslations("Shell");
@@ -46,7 +56,11 @@ export function Overview() {
 
       <p className="text-base text-muted-foreground">{t("greeting", { name: profile.name })}</p>
 
-      {/* STATS — one horizontal line (3 across on every width) */}
+      {/* STATS — one horizontal line (3 across on every width). Illustrative until real data. */}
+      <Badge variant="warning">
+        <FlaskConical aria-hidden />
+        {t("overview.sample")}
+      </Badge>
       <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {[
           { key: "active", value: count, Icon: Smartphone },
@@ -62,6 +76,22 @@ export function Overview() {
           </div>
         ))}
       </div>
+
+      <Link
+        href="/dashboard/shop"
+        className="group flex items-center gap-4 rounded-card border-2 border-ink bg-card p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:p-5"
+      >
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+          <BarChart3 aria-hidden className="size-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold group-hover:underline">
+            {t("overview.shopStats")}
+          </span>
+          <span className="block text-sm text-muted-foreground">{t("overview.shopStatsBody")}</span>
+        </span>
+        <ArrowUpRight aria-hidden className="size-5 shrink-0 rtl:-scale-x-100" />
+      </Link>
 
       <p className="text-sm text-muted-foreground">{t("overview.limitNote", { max: 3 })}</p>
       <div className="grid gap-5 md:grid-cols-2">

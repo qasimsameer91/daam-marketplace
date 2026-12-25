@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { Link } from "@/lib/i18n/navigation";
 import { brands, daamListings } from "@/lib/mock/marketplace";
+import { storeReveal } from "@/lib/store/motion";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DaamStore");
@@ -30,34 +31,37 @@ export default async function StoreBrandsPage() {
         <p className="border-2 border-ink bg-white p-6 text-sm">{t("noResults")}</p>
       ) : (
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {tiles.map((b) => (
-            <li key={b.slug}>
-              <Link
-                href={`/store?brand=${b.slug}`}
-                prefetch={false}
-                className="group flex flex-col border-2 border-ink bg-white transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] outline-none hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <div className="relative aspect-square border-b-2 border-ink bg-sand">
-                  {b.cover ? (
-                    <CatalogImage
-                      src={b.cover}
-                      alt=""
-                      fill
-                      loading="lazy"
-                      sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
-                      className="object-cover"
-                    />
-                  ) : null}
-                </div>
-                <div className="flex items-center justify-between gap-2 p-3">
-                  <span className="font-display text-[16px] font-extrabold">{b.name}</span>
-                  <span className="font-mono text-[12px] font-bold">
-                    {t("brandCount", { count: b.count })}
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
+          {tiles.map((b, i) => {
+            const reveal = storeReveal(i);
+            return (
+              <li key={b.slug} style={reveal.style} className={reveal.className}>
+                <Link
+                  href={`/store?brand=${b.slug}`}
+                  prefetch={false}
+                  className="store-lift group flex flex-col border-2 border-ink bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="relative aspect-square overflow-hidden border-b-2 border-ink bg-sand">
+                    {b.cover ? (
+                      <CatalogImage
+                        src={b.cover}
+                        alt=""
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
+                        className="store-photo object-cover"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 p-3">
+                    <span className="font-display text-[16px] font-extrabold">{b.name}</span>
+                    <span className="font-mono text-[12px] font-bold">
+                      {t("brandCount", { count: b.count })}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </main>

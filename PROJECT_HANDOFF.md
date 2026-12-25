@@ -1,5 +1,22 @@
 # Daam project handoff
 
+## 2026-12-26 — Claude (Opus 5.5, subagent): Daam Store motion (branch `feat/store-motion`)
+
+- **Scope:** store only (`app/[locale]/(store)/**`, `components/store/**`, `components/daam/daam-store.tsx`). Theme, colours, fonts and layout unchanged; the existing store logo intro is kept.
+- **CSS-only, no motion runtime on store pages** (same approach as `perf(frontend)` b18420e). New block "Daam Store motion" in `app/globals.css`; helpers `lib/store/motion.ts` (`storeStagger`, `storeColumn`, `storeReveal`) only set `--i` / `--col`.
+- **What moves:** hero text + highlight rows fade/rise in on load (30ms stagger, max 8); product cards: first 8 on load, the rest fade/rise as they scroll into view (`animation-timeline: view()`, column-offset cascade; browsers without it just show the cards); hover lift (4px) + slow photo zoom on cards, hot strip, "More from Daam Store" and brand tiles (mouse/trackpad only); small press-down on store buttons; cart icon rings like a bell and the count badge bounces when an item is added (`hooks/use-cart-bump.ts`; first read is the baseline so page loads don't animate), header and bottom bar; brand picker under the header search now fades/slides both in and out (always mounted, `inert` while closed) with chips cascading in; product price tag swings into place (mirrored in RTL); store page transition via `app/[locale]/(store)/template.tsx`; store-shaped shimmer skeletons (`components/store/store-card-skeleton.tsx`, new `store/[slugId]/loading.tsx`); cart rows / summary fade in.
+- **Reduced motion:** all of the above off under `prefers-reduced-motion` (and `data-reduced-motion`); the badge gets a short opacity blink instead. Entrance animations use `backwards` fill so no element keeps a transform afterwards; load entrance starts at 0.3 opacity so above-the-fold text still counts for LCP.
+- **Checks run myself:** `pnpm lint` ✓, `pnpm typecheck` ✓, `pnpm test` ✓ (193 tests, 5 new: `lib/store/motion.test.ts`, `hooks/use-cart-bump.test.ts`). `next dev --webpack` (Turbopack can't resolve the symlinked node_modules in this worktree): `/en/store`, `/ur/store` (dir=rtl), a product page en + ur, `/en/store/brands`, `/ur/store/cart` all 200 with the motion classes in the HTML and the keyframes in the compiled CSS. **Not checked:** how it looks in a real browser (no headless browser in this sandbox), 360px screenshots, Lighthouse.
+- **Seen, not caused here:** dev logs "Next.js encountered the unstable value `Date.now()` while prerendering" on `/[locale]/store`; it also appears with these changes stashed.
+- **Next:** owner looks at the preview and says yes before anything goes to main.
+
+## 2026-12-26 — Claude (Opus 5.5): brands + admin-lock combined on `feat/finish-store-run`
+
+- Merged `fix/brands-page` and `fix/admin-lock-honest-login` onto current main (after #10). `messages/en.json` and `messages/ur.json` conflicted; resolved key by key, keeping both sides' strings (no key had two different values). This handoff file kept both entries.
+- **Checks run:** lint ✓, typecheck ✓, 188 unit tests ✓, prettier ✓ on changed files. Not merged to main; waiting for the owner's OK.
+- **Still open from the 25 Dec worker run:** `lib/mock/daam-store-specs.ts` is still empty (the whatmobile specs + warranty workers' results never reached the repo; whatmobile is not reachable from this sandbox). The market-price results and the store motion work are not in any branch. Owner decisions still open: store "Buy now" destination (WhatsApp vs COD form) and the new margin table on the ~1,400 catalogue phones. `deploy/daam-live` is an older line (17 ahead, 10 behind main) and was left alone.
+
+
 ## 2026-12-26 — Claude (Opus 5.5): All brands page fixes (branch `fix/brands-page`)
 
 - **One shared count.** New `lib/domain/brand-counts.ts`: `countBrandListings()` (wraps `filterListings`, so Redmi + Poco count under Xiaomi per master plan §5) and `brandsWithListings()`. The `/brands` page and the browse brand dropdown (`components/marketplace/browse-client.tsx`) both use it, so Xiaomi now shows 60 on both (was 15 vs 60). `matchesBrand`/`CHILD_BRANDS` moved into `lib/domain/browse.ts`. Tests: `lib/domain/brand-counts.test.ts`.

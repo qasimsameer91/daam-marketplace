@@ -3,15 +3,19 @@
 import { ArrowLeftRight, Home, LayoutGrid, Search, ShoppingCart, Store } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { useCartBump } from "@/hooks/use-cart-bump";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { cartCount } from "@/lib/store/cart";
+import { storeStagger } from "@/lib/store/motion";
 import { cn } from "@/lib/utils";
 import { StoreLogo } from "./store-logo";
 
 function CartLink({ className }: { className?: string }) {
   const t = useTranslations("DaamStore");
   const count = cartCount(useStoreCart());
+  // Re-keyed on each add so the bell + badge animations restart (CSS, off under reduced motion).
+  const bump = useCartBump();
   return (
     <Link
       href="/store/cart"
@@ -21,10 +25,18 @@ function CartLink({ className }: { className?: string }) {
         className,
       )}
     >
-      <ShoppingCart aria-hidden className="size-[18px]" />
+      <span key={`bell-${bump}`} className={cn("inline-flex", bump > 0 && "store-bell")}>
+        <ShoppingCart aria-hidden className="size-[18px]" />
+      </span>
       <span className="hidden sm:inline">{t("cart")}</span>
       {count > 0 ? (
-        <span className="min-w-5 bg-lime px-1 text-center font-mono text-[12px] font-bold text-ink">
+        <span
+          key={`badge-${bump}`}
+          className={cn(
+            "min-w-5 bg-lime px-1 text-center font-mono text-[12px] font-bold text-ink",
+            bump > 0 && "store-badge-bump",
+          )}
+        >
           {count}
         </span>
       ) : null}
@@ -79,26 +91,31 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
             aria-label={t("searchPlaceholder")}
             className="w-full bg-transparent py-[11px] text-[14px] text-paper outline-none placeholder:text-paper/50"
           />
-          {open ? (
-            <div className="absolute inset-x-0 top-full z-50 mt-2 animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] border-2 border-ink bg-paper p-3 text-ink shadow-[6px_6px_0_var(--color-ink)] motion-reduce:animate-none">
-              <p className="mb-2 text-[12px] font-bold tracking-[1px] uppercase">
-                {t("brandsMenu")}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {brands.map((b) => (
-                  <Link
-                    key={b.slug}
-                    href={`/store?brand=${b.slug}`}
-                    prefetch={false}
-                    onClick={() => setOpen(false)}
-                    className="inline-flex min-h-11 items-center border-2 border-ink px-3 text-[13px] font-bold hover:bg-lime"
-                  >
-                    {b.name}
-                  </Link>
-                ))}
-              </div>
+          {/* Brand picker: always mounted so it can fade/slide both in and out; inert while closed. */}
+          <div
+            data-open={open ? "true" : "false"}
+            inert={!open}
+            className={cn(
+              "absolute inset-x-0 top-full z-50 mt-2 border-2 border-ink bg-paper p-3 text-ink shadow-[6px_6px_0_var(--color-ink)] transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:translate-y-0",
+              open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1.5 opacity-0",
+            )}
+          >
+            <p className="mb-2 text-[12px] font-bold tracking-[1px] uppercase">{t("brandsMenu")}</p>
+            <div className="flex flex-wrap gap-2">
+              {brands.map((b, i) => (
+                <Link
+                  key={b.slug}
+                  href={`/store?brand=${b.slug}`}
+                  prefetch={false}
+                  onClick={() => setOpen(false)}
+                  style={storeStagger(i)}
+                  className="store-picker-item inline-flex min-h-11 items-center border-2 border-ink px-3 text-[13px] font-bold hover:bg-lime"
+                >
+                  {b.name}
+                </Link>
+              ))}
             </div>
-          ) : null}
+          </div>
         </form>
         <div className="ms-auto flex items-center gap-2 md:ms-0">
           <Link
@@ -130,6 +147,7 @@ export function StoreMobileNav() {
   const t = useTranslations("DaamStore");
   const path = usePathname();
   const count = cartCount(useStoreCart());
+  const bump = useCartBump();
   const items = [
     { href: "/store", label: t("navStore"), Icon: Home, active: path === "/store" },
     {
@@ -158,10 +176,22 @@ export function StoreMobileNav() {
             active ? "font-bold text-lime" : "text-paper/75",
           )}
         >
-          <Icon aria-hidden className="size-[20px]" strokeWidth={1.7} />
+          {href === "/store/cart" ? (
+            <span key={`bell-${bump}`} className={cn("inline-flex", bump > 0 && "store-bell")}>
+              <Icon aria-hidden className="size-[20px]" strokeWidth={1.7} />
+            </span>
+          ) : (
+            <Icon aria-hidden className="size-[20px]" strokeWidth={1.7} />
+          )}
           {label}
           {href === "/store/cart" && count > 0 ? (
-            <span className="absolute end-[calc(50%-18px)] top-2 min-w-4 bg-lime px-1 text-center font-mono text-[10px] font-bold text-ink">
+            <span
+              key={`badge-${bump}`}
+              className={cn(
+                "absolute end-[calc(50%-18px)] top-2 min-w-4 bg-lime px-1 text-center font-mono text-[10px] font-bold text-ink",
+                bump > 0 && "store-badge-bump",
+              )}
+            >
               {count}
             </span>
           ) : null}

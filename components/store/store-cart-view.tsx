@@ -8,6 +8,7 @@ import { useStoreCart } from "@/hooks/use-store-cart";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { cartCount, cartTotal, setQty } from "@/lib/store/cart";
+import { storeStagger } from "@/lib/store/motion";
 
 /** Cart: items, quantities and total. Checkout opens once online payment is connected. */
 export function StoreCartView() {
@@ -30,12 +31,12 @@ export function StoreCartView() {
         {t("cartTitle")}
       </h1>
       {items.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 border-2 border-ink bg-white px-6 py-12 text-center">
+        <div className="store-in flex flex-col items-center gap-4 border-2 border-ink bg-white px-6 py-12 text-center">
           <ShoppingCart aria-hidden className="size-10" strokeWidth={1.5} />
           <p className="text-[16px] font-semibold">{t("cartEmpty")}</p>
           <Link
             href="/store"
-            className="inline-flex min-h-12 items-center border-2 border-ink bg-lime px-6 font-bold text-ink"
+            className="store-press inline-flex min-h-12 items-center border-2 border-ink bg-lime px-6 font-bold text-ink"
           >
             {t("continueShopping")}
           </Link>
@@ -43,8 +44,12 @@ export function StoreCartView() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <ul className="flex flex-col gap-3">
-            {items.map((i) => (
-              <li key={i.id} className="flex gap-4 border-2 border-ink bg-white p-3">
+            {items.map((i, n) => (
+              <li
+                key={i.id}
+                style={storeStagger(n)}
+                className="store-in flex gap-4 border-2 border-ink bg-white p-3"
+              >
                 <Link
                   href={i.href}
                   className="relative size-24 shrink-0 border-2 border-ink bg-sand"
@@ -72,7 +77,7 @@ export function StoreCartView() {
                       type="button"
                       aria-label={t("qtyLess")}
                       onClick={() => setQty(i.id, i.qty - 1)}
-                      className="grid size-11 place-items-center border-2 border-ink bg-white"
+                      className="store-press grid size-11 place-items-center border-2 border-ink bg-white"
                     >
                       <Minus aria-hidden className="size-4" />
                     </button>
@@ -84,7 +89,7 @@ export function StoreCartView() {
                       aria-label={t("qtyMore")}
                       onClick={() => setQty(i.id, i.qty + 1)}
                       disabled={i.qty >= 5}
-                      className="grid size-11 place-items-center border-2 border-ink bg-white disabled:opacity-40"
+                      className="store-press grid size-11 place-items-center border-2 border-ink bg-white disabled:opacity-40"
                     >
                       <Plus aria-hidden className="size-4" />
                     </button>
@@ -101,7 +106,10 @@ export function StoreCartView() {
               </li>
             ))}
           </ul>
-          <aside className="flex flex-col gap-4 self-start border-2 border-ink bg-white p-5">
+          <aside
+            style={storeStagger(1)}
+            className="store-in flex flex-col gap-4 self-start border-2 border-ink bg-white p-5"
+          >
             <div className="flex justify-between text-[15px]">
               <span>{t("itemsCount", { count: cartCount(items) })}</span>
               <span className="font-mono font-bold">{formatPKR(cartTotal(items))}</span>

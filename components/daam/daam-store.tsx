@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { addToCart as addItem } from "@/lib/store/cart";
+import { storeReveal, storeStagger } from "@/lib/store/motion";
 import { useStoreCart } from "@/hooks/use-store-cart";
 
 /** Serializable shape the server page passes down. No seller/contact data on Daam stock. */
@@ -186,22 +187,23 @@ export function DaamStore({
           <h2 className="mb-3 font-display text-[clamp(18px,2.2vw,26px)] font-extrabold tracking-[-0.6px]">
             🔥 {t("hotDeals")}
           </h2>
-          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
-            {hot.map((p) => (
+          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pt-1 pb-2 md:mx-0 md:px-0">
+            {hot.map((p, i) => (
               <Link
                 key={p.id}
                 href={p.href}
                 prefetch={false}
-                className="w-[180px] shrink-0 snap-start border-2 border-ink bg-white"
+                style={storeStagger(i)}
+                className="store-in store-lift w-[180px] shrink-0 snap-start border-2 border-ink bg-white"
               >
-                <div className="relative flex aspect-square items-center justify-center border-b-2 border-ink bg-sand text-[26px] text-ink/40">
+                <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40">
                   {p.image ? (
                     <CatalogImage
                       src={p.image}
                       alt={p.name}
                       fill
                       sizes="180px"
-                      className="object-cover"
+                      className="store-photo object-cover"
                     />
                   ) : (
                     "⌁"
@@ -234,101 +236,106 @@ export function DaamStore({
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {filtered.slice(0, shown).map((p) => (
-              <article
-                key={p.id}
-                className={cn(
-                  "flex flex-col border-2 border-ink bg-white",
-                  !p.available && !p.comingSoon && "opacity-70",
-                )}
-              >
-                <Link
-                  href={p.href}
-                  prefetch={false}
-                  className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {p.image ? (
-                    <CatalogImage
-                      src={p.image}
-                      alt={p.name}
-                      fill
-                      loading="lazy"
-                      sizes="(min-width: 1024px) 25vw, 50vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    "⌁"
+            {filtered.slice(0, shown).map((p, i) => {
+              const reveal = storeReveal(i);
+              return (
+                <article
+                  key={p.id}
+                  style={reveal.style}
+                  className={cn(
+                    "store-lift flex flex-col border-2 border-ink bg-white",
+                    reveal.className,
+                    !p.available && !p.comingSoon && "opacity-70",
                   )}
-                  {p.comingSoon ? (
-                    <span className="absolute start-[10px] top-[10px] inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[11px] font-bold text-ink">
-                      <Clock aria-hidden className="size-3" />
-                      {t("comingSoon")}
-                    </span>
-                  ) : !p.available ? (
-                    <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
-                      {t("notAvailable")}
-                    </span>
-                  ) : null}
-                </Link>
-                <div className="flex flex-1 flex-col px-[13px] pt-[12px] pb-[13px]">
+                >
                   <Link
                     href={p.href}
                     prefetch={false}
-                    className="font-display text-[16px] leading-tight font-bold tracking-[-0.3px] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                    className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {p.name}
-                  </Link>
-                  <div className="mt-[9px]">
-                    <span className="bg-lime [box-decoration-break:clone] px-[7px] py-[3px] font-display text-[16px] font-bold">
-                      {p.priceLabel}
-                    </span>
-                  </div>
-                  <div className="mt-auto flex gap-2 pt-[13px]">
-                    {p.available ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => addToCart(p)}
-                          disabled={inCart(p.id)}
-                          className={cn(
-                            "inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-ink text-[12px] font-bold disabled:opacity-60",
-                            inCart(p.id) ? "bg-success" : "bg-white",
-                          )}
-                        >
-                          {inCart(p.id) ? (
-                            <>
-                              <Check aria-hidden className="size-[14px]" />
-                              {t("inCart")}
-                            </>
-                          ) : (
-                            <>
-                              <ShoppingCart aria-hidden className="size-[14px]" />
-                              {t("addToCart")}
-                            </>
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => buyNow(p)}
-                          className="inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink bg-lime text-[12px] font-bold text-ink"
-                        >
-                          {t("buyNow")}
-                        </button>
-                      </>
-                    ) : p.comingSoon ? (
-                      <span className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-dashed border-ink bg-sand px-2 text-center text-[12px] font-bold text-ink">
-                        <Clock aria-hidden className="size-[14px] shrink-0" />
-                        {t("availableSoon")}
-                      </span>
+                    {p.image ? (
+                      <CatalogImage
+                        src={p.image}
+                        alt={p.name}
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        className="store-photo object-cover"
+                      />
                     ) : (
-                      <span className="inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink/30 text-[12px] font-bold text-ink/40">
+                      "⌁"
+                    )}
+                    {p.comingSoon ? (
+                      <span className="absolute start-[10px] top-[10px] inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[11px] font-bold text-ink">
+                        <Clock aria-hidden className="size-3" />
+                        {t("comingSoon")}
+                      </span>
+                    ) : !p.available ? (
+                      <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
                         {t("notAvailable")}
                       </span>
-                    )}
+                    ) : null}
+                  </Link>
+                  <div className="flex flex-1 flex-col px-[13px] pt-[12px] pb-[13px]">
+                    <Link
+                      href={p.href}
+                      prefetch={false}
+                      className="font-display text-[16px] leading-tight font-bold tracking-[-0.3px] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {p.name}
+                    </Link>
+                    <div className="mt-[9px]">
+                      <span className="bg-lime [box-decoration-break:clone] px-[7px] py-[3px] font-display text-[16px] font-bold">
+                        {p.priceLabel}
+                      </span>
+                    </div>
+                    <div className="mt-auto flex gap-2 pt-[13px]">
+                      {p.available ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => addToCart(p)}
+                            disabled={inCart(p.id)}
+                            className={cn(
+                              "store-press inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-ink text-[12px] font-bold disabled:opacity-60",
+                              inCart(p.id) ? "bg-success" : "bg-white",
+                            )}
+                          >
+                            {inCart(p.id) ? (
+                              <>
+                                <Check aria-hidden className="size-[14px]" />
+                                {t("inCart")}
+                              </>
+                            ) : (
+                              <>
+                                <ShoppingCart aria-hidden className="size-[14px]" />
+                                {t("addToCart")}
+                              </>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => buyNow(p)}
+                            className="store-press inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink bg-lime text-[12px] font-bold text-ink"
+                          >
+                            {t("buyNow")}
+                          </button>
+                        </>
+                      ) : p.comingSoon ? (
+                        <span className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-dashed border-ink bg-sand px-2 text-center text-[12px] font-bold text-ink">
+                          <Clock aria-hidden className="size-[14px] shrink-0" />
+                          {t("availableSoon")}
+                        </span>
+                      ) : (
+                        <span className="inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink/30 text-[12px] font-bold text-ink/40">
+                          {t("notAvailable")}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
 
           {shown < filtered.length ? (
@@ -336,7 +343,7 @@ export function DaamStore({
               <button
                 type="button"
                 onClick={() => setShown((n) => n + PAGE)}
-                className="border-2 border-ink bg-white px-6 py-3 font-display font-bold hover:bg-lime"
+                className="store-press border-2 border-ink bg-white px-6 py-3 font-display font-bold hover:bg-lime"
               >
                 {t("loadMore")}
               </button>

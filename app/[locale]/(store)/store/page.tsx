@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
 import { formatPKR } from "@/lib/domain/pricing";
 import { brands, daamListings } from "@/lib/mock/marketplace";
+import { storeStagger } from "@/lib/store/motion";
 import { getTrendingSlugs } from "@/lib/store/trending";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,19 +44,28 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
       {q === "" && brand === "all" ? (
         <section className="mb-7 grid gap-5 border-2 border-ink bg-white p-5 md:grid-cols-[1.3fr_1fr] md:items-center md:p-8">
           <div>
-            <h1 className="font-display text-[clamp(30px,4.4vw,56px)] leading-[0.95] font-extrabold tracking-[-1.6px] rtl:leading-[1.25]">
+            <h1
+              style={storeStagger(0)}
+              className="store-in font-display text-[clamp(30px,4.4vw,56px)] leading-[0.95] font-extrabold tracking-[-1.6px] rtl:leading-[1.25]"
+            >
               {t("heroTitle")}
             </h1>
-            <p className="mt-3 max-w-[560px] text-[15px] font-medium text-body">{t("intro")}</p>
-            <p className="mt-3 font-mono text-[13px] font-bold">
+            <p
+              style={storeStagger(1)}
+              className="store-in mt-3 max-w-[560px] text-[15px] font-medium text-body"
+            >
+              {t("intro")}
+            </p>
+            <p style={storeStagger(2)} className="store-in mt-3 font-mono text-[13px] font-bold">
               {t("inStockCount", { count: inStock })}
             </p>
           </div>
           <ul className="flex flex-col gap-3">
-            {points.map(({ Icon, label }) => (
+            {points.map(({ Icon, label }, i) => (
               <li
                 key={label}
-                className="flex items-center gap-3 border-2 border-ink bg-sand px-4 py-3 text-[15px] font-bold"
+                style={storeStagger(i + 3)}
+                className="store-in flex items-center gap-3 border-2 border-ink bg-sand px-4 py-3 text-[15px] font-bold"
               >
                 <Icon aria-hidden className="size-5 shrink-0" />
                 {label}

@@ -1,5 +1,13 @@
 # Daam project handoff
 
+## 2026-12-26 — Claude (Opus 5.5): All brands page fixes (branch `fix/brands-page`)
+
+- **One shared count.** New `lib/domain/brand-counts.ts`: `countBrandListings()` (wraps `filterListings`, so Redmi + Poco count under Xiaomi per master plan §5) and `brandsWithListings()`. The `/brands` page and the browse brand dropdown (`components/marketplace/browse-client.tsx`) both use it, so Xiaomi now shows 60 on both (was 15 vs 60). `matchesBrand`/`CHILD_BRANDS` moved into `lib/domain/browse.ts`. Tests: `lib/domain/brand-counts.test.ts`.
+- **Zero-listing brands hidden** (the "Other — No listings yet" tile is gone); empty state added if no brand has listings.
+- **Taglines.** Generic "Explore the collection" / old marketing lines removed. `BrandTile` takes an optional `tagline`; short factual lines per brand live in `Brands.taglines` (en + ur, server-only namespace). No prices or claims. Brands without a tagline key (e.g. a new Supabase brand) show none.
+- **Checks run myself:** typecheck ✓, lint ✓, 169 unit tests ✓. Dev server + headless Chrome on `/en/brands` and `/ur/brands` at 360px and 1280px: no horizontal overflow, 24 tiles, smallest tile 156×144px (≥44px), RTL dir set, browse dropdown shows Xiaomi (60). Not merged, no PR.
+- **Next:** owner reviews taglines (Urdu wording should get a native read).
+
 ## 2026-12-25 (23:55) — Claude (Opus 5.5): new margin tiers on coming-soon prices
 
 Owner gave new tiers on a call (market price → added): under 10k +1,500; 10k +2,000; 20k +3,000; 30k +4,000; 40k +5,000; 50k +6,000; 60k +7,000; 90k +11,000; 150k +12,500; 200k +14,000; 250k +16,000; 300k +22,000; 400k +25,000; 500k +30,000; 600k +37,500 (owner said 35–40k). Gaps between the spoken points were filled by holding the lower tier. Applied to the 91 coming-soon phones that have a whatmobile market price (`lib/mock/daam-coming-soon.ts`; script `/home/claude/r2/new_margin.py`). The owner's own catalogue prices (`lib/mock/daam-catalog.ts`) are unchanged: there is no market price on file for them, and it is not yet known whether they are market or final prices.

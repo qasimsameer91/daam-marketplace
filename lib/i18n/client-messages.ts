@@ -4,7 +4,7 @@ import type { Messages } from "next-intl";
  * Namespaces that server components use exclusively. They are left out of the client provider
  * so long copy (legal pages, profiles, the dev kitchen sink) isn't serialized into every page.
  */
-const SERVER_ONLY = ["Metadata", "Profile", "Shop", "DevDesign"] as const;
+const SERVER_ONLY = ["Metadata", "Profile", "Shop", "DevDesign", "Brands"] as const;
 /** `Pages` is server-only except for the two client forms. */
 const CLIENT_PAGES = ["contact", "reportStolen"] as const;
 const APP_ONLY = [

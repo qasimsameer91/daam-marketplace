@@ -2,8 +2,8 @@
 import { useTranslations } from "next-intl";
 import {
   ShieldCheck,
-  Eye,
-  MessageCircle,
+  Clock,
+  Heart,
   Smartphone,
   ArrowUpRight,
   Pencil,
@@ -13,13 +13,13 @@ import {
 import { usePreviewAccount } from "./preview-provider";
 import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 export function Overview() {
   const t = useTranslations("Dashboard");
   const shell = useTranslations("Shell");
   const market = useTranslations("Market");
-  const { profile, owned } = usePreviewAccount();
+  const { profile, owned, favorites } = usePreviewAccount();
   const count = owned.filter((l) => l.status === "active").length;
+  const pending = owned.filter((l) => l.status === "pending").length;
   const initial = profile.name.trim().charAt(0).toUpperCase() || "D";
   const cityLabel = (() => {
     try {
@@ -56,22 +56,27 @@ export function Overview() {
 
       <p className="text-base text-muted-foreground">{t("greeting", { name: profile.name })}</p>
 
-      {/* STATS — one horizontal line (3 across on every width). Illustrative until real data. */}
-      <Badge variant="warning">
-        <FlaskConical aria-hidden />
-        {t("overview.sample")}
-      </Badge>
+      {/* SAMPLE-DATA LABEL — the account and numbers below are preview samples, not real activity */}
+      <p className="flex items-start gap-2 text-sm text-muted-foreground">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-chip border border-border bg-warning/20 px-2.5 py-0.5 text-xs font-medium text-warning-ink">
+          <FlaskConical aria-hidden className="size-3.5" />
+          {t("overview.sampleData")}
+        </span>
+        <span>{t("overview.sampleNote")}</span>
+      </p>
+
+      {/* STATS — one horizontal line (3 across on every width), all counted from the sample state */}
       <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {[
           { key: "active", value: count, Icon: Smartphone },
-          { key: "views", value: 128, Icon: Eye },
-          { key: "unread", value: 2, Icon: MessageCircle },
+          { key: "pending", value: pending, Icon: Clock },
+          { key: "favorites", value: favorites.length, Icon: Heart },
         ].map(({ key, value, Icon }) => (
           <div key={key} className="rounded-card border border-border bg-card p-3 sm:p-5">
             <Icon aria-hidden className="mb-2 size-5 text-muted-foreground sm:mb-4" />
             <p className="font-mono text-2xl font-semibold sm:text-3xl">{value}</p>
             <p className="mt-1 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
-              {t(`overview.${key as "active" | "views" | "unread"}`)}
+              {t(`overview.${key as "active" | "pending" | "favorites"}`)}
             </p>
           </div>
         ))}
@@ -107,7 +112,7 @@ export function Overview() {
           <h2 className="text-xl font-semibold">{t("overview.nextTitle")}</h2>
           <ul className="space-y-3 text-sm text-muted-foreground">
             <li>{t("overview.nextBattery")}</li>
-            <li>{t("overview.nextPending")}</li>
+            {pending > 0 && <li>{t("overview.nextPending")}</li>}
           </ul>
           <Button asChild>
             <Link href="/sell">

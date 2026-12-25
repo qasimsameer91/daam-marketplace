@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { ShieldCheck, ShoppingCart, Check, Search } from "lucide-react";
+import { ShieldCheck, ShoppingCart, Check, Search, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link } from "@/lib/i18n/navigation";
@@ -16,6 +16,8 @@ export interface StorePhone {
   priceLabel: string;
   brand: string;
   available: boolean;
+  /** Not stocked yet: "Will be available soon" instead of "Not available"; price 0 = not announced. */
+  comingSoon: boolean;
   /** Studio hero photo (lossless WebP, served as-is), or null for the placeholder. */
   image: string | null;
 }
@@ -70,7 +72,8 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
       if (q && !p.name.toLowerCase().includes(q)) return false;
       return true;
     });
-    if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
+    if (sort === "low")
+      list = [...list].sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
     if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
     return list;
   }, [phones, query, brand, sort]);
@@ -258,7 +261,7 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                 key={p.id}
                 className={cn(
                   "flex flex-col border-2 border-ink bg-white",
-                  !p.available && "opacity-70",
+                  !p.available && !p.comingSoon && "opacity-70",
                 )}
               >
                 <Link
@@ -279,7 +282,12 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                   ) : (
                     "⌁"
                   )}
-                  {!p.available ? (
+                  {p.comingSoon ? (
+                    <span className="absolute start-[10px] top-[10px] inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[11px] font-bold text-ink">
+                      <Clock aria-hidden className="size-3" />
+                      {t("comingSoon")}
+                    </span>
+                  ) : !p.available ? (
                     <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
                       {t("notAvailable")}
                     </span>
@@ -330,6 +338,11 @@ export function DaamStore({ phones, brands }: DaamStoreProps) {
                           {t("buyNow")}
                         </button>
                       </>
+                    ) : p.comingSoon ? (
+                      <span className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-dashed border-ink bg-sand px-2 text-center text-[12px] font-bold text-ink">
+                        <Clock aria-hidden className="size-[14px] shrink-0" />
+                        {t("availableSoon")}
+                      </span>
                     ) : (
                       <span className="inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink/30 text-[12px] font-bold text-ink/40">
                         {t("notAvailable")}

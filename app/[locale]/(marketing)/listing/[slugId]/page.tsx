@@ -1,4 +1,4 @@
-import { ChevronRight, Eye, Fingerprint, MapPin } from "lucide-react";
+import { ChevronRight, Clock, Eye, Fingerprint, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -57,7 +57,10 @@ export async function generateMetadata({
   const listing = findListingBySlugId(slugId);
   if (!listing) return {};
   return {
-    title: `${listing.modelName} ${listing.variantLabel} · ${formatPKR(listing.pricePkr)} | Daam`,
+    title:
+      listing.comingSoon && listing.pricePkr === 0
+        ? `${listing.modelName} ${listing.variantLabel} | Daam`
+        : `${listing.modelName} ${listing.variantLabel} · ${formatPKR(listing.pricePkr)} | Daam`,
   };
 }
 
@@ -68,13 +71,15 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
 
   const locale = await getLocale();
   const appLocale = isAppLocale(locale) ? locale : "en";
-  const [t, market, card, format, copy] = await Promise.all([
+  const [t, market, card, format, copy, store] = await Promise.all([
     getTranslations("Listing"),
     getTranslations("Market"),
     getTranslations("ListingCard"),
     getFormatter(),
     getSeedContentBlocks(appLocale),
+    getTranslations("DaamStore"),
   ]);
+  const priceUnknown = listing.comingSoon === true && listing.pricePkr === 0;
 
   const profile = findProfile(listing.sellerUsername);
   const shop = listing.shopSlug ? (findShop(listing.shopSlug) ?? null) : null;
@@ -154,8 +159,14 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="bg-lime px-3 py-[5px] font-display text-[30px] font-extrabold text-ink">
-                {formatPKR(listing.pricePkr)}
+                {priceUnknown ? store("priceSoon") : formatPKR(listing.pricePkr)}
               </span>
+              {listing.comingSoon ? (
+                <span className="inline-flex items-center gap-1 border-2 border-dashed border-ink bg-sand px-3 py-[5px] text-sm font-bold text-ink">
+                  <Clock aria-hidden className="size-4" />
+                  {store("availableSoon")}
+                </span>
+              ) : null}
               <DaamMeter band={listing.daamBand} size="md" range={d.daamRange} showUnknown />
             </div>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">

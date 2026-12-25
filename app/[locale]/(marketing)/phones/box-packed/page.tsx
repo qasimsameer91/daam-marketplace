@@ -17,7 +17,11 @@ export default async function BoxPackedPage({
 }: PageProps<"/[locale]/phones/box-packed">) {
   const { source } = await searchParams;
   const active: "daam" | "sellers" = source === "sellers" ? "sellers" : "daam";
-  const [t, market] = await Promise.all([getTranslations("BoxPacked"), getTranslations("Market")]);
+  const [t, market, store] = await Promise.all([
+    getTranslations("BoxPacked"),
+    getTranslations("Market"),
+    getTranslations("DaamStore"),
+  ]);
 
   // From Daam = Daam's own sealed catalogue (secure store); From sellers = box-packed listings.
   const fromSellers = listings.filter((l) => l.box && l.condition === "like_new" && !l.soldByDaam);
@@ -27,9 +31,10 @@ export default async function BoxPackedPage({
     href: l.href,
     name: l.modelName,
     price: l.pricePkr,
-    priceLabel: formatPKR(l.pricePkr),
+    priceLabel: l.comingSoon && l.pricePkr === 0 ? store("priceSoon") : formatPKR(l.pricePkr),
     brand: l.brand,
     available: !l.unavailable,
+    comingSoon: l.comingSoon === true,
     image: l.imageUrl,
   }));
 

@@ -1496,6 +1496,9 @@
     "loadMore": "مزید دکھائیں",
     "priceLow": "قیمت: کم سے زیادہ",
     "priceHigh": "قیمت: زیادہ سے کم",
-    "sortLabel": "ترتیب"
+    "sortLabel": "ترتیب",
+    "comingSoon": "جلد آ رہا ہے",
+    "availableSoon": "جلد دستیاب ہوگا",
+    "priceSoon": "قیمت جلد"
   }
 }

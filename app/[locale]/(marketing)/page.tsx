@@ -1,3 +1,4 @@
+import { ArrowRight, Stethoscope } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
@@ -17,6 +18,7 @@ const CITY_LABEL: Record<string, string> = {
 
 export default async function HomePage() {
   const t = await getTranslations("DaamHome");
+  const pd = await getTranslations("PhoneDoctor");
 
   // Box-packed Daam stock lives on its own "New mobiles" page, not in the home/search flow.
   const tabs: { label: string; href: string }[] = [
@@ -147,6 +149,60 @@ export default async function HomePage() {
               />
             );
           })}
+        </div>
+      </section>
+
+      {/* PHONE DOCTOR — value estimate entry point (estimate only, not an offer) */}
+      <section className="mb-[54px] px-5 md:px-10" aria-labelledby="home-phone-doctor">
+        <div className="grid overflow-hidden border-2 border-ink bg-surface md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div className="flex flex-col justify-center gap-4 px-6 py-8 md:px-11 md:py-[46px]">
+            <div className="text-[13px] font-bold tracking-[2px] text-clay-ink">
+              {pd("home.eyebrow")}
+            </div>
+            <h2
+              id="home-phone-doctor"
+              className="font-display text-[clamp(28px,3.4vw,42px)] leading-none font-extrabold tracking-[-1px] rtl:leading-[1.6]"
+            >
+              {pd("home.title")}
+            </h2>
+            <p className="max-w-[440px] text-[15px] font-medium text-muted-foreground">
+              {pd("home.body")}
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/phone-doctor"
+                prefetch={false}
+                className="inline-flex items-center gap-2 border-2 border-ink bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink transition-transform duration-(--duration-fast) active:scale-[0.98] reduced-motion:active:scale-100"
+              >
+                <Stethoscope aria-hidden className="size-4" />
+                {pd("home.cta")}
+                <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
+              </Link>
+              <span className="text-xs text-muted-foreground">{pd("home.note")}</span>
+            </div>
+          </div>
+          <ul
+            aria-hidden
+            className="grid grid-cols-3 gap-3 border-t-2 border-ink bg-sand p-6 md:border-s-2 md:border-t-0 md:p-10"
+          >
+            {(["front", "back", "sides"] as const).map((slot) => (
+              <li
+                key={slot}
+                className="flex aspect-[3/4] flex-col items-center justify-end gap-2 border-2 border-ink bg-paper p-2 text-ink"
+              >
+                <span className="flex size-full items-center justify-center">
+                  <span
+                    className={
+                      slot === "sides"
+                        ? "h-3/4 w-2 rounded-full border-2 border-ink"
+                        : "h-3/4 w-1/2 rounded-[10px] border-2 border-ink"
+                    }
+                  />
+                </span>
+                <span className="text-xs font-bold">{pd(`photos.slots.${slot}`)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

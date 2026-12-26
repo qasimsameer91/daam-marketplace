@@ -2636,14 +2636,20 @@
     "daamName": "Nokia 130 Music",
     "brand": "nokia",
     "priceoyeName": "Nokia 130 Music",
-    "variant": null,
-    "pricePkr": null,
+    "variant": "only variant",
+    "pricePkr": 6349,
     "url": "https://priceoye.pk/mobiles/nokia/nokia-130-music",
     "matchConfidence": "high",
     "fetchedAt": "2026-12-26T03:07:08+00:00",
-    "availability": null,
+    "availability": "In Stock",
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [
+      {
+        "variant": "only variant",
+        "pricePkr": 6349,
+        "availability": "In Stock"
+      }
+    ]
   },
   {
     "daamName": "sego super 4g",
@@ -4761,14 +4767,20 @@
     "daamName": "Nokia 106 2023",
     "brand": "nokia",
     "priceoyeName": "Nokia 106 2023",
-    "variant": null,
-    "pricePkr": null,
+    "variant": "only variant",
+    "pricePkr": 3899,
     "url": "https://priceoye.pk/mobiles/nokia/nokia-106-2023",
     "matchConfidence": "high",
     "fetchedAt": "2026-12-26T03:08:09+00:00",
-    "availability": null,
+    "availability": "In Stock",
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [
+      {
+        "variant": "only variant",
+        "pricePkr": 3899,
+        "availability": "In Stock"
+      }
+    ]
   },
   {
     "daamName": "Nokia 105 Classic",
@@ -5722,14 +5734,20 @@
     "daamName": "E-Tachi i17 Pro Max",
     "brand": "other",
     "priceoyeName": "E-Tachi i17 Pro Max",
-    "variant": null,
-    "pricePkr": null,
+    "variant": "only variant",
+    "pricePkr": 14399,
     "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-i17-pro-max",
     "matchConfidence": "high",
     "fetchedAt": "2026-12-26T03:08:34+00:00",
-    "availability": null,
+    "availability": "In Stock",
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [
+      {
+        "variant": "only variant",
+        "pricePkr": 14399,
+        "availability": "In Stock"
+      }
+    ]
   },
   {
     "daamName": "Motorola Moto G77 5G",
@@ -6200,14 +6218,20 @@
     "daamName": "VGO TEL i102",
     "brand": "other",
     "priceoyeName": "VGO TEL i102",
-    "variant": null,
-    "pricePkr": null,
+    "variant": "only variant",
+    "pricePkr": 2349,
     "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-i102",
     "matchConfidence": "high",
     "fetchedAt": "2026-12-26T03:08:47+00:00",
-    "availability": null,
+    "availability": "In Stock",
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [
+      {
+        "variant": "only variant",
+        "pricePkr": 2349,
+        "availability": "In Stock"
+      }
+    ]
   },
   {
     "daamName": "Faywa F4",
@@ -8417,7 +8441,8 @@
     "fetchedAt": "2026-12-26T03:09:50+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "X Mobile G3 Plus",
@@ -8449,7 +8474,8 @@
     "fetchedAt": "2026-12-26T03:09:51+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "Calme msuic500",
@@ -8462,7 +8488,8 @@
     "fetchedAt": "2026-12-26T03:09:51+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "E-Tachi E7 pro",
@@ -8475,7 +8502,8 @@
     "fetchedAt": "2026-12-26T03:09:52+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "E-tachi B13 Vip",
@@ -8488,7 +8516,8 @@
     "fetchedAt": "2026-12-26T03:09:53+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "E-tachi Ipro Ultra",
@@ -8501,7 +8530,8 @@
     "fetchedAt": "2026-12-26T03:09:54+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "E-tachi Power 1000",
@@ -8514,7 +8544,8 @@
     "fetchedAt": "2026-12-26T03:09:54+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "E-tachi Reno Plus",
@@ -8527,7 +8558,8 @@
     "fetchedAt": "2026-12-26T03:09:55+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "E-tachi Smart Plus",
@@ -8540,7 +8572,8 @@
     "fetchedAt": "2026-12-26T03:09:55+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "XMobile Mate 1000",
@@ -8553,7 +8586,8 @@
     "fetchedAt": "2026-12-26T03:09:56+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "Nokia 125",
@@ -8566,7 +8600,8 @@
     "fetchedAt": "2026-12-26T03:09:56+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "E-Tachi E550 mini",
@@ -8579,7 +8614,8 @@
     "fetchedAt": "2026-12-26T03:09:57+00:00",
     "availability": null,
     "productStatus": "launched",
-    "allVariants": []
+    "allVariants": [],
+    "note": "no PriceOye store price shown for this phone"
   },
   {
     "daamName": "vivo Y97",
@@ -8592,7 +8628,8 @@
     "fetchedAt": "2026-12-26T03:09:58+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "vivo Y83 Pro",
@@ -8605,7 +8642,8 @@
     "fetchedAt": "2026-12-26T03:09:58+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo NEX A",
@@ -8618,7 +8656,8 @@
     "fetchedAt": "2026-12-26T03:09:59+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo Y81",
@@ -8674,7 +8713,8 @@
     "fetchedAt": "2026-12-26T03:10:01+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo V9",
@@ -8687,7 +8727,8 @@
     "fetchedAt": "2026-12-26T03:10:01+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo X21",
@@ -8700,7 +8741,8 @@
     "fetchedAt": "2026-12-26T03:10:02+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo X21 UD",
@@ -8713,7 +8755,8 @@
     "fetchedAt": "2026-12-26T03:10:02+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo U1",
@@ -8726,7 +8769,8 @@
     "fetchedAt": "2026-12-26T03:10:03+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo X20 Plus UD",
@@ -8739,7 +8783,8 @@
     "fetchedAt": "2026-12-26T03:10:03+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo V9 Youth",
@@ -8847,7 +8892,8 @@
     "fetchedAt": "2026-12-26T03:10:07+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo Y91",
@@ -8936,7 +8982,8 @@
     "fetchedAt": "2026-12-26T03:10:09+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "vivo V11i",
@@ -8949,7 +8996,8 @@
     "fetchedAt": "2026-12-26T03:10:10+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "vivo X51 5G",
@@ -8962,7 +9010,8 @@
     "fetchedAt": "2026-12-26T03:10:11+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo V7",
@@ -8975,7 +9024,8 @@
     "fetchedAt": "2026-12-26T03:10:11+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo Y75",
@@ -8988,7 +9038,8 @@
     "fetchedAt": "2026-12-26T03:10:12+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo X20",
@@ -9001,7 +9052,8 @@
     "fetchedAt": "2026-12-26T03:10:12+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo X20 Plus",
@@ -9014,7 +9066,8 @@
     "fetchedAt": "2026-12-26T03:10:13+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo V7 Plus",
@@ -9027,7 +9080,8 @@
     "fetchedAt": "2026-12-26T03:10:13+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo Y69",
@@ -9040,7 +9094,8 @@
     "fetchedAt": "2026-12-26T03:10:14+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Vivo X9s",
@@ -9073,7 +9128,2570 @@
     "fetchedAt": "2026-12-26T03:10:15+00:00",
     "availability": null,
     "productStatus": "discontinued",
-    "allVariants": []
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo V5s",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V5s",
+    "variant": "16GB",
+    "pricePkr": 24650,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v5s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:15+00:00",
+    "availability": "Sold Out",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 24650,
+        "availability": "Sold Out"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo V5 Plus",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V5 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v5-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:16+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo V5 Lite",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V5 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v5-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Y66",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y66",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y66",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Y55s",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y55s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y55s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:18+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Y53",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y53",
+    "variant": "16GB",
+    "pricePkr": 36999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y53",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:18+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 36999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo V5",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:19+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo V3Max",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V3Max",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v3max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:19+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo V3",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:20+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo X60s",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X60s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x60s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo iQoo 5 Pro",
+    "brand": "vivo",
+    "priceoyeName": "Vivo iQoo 5 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-iqoo-5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo X21s",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X21s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x21s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "vivo U3x",
+    "brand": "vivo",
+    "priceoyeName": "vivo U3x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-u3x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo V20 Pro",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V20 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v20-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:23+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo iQOO U3x 5G",
+    "brand": "vivo",
+    "priceoyeName": "Vivo iQOO U3x 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-iqoo-u3x-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:24+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Y30G",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y30G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y30g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:24+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Y93 Lite",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y93 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y93-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Z3x",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Z3x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-z3x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Z1 Pro",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Z1 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-z1-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:26+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo Y7s",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y7s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y7s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:27+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Vivo X30",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X30",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x30",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:27+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "vivo Y11s",
+    "brand": "vivo",
+    "priceoyeName": "vivo Y11s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y11s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:28+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 14T",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 14T",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 159999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-14t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 159999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi 14 Ultra",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 14 Ultra",
+    "variant": "512GB - 16GB RAM",
+    "pricePkr": 369599,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-14-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 16GB RAM",
+        "pricePkr": 369599,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Poco F6",
+    "brand": "poco",
+    "priceoyeName": "Poco F6",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 131999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/poco-f6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:30+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 131999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Poco F6 Pro",
+    "brand": "poco",
+    "priceoyeName": "Poco F6 Pro",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 169999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/poco-f6-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 169999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi A3",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi A3",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 21999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-a3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 23999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 21999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi A3x",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi A3x",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 19899,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-a3x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 19899,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 13",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 13",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 46499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-13",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 46499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 48999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 13 Pro Plus",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 13 Pro Plus",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 126499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/redmi-note-13-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:33+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 126499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Poco X6 Pro 5G",
+    "brand": "poco",
+    "priceoyeName": "Poco X6 Pro 5G",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 122099,
+    "url": "https://priceoye.pk/mobiles/xiaomi/poco-x6-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:33+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 122099,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Poco M6 Pro",
+    "brand": "poco",
+    "priceoyeName": "Poco M6 Pro",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 83999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/poco-m6-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 83999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Poco C65",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco C65",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 35999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-c65",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 38899,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 35999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 13C",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 13C",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 29499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-13c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:35+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 30499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 29499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 13T",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 13T",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 160999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-13t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:35+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 160999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 13T Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 13T Pro",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 229999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-13t-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:36+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 229999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 12",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 12",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 33499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:36+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 33999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 33499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 37999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi A2 Plus",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi A2 Plus",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 19999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-a2-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:37+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 19999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 12 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 12 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 81999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-12-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:37+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 81999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 12C",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 12C",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 22999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-12c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:38+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 22999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 24999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 12",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 12",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 39999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:39+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 42999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 39999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 50299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Poco X5 Pro",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco X5 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 96999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-x5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:40+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 96999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 10C",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10C",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 23999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/redmi-10c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:40+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 23999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 47499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Poco F4 GT",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco F4 GT",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 138499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-f4-gt",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:41+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 138499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 10A",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10A",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 25999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-10a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:41+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 25999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 27499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Poco M4 Pro 4G",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M4 Pro 4G",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 43499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m4-pro-4g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:42+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 43499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 47999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11 Pro",
+    "variant": "64GB - 6GB RAM",
+    "pricePkr": 45999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:42+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 6GB RAM",
+        "pricePkr": 45999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 110999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 58999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 29999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:43+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 54999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 29999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 71999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 12",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 12",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 199999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:44+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 199999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 12 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 12 Pro",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 190520,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-12-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:45+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 190520,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Poco M4 Pro 5G",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M4 Pro 5G",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 38299,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m4-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:45+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 47999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 38299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 11T",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 11T",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 69399,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-11t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:46+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 69399,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 74199,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi 11 Lite 5G NE",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 11 Lite 5G NE",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 55899,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-11-lite-5g-ne",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:46+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 63299,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 55899,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 67299,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 10",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 27399,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:47+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 30699,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 34999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 27399,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi 11T Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 11T Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 104999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-11t-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:47+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 104999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 128499,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9T",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9T",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 23999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:48+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 26299,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 29299,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 23999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 10",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 10",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 30099,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:48+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 33899,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 30099,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Poco M3 Pro",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M3 Pro",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 31399,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:49+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 31399,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 36999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 10 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 10 Pro",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 50999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-10-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:49+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 50999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 55699,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 10 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 10 5G",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 31999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-10-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:50+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 31999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 32999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 10S",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 10S",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 37499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-10s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:50+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 39499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 37499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Poco X3 Pro",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco X3 Pro",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 47699,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-x3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:51+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 55599,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 47699,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Poco F3",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco F3",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 58199,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-f3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:51+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 58199,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 73799,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 11 Lite",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11 Lite",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 42579,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:52+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 42579,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "POCO F2 Pro",
+    "brand": "poco",
+    "priceoyeName": "POCO F2 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 105038,
+    "url": "https://priceoye.pk/mobiles/xiaomi/poco-f2-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:53+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 105038,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 22099,
+    "url": "https://priceoye.pk/mobiles/xiaomi/redmi-9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 22099,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9A",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9A",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 14749,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 14749,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Poco X3 NFC",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco X3 NFC",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 38799,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-x3-nfc",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 38799,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9C",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9C",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 29999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:56+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 29999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 33999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 33499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Note 10 Lite",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Note 10 Lite",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 57999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-note-10-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:56+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 57999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 62999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 9 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9 Pro",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 40799,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 40799,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 9",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 29499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 29499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 8",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 8",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 22499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiomi-redmi-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:58+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 22499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 8A",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 8A",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 16399,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-8a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 16399,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 8",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 8",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 28598,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 34367,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 28598,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 8 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 8 Pro",
+    "variant": "64GB - 6GB RAM",
+    "pricePkr": 39999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-8-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:00+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 6GB RAM",
+        "pricePkr": 39999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 43999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Note 10",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Note 10",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 79999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-note-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:00+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 79999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Note 10 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Note 10 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 89999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-note-10-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:01+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 89999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 11",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 144999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:02+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 144999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 10",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 139998,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:02+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 139998,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 9S",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9S",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 34999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:03+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 35139,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 34999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 10T",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10T",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 58799,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:03+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 58799,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 62999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 10T Lite",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10T Lite",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 46799,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10t-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:04+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 46799,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Poco M3",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M3",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 23799,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:04+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 23799,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark 3S",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 3S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-3s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 8 2021",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 8 2021",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-8-2021",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi A4",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi A4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-a4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 14 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 14 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-14-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 14 Civi",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 14 Civi",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-14-civi",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco M6 4G",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M6 4G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m6-4g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:08+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 12R",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 12R",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-12r",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:08+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 12R Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 12R Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-12r-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:09+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi A2",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi A2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-a2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Civi 3",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Civi 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-civi-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "POCO F5 Pro",
+    "brand": "poco",
+    "priceoyeName": "POCO F5 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/poco-f5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco F5",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco F5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-f5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 13 Ultra",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 13 Ultra",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-13-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 13 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 13 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-13-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 13",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 13",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-13",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11R",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11R",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11r",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K50 Ultra",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K50 Ultra",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k50-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:14+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 10 Prime",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10 Prime",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-10-prime",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:14+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco F4",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco F4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-f4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:15+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco M5",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:16+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K60 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K60 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k60-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K50i",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K50i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k50i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 12T",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 12T",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-12t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:18+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 12 Lite",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 12 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-12-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:18+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 12S",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 12S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-12s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:19+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Civi 1S",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Civi 1S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-civi-1s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:20+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11 SE",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11 SE",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11-se",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:20+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco C40",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco C40",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-c40",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11T Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11T Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11t-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 10 Power",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10 Power",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-10-power",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K40S",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K40S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k40s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:23+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K50",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K50",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k50",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:24+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 10 Prime Plus",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10 Prime Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-10-prime-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:24+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Shark 5",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Shark 5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-shark-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Shark 5 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Shark 5 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-shark-5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mix Fold 2",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mix Fold 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mix-fold-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:26+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11E",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11E",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:27+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco X4 Pro 5G",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco X4 Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-x4-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:27+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11 Pro 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11 Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:28+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11T",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11T",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:28+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 11s",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 11s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-11s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:29+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 12X",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 12X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-12x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:29+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi 11i",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 11i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-11i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:30+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Note 11 Pro Plus",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Note 11 Pro Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-note-11-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:30+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark 4S",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 4S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-4s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:31+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K30S",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K30S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k30s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:32+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 10S",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:32+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mix 4",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mix 4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mix-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:33+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco C31",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco C31",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-c31",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:34+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9A Sport",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9A Sport",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9a-sport",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:34+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9i Sport",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9i Sport",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9i-sport",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:35+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 9T",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9T",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:35+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco F3 GT",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco F3 GT",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-f3-gt",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:36+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 10T 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 10T 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-10t-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:37+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 10i 5G",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10i 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:37+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 11 Lite 5G",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11 Lite 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11-lite-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:38+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 10 Pro Max",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 10 Pro Max",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-10-pro-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:38+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K40 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K40 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k40-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:39+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Mix Fold",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix Fold",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix-fold",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:39+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Pocophone F2 Pro",
+    "brand": "poco",
+    "priceoyeName": "POCO F2 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 105038,
+    "url": "https://priceoye.pk/mobiles/xiaomi/poco-f2-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:53+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 105038,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
   },
   {
     "daamName": "Samsung Galaxy S24 Ultra (12GB-256GB)",

@@ -16120,6 +16120,3535 @@
     "note": "price differs by colour; lowest shown"
   },
   {
+    "daamName": "Infinix Zero 6",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 6",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Zero 6 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 6 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-6-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart 3",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 3",
+    "variant": "16GB",
+    "pricePkr": 12399,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:12+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 12399,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot S5",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot S5",
+    "variant": "64GB",
+    "pricePkr": 22000,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-s5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:12+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 22000,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix S3X",
+    "brand": "infinix",
+    "priceoyeName": "Infinix S3X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-s3x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart 2 Go Edition",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 2 Go Edition",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-2-go-edition",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:14+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart 2 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 2 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-2-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:14+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 4 LTE",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 4 LTE",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-4-lte",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:15+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 6",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 6",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:16+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot Note",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot Note",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-note",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:16+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot Note Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot Note Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-note-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A77s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A77s",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 74999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a77s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:18+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 74999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A78",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A78",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 58999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a78",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:18+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 58999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A16e (Activated)",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A16e",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 28499,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a16e",
+    "matchConfidence": "medium",
+    "fetchedAt": "2026-12-26T03:14:19+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 28499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "Daam name has extra qualifier: Activated; price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A96 (Activated)",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A96",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 77380,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a96",
+    "matchConfidence": "medium",
+    "fetchedAt": "2026-12-26T03:14:20+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 77380,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "Daam name has extra qualifier: Activated; price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A54 (Activated)",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A54",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 43500,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a54",
+    "matchConfidence": "medium",
+    "fetchedAt": "2026-12-26T03:14:21+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 43500,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "Daam name has extra qualifier: Activated; price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A58",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A58",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 43999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a58",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:21+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 43999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F21 Pro 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F21 Pro 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 139999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f21-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:22+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 139999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F21 Pro 5G (Activated)",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F21 Pro 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 139999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f21-pro-5g",
+    "matchConfidence": "medium",
+    "fetchedAt": "2026-12-26T03:14:22+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 139999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "Daam name has extra qualifier: Activated"
+  },
+  {
+    "daamName": "Oppo F21 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F21 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 94870,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f21-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:23+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 94870,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A96",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A96",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 77380,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a96",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:20+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 77380,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A16e",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A16e",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 28499,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a16e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:19+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 28499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A76",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A76",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 66999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a76",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:23+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 66999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A53",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A53",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 26399,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a53",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:24+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 26399,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A95",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A95",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 40100,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a95",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:24+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 40100,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 6",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 6",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 61900,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:25+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 61900,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F19 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F19 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 48000,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f19-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:26+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 48000,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 6 Pro 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 6 Pro 5G",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 109499,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-6-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:26+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 109499,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A54",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A54",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 43500,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a54",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:21+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 43500,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo F19",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F19",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 34600,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f19",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:27+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 34600,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A15s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A15s",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 25000,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a15s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:27+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 25000,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A15",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A15",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 22999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:28+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 22999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 5 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 5 Pro",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 82000,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:28+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 82000,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Reno 5",
+    "brand": "oppo",
+    "priceoyeName": "OPPO Reno5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:29+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 4 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 4 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 81700,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-4-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:30+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 81700,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A11k",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A11k",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 16999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a11k",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:31+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 16999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A92",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A92",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 37599,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a92",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:31+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 37599,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A12e",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A12e",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 19999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a12e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 19999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A12",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A12",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 19199,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:32+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 23499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 19199,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A52",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A52",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 32199,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a52",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:33+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 32199,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Reno 3",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 3",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 43999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:33+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 43999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Find X2 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X2 Pro",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 170700,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x2-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 170700,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 185700,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F17",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F17",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 37200,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f17",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:35+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 37200,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo F17 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F17 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 41100,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f17-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:35+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 41100,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Reno 3 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 3 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 54999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:36+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 54999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 54999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Reno 2",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 2",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 63999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:36+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 63999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A1k",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A1k",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 16299,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a1k",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:38+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 16299,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo F11",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F11",
+    "variant": "64GB",
+    "pricePkr": 35300,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:38+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 35300,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB",
+        "pricePkr": 35399,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F11 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F11 Pro",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 52700,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f11-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:39+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 52700,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A5s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A5s",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 19199,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a5s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:39+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 19199,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 19899,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 28999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Reno 2F",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 2F",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 43699,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-2f",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:40+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 43699,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A9 (2020)",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A9 (2020)",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 35499,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a9-2020",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:40+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 35499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A7",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A7",
+    "variant": "64GB",
+    "pricePkr": 27700,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:41+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 27700,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo R17 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R17 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 77700,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r17-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:41+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 77700,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Reno 4",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 4",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 60800,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:42+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 60800,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F15",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F15",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 37000,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:43+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 37000,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A31",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A31",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 22699,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a31",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:43+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 22699,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 27999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A16s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A16s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a16s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:44+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A11s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A11s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a11s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:44+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F19s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F19s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f19s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:45+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F27",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F27",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f27",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:45+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A80",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A80",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a80",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:46+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F27 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F27 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f27-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:46+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F25",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F25",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f25",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A79 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A79 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a79-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F23",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F23",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f23",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:48+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A58x",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A58x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a58x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:49+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno Ace",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno Ace",
+    "variant": "256GB",
+    "pricePkr": 98999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-ace",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:49+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 98999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 11A",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 11A",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-11a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:50+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "oppo A85",
+    "brand": "oppo",
+    "priceoyeName": "oppo A85",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a85",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:50+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 10",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 10",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:51+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A97",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A97",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a97",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:52+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A57s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A57s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a57s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:52+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 8Z",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 8Z",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-8z",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:53+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F21s Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F21s Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f21s-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:53+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno8T 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno8T 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno8-t-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:54+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A56s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A56s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a56s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:55+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 10 Pro Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 10 Pro Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-10-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:55+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A1 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A1 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a1-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:56+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "OPPO Reno 8",
+    "brand": "oppo",
+    "priceoyeName": "OPPO Reno 8",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:57+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 8 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 8 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-8-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:57+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 8 Pro Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 8 Pro Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-8-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:58+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A98",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A98",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a98",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:58+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A57e",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A57e",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a57e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:59+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find N2",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find N2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-n2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:00+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 9 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 9 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno6",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 6",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 61900,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:25+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 61900,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 6 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 6 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-6-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 8 Lite",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 8 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-8-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A55s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A55s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a55s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 7 Lite",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 7 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-7-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K10",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K10",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X5",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K9x",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K9x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k9x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X5 Lite",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X5 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x5-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno7 Pro 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno7 Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno7-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X5 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X5 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 6 Lite",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 6 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno6-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A36",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A36",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a36",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:08+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 7 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 7 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-7-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:08+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find N",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find N",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-n",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:09+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X3 Lite",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X3 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x3-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X3 Pro 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X3 Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x3-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X3 Neo",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X3 Neo",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x3-neo",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A56 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A56 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a56-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 7 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 7 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-7-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo AX7 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo AX7 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-ax7-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R15 Neo",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R15 Neo",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r15-neo",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A33",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A33",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a33",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:14+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 4Z",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 4Z",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-4z",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:15+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A72 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A72 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a72",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:15+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 5 Pro Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 5 Pro Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-5-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:16+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A32",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A32",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a32",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 4 SE",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 4 SE",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-4-se",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:18+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Ace 2",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Ace 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-ace2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:18+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A53s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A53s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a53s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:19+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A55 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A55 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a55-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:20+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A93 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A93 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a93-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 5K",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 5K",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-5k",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A35",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A35",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a35",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 6 Pro Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 6 Pro Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-6-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K9 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K9 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:23+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F19 Pro Plus 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F19 Pro Plus 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f19-pro-plus-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:23+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A93s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A93s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a93s-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:24+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 6 Z",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 6 Z",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-6-z",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:24+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A94",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A94",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a94",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A74",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A74",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a74",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 5Z",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 5Z",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-5z",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:26+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "oppo A30",
+    "brand": "oppo",
+    "priceoyeName": "oppo A30",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a30",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:26+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A12s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A12s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a12s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:27+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F15s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F15s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f15s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:28+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 5F",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 5F",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-5f",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:29+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 4F",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 4F",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno4-f",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:29+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno5 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno5 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno5-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:30+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A6 2020",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A6 2020",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a6-2020",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:31+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A73",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A73",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a73",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:31+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K7",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K7",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:32+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K7x",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K7x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k7x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:32+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A93",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A93",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a93",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:33+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K5",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:33+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A11x",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A11x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a11x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:34+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K3",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K3",
+    "variant": "64GB - 6GB RAM",
+    "pricePkr": 39999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:34+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 6GB RAM",
+        "pricePkr": 39999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo Reno",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:35+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 10x Zoom",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 10x Zoom",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-10x-zoom",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:36+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A7n",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A7n",
+    "variant": "64GB",
+    "pricePkr": 38088,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a7n",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:37+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 38088,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo AX5",
+    "brand": "oppo",
+    "priceoyeName": "Oppo AX5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-ax5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:38+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A9",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A9",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:40+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A9x",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A9x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a9x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:41+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A9S",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A9S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a9s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:42+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno2",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 2",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 63999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:36+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 63999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Oppo A8",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A8",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:42+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A91",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A91",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a91",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:43+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:43+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo RX17 Neo",
+    "brand": "oppo",
+    "priceoyeName": "Oppo RX17 Neo",
+    "variant": "128GB",
+    "pricePkr": 59000,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-rx17-neo",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:44+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 59000,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo K1",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K1",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:44+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R15x",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R15x",
+    "variant": "128GB",
+    "pricePkr": 58500,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r15x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:45+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 58500,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A7x",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A7x",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a7x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:45+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R17",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R17",
+    "variant": "128GB",
+    "pricePkr": 79999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r17",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:46+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 79999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A3s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A3s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a3s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 118000,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:48+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 118000,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 259999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F7 Youth",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F7 Youth",
+    "variant": "64GB",
+    "pricePkr": 31999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f7-youth",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:48+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 31999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F7",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F7",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:49+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R15 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R15 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r15-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:49+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A83",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A83",
+    "variant": "32GB",
+    "pricePkr": 24499,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a83",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:50+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 24499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F9",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F9",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:50+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A1s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A1s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a1s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:51+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R17 Neo",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R17 Neo",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r17-neo",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:51+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R15 Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R15 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r15-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:52+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find X2",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find X2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-x2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:52+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F9 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F9 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:53+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A1",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A1",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:53+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R15",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R15",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:54+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R11s Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R11s Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r11s-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:54+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F5 Youth",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F5 Youth",
+    "variant": "32GB",
+    "pricePkr": 27990,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f5-youth",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 27990,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A79",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A79",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a79",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:55+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F5",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F5",
+    "variant": "64GB",
+    "pricePkr": 36499,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 36499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo R11s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R11s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r11s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:56+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A71",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A71",
+    "variant": "16GB",
+    "pricePkr": 17799,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a71",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 17799,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo R11",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R11",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:58+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R11 Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R11 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r11-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:59+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F3",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F3",
+    "variant": "64GB",
+    "pricePkr": 27990,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:15:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 27990,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A77",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A77",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a77",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:00+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F3 Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F3 Plus",
+    "variant": "64GB",
+    "pricePkr": 37590,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f3-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:00+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 37590,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "oppo a39",
+    "brand": "oppo",
+    "priceoyeName": "oppo a39",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a39",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R9s Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R9s Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r9s-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R9s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R9s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r9s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F1s Selfie Expert",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F1s Selfie Expert",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f1s-selfie-expert",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A37",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A37",
+    "variant": "16GB",
+    "pricePkr": 17794,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a37",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:03+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 17794,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo F1 Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F1 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f1-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F1",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F1",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A57 OLD",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A57 OLD",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a57-old",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:19+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R9 Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R9 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r9-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A59",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A59",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a59",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 4 Lite",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 4 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-4-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Joy 3",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Joy 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-joy-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R7s Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R7s Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r7s-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:08+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R7s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R7s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r7s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:08+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo N3",
+    "brand": "oppo",
+    "priceoyeName": "Oppo N3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-n3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:09+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R5",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:09+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo N1 mini",
+    "brand": "oppo",
+    "priceoyeName": "Oppo N1 mini",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-n1-mini",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo K9",
+    "brand": "oppo",
+    "priceoyeName": "Oppo K9",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-k9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R1S",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R1S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r1s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find 7",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find 7",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Find 7a",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Find 7a",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-find-7a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo R2001 Yoyo",
+    "brand": "oppo",
+    "priceoyeName": "Oppo R2001 Yoyo",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-r2001-yoyo",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo F21",
+    "brand": "oppo",
+    "priceoyeName": "Oppo F21",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-f21",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 3A",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 3A",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-3a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:14+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno Pro",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 57555,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:14+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 57555,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno Plus",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno Plus",
+    "variant": "128GB",
+    "pricePkr": 50784,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:15+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 50784,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno Lite",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:15+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno Zoom",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno Zoom",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-zoom",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:16+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:16+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno Z",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno Z",
+    "variant": "256GB",
+    "pricePkr": 44859,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-z",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:17+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 44859,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 2Z",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 2Z",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-2z",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:17+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo Reno A",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno A",
+    "variant": "128GB",
+    "pricePkr": 53249,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:18+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 53249,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A11",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A11",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:19+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A73s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A73s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a73s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:20+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo A83 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A83 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a83-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:20+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Oppo AX5s",
+    "brand": "oppo",
+    "priceoyeName": "Oppo AX5s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-ax5s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A55 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A55 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 99999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a55-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:21+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 99999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A35 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A35 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 83499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a35-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:22+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 83499,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
     "daamName": "Samsung Galaxy S24 Ultra (12GB-256GB)",
     "brand": "samsung",
     "priceoyeName": "Samsung Galaxy S24 Ultra (12GB-256GB)",
@@ -16137,5 +19666,1675 @@
         "availability": "Out Of Stock"
       }
     ]
+  },
+  {
+    "daamName": "Samsung Galaxy A05s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A05s",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 29500,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a05s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:22+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 29500,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 34999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S24",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S24",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 207999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s24",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:23+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 207999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A15",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A15",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 44999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:24+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 44999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 51999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A25",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A25",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 69999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a25",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:24+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 69999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S23 FE",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S23 FE",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 109999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s23-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:25+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 109999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 136999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A14",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A14",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 34999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a14",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:25+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 34999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 40999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A04s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A04s",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 27999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a04s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:26+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 27999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 29999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A34",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A34",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 68199,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a34",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:26+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 105999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 109999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 68199,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A04e",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A04e",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 20499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a04e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:28+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 20499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 32399,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A24 4G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A24 4G",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 42999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a24-4g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:28+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 49999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 42999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A54 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A54 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 80499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a54-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 80499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 110000,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S23",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S23",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 400000,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s23",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 400000,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy M11",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M11",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 19099,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:30+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 19099,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A02s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A02s",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 17499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a02s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:30+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 19899,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 17499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S22",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S22",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 170999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s22",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 170999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A13",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A13",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 30999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a13",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:31+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 30999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 33999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A03",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A03",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 26699,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a03",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 36499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 26699,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A23",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A23",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 74199,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a23",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 74199,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A04",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A04",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 19200,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a04",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:33+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 19200,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 24999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A01",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A01",
+    "variant": "16GB - 2GB RAM",
+    "pricePkr": 15999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a01",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:33+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB - 2GB RAM",
+        "pricePkr": 15999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A53 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A53 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 65999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a53",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 65999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A03 Core",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A03 Core",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 17799,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a03-core",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 17799,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A33 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A33 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 100999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a33",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:35+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 105999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 100999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A73",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A73",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 91999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a73",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:35+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 91999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy M52",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M52",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 76199,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m52",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:36+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 76199,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A52s 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A52s 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 84999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a52s-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:37+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 99999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 84999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Z Fold 3 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Z Fold 3 5G",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 305999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-z-fold-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:37+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 305999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A52",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A52",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 60899,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a52",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:38+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 60899,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A72",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A72",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 78299,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a72",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:39+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 78299,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 79999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A22",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A22",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 39050,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a22",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:39+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 39050,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 36718,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Z Flip 3 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Z Flip 3 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 192999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-z-flip-3-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:40+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 192999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A32",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A32",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 79999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a32",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:40+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 79999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A31",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A31",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 34299,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a31",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:41+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 34299,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S21 Plus",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S21 Plus",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 171649,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s21-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:41+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 171649,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S21",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S21",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 161500,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s21",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:42+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 161500,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A02",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A02",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 15699,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a02",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:42+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 16799,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 15699,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A21s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A21s",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 29198,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a21s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:43+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 29198,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 32958,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S21 Ultra",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S21 Ultra",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 225499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s21-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:43+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 225499,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy M31",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M31",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 43299,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m31",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:44+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 43299,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S21 FE",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S21 FE",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 99999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s21-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:44+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 99999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 114999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A12",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A12",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 24999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:45+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 32999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 24999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S20 Ultra",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S20 Ultra",
+    "variant": "128GB - 12GB RAM",
+    "pricePkr": 213999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s20-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:45+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 12GB RAM",
+        "pricePkr": 213999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S20",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S20",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 123999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:46+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 123999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Z Flip",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Z Flip",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 131999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-z-flip",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:46+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 131999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A03s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A03s",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 20999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a03s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:48+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 22189,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 20999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy Z Fold 2",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Z Fold 2",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 257499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-z-fold-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:48+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 257499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Fold",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Fold",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 137999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-fold",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:49+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 137999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A11",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A11",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 17999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:50+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 17999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S20 Plus",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S20 Plus",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 112999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s20-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:50+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 112999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Note 10 Lite",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Note 10 Lite",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 82999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-note-10-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:51+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 82999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Note 20",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Note 20",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 109500,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-note-20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:51+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 109500,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Note 20 Ultra",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Note 20 Ultra",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 207999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-note-20-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:52+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 207999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S20 FE",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S20 FE",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 95999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s20-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:47+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 95999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A20s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A20s",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 28099,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a20s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:52+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 28099,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A30s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A30s",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 37058,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a30s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:53+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 37058,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 37200,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A20",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A20",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 28499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:53+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 28499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A70",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A70",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 57500,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a70",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 57500,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A10",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A10",
+    "variant": "32GB",
+    "pricePkr": 18999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 18999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A30",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A30",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 28999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a30",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 28999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A50",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A50",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 48999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a50",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:55+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 48999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S10 Plus",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S10 Plus",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 121999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s10-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 121999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB - 8GB RAM",
+        "pricePkr": 154999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A80",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A80",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 68999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a80",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 68999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A10S",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A10S",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 15499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a10s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 15499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Note 10 Plus",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Note 10 Plus",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 124799,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-note-10-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 124799,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Note 10",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Note 10",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 115000,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-note-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 115000,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A71",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A71",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 57799,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a71",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 57799,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A51",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A51",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 42549,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a51",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 42549,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 50699,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S10 Lite",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S10 Lite",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 92999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s10-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:00+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 92999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S22 Plus",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S22 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s22-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy M32",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M32",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m32",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy F12",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy F12",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-f12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Jump",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Jump",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-jump",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy F02s",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy F02s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-f02s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy Note10 5G SD855",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Note10 5G SD855",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-note10-5g-sd855",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S24 Plus",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S24 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s24-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S24 OLD",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S24 OLD",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s24-old",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:16:23+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy M34 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M34 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m34-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy F54",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy F54",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-f54",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy M04",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M04",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m04",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S23 Plus",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S23 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s23-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy M54",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M54",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m54",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy M24",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M24",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m24",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Samsung Galaxy M60",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy M60",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-m60",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:17:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
   }
 ]

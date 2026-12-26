@@ -125,14 +125,34 @@
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "Oppo A57 (Activated)",
+    "brand": "oppo",
+    "reason": "https://priceoye.pk/mobiles/oppo/oppo-a57-old: page title 'Oppo A57 OLD' differs"
+  },
+  {
+    "daamName": "Oppo A57",
+    "brand": "oppo",
+    "reason": "https://priceoye.pk/mobiles/oppo/oppo-a57-old: page title 'Oppo A57 OLD' differs"
+  },
+  {
     "daamName": "Oppo A5 (2020)",
     "brand": "oppo",
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "Oppo Reno 7",
+    "brand": "oppo",
+    "reason": "only a 4G/5G sibling is listed on PriceOye (https://priceoye.pk/mobiles/oppo/oppo-reno-7-5g: page title 'Oppo Reno 7 5G' differs)"
+  },
+  {
     "daamName": "Oppo Reno 5 Lite",
     "brand": "oppo",
     "reason": "no PriceOye product with this model name in its product sitemap"
+  },
+  {
+    "daamName": "Samsung Galaxy S20 FE 5G",
+    "brand": "samsung",
+    "reason": "only a 4G/5G sibling is listed on PriceOye (https://priceoye.pk/mobiles/samsung/samsung-galaxy-s20-fe: page title 'Samsung Galaxy S20 FE' differs)"
   },
   {
     "daamName": "Samsung Galaxy A01 Core",

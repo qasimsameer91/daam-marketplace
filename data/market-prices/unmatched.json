@@ -75,9 +75,19 @@
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "Honor X9e S",
+    "brand": "honor",
+    "reason": "only a 4G/5G sibling is listed on PriceOye (https://priceoye.pk/mobiles/honor/honor-x9e-s-5g: page title 'Honor X9e S 5G' differs)"
+  },
+  {
     "daamName": "GFive Note 25",
     "brand": "other",
     "reason": "no PriceOye product with this model name in its product sitemap"
+  },
+  {
+    "daamName": "Honor X9e Pro",
+    "brand": "honor",
+    "reason": "https://priceoye.pk/mobiles/honor/honor-x9e-pro: page title 'Honor X9e Pro 5G' differs"
   },
   {
     "daamName": "Itel Neo X30+",

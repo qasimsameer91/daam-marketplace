@@ -4192,6 +4192,2158 @@
     ]
   },
   {
+    "daamName": "Vivo V70 FE",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V70 FE",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 135495,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v70-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 122495,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 135495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vgo Tel Onyx 2",
+    "brand": "other",
+    "priceoyeName": "Vgo Tel Onyx 2",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 14295,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-onyx-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 14295,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 16 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 16 5G",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 204995,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-16-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 204995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Realme C100",
+    "brand": "realme",
+    "priceoyeName": "Realme C100",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 82495,
+    "url": "https://priceoye.pk/mobiles/realme/realme-c100",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 82495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Honor T10",
+    "brand": "honor",
+    "priceoyeName": "Honor T10",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 29995,
+    "url": "https://priceoye.pk/mobiles/honor/honor-t10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 29995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vgo Tel Onyx 3",
+    "brand": "other",
+    "priceoyeName": "Vgo Tel Onyx 3",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 20495,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-onyx-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 20495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia Air Pro",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia Air Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 98995,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-air-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 98995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Motorola Moto g37 5G",
+    "brand": "motorola",
+    "priceoyeName": "Motorola Moto g37 5G",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 56495,
+    "url": "https://priceoye.pk/mobiles/motorola/motorola-moto-g37-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 56495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy Z Fold 4",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Z Fold 4",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 284999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-z-fold-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 309999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 284999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 13 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 13 Pro",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 85545,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-13-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 73995,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 85545,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Realme C75x",
+    "brand": "realme",
+    "priceoyeName": "Realme C75x",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 53995,
+    "url": "https://priceoye.pk/mobiles/realme/realme-c75x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:07:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 53995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 53495,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple Iphone 17 Air",
+    "brand": "apple",
+    "priceoyeName": "Apple Iphone 17 Air",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 401999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17-air",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:00+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 401999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Honor X5c Plus",
+    "brand": "honor",
+    "priceoyeName": "Honor X5c Plus",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 36495,
+    "url": "https://priceoye.pk/mobiles/honor/honor-x5c-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:01+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 36495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "GFive P70 Max",
+    "brand": "other",
+    "priceoyeName": "GFive P70 Max",
+    "variant": "standard",
+    "pricePkr": 2999,
+    "url": "https://priceoye.pk/mobiles/gfive/gfive-p70-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:01+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Honor X5c",
+    "brand": "honor",
+    "priceoyeName": "Honor X5c",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 34295,
+    "url": "https://priceoye.pk/mobiles/honor/honor-x5c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:02+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 34295,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Epic",
+    "brand": "other",
+    "priceoyeName": "Sego Epic",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 37995,
+    "url": "https://priceoye.pk/mobiles/sego/sego-epic",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:02+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 37995,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia V80 Pro",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia V80 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 53995,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-v80-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:03+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 53995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO Tel Smart 8 Go",
+    "brand": "other",
+    "priceoyeName": "VGO Tel Smart 8 Go",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 25295,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-smart-8-go",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:03+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 25295,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa Play Tv",
+    "brand": "other",
+    "priceoyeName": "Faywa Play Tv",
+    "variant": "standard",
+    "pricePkr": 4199,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-play-tv",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:04+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 4199,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A57 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A57 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 155995,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a57-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:04+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 155995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 158995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 199995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix GT 50 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix GT 50 Pro",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 157995,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-gt-50-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:05+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 157995,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Vivo Y500",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y500",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 78495,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y500",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:05+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 89995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 105495,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 78495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 6GB RAM",
+        "pricePkr": 98295,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Smart 20",
+    "brand": "other",
+    "priceoyeName": "Sego Smart 20",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 24699,
+    "url": "https://priceoye.pk/mobiles/sego/sego-smart-20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:06+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 24699,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Hot 100",
+    "brand": "other",
+    "priceoyeName": "Sego Hot 100",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 27595,
+    "url": "https://priceoye.pk/mobiles/sego/sego-hot-100",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:07+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 27595,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Motorola Moto G47 5G",
+    "brand": "motorola",
+    "priceoyeName": "Motorola Moto G47 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 72195,
+    "url": "https://priceoye.pk/mobiles/motorola/motorola-moto-g47-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:07+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 72195,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Y32",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y32",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 72995,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y32",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:08+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 6GB RAM",
+        "pricePkr": 88195,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 72995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S22 Ultra",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S22 Ultra",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 254999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s22-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:08+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 254999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 106 2023",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 106 2023",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-106-2023",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:09+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "Nokia 105 Classic",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 105 Classic",
+    "variant": "standard",
+    "pricePkr": 3199,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-105-classic",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3199,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Realme C63",
+    "brand": "realme",
+    "priceoyeName": "Realme C63",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 51999,
+    "url": "https://priceoye.pk/mobiles/realme/realme-c63",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:10+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 30299,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 51999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy Z Fold 6",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Z Fold 6",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 469999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-z-fold-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:10+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 469999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone 16",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 16",
+    "variant": "128GB",
+    "pricePkr": 321198,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-16",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:12+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 321198,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB",
+        "pricePkr": 361500,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 439000,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 108 (2024)",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 108 (2024)",
+    "variant": "standard",
+    "pricePkr": 4159,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-108-2024",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:12+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 4159,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A56 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A56 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 149495,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a56-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:13+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 149495,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 150999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia A36",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia A36",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 27095,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-a36",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:13+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 27095,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Spark 40 Pro Plus",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Spark 40 Pro Plus",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 77895,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-spark-40-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:14+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 77895,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 60i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 60i",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 54495,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-60i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:15+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 54495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 61999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo X Fold 5",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X Fold 5",
+    "variant": "512GB - 16GB RAM",
+    "pricePkr": 459999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x-fold-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:15+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 16GB RAM",
+        "pricePkr": 459999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 60 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 60 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 74995,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-60-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:16+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 74995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A07",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A07",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 37495,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a07",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:16+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 37495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 42995,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 53495,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Nothing Phone 3A",
+    "brand": "nothing",
+    "priceoyeName": "Nothing Phone 3A",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 146495,
+    "url": "https://priceoye.pk/mobiles/nothing/nothing-phone-3a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:17+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 146495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple Iphone 17",
+    "brand": "apple",
+    "priceoyeName": "Apple Iphone 17",
+    "variant": "256GB",
+    "pricePkr": 375595,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:17+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 375595,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 513695,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple Iphone 17 Pro",
+    "brand": "apple",
+    "priceoyeName": "Apple Iphone 17 Pro",
+    "variant": "256GB",
+    "pricePkr": 430395,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:18+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 430395,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 512999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "1TB",
+        "pricePkr": 662999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple Iphone 17 Pro Max",
+    "brand": "apple",
+    "priceoyeName": "Apple Iphone 17 Pro Max",
+    "variant": "512GB",
+    "pricePkr": 544999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:18+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 474045,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 544999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "1TB",
+        "pricePkr": 732000,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "2TB",
+        "pricePkr": 749995,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy A17",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A17",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 68995,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a17",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:19+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 68995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 76995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO TEL New 17",
+    "brand": "other",
+    "priceoyeName": "VGO TEL New 17",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 27195,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-new-17",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:20+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 27195,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Honor X9d",
+    "brand": "honor",
+    "priceoyeName": "Honor X9d",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 138995,
+    "url": "https://priceoye.pk/mobiles/honor/honor-x9d",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:20+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 138995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Spark Go 3",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Spark Go 3",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 34895,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-spark-go-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:21+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 41695,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 34895,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "OPPO Reno 15",
+    "brand": "oppo",
+    "priceoyeName": "OPPO Reno 15",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 155495,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:21+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 185995,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 155495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia RedMagic 11 Pro",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia RedMagic 11 Pro",
+    "variant": "512GB - 16GB RAM",
+    "pricePkr": 309999,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-redmagic-11-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:22+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 309999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "512GB - 16GB RAM",
+        "pricePkr": 309999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Camon 50",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Camon 50",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 88995,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-camon-50",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:22+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 88995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S26 Ultra",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S26 Ultra",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 374495,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s26-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:23+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 424495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 374495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A6K",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A6K",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 65495,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a6k",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:23+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 55995,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 65495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 68845,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Y11d",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y11d",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 51495,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y11d",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:24+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 51495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 60995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Camon 50 Pro",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Camon 50 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 99995,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-camon-50-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:25+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 99995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO TEL Flex 3",
+    "brand": "other",
+    "priceoyeName": "VGO TEL Flex 3",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 19995,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-flex-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:25+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 19995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 60",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 60",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 105995,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-60",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:26+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 105995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 60 Pro (8GB-256GB)",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 60 Pro (8GB-256GB)",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 127995,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-60-pro-256gb-8gb",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:27+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 127995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Itel City 200",
+    "brand": "itel",
+    "priceoyeName": "Itel City 200",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 35695,
+    "url": "https://priceoye.pk/mobiles/itel/itel-city-200",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:28+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 35695,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 15",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 15",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 69995,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:28+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 69995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 72995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 15 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 15 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 90995,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-15-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:29+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 90995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 109995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia V80 Max",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia V80 Max",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 49995,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-v80-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:29+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 49995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo A6C",
+    "brand": "oppo",
+    "priceoyeName": "Oppo A6C",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 44495,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-a6c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:30+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 44495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 51995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A37 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A37 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 121995,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a37-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:30+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 121995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 17T",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 17T",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 216995,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-17t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 216995,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 15 Pro Plus",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 15 Pro Plus",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 161495,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-15-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 161495,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo X300 FE",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X300 FE",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 251999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x300-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:32+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 251999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Spark 50 Pro",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Spark 50 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 65495,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-spark-50-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:32+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 65495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A17 5G",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A17 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 90995,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a17-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:33+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 90995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Itel Power 80",
+    "brand": "itel",
+    "priceoyeName": "Itel Power 80",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 48995,
+    "url": "https://priceoye.pk/mobiles/itel/itel-power-80",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:33+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 45995,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 48995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 70",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 70",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 59795,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-70",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:34+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 59795,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "E-Tachi i17 Pro Max",
+    "brand": "other",
+    "priceoyeName": "E-Tachi i17 Pro Max",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-i17-pro-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:34+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "Motorola Moto G77 5G",
+    "brand": "motorola",
+    "priceoyeName": "Motorola Moto G77 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 88995,
+    "url": "https://priceoye.pk/mobiles/motorola/motorola-moto-g-77",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:36+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 88995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 70 Pro 5G",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 70 Pro 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 79995,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-70-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:36+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 79995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Y05e",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y05e",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 36495,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y05e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:37+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 36495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 105 Classic (Power)",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 105 Classic",
+    "variant": "standard",
+    "pricePkr": 3199,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-105-classic",
+    "matchConfidence": "medium",
+    "fetchedAt": "2026-12-26T03:08:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3199,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "Daam name has extra qualifier: Power"
+  },
+  {
+    "daamName": "Vivo V80 Lite 5G",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V80 Lite 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 109995,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v80-lite-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:37+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 109995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 128995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 16F 5G",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 16F 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 150445,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-16f-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:38+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 150445,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple iPhone 18 Pro Max",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 18 Pro Max",
+    "variant": "512GB",
+    "pricePkr": 625245,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-18-pro-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:38+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 542545,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 625245,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "1TB",
+        "pricePkr": 812045,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "2TB",
+        "pricePkr": 1045395,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Samsung Galaxy S26 FE",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S26 FE",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 211995,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s26-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:39+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 211995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB - 8GB RAM",
+        "pricePkr": 273495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Etachi 130 Lite",
+    "brand": "other",
+    "priceoyeName": "Etachi 130 Lite",
+    "variant": "standard",
+    "pricePkr": 3749,
+    "url": "https://priceoye.pk/mobiles/e-tachi/etachi-130-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:39+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3749,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "E-Tachi Music 800",
+    "brand": "other",
+    "priceoyeName": "E-Tachi Music 800",
+    "variant": "standard",
+    "pricePkr": 4049,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-music-800",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:40+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 4049,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia Neo 5 Max",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia Neo 5 Max",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 89995,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-neo-5-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:40+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 89995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Honor Play 20C",
+    "brand": "honor",
+    "priceoyeName": "Honor Play 20C",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 36695,
+    "url": "https://priceoye.pk/mobiles/honor/honor-play-20c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:41+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 36695,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Pova Curve 2 5G",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Pova Curve 2 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 91995,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-pova-curve-2-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:41+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 91995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Note 80 Ultra",
+    "brand": "other",
+    "priceoyeName": "Sego Note 80 Ultra",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 32495,
+    "url": "https://priceoye.pk/mobiles/sego/sego-note-80-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:42+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 32495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia A57",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia A57",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 31395,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-a57",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:42+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 31395,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 36395,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo V80",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V80",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 183495,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v80",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:43+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 183495,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB - 8GB RAM",
+        "pricePkr": 218995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A08",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A08",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 63995,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a08",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:43+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 49995,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 63995,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 74495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Itel A300C",
+    "brand": "itel",
+    "priceoyeName": "Itel A300C",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 34999,
+    "url": "https://priceoye.pk/mobiles/itel/itel-a300c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:44+00:00",
+    "availability": "Coming Soon",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 34999,
+        "availability": "Coming Soon"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO TEL i252",
+    "brand": "other",
+    "priceoyeName": "VGO TEL i252",
+    "variant": "standard",
+    "pricePkr": 3349,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-i252",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:44+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3349,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "GRESSO Party 1000",
+    "brand": "other",
+    "priceoyeName": "GRESSO Party 1000",
+    "variant": "standard",
+    "pricePkr": 2819,
+    "url": "https://priceoye.pk/mobiles/gresso/gresso-party-1000",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:45+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2819,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "XMobile Champion",
+    "brand": "other",
+    "priceoyeName": "XMobile Champion",
+    "variant": "standard",
+    "pricePkr": 3499,
+    "url": "https://priceoye.pk/mobiles/xmobile/xmobile-champion",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:46+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme C251",
+    "brand": "other",
+    "priceoyeName": "Calme C251",
+    "variant": "standard",
+    "pricePkr": 2949,
+    "url": "https://priceoye.pk/mobiles/calme/calme-c251",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:47+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2949,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO TEL i102",
+    "brand": "other",
+    "priceoyeName": "VGO TEL i102",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-i102",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:47+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "Faywa F4",
+    "brand": "other",
+    "priceoyeName": "Faywa F4",
+    "variant": "standard",
+    "pricePkr": 2499,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-f4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:48+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xmobile Platinum 1000",
+    "brand": "other",
+    "priceoyeName": "Xmobile Platinum 1000",
+    "variant": "standard",
+    "pricePkr": 3329,
+    "url": "https://priceoye.pk/mobiles/xmobile/xmobile-platinum-1000",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:48+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3329,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Qmobile QGuru Plus",
+    "brand": "qmobile",
+    "priceoyeName": "Qmobile QGuru Plus",
+    "variant": "standard",
+    "pricePkr": 2499,
+    "url": "https://priceoye.pk/mobiles/qmobile/qmobile-qguru-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:49+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Qmobile Q150",
+    "brand": "qmobile",
+    "priceoyeName": "Qmobile Q150",
+    "variant": "standard",
+    "pricePkr": 2779,
+    "url": "https://priceoye.pk/mobiles/qmobile/qmobile-q150",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:49+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2779,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "CALME 4G Power",
+    "brand": "other",
+    "priceoyeName": "CALME 4G Power",
+    "variant": "standard",
+    "pricePkr": 8849,
+    "url": "https://priceoye.pk/mobiles/calme/calme-4g-power",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:50+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 8849,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Calme iMax",
+    "brand": "other",
+    "priceoyeName": "Calme iMax",
+    "variant": "standard",
+    "pricePkr": 2649,
+    "url": "https://priceoye.pk/mobiles/calme/calme-imax",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:50+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2649,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Memobile iPower pro",
+    "brand": "other",
+    "priceoyeName": "Memobile iPower pro",
+    "variant": "standard",
+    "pricePkr": 2749,
+    "url": "https://priceoye.pk/mobiles/me-mobile/memobile-ipower-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:51+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2749,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
     "daamName": "Samsung Galaxy S24 Ultra (12GB-1TB)",
     "brand": "samsung",
     "priceoyeName": "Samsung Galaxy S24 Ultra (12GB-1TB)",
@@ -4211,6 +6363,2063 @@
     ]
   },
   {
+    "daamName": "Memobile ismart",
+    "brand": "other",
+    "priceoyeName": "Memobile ismart",
+    "variant": "standard",
+    "pricePkr": 3249,
+    "url": "https://priceoye.pk/mobiles/me-mobile/memobile-ismart",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:52+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3249,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Phantom V Flip 2 5G",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Phantom V Flip 2 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 174999,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-phantom-v-flip-2-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:52+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 174999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Hello Tech V2",
+    "brand": "other",
+    "priceoyeName": "Hello Tech V2",
+    "variant": "standard",
+    "pricePkr": 2399,
+    "url": "https://priceoye.pk/mobiles/hello-tech/hello-tech-v2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:53+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2399,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa F21",
+    "brand": "other",
+    "priceoyeName": "Faywa F21",
+    "variant": "standard",
+    "pricePkr": 2199,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-f21",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:53+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2199,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Hello Tech B100",
+    "brand": "other",
+    "priceoyeName": "Hello Tech B100",
+    "variant": "standard",
+    "pricePkr": 2845,
+    "url": "https://priceoye.pk/mobiles/hello-tech/hello-tech-b100",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2845,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Hello Tech M4",
+    "brand": "other",
+    "priceoyeName": "Hello Tech M4",
+    "variant": "standard",
+    "pricePkr": 3099,
+    "url": "https://priceoye.pk/mobiles/hello-tech/hello-tech-m4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:54+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3099,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO TEL i104",
+    "brand": "other",
+    "priceoyeName": "VGO TEL i104",
+    "variant": "standard",
+    "pricePkr": 2499,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-i104",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:55+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego music 500",
+    "brand": "other",
+    "priceoyeName": "Sego music 500",
+    "variant": "standard",
+    "pricePkr": 3449,
+    "url": "https://priceoye.pk/mobiles/sego/sego-music-500",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:55+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3449,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Zentality B105",
+    "brand": "other",
+    "priceoyeName": "Zentality B105",
+    "variant": "standard",
+    "pricePkr": 2349,
+    "url": "https://priceoye.pk/mobiles/zentality/zentality-b105",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:56+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2349,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Zentality B106",
+    "brand": "other",
+    "priceoyeName": "Zentality B106",
+    "variant": "standard",
+    "pricePkr": 2399,
+    "url": "https://priceoye.pk/mobiles/zentality/zentality-b106",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:56+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2399,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa J5 classic",
+    "brand": "other",
+    "priceoyeName": "Faywa J5 classic",
+    "variant": "standard",
+    "pricePkr": 2849,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-j5-classic",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:57+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2849,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Gfive G96",
+    "brand": "other",
+    "priceoyeName": "Gfive G96",
+    "variant": "standard",
+    "pricePkr": 3649,
+    "url": "https://priceoye.pk/mobiles/gfive/gfive-g96",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:57+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3649,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Club Mobile Grace",
+    "brand": "other",
+    "priceoyeName": "Club Mobile Grace",
+    "variant": "standard",
+    "pricePkr": 3149,
+    "url": "https://priceoye.pk/mobiles/club-mobile/club-mobile-grace",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:58+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3149,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Memobile Power 300",
+    "brand": "other",
+    "priceoyeName": "Memobile Power 300",
+    "variant": "standard",
+    "pricePkr": 2299,
+    "url": "https://priceoye.pk/mobiles/me-mobile/memobile-power-300",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:59+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Memobile Power Master",
+    "brand": "other",
+    "priceoyeName": "Memobile Power Master",
+    "variant": "standard",
+    "pricePkr": 2499,
+    "url": "https://priceoye.pk/mobiles/me-mobile/memobile-power-master",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:08:59+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa HD 1",
+    "brand": "other",
+    "priceoyeName": "Faywa HD 1",
+    "variant": "standard",
+    "pricePkr": 2999,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-hd-1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:00+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit D2",
+    "brand": "other",
+    "priceoyeName": "Digit D2",
+    "variant": "standard",
+    "pricePkr": 3150,
+    "url": "https://priceoye.pk/mobiles/digit/digit-d2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:00+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3150,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Note 80",
+    "brand": "other",
+    "priceoyeName": "Sego Note 80",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 27995,
+    "url": "https://priceoye.pk/mobiles/sego/sego-note-80",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:01+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 27995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO TEL i211",
+    "brand": "other",
+    "priceoyeName": "VGO TEL i211",
+    "variant": "standard",
+    "pricePkr": 2699,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-i211",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:01+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2699,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "QMobile Q6303 Metal",
+    "brand": "qmobile",
+    "priceoyeName": "QMobile Q6303 Metal",
+    "variant": "standard",
+    "pricePkr": 3749,
+    "url": "https://priceoye.pk/mobiles/qmobile/qmobile-q6303-metal",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:02+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3749,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "QMobile Q2165 Eco",
+    "brand": "qmobile",
+    "priceoyeName": "QMobile Q2165 Eco",
+    "variant": "standard",
+    "pricePkr": 2249,
+    "url": "https://priceoye.pk/mobiles/qmobile/qmobile-q2165-eco",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:02+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2249,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Club Mobile Super Hit",
+    "brand": "other",
+    "priceoyeName": "Club Mobile Super Hit",
+    "variant": "standard",
+    "pricePkr": 2940,
+    "url": "https://priceoye.pk/mobiles/club-mobile/club-mobile-super-hit",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:03+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2940,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vgo Tel Smart 9 Pro",
+    "brand": "other",
+    "priceoyeName": "Vgo Tel Smart 9 Pro",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 27495,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-smart-9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:03+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 27495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme 4g Sharp",
+    "brand": "other",
+    "priceoyeName": "Calme 4g Sharp",
+    "variant": "standard",
+    "pricePkr": 7949,
+    "url": "https://priceoye.pk/mobiles/calme/calme-4g-sharp",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:04+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 7949,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit 6",
+    "brand": "other",
+    "priceoyeName": "Digit 6",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 16999,
+    "url": "https://priceoye.pk/mobiles/digit/digit-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:05+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 16999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit 8",
+    "brand": "other",
+    "priceoyeName": "Digit 8",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 17999,
+    "url": "https://priceoye.pk/mobiles/digit/digit-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:05+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 17999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "XMobile X1818",
+    "brand": "other",
+    "priceoyeName": "XMobile X1818",
+    "variant": "standard",
+    "pricePkr": 2249,
+    "url": "https://priceoye.pk/mobiles/xmobile/xmobile-x1818",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:06+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2249,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "XMobile Power Max 1000",
+    "brand": "other",
+    "priceoyeName": "XMobile Power Max 1000",
+    "variant": "standard",
+    "pricePkr": 3829,
+    "url": "https://priceoye.pk/mobiles/xmobile/xmobile-power-max-1000",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:06+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3829,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "MeMobile IPower Gold",
+    "brand": "other",
+    "priceoyeName": "MeMobile IPower Gold",
+    "variant": "standard",
+    "pricePkr": 2249,
+    "url": "https://priceoye.pk/mobiles/me-mobile/memobile-ipower-gold",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:07+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2249,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "GFive 16 Max",
+    "brand": "other",
+    "priceoyeName": "GFive 16 Max",
+    "variant": "standard",
+    "pricePkr": 3149,
+    "url": "https://priceoye.pk/mobiles/gfive/gfive-16-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:07+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3149,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO Tel I303",
+    "brand": "other",
+    "priceoyeName": "VGO Tel I303",
+    "variant": "standard",
+    "pricePkr": 2999,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-i303",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:08+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Itel Power 451",
+    "brand": "itel",
+    "priceoyeName": "Itel Power 451",
+    "variant": "standard",
+    "pricePkr": 3450,
+    "url": "https://priceoye.pk/mobiles/itel/itel-power-451",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:08+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3450,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VGO Tel i212",
+    "brand": "other",
+    "priceoyeName": "VGO Tel i212",
+    "variant": "standard",
+    "pricePkr": 2999,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgo-tel-i212",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:09+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa Bass Power",
+    "brand": "other",
+    "priceoyeName": "Faywa Bass Power",
+    "variant": "standard",
+    "pricePkr": 2399,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-bass-power",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:09+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2399,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "XMobile X17 Pro Max",
+    "brand": "other",
+    "priceoyeName": "XMobile X17 Pro Max",
+    "variant": "standard",
+    "pricePkr": 4299,
+    "url": "https://priceoye.pk/mobiles/xmobile/xmobile-x17-pro-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:10+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 4299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit Sonic One",
+    "brand": "other",
+    "priceoyeName": "Digit Sonic One",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 31369,
+    "url": "https://priceoye.pk/mobiles/digit/digit-sonic-one",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:10+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 31369,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Smart 20x",
+    "brand": "other",
+    "priceoyeName": "Sego Smart 20x",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 20295,
+    "url": "https://priceoye.pk/mobiles/sego/sego-smart-20x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:11+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 24695,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 20295,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "GRESSO Music King",
+    "brand": "other",
+    "priceoyeName": "GRESSO Music King",
+    "variant": "standard",
+    "pricePkr": 2695,
+    "url": "https://priceoye.pk/mobiles/gresso/gresso-music-king",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:12+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2695,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme 4g Max",
+    "brand": "other",
+    "priceoyeName": "Calme 4g Max",
+    "variant": "16GB - 2GB RAM",
+    "pricePkr": 7499,
+    "url": "https://priceoye.pk/mobiles/calme/calme-4g-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:12+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "16GB - 2GB RAM",
+        "pricePkr": 7499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit Redone 4G",
+    "brand": "other",
+    "priceoyeName": "Digit Redone 4G",
+    "variant": "16GB - 2GB RAM",
+    "pricePkr": 8650,
+    "url": "https://priceoye.pk/mobiles/digit/digit-redone",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:13+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "16GB - 2GB RAM",
+        "pricePkr": 8650,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy Z Flip 4",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy Z Flip 4",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 184999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-z-flip-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:13+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 8GB RAM",
+        "pricePkr": 250999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 184999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa NEX1 4G",
+    "brand": "other",
+    "priceoyeName": "Faywa NEX1 4G",
+    "variant": "standard",
+    "pricePkr": 7199,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-nex1-4g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:14+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 7199,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit 4g Edge",
+    "brand": "other",
+    "priceoyeName": "Digit 4g Edge",
+    "variant": "standard",
+    "pricePkr": 9999,
+    "url": "https://priceoye.pk/mobiles/digit/digit-4g-edge",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:14+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 9999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme 4G Super",
+    "brand": "other",
+    "priceoyeName": "Calme 4G Super",
+    "variant": "8GB - 1GB RAM",
+    "pricePkr": 7499,
+    "url": "https://priceoye.pk/mobiles/calme/calme-4g-super",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:15+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "8GB - 1GB RAM",
+        "pricePkr": 7499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme 4g Platinum",
+    "brand": "other",
+    "priceoyeName": "Calme 4g Platinum",
+    "variant": "8GB - 1GB RAM",
+    "pricePkr": 6999,
+    "url": "https://priceoye.pk/mobiles/calme/calme-4g-platinum",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:15+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "8GB - 1GB RAM",
+        "pricePkr": 6999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa Pro 1 4g",
+    "brand": "other",
+    "priceoyeName": "Faywa Pro 1 4g",
+    "variant": "16GB - 2GB RAM",
+    "pricePkr": 7299,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-pro-1-4g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:16+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB - 2GB RAM",
+        "pricePkr": 7299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Faywa Sound Master",
+    "brand": "other",
+    "priceoyeName": "Faywa Sound Master",
+    "variant": "standard",
+    "pricePkr": 2899,
+    "url": "https://priceoye.pk/mobiles/faywa/faywa-sound-master",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:16+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2899,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 130 (2023)",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 130 (2023)",
+    "variant": "standard",
+    "pricePkr": 6499,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-130-2023",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:17+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 6499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme 4g Premium",
+    "brand": "other",
+    "priceoyeName": "Calme 4g Premium",
+    "variant": "16GB - 2GB RAM",
+    "pricePkr": 9949,
+    "url": "https://priceoye.pk/mobiles/calme/calme-4g-premium",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:18+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "16GB - 2GB RAM",
+        "pricePkr": 9949,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Motorola Edge 50 Ultra",
+    "brand": "motorola",
+    "priceoyeName": "Motorola Edge 50 Ultra",
+    "variant": "16GB-1TB",
+    "pricePkr": 185999,
+    "url": "https://priceoye.pk/mobiles/motorola/motorola-edge-50-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:18+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "16GB-1TB",
+        "pricePkr": 185999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Gfive Note 25 ultra",
+    "brand": "other",
+    "priceoyeName": "Gfive Note 25 ultra",
+    "variant": "64GB - 8GB RAM",
+    "pricePkr": 22999,
+    "url": "https://priceoye.pk/mobiles/gfive/gfive-note-25-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:19+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 8GB RAM",
+        "pricePkr": 22999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Spark Go 2",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Spark Go 2",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 34499,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-spark-go-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:19+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 34499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Camon 50 Ultra 5G",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Camon 50 Ultra 5G",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 119999,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-camon-50-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:20+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 119999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Bontel Honey",
+    "brand": "other",
+    "priceoyeName": "Bontel Honey",
+    "variant": "standard",
+    "pricePkr": 3699,
+    "url": "https://priceoye.pk/mobiles/bontel/bontel-honey",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:20+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3699,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 13",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 13",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 44999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-13",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:21+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 44999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 50999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "ZTE Nubia Focus Pro 5G",
+    "brand": "zte",
+    "priceoyeName": "ZTE Nubia Focus Pro 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 55999,
+    "url": "https://priceoye.pk/mobiles/zte/zte-nubia-focus-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:21+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 55999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 17T Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 17T Pro",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 269995,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-17t-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:22+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 269995,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "itel Flip 1",
+    "brand": "itel",
+    "priceoyeName": "itel Flip 1",
+    "variant": "standard",
+    "pricePkr": 4199,
+    "url": "https://priceoye.pk/mobiles/itel/itel-flip-1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:23+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 4199,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S25 FE",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S25 FE",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 189999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s25-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:23+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 8GB RAM",
+        "pricePkr": 214999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 189999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo X200 FE",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X200 FE",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 215999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x200-fe",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:24+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 215999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 230 Dual SIM",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 230 Dual SIM",
+    "variant": "standard",
+    "pricePkr": 13449,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-230-dual-sim",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:25+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 13449,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Note 60",
+    "brand": "other",
+    "priceoyeName": "Sego Note 60",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 22999,
+    "url": "https://priceoye.pk/mobiles/sego/sego-note-60",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:25+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 22999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit4G Energy",
+    "brand": "other",
+    "priceoyeName": "Digit4G Energy",
+    "variant": "8GB - 1GB RAM",
+    "pricePkr": 5899,
+    "url": "https://priceoye.pk/mobiles/digit/digit4g-energy",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:26+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "8GB - 1GB RAM",
+        "pricePkr": 5899,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo X300 Pro",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X300 Pro",
+    "variant": "512GB - 16GB RAM",
+    "pricePkr": 316999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x300-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:26+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 16GB RAM",
+        "pricePkr": 316999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 6310 (2024)",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 6310 (2024)",
+    "variant": "standard",
+    "pricePkr": 11449,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-6310-2024",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:27+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 11449,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sparx Neo 11",
+    "brand": "other",
+    "priceoyeName": "Sparx Neo 11",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 25499,
+    "url": "https://priceoye.pk/mobiles/sparx/sparx-neo-11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:27+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 25499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "VgoTel Easy 200 lite",
+    "brand": "other",
+    "priceoyeName": "VgoTel Easy 200 lite",
+    "variant": "standard",
+    "pricePkr": 2749,
+    "url": "https://priceoye.pk/mobiles/vgo-tel/vgotel-easy-200-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:28+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2749,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Itel Neo R60+ 4G",
+    "brand": "itel",
+    "priceoyeName": "Itel Neo R60+ 4G",
+    "variant": "standard",
+    "pricePkr": 4699,
+    "url": "https://priceoye.pk/mobiles/itel/itel-neo-r60-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 4699,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nothing Phone 3a Lite 5G",
+    "brand": "nothing",
+    "priceoyeName": "Nothing Phone 3a Lite 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 106495,
+    "url": "https://priceoye.pk/mobiles/nothing/nothing-phone-3a-lite-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 106495,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 150 (2023)",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 150 (2023)",
+    "variant": "standard",
+    "pricePkr": 7449,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-150-2023",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:30+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 7449,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "SEGO NEO 20",
+    "brand": "other",
+    "priceoyeName": "SEGO NEO 20",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 21999,
+    "url": "https://priceoye.pk/mobiles/sego/sego-neo-20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:30+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 21999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 13 Pro",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 13 Pro",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 143999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-13-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 143999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Sego Smart 9 Play",
+    "brand": "other",
+    "priceoyeName": "Sego Smart 9 Play",
+    "variant": "64GB - 8GB RAM",
+    "pricePkr": 20499,
+    "url": "https://priceoye.pk/mobiles/sego/sego-smart-9-play",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 8GB RAM",
+        "pricePkr": 20499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Gfive Magic Smart",
+    "brand": "other",
+    "priceoyeName": "Gfive Magic Smart",
+    "variant": "standard",
+    "pricePkr": 3050,
+    "url": "https://priceoye.pk/mobiles/gfive/gfive-magic-smart",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3050,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme 4G Music",
+    "brand": "other",
+    "priceoyeName": "Calme 4G Music",
+    "variant": "8GB - 1GB RAM",
+    "pricePkr": 6799,
+    "url": "https://priceoye.pk/mobiles/calme/calme-4g-music",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "8GB - 1GB RAM",
+        "pricePkr": 6799,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Poco M8 Pro 5G",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M8 Pro 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 128995,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m8-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:33+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 128995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Dcode Cygnal 2 Lite",
+    "brand": "other",
+    "priceoyeName": "Dcode Cygnal 2 Lite",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 17199,
+    "url": "https://priceoye.pk/mobiles/dcode/dcode-cygnal-2-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 17199,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Motorola Razr 50",
+    "brand": "motorola",
+    "priceoyeName": "Motorola Razr 50",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 169995,
+    "url": "https://priceoye.pk/mobiles/motorola/motorola-razr-50",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 169995,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "GFive Magic",
+    "brand": "other",
+    "priceoyeName": "GFive Magic",
+    "variant": "standard",
+    "pricePkr": 2899,
+    "url": "https://priceoye.pk/mobiles/gfive/gfive-magic",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:35+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 2899,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Hmd 150 Music",
+    "brand": "nokia",
+    "priceoyeName": "Hmd 150 Music",
+    "variant": "standard",
+    "pricePkr": 6099,
+    "url": "https://priceoye.pk/mobiles/hmd/hmd-150-music",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:35+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 6099,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Digit Note 14s",
+    "brand": "other",
+    "priceoyeName": "Digit Note 14s",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 20799,
+    "url": "https://priceoye.pk/mobiles/digit/digit-note-14s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:36+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 20799,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 20799,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Itel Muzik 400 pro",
+    "brand": "itel",
+    "priceoyeName": "Itel Muzik 400 pro",
+    "variant": "standard",
+    "pricePkr": 3950,
+    "url": "https://priceoye.pk/mobiles/itel/itel-muzik-400-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:36+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 3950,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Poco M8 5G",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M8 5G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 92995,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m8-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:37+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 92995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 14",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 14",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 61999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-14",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:37+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 61999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 65999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 14 Pro Plus",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 14 Pro Plus",
+    "variant": "512GB - 12GB RAM",
+    "pricePkr": 139999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-14-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:38+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 139999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A06",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A06",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 22499,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a06",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:38+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 22499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 26299,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 45999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 13",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 13",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 119999,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-13",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:39+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 119999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple iPhone 15",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 15",
+    "variant": "128GB",
+    "pricePkr": 264999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:40+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 264999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB",
+        "pricePkr": 312000,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 451050,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy A05",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy A05",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 31299,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a05",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:41+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 40999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 46499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 31299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 5310 (2020)",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 5310 (2020)",
+    "variant": "standard",
+    "pricePkr": 10499,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-5310-2020",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:41+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 10499,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Nokia 3210",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 3210",
+    "variant": "standard",
+    "pricePkr": 12449,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-3210",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:42+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 12449,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Samsung Galaxy S25 Ultra (12GB-256GB)",
+    "brand": "samsung",
+    "priceoyeName": "Samsung Galaxy S25 Ultra (12GB-256GB)",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 332999,
+    "url": "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s25-ultra-12gb-256gb",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:43+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 332999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "HMD Barbie",
+    "brand": "nokia",
+    "priceoyeName": "HMD Barbie",
+    "variant": "standard",
+    "pricePkr": 13449,
+    "url": "https://priceoye.pk/mobiles/hmd/hmd-barbie",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:44+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 13449,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno spark 40",
+    "brand": "tecno",
+    "priceoyeName": "Tecno spark 40",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 49999,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-spark-40",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:45+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 49999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Tecno Spark 40 pro",
+    "brand": "tecno",
+    "priceoyeName": "Tecno Spark 40 pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 68999,
+    "url": "https://priceoye.pk/mobiles/tecno/tecno-spark-40-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:45+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 68999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Itel Super S26 Ultra",
+    "brand": "itel",
+    "priceoyeName": "Itel Super S26 Ultra",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 54995,
+    "url": "https://priceoye.pk/mobiles/itel/itel-super-s26-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:46+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 64995,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 54995,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Oppo Reno 15F",
+    "brand": "oppo",
+    "priceoyeName": "Oppo Reno 15F",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 129995,
+    "url": "https://priceoye.pk/mobiles/oppo/oppo-reno-15f",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:46+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 129995,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo V70",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V70",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 179999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v70",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:47+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 191000,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "512GB - 12GB RAM",
+        "pricePkr": 219999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 179999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 17 Ultra",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 17 Ultra",
+    "variant": "512GB - 16GB RAM",
+    "pricePkr": 459999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-17-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:47+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "512GB - 16GB RAM",
+        "pricePkr": 459999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple Iphone 17e",
+    "brand": "apple",
+    "priceoyeName": "Apple Iphone 17e",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 284999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:48+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 284999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "512GB - 8GB RAM",
+        "pricePkr": 349999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Nokia 110 Power",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 110 Power",
+    "variant": "standard",
+    "pricePkr": 4699,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-110-power",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:49+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "standard",
+        "pricePkr": 4699,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 17",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 17",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 57345,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-17",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:49+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 57345,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB - 6GB RAM",
+        "pricePkr": 81999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 17 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 17 5G",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 66495,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-17-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:50+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 66495,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Calme Classic",
+    "brand": "other",
+    "priceoyeName": "Calme Classic",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/calme/calme-classic",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:50+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
     "daamName": "X Mobile G3 Plus",
     "brand": "other",
     "priceoyeName": "Xmobile G3 Plus",
@@ -4228,6 +8437,643 @@
         "availability": "In Stock"
       }
     ]
+  },
+  {
+    "daamName": "Calme M15",
+    "brand": "other",
+    "priceoyeName": "Calme M15",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/calme/calme-m15",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:51+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "Calme msuic500",
+    "brand": "other",
+    "priceoyeName": "Calme msuic500",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/calme/calme-msuic500",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:51+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "E-Tachi E7 pro",
+    "brand": "other",
+    "priceoyeName": "E-Tachi E7 pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-e7-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:52+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "E-tachi B13 Vip",
+    "brand": "other",
+    "priceoyeName": "E-tachi B13 Vip",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-b13-vip",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:53+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "E-tachi Ipro Ultra",
+    "brand": "other",
+    "priceoyeName": "E-tachi Ipro Ultra",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-ipro-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:54+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "E-tachi Power 1000",
+    "brand": "other",
+    "priceoyeName": "E-tachi Power 1000",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-power-1000",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:54+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "E-tachi Reno Plus",
+    "brand": "other",
+    "priceoyeName": "E-tachi Reno Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-reno-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:55+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "E-tachi Smart Plus",
+    "brand": "other",
+    "priceoyeName": "E-tachi Smart Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-smart-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:55+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "XMobile Mate 1000",
+    "brand": "other",
+    "priceoyeName": "XMobile Mate 1000",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xmobile/xmobile-mate-1000",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:56+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "Nokia 125",
+    "brand": "nokia",
+    "priceoyeName": "Nokia 125",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/nokia/nokia-125",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:56+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "E-Tachi E550 mini",
+    "brand": "other",
+    "priceoyeName": "E-Tachi E550 mini",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/e-tachi/e-tachi-e550-mini",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:57+00:00",
+    "availability": null,
+    "productStatus": "launched",
+    "allVariants": []
+  },
+  {
+    "daamName": "vivo Y97",
+    "brand": "vivo",
+    "priceoyeName": "vivo Y97",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y97",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:58+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "vivo Y83 Pro",
+    "brand": "vivo",
+    "priceoyeName": "vivo Y83 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y83-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:58+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo NEX A",
+    "brand": "vivo",
+    "priceoyeName": "Vivo NEX A",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-nex-a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:59+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo Y81",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y81",
+    "variant": "16GB",
+    "pricePkr": 23999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y81",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:09:59+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 23999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "32GB",
+        "pricePkr": 22700,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo X21i",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X21i",
+    "variant": "128GB",
+    "pricePkr": 60999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x21i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:00+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 60999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Y83",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y83",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y83",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo V9",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V9",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo X21",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X21",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x21",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo X21 UD",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X21 UD",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x21-ud",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo U1",
+    "brand": "vivo",
+    "priceoyeName": "Vivo U1",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-u1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo X20 Plus UD",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X20 Plus UD",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x20-plus-ud",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo V9 Youth",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V9 Youth",
+    "variant": "32GB",
+    "pricePkr": 26799,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v9-youth",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:04+00:00",
+    "availability": "Sold Out",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 26799,
+        "availability": "Sold Out"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Y71",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y71",
+    "variant": "16GB",
+    "pricePkr": 19099,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y71",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:04+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 19099,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "vivo NEX S",
+    "brand": "vivo",
+    "priceoyeName": "vivo NEX S",
+    "variant": "128GB",
+    "pricePkr": 85000,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-nex-s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:05+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 85000,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo V11 Pro",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V11 Pro",
+    "variant": "128GB",
+    "pricePkr": 56199,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v11-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:06+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 56199,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Z1 Lite",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Z1 Lite",
+    "variant": "32GB",
+    "pricePkr": 30999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-z1-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:06+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 30999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Y93s",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y93s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y93s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo Y91",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y91",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 27599,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y91",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:07+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 27599,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "vivo Y81i",
+    "brand": "vivo",
+    "priceoyeName": "vivo Y81i",
+    "variant": "16GB",
+    "pricePkr": 18700,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y81i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:08+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 18700,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "vivo Y71i",
+    "brand": "vivo",
+    "priceoyeName": "vivo Y71i",
+    "variant": "16GB - 2GB RAM",
+    "pricePkr": 24999,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y71i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:08+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB - 2GB RAM",
+        "pricePkr": 24999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Vivo Z1",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Z1",
+    "variant": "64GB",
+    "pricePkr": 50000,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-z1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 50000,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "vivo V9 pro",
+    "brand": "vivo",
+    "priceoyeName": "vivo V9 pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:09+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "vivo V11i",
+    "brand": "vivo",
+    "priceoyeName": "vivo V11i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v11i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:10+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "vivo X51 5G",
+    "brand": "vivo",
+    "priceoyeName": "vivo X51 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x51-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo V7",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V7",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo Y75",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y75",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y75",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo X20",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X20",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo X20 Plus",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X20 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x20-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo V7 Plus",
+    "brand": "vivo",
+    "priceoyeName": "Vivo V7 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-v7-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo Y69",
+    "brand": "vivo",
+    "priceoyeName": "Vivo Y69",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-y69",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:14+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
+  },
+  {
+    "daamName": "Vivo X9s",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X9s",
+    "variant": "32GB",
+    "pricePkr": 20399,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x9s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:14+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 20399,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Vivo X9s Plus",
+    "brand": "vivo",
+    "priceoyeName": "Vivo X9s Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/vivo/vivo-x9s-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:10:15+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": []
   },
   {
     "daamName": "Samsung Galaxy S24 Ultra (12GB-256GB)",

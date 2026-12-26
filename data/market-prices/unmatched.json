@@ -185,6 +185,16 @@
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "LG Velvet",
+    "brand": "lg",
+    "reason": "only a 4G/5G sibling is listed on PriceOye (https://priceoye.pk/mobiles/lg/velvet-4g: page title 'LG Velvet 4G' differs; https://priceoye.pk/mobiles/lg/velvet-5g: page title 'LG Velvet 5G' differs)"
+  },
+  {
+    "daamName": "LG Wing",
+    "brand": "lg",
+    "reason": "https://priceoye.pk/mobiles/lg/lg-wing: page title 'LG Wing 5G' differs"
+  },
+  {
     "daamName": "OnePlus 11",
     "brand": "oneplus",
     "reason": "no PriceOye product with this model name in its product sitemap"
@@ -230,6 +240,16 @@
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "Oppo Reno12",
+    "brand": "oppo",
+    "reason": "https://priceoye.pk/mobiles/oppo/oppo-reno-12: page title 'Oppo Reno 12 5G' differs"
+  },
+  {
+    "daamName": "Oppo Reno12 F",
+    "brand": "oppo",
+    "reason": "https://priceoye.pk/mobiles/oppo/oppo-reno-12-f: page title 'Oppo Reno 12F 4G' differs"
+  },
+  {
     "daamName": "Realme 12 Pro Plus",
     "brand": "realme",
     "reason": "no PriceOye product with this model name in its product sitemap"
@@ -273,6 +293,11 @@
     "daamName": "Realme 11",
     "brand": "realme",
     "reason": "no PriceOye product with this model name in its product sitemap"
+  },
+  {
+    "daamName": "Realme 12",
+    "brand": "realme",
+    "reason": "https://priceoye.pk/mobiles/realme/realme-12: page title 'Realme 12 4G' differs"
   },
   {
     "daamName": "Samsung Galaxy Z Fold7",
@@ -430,6 +455,11 @@
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "Oppo Reno11 F",
+    "brand": "oppo",
+    "reason": "only a 4G/5G sibling is listed on PriceOye (https://priceoye.pk/mobiles/oppo/oppo-reno-11f-5g: page title 'Oppo Reno 11F 5G' differs)"
+  },
+  {
     "daamName": "Infinix Hot 20",
     "brand": "infinix",
     "reason": "no PriceOye product with this model name in its product sitemap"
@@ -455,6 +485,11 @@
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "Vivo V25",
+    "brand": "vivo",
+    "reason": "https://priceoye.pk/mobiles/vivo/vivo-v25: page title 'Vivo V25 5G' differs"
+  },
+  {
     "daamName": "Honor Magic6 Pro",
     "brand": "honor",
     "reason": "no PriceOye product with this model name in its product sitemap"
@@ -468,6 +503,11 @@
     "daamName": "Tecno Spark 9",
     "brand": "tecno",
     "reason": "no PriceOye product with this model name in its product sitemap"
+  },
+  {
+    "daamName": "Itel S23",
+    "brand": "itel",
+    "reason": "only a 4G/5G sibling is listed on PriceOye (https://priceoye.pk/mobiles/itel/itel-s23-4g: page title 'Itel S23 4G' differs)"
   },
   {
     "daamName": "Xiaomi Poco X7",

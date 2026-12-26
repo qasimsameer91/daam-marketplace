@@ -8,10 +8,12 @@ import {
   ArrowUpRight,
   Heart,
   Menu,
+  LogOut,
 } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/lib/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
+import { signOutAccount, useAccountSession } from "@/lib/auth/account-session";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -30,6 +32,16 @@ export function SiteHeader() {
   const home = useTranslations("Home");
   const locale = useLocale();
   const path = usePathname();
+  const router = useRouter();
+  // Demo mode: always "demo" (header exactly as before). Real mode: the member's session.
+  const session = useAccountSession();
+  const signedIn = session.status === "signed_in";
+  const signOut = () => {
+    void signOutAccount().then(() => {
+      router.push("/");
+      router.refresh();
+    });
+  };
   const links = [
     ["/phones", t("allPhones")],
     ["/store", t("newMobiles")],
@@ -129,7 +141,7 @@ export function SiteHeader() {
                     ["/messages", t("messages")],
                     ["/notifications", r("notifications")],
                     ["/dashboard", t("account")],
-                    ["/login", t("login")],
+                    ...(signedIn ? [] : [["/login", t("login")] as const]),
                   ].map(([href, label]) => (
                     <SheetClose asChild key={href}>
                       <Link
@@ -142,11 +154,27 @@ export function SiteHeader() {
                       </Link>
                     </SheetClose>
                   ))}
+                  {signedIn && (
+                    <SheetClose asChild>
+                      <button
+                        type="button"
+                        onClick={signOut}
+                        className="flex min-h-12 items-center justify-between rounded-xl border-b border-border px-3 text-start text-lg"
+                      >
+                        {t("signOut")}
+                        <LogOut aria-hidden className="size-4 rtl:-scale-x-100" />
+                      </button>
+                    </SheetClose>
+                  )}
                 </nav>
               </SheetContent>
             </Sheet>
             <Button asChild variant="ghost" size="icon" className="hidden lg:inline-flex">
-              <Link href="/login" prefetch={false} aria-label={t("login")}>
+              <Link
+                href={signedIn ? "/dashboard" : "/login"}
+                prefetch={false}
+                aria-label={signedIn ? t("account") : t("login")}
+              >
                 <UserRound aria-hidden />
               </Link>
             </Button>

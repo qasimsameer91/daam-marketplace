@@ -11,25 +11,59 @@ import {
   FlaskConical,
 } from "lucide-react";
 import { usePreviewAccount } from "./preview-provider";
+import { useAccountSession } from "@/lib/auth/account-session";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/button";
 export function Overview() {
   const t = useTranslations("Dashboard");
   const shell = useTranslations("Shell");
   const market = useTranslations("Market");
+  const u = useTranslations("UserAuth");
   const { profile, owned, favorites } = usePreviewAccount();
+  // Real sign-in: name, @username and city come from the member's own profile. Demo: sample account.
+  const session = useAccountSession();
+  const real = session.status === "signed_in" ? session : null;
+  const name = real ? real.displayName || u("newMember") : profile.name;
+  const username = real ? real.username : profile.username;
+  const citySlug = real ? real.citySlug : profile.city;
   const count = owned.filter((l) => l.status === "active").length;
   const pending = owned.filter((l) => l.status === "pending").length;
-  const initial = profile.name.trim().charAt(0).toUpperCase() || "D";
+  const initial = name.trim().charAt(0).toUpperCase() || "D";
   const cityLabel = (() => {
+    if (!citySlug) return "";
     try {
-      return market(`cities.${profile.city as "lahore"}`);
+      return market(`cities.${citySlug as "lahore"}`);
     } catch {
-      return profile.city;
+      return citySlug;
     }
   })();
+  const handle = [username ? `@${username}` : "", cityLabel].filter(Boolean).join(" · ");
+  if (session.status === "loading") {
+    return (
+      <div className="space-y-6" aria-busy="true">
+        <Skeleton className="h-24 w-full rounded-card" />
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          <Skeleton className="h-28 rounded-card" />
+          <Skeleton className="h-28 rounded-card" />
+          <Skeleton className="h-28 rounded-card" />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
+      {real?.needsOnboarding && (
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-card border-2 border-ink bg-card p-4">
+          <div className="min-w-0">
+            <h2 className="font-semibold">{u("finishProfileTitle")}</h2>
+            <p className="text-sm text-muted-foreground">{u("finishProfileBody")}</p>
+          </div>
+          <Button asChild size="sm">
+            <Link href="/login?next=/dashboard">{u("finishProfileCta")}</Link>
+          </Button>
+        </section>
+      )}
       {/* PROFILE HEADER — edit profile sits at the very top */}
       <section className="flex items-center gap-4 rounded-card border border-border bg-card p-4 sm:p-5">
         <span
@@ -39,12 +73,8 @@ export function Overview() {
           {initial}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-xl font-semibold tracking-display sm:text-2xl">
-            {profile.name}
-          </h1>
-          <p className="truncate text-sm text-muted-foreground">
-            @{profile.username} · {cityLabel}
-          </p>
+          <h1 className="truncate text-xl font-semibold tracking-display sm:text-2xl">{name}</h1>
+          {handle && <p className="truncate text-sm text-muted-foreground">{handle}</p>}
         </div>
         <Button asChild variant="outline" size="sm" className="gap-2">
           <Link href="/dashboard/settings">
@@ -54,7 +84,7 @@ export function Overview() {
         </Button>
       </section>
 
-      <p className="text-base text-muted-foreground">{t("greeting", { name: profile.name })}</p>
+      <p className="text-base text-muted-foreground">{t("greeting", { name })}</p>
 
       {/* SAMPLE-DATA LABEL — the account and numbers below are preview samples, not real activity */}
       <p className="flex items-start gap-2 text-sm text-muted-foreground">

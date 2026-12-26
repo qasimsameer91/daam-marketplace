@@ -7,6 +7,8 @@ import {
   resolveStaffAccess,
   supabaseConfigured,
 } from "@/lib/auth/admin-gate";
+import { getAuthMode } from "@/lib/auth/auth-mode";
+import { loginRedirectPath, matchProtectedPath } from "@/lib/auth/user-redirect";
 import { routing } from "@/lib/i18n/routing";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -26,27 +28,12 @@ type PendingCookie = {
  */
 export default async function proxy(request: NextRequest) {
   const locale = matchAdminPath(request.nextUrl.pathname);
-  if (!locale) return intl(request);
+  if (!locale) return memberGate(request);
 
   const refreshed: PendingCookie[] = [];
   let access: Awaited<ReturnType<typeof resolveStaffAccess>> = "signed_out";
   if (supabaseConfigured()) {
-    const client = createServerClient<Database>(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll: () => request.cookies.getAll(),
-          setAll: (items) => {
-            for (const item of items) {
-              request.cookies.set(item.name, item.value);
-              refreshed.push(item);
-            }
-          },
-        },
-      },
-    );
-    access = await resolveStaffAccess(client);
+    access = await resolveStaffAccess(sessionClient(request, refreshed));
   }
 
   let response: NextResponse;
@@ -58,6 +45,56 @@ export default async function proxy(request: NextRequest) {
   } else {
     response = intl(request);
   }
+  for (const { name, value, options } of refreshed) response.cookies.set(name, value, options);
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
+}
+
+/** Supabase client bound to the request cookies; refreshed session cookies are collected. */
+function sessionClient(request: NextRequest, refreshed: PendingCookie[]) {
+  return createServerClient<Database>(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (items) => {
+          for (const item of items) {
+            request.cookies.set(item.name, item.value);
+            refreshed.push(item);
+          }
+        },
+      },
+    },
+  );
+}
+
+/**
+ * Member pages (dashboard, sell, messages, notifications). Only with real sign-in on
+ * (`NEXT_PUBLIC_AUTH_MODE=real`): no Supabase user → `/[locale]/login?next=…`. In demo mode this is
+ * a plain pass-through, exactly as before.
+ */
+async function memberGate(request: NextRequest) {
+  const locale = getAuthMode() === "real" ? matchProtectedPath(request.nextUrl.pathname) : null;
+  if (!locale) return intl(request);
+
+  const refreshed: PendingCookie[] = [];
+  let signedIn = false;
+  try {
+    const {
+      data: { user },
+      error,
+    } = await sessionClient(request, refreshed).auth.getUser();
+    signedIn = !error && Boolean(user);
+  } catch {
+    signedIn = false;
+  }
+
+  const response = signedIn
+    ? intl(request)
+    : NextResponse.redirect(
+        new URL(loginRedirectPath(locale, request.nextUrl.pathname), request.url),
+      );
   for (const { name, value, options } of refreshed) response.cookies.set(name, value, options);
   response.headers.set("Cache-Control", "private, no-store");
   return response;

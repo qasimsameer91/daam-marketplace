@@ -169,7 +169,8 @@
     "offerAmount": "Offer amount (Rs)",
     "offerInvalid": "Enter an amount from Rs 1,000 to Rs 2,000,000.",
     "addOffer": "Add preview offer",
-    "sampleNotification": "Sample notification"
+    "sampleNotification": "Sample notification",
+    "noticeRealSession": "You're signed in with your real account. Listings, chats and numbers on these pages are still sample data while the rest of Daam is connected."
   },
   "Market": {
     "recent": "Recent searches",
@@ -294,7 +295,8 @@
     "ptaTeaserTitle": "PTA, explained in two minutes",
     "ptaTeaserBody": "PTA status and network lock are two separate facts. Know both before you pay.",
     "ptaTeaserCta": "Read the PTA guide",
-    "newMobiles": "New mobiles"
+    "newMobiles": "New mobiles",
+    "signOut": "Sign out"
   },
   "Metadata": {
     "title": "Daam: Sahi phone. Sahi daam.",
@@ -1086,6 +1088,44 @@
     "previewNote": "Preview: no SMS is sent. Any 6 digits work.",
     "success": "Logged in (preview)",
     "terms": "By continuing you agree to the Terms and the Privacy policy."
+  },
+  "UserAuth": {
+    "checkingSession": "Checking your sign-in…",
+    "codeSent": "Code sent by SMS. It can take a minute to arrive.",
+    "working": "Please wait…",
+    "waitBeforeRetry": "You can ask for a new code in {seconds}s.",
+    "signedInAs": "You're signed in as {name}.",
+    "continue": "Continue",
+    "signOut": "Sign out",
+    "newMember": "New member",
+    "onboardingTitle": "Tell buyers who you are",
+    "onboardingBody": "Your name shows on your listings and chats. Your phone number stays private.",
+    "displayName": "Your name",
+    "displayNameHelp": "2 to 40 characters, e.g. Ayesha K or Hafeez Mobiles.",
+    "city": "City",
+    "cityPlaceholder": "Choose your city",
+    "cityRequired": "Choose your city.",
+    "citiesUnavailable": "Cities couldn't be loaded. You can add your city later in settings.",
+    "loadingCities": "Loading cities",
+    "saveProfile": "Save and continue",
+    "saving": "Saving…",
+    "finishProfileTitle": "Finish your profile",
+    "finishProfileBody": "Add your name and city so buyers know who they're talking to.",
+    "finishProfileCta": "Finish profile",
+    "errors": {
+      "disabled": "Phone sign-in isn't switched on yet.",
+      "invalid_phone": "Enter a Pakistani mobile number, e.g. 0300 1234567",
+      "invalid_code": "Enter all 6 digits",
+      "rate_limited": "Too many tries. Please wait {seconds} seconds and try again.",
+      "provider_off": "SMS sign-in isn't available right now. Please try again later.",
+      "send_failed": "We couldn't send the SMS. Check the number and try again.",
+      "code_wrong": "That code is wrong or has expired. Check the SMS or ask for a new code.",
+      "unreachable": "Can't reach the sign-in service. Check your connection and try again.",
+      "no_session": "Your sign-in has ended. Please sign in again.",
+      "invalid_profile": "Use {min} to {max} characters for your name, and choose a city from the list.",
+      "profile_missing": "Your account isn't fully set up on our side yet. Please try again in a few minutes.",
+      "failed": "Something went wrong. Please try again."
+    }
   },
   "Dashboard": {
     "previewBanner": "Preview account. Real sign-in arrives in a later phase; everything here is sample data.",

@@ -15,6 +15,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { usePreviewAccount } from "./preview-provider";
+import { signOutAccount, useAccountSession } from "@/lib/auth/account-session";
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import { cities } from "@/lib/mock/marketplace";
 import { Input } from "@/components/ui/input";
@@ -38,6 +39,8 @@ export function Settings() {
   const locale = useLocale();
   const router = useRouter();
   const { profile, setProfile, setPreviewLogin, ready } = usePreviewAccount();
+  const u = useTranslations("UserAuth");
+  const realSession = useAccountSession().status === "signed_in";
   const [notice, setNotice] = useState(false);
 
   const verify = (field: "phoneVerified" | "emailVerified") => {
@@ -330,12 +333,19 @@ export function Settings() {
           variant="ghost"
           className="gap-2"
           onClick={() => {
+            if (realSession) {
+              void signOutAccount().then(() => {
+                router.push("/login");
+                router.refresh();
+              });
+              return;
+            }
             setPreviewLogin(false);
             router.push("/login");
           }}
         >
-          <LogOut className="size-4" aria-hidden />
-          {shell("resetPreviewLogin")}
+          <LogOut className="size-4 rtl:-scale-x-100" aria-hidden />
+          {realSession ? u("signOut") : shell("resetPreviewLogin")}
         </Button>
       </section>
 

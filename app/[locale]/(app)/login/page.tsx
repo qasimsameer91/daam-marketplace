@@ -1,5 +1,9 @@
-import { LoginForm } from "@/components/account/login-form";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { LoginForm } from "@/components/account/login-form";
+import { RealLoginForm } from "@/components/auth/real-login-form";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getAuthMode } from "@/lib/auth/auth-mode";
 
 export default async function Page() {
   const r = await getTranslations("Redesign");
@@ -13,7 +17,14 @@ export default async function Page() {
       {/* FORM */}
       <div className="flex items-center justify-center border-ink px-6 py-10 md:border-e-2 md:px-12 md:py-16">
         <div className="w-full max-w-[420px]">
-          <LoginForm />
+          {/* Demo OTP unless NEXT_PUBLIC_AUTH_MODE=real (see lib/auth/auth-mode.ts). */}
+          {getAuthMode() === "real" ? (
+            <Suspense fallback={<LoginSkeleton />}>
+              <RealLoginForm />
+            </Suspense>
+          ) : (
+            <LoginForm />
+          )}
         </div>
       </div>
 
@@ -41,5 +52,15 @@ export default async function Page() {
         />
       </div>
     </main>
+  );
+}
+
+function LoginSkeleton() {
+  return (
+    <div className="space-y-6" aria-busy="true">
+      <Skeleton className="h-9 w-3/4" />
+      <Skeleton className="h-11 w-full rounded-xl" />
+      <Skeleton className="h-11 w-full rounded-button" />
+    </div>
   );
 }

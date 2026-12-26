@@ -11,6 +11,7 @@ const APP_ONLY = [
   "Shell",
   "Sell",
   "Login",
+  "UserAuth",
   "Dashboard",
   "Messages",
   "Notifications",

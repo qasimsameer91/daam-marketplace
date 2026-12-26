@@ -11674,6 +11674,979 @@
     "note": "discontinued on PriceOye; no current price shown"
   },
   {
+    "daamName": "Xiaomi Redmi Note 9 Pro Max",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9 Pro Max",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9-pro-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:40+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 12",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 12",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:41+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K30 Ultra",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K30 Ultra",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k30-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:41+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco M2 Reloaded",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M2 Reloaded",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m2-reloaded",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:42+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco M2 Pro",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco M2 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m2-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:43+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco C3",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Poco C3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-c3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:43+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K30i 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K30i 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k30i-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:44+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K40 Pro Plus",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K40 Pro Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k40-pro-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:44+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark 4 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 4 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-4-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:45+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Poco X2",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Pocophone X2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-pocophone-x2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:46+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9 Prime",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9 Prime",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9-prime",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark 3 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 3 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark 3",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:48+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 9 Lite",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 9 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-9-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:48+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 9 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 9 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:49+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi A3",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi A3",
+    "variant": "64GB",
+    "pricePkr": 35349,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-a3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:50+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 35349,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi CC9e",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi CC9e",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-cc9e",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:50+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark 2 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 2 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-2-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:51+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K20 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K20 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k20-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:52+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 7S",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 7S",
+    "variant": "64GB",
+    "pricePkr": 25392,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-7s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:52+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 25392,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Y3",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Y3",
+    "variant": "64GB",
+    "pricePkr": 21160,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-y3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:53+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 21160,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Black Shark 2",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:53+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 7 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 7 Pro",
+    "variant": "128GB",
+    "pricePkr": 65000,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-7-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:54+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 65000,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 7 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 7 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-7-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:54+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 9 SE",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 9 SE",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-9-se",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:56+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Mix 3 5G",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix 3 5G",
+    "variant": "256GB",
+    "pricePkr": 67999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix-3-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 67999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 7",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 7",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 25999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:57+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 25999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 27749,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 7",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 7",
+    "variant": "64GB",
+    "pricePkr": 28999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 28999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Go",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Go",
+    "variant": "8GB",
+    "pricePkr": 13999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-go",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "8GB",
+        "pricePkr": 13999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 9 Explorer",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 9 Explorer",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-9-explorer",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:59+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 7a",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 7a",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 17499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-7a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 17499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi CC9",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi CC9",
+    "variant": "64GB",
+    "pricePkr": 33856,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-cc9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:00+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 33856,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi CC9 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi CC9 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-cc9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:00+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K30",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K30",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k30",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 8T",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 8T",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-8t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:01+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Mix Alpha",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix Alpha",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix-alpha",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K40",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K40",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k40",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 20X",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 20X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-20x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K40 Gaming",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K40 Gaming",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k40-gaming",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Play",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Play",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-play",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Mix 3",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark Helo",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark Helo",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-helo",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 8 Lite",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 8 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-8-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 8 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 8 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-8-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 6 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 6 Pro",
+    "variant": "64GB",
+    "pricePkr": 35499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-6-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:07+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 35499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB",
+        "pricePkr": 30499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Pocophone F1",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Pocophone F1",
+    "variant": "128GB",
+    "pricePkr": 52999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-pocophone-f1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:07+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 52999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Max 3",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Max 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-max-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:08+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi A2",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi A2",
+    "variant": "64GB",
+    "pricePkr": 35499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-a2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 35499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Mi A2 Lite",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi A2 Lite",
+    "variant": "32GB",
+    "pricePkr": 26700,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-a2-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 26700,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 6",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 6",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 22999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:10+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 22999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 20499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 6A",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 6A",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-6a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:11+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi S2",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi S2",
+    "variant": "32GB",
+    "pricePkr": 22499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-s2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:11+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 22499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 8",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 8",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:12+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 8 Explorer",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 8 Explorer",
+    "variant": "128GB",
+    "pricePkr": 83500,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-8-explorer",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:12+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 83500,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 8 SE",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 8 SE",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-8-se",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:13+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Mix 2s",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix 2s",
+    "variant": "256GB",
+    "pricePkr": 71000,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix-2s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:14+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 71000,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 5",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 5",
+    "variant": "32GB",
+    "pricePkr": 26499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:15+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 26499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB",
+        "pricePkr": 26999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 5 Plus",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 5 Plus",
+    "variant": "32GB",
+    "pricePkr": 26499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-5-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:15+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 26499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB",
+        "pricePkr": 26499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 5 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 5 Pro",
+    "variant": "64GB",
+    "pricePkr": 30999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:16+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 30999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
     "daamName": "Xiaomi Pocophone F2 Pro",
     "brand": "poco",
     "priceoyeName": "POCO F2 Pro",
@@ -11688,6 +12661,3459 @@
       {
         "variant": "256GB - 8GB RAM",
         "pricePkr": 105038,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Xiaomi Pocophone X2",
+    "brand": "poco",
+    "priceoyeName": "Xiaomi Pocophone X2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-pocophone-x2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:11:46+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 5",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 5",
+    "variant": "16GB",
+    "pricePkr": 17199,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:16+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 17199,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 5A Prime",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 5A Prime",
+    "variant": "32GB",
+    "pricePkr": 20990,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-5a-prime",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:18+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 20990,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 5A",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 5A",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-5a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:18+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 5A",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 5A",
+    "variant": "16GB",
+    "pricePkr": 15200,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-5a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:19+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 15200,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Y1",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Y1",
+    "variant": "64GB",
+    "pricePkr": 15990,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-y1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:19+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 15990,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi Y1 Lite",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Y1 Lite",
+    "variant": "16GB",
+    "pricePkr": 9999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-y1-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:20+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 9999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Note 3",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Note 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-note-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:20+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Mix 2",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 5X",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 5X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-5x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:21+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Max 2",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Max 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-max-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 4 (4X)",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-4",
+    "matchConfidence": "medium",
+    "fetchedAt": "2026-12-26T03:12:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "Daam name has extra qualifier: 4X; discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 6",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 6",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:23+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 4X",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 4X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-4x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:24+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 5c",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 5c",
+    "variant": "64GB",
+    "pricePkr": 31999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-5c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:24+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 31999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 4a",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 4a",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-4a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 4",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:22+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 4 Prime",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 4 Prime",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-4-prime",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:25+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi Mix",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix",
+    "variant": "128GB",
+    "pricePkr": 56490,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:26+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 56490,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Note 2",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Note 2",
+    "variant": "64GB",
+    "pricePkr": 42990,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-note-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:27+00:00",
+    "availability": "Sold Out",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 42990,
+        "availability": "Sold Out"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 5s Plus",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 5s Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-5s-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:27+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 5s",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 5s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-5s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:28+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 4",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:28+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 3s Prime",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 3s Prime",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-3s-prime",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:29+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:30+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 3X",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 3X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-3x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:30+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 3s",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 3s",
+    "variant": "32GB",
+    "pricePkr": 16990,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-3s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:31+00:00",
+    "availability": "Sold Out",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 16990,
+        "availability": "Sold Out"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Max",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Max",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-max",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:32+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 3 Pro",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 3 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:33+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 5",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:33+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 4s",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 4s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-4s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:34+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 3",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 3",
+    "variant": "64GB",
+    "pricePkr": 24499,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:34+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 24499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "32GB",
+        "pricePkr": 21999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Redmi 3",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:35+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note Prime",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note Prime",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-prime",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:35+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 2",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:36+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 2 Prime",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 2 Prime",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-2-prime",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:36+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 4",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:37+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 10 Ultra",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10 Ultra",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:37+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9i",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:38+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 9 Power",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 9 Power",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-9-power",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:38+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 10X Pro 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10X Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-10x-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:39+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi 10X 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi 10X 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-10x-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:39+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 11 Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:40+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Black Shark 4",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Black Shark 4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-black-shark-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:41+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 11 Ultra",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11 Ultra",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:41+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi K20",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi K20",
+    "variant": "64GB - 6GB RAM",
+    "pricePkr": 49999,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-k20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:42+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 6GB RAM",
+        "pricePkr": 49999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi 11i HyperCharge",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi 11i HyperCharge",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-11i-hypercharge",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:42+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 9",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 9",
+    "variant": "256GB",
+    "pricePkr": 70630,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:43+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 70630,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi Mix 4",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi Mix 4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-mix-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:43+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 9T",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 9T",
+    "variant": "128GB",
+    "pricePkr": 59199,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-9t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:45+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB",
+        "pricePkr": 59199,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Xiaomi Mi 9T Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 9T Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-9t-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:45+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi CC9 Meitu Edition",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi CC9 Meitu Edition",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-cc9-meitu-edition",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:46+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 10 Pro 5G",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10 Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:46+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 10T Pro 5G",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10T Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10t-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 10 Youth 5G",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 10 Youth 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-10-youth-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 9 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:48+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 9 Pro 5G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9 Pro 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9-pro-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:49+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Redmi Note 9 4G",
+    "brand": "redmi",
+    "priceoyeName": "Xiaomi Redmi Note 9 4G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-9-4g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:49+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 11X",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:50+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 11i",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:51+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Xiaomi Mi 11X Pro",
+    "brand": "xiaomi",
+    "priceoyeName": "Xiaomi Mi 11X Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-mi-11x-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:51+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Apple iPhone 18 Pro",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 18 Pro",
+    "variant": "256GB",
+    "pricePkr": 516595,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-18-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:52+00:00",
+    "availability": "In Stock",
+    "productStatus": "launched",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 516595,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "512GB",
+        "pricePkr": 589745,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "1TB",
+        "pricePkr": 766345,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "2TB",
+        "pricePkr": 1090999,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone 7 Plus",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 7 Plus",
+    "variant": "128GB",
+    "pricePkr": 44999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-7-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:52+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 46999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB",
+        "pricePkr": 44999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "256GB",
+        "pricePkr": 46999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone 6s Plus",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 6s Plus",
+    "variant": "32GB",
+    "pricePkr": 38799,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-6s-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:53+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 30500,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB",
+        "pricePkr": 38799,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB",
+        "pricePkr": 38990,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone SE 2022",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone SE 2022",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-se-2022",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:53+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Apple iPhone XS",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone XS",
+    "variant": "256GB",
+    "pricePkr": 150999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-xs",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 150999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB",
+        "pricePkr": 79499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple iPhone 8",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 8",
+    "variant": "64GB",
+    "pricePkr": 85999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:54+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 85999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB",
+        "pricePkr": 69499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple iPhone 8 Plus",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 8 Plus",
+    "variant": "256GB",
+    "pricePkr": 122500,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-8-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB",
+        "pricePkr": 122500,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB",
+        "pricePkr": 98199,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple iPhone X",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:55+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Apple iPhone SE",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone SE",
+    "variant": "64GB",
+    "pricePkr": 42990,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-se",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 42990,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "16GB",
+        "pricePkr": 16999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB",
+        "pricePkr": 18499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone 6s",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 6s",
+    "variant": "16GB",
+    "pricePkr": 47999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-6s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:57+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 47999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB",
+        "pricePkr": 28999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB",
+        "pricePkr": 25999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB",
+        "pricePkr": 24500,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple iPhone 6",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 6",
+    "variant": "32GB",
+    "pricePkr": 41699,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 41699,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB",
+        "pricePkr": 29999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Apple iPhone 6 Plus",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 6 Plus",
+    "variant": "64GB",
+    "pricePkr": 35999,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-6-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:58+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 35999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "16GB",
+        "pricePkr": 23499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB",
+        "pricePkr": 43365,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone 5c",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 5c",
+    "variant": "32GB",
+    "pricePkr": 18490,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-5c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:12:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 18490,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone 5s",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 5s",
+    "variant": "16GB",
+    "pricePkr": 11750,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-5s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:00+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 11750,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Apple iPhone 5",
+    "brand": "apple",
+    "priceoyeName": "Apple iPhone 5",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/apple/apple-iphone-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:00+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart 8",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 8",
+    "variant": "64GB - 3GB RAM",
+    "pricePkr": 19999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:01+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 19999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 22599,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 2GB RAM",
+        "pricePkr": 21499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero 30 4G",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 30 4G",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 64999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-30-4g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:01+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 64999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero 30 5G",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 30 5G",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 94499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-30-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:02+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 94499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 30",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 30",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 30099,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-30",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:02+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 30099,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 31999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 30i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 30i",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 22549,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-30i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:03+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 22549,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 27299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 30 VIP",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 30 VIP",
+    "variant": "256GB - 12GB RAM",
+    "pricePkr": 97999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-30-vip",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:03+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 12GB RAM",
+        "pricePkr": 97999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 30 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 30 Pro",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 45999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-30-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:04+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 45999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 30",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 30",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 41399,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-30",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:04+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 41399,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart 7 HD",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 7 HD",
+    "variant": "64GB - 2GB RAM",
+    "pricePkr": 17499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-7-hd",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:05+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 2GB RAM",
+        "pricePkr": 17499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart 7",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 7",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 24499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:05+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 26499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 24499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 20i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 20i",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 25499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-20i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:06+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 27499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 25499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Zero 20",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 20",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 79999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-20",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:06+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 79999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 10S",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10S",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 23699,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:07+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 23699,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart 6 HD",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 6 HD",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 14999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-6-hd",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:07+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 14999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Note 12 G88",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 12 G88",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 38999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-12-g88",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:08+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 38999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Note 12 G96",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 12 G96",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 45499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-12-g96",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 63800,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 45499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Note 12 VIP",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 12 VIP",
+    "variant": "256GB - 8GB RAM",
+    "pricePkr": 89999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-12-vip",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:10+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 89999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 12",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 12",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 23299,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:10+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 23299,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 30499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 25999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 12i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 12i",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 34299,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-12i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:11+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 34299,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 12 Play",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 12 Play",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 28299,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-12-play",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:11+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 28299,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 45099,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 10",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 10",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 26099,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:12+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 26099,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart 5 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 5 Pro",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 15199,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:12+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 15199,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 11 Play",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 11 Play",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 26499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-11-play",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:13+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 26499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 26999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 11",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 11",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 26300,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:13+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 26300,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 28050,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Note 11 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 11 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 34799,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-11-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:14+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 34799,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 11",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 11",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 20499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-11",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:14+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 20499,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 22,
+        "availability": "Out Of Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 10",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 19599,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:15+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 23299,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 21599,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 19599,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 11S",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 11S",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 21899,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-11s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:15+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 21899,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 28875,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero X Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero X Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 49999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-x-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:16+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 49999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero X Neo",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero X Neo",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 30100,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-x-neo",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:16+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 30100,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Smart 5",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 5",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 14949,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:17+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 17699,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 14949,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 10 Play",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10 Play",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 15299,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10-play",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:17+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 16299,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 20399,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 15299,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Note 10 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 10 Pro",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 33999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-10-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:18+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "256GB - 8GB RAM",
+        "pricePkr": 34599,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 33999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Zero 5G",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 5G",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 46999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:18+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 46999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart HD",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart HD",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 14599,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-hd",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:19+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 14599,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero 8i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 8i",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 30199,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-8i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:20+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 30199,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 8i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 8i",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 24699,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-8i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:21+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 24699,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 8",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 8",
+    "variant": "128GB - 6GB RAM",
+    "pricePkr": 27699,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:22+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 27699,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero 8",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 8",
+    "variant": "128GB - 8GB RAM",
+    "pricePkr": 34099,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:22+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 8GB RAM",
+        "pricePkr": 34099,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Smart 6",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 6",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 18799,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:23+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 18799,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 18799,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 10i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10i",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 19699,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:23+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 19699,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix S5 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix S5 Pro",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 23499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-s5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:24+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 26999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 23499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 7",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 7",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 24199,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:24+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 25438,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 24799,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 24199,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Note 7 Lite",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 7 Lite",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 20400,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-7-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:25+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 20400,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 21999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 9 Play",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 9 Play",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 15098,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-9-play",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:25+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 15098,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 18858,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "64GB - 3GB RAM",
+        "pricePkr": 16978,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix S4",
+    "brand": "infinix",
+    "priceoyeName": "Infinix S4",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 23499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-s4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:26+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 6GB RAM",
+        "pricePkr": 25999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 23499,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 8",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 8",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 16999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-8",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:26+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 16999,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 16999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 8 Lite",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 8 Lite",
+    "variant": "32GB - 2GB RAM",
+    "pricePkr": 12700,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-8-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:27+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 12700,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix S5",
+    "brand": "infinix",
+    "priceoyeName": "Infinix S5",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 20999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-s5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:27+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 6GB RAM",
+        "pricePkr": 23999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 20999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix S5 Lite",
+    "brand": "infinix",
+    "priceoyeName": "Infinix S5 Lite",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 19999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-s5-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:28+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 19999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart 4",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 4",
+    "variant": "16GB - 1GB RAM",
+    "pricePkr": 10999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 2GB RAM",
+        "pricePkr": 13999,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "16GB - 1GB RAM",
+        "pricePkr": 10999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero 5",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 5",
+    "variant": "64GB - 6GB RAM",
+    "pricePkr": 24999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:29+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 6GB RAM",
+        "pricePkr": 24999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart 2",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 2",
+    "variant": "16GB",
+    "pricePkr": 10999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:30+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 10999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Smart 3 Plus",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 3 Plus",
+    "variant": "32GB",
+    "pricePkr": 15499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-3-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:31+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 15499,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 7 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 7 Pro",
+    "variant": "64GB",
+    "pricePkr": 19999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-7-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:31+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 19999,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 9",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 9",
+    "variant": "32GB - 3GB RAM",
+    "pricePkr": 17499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-9",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB - 3GB RAM",
+        "pricePkr": 17499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 18699,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 21999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 9 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 9 Pro",
+    "variant": "128GB - 4GB RAM",
+    "pricePkr": 21999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-9-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:32+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "128GB - 4GB RAM",
+        "pricePkr": 21999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero Flip 1",
+    "brand": "infinix",
+    "priceoyeName": "Zero Flip 1",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/zero-flip-1",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:33+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix GT 10 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix GT 10 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-gt-10-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:33+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 20 Play",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 20 Play",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-20-play",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:34+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 12",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 12",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-12",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:34+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Zero 5G 2",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 5G 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-5g-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:35+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 40s",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 40s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-40s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:35+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 40 5G",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 40 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-40-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:36+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix hot 30 5g",
+    "brand": "infinix",
+    "priceoyeName": "Infinix hot 30 5g",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-30-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:37+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 12 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 12 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-12-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:38+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 20s",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 20s",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-20s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:38+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 30 5G",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 30 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-30-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:39+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 30i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 30i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-30i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:39+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Zero Ultra",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero Ultra",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-ultra",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:40+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 12 5G",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 12 5G",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-12-5g",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:41+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 12i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 12i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-12i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:41+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 10s NFC",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10s NFC",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10s-nfc",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:42+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 11i",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 11i",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-11i",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:43+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 11S",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 11S",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-11s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:44+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 11 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 11 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-11-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:45+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 10 Lite",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10 Lite",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:47+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 6",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 6",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-6",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:48+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot S4",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot S4",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-s4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:50+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 6X",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 6X",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-6x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:50+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 8 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 8 Pro",
+    "variant": "64GB - 4GB RAM",
+    "pricePkr": 17499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-8-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:51+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB - 4GB RAM",
+        "pricePkr": 17499,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 7",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 7",
+    "variant": "16GB",
+    "pricePkr": 14629,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-7",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:51+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 14629,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Note 5 Stylus",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 5 Stylus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-5-stylus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:52+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot S3X",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot S3X",
+    "variant": "64GB",
+    "pricePkr": 24049,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-s3x",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:53+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 24049,
+        "availability": "In Stock"
+      },
+      {
+        "variant": "32GB",
+        "pricePkr": 20859,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot S3 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot S3 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-s3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:53+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Zero 5 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 5 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-5-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:54+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart 2 HD",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 2 HD",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-2-hd",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:54+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 5",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 5",
+    "variant": "16GB",
+    "pricePkr": 14006,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:55+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 14006,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 4 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 4 Pro",
+    "variant": "32GB",
+    "pricePkr": 25300,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-4-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 25300,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 4 Lite",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 4 Lite",
+    "variant": "16GB",
+    "pricePkr": 11999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-4-lite",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:56+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 11999,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix S2",
+    "brand": "infinix",
+    "priceoyeName": "Infinix S2",
+    "variant": "16GB",
+    "pricePkr": 18169,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-s2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 18169,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero 4",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 4",
+    "variant": "32GB",
+    "pricePkr": 22924,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:57+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 22924,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Zero 4 Plus",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 4 Plus",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-4-plus",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:58+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 4",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 4",
+    "variant": "32GB",
+    "pricePkr": 15499,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:58+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 15499,
+        "availability": "Out Of Stock"
+      },
+      {
+        "variant": "16GB",
+        "pricePkr": 13890,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 4 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 4 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-4-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:59+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 3",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 3",
+    "variant": "16GB",
+    "pricePkr": 19389,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:13:59+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 19389,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 3 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 3 Pro",
+    "variant": "16GB",
+    "pricePkr": 19465,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:00+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 19465,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot S",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot S",
+    "variant": "16GB",
+    "pricePkr": 14710,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-s",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:01+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 14710,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Zero 3",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Zero 2",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Zero 2",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-zero-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:02+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 2",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 2",
+    "variant": "16GB",
+    "pricePkr": 16900,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-2",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:03+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 16900,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot 3",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 3",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:03+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 3 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 3 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-3-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart 4c",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 4c",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-4c",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:04+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Smart 5A",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart 5A",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-5a",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 10 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10 Pro",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:05+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Hot 10T",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 10T",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-10t",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:06+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix S2 Pro X522",
+    "brand": "infinix",
+    "priceoyeName": "Infinix S2 Pro X522",
+    "variant": null,
+    "pricePkr": null,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-s2-pro-x522",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:07+00:00",
+    "availability": null,
+    "productStatus": "discontinued",
+    "allVariants": [],
+    "note": "discontinued on PriceOye; no current price shown"
+  },
+  {
+    "daamName": "Infinix Note 4",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 4",
+    "variant": "32GB",
+    "pricePkr": 21249,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-4",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:07+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 21249,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Smart X5010",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Smart X5010",
+    "variant": "16GB",
+    "pricePkr": 9799,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-smart-x5010",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:08+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "16GB",
+        "pricePkr": 9799,
+        "availability": "In Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Hot S3",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot S3",
+    "variant": "32GB",
+    "pricePkr": 18999,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-s3",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:08+00:00",
+    "availability": "Out Of Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 18999,
+        "availability": "Out Of Stock"
+      }
+    ]
+  },
+  {
+    "daamName": "Infinix Note 5",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Note 5",
+    "variant": "64GB",
+    "pricePkr": 32880,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-note-5",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "64GB",
+        "pricePkr": 32880,
+        "availability": "In Stock"
+      }
+    ],
+    "note": "price differs by colour; lowest shown"
+  },
+  {
+    "daamName": "Infinix Hot 6 Pro",
+    "brand": "infinix",
+    "priceoyeName": "Infinix Hot 6 Pro",
+    "variant": "32GB",
+    "pricePkr": 22399,
+    "url": "https://priceoye.pk/mobiles/infinix/infinix-hot-6-pro",
+    "matchConfidence": "high",
+    "fetchedAt": "2026-12-26T03:14:09+00:00",
+    "availability": "In Stock",
+    "productStatus": "discontinued",
+    "allVariants": [
+      {
+        "variant": "32GB",
+        "pricePkr": 22399,
         "availability": "In Stock"
       }
     ],

@@ -585,6 +585,40 @@
       "description_max": "Keep the description under 2,000 characters",
       "disclosure_required": "Describe the wear, faults or replaced parts (at least 20 characters)",
       "contact_required": "Turn on at least one way to contact you"
+    },
+    "real": {
+      "note": "Your listing is checked by the Daam team before buyers can see it.",
+      "publish": "Publish listing",
+      "progressPhoto": "Uploading photo {n} of {total}…",
+      "progressSaving": "Saving your listing…",
+      "signIn": "Sign in",
+      "errorTitle": "Your listing wasn't published",
+      "errors": {
+        "disabled": "Publishing isn't switched on here yet.",
+        "not_configured": "Publishing isn't set up on this site yet. Please try again later.",
+        "not_signed_in": "Sign in to publish your listing. Your answers stay on this device.",
+        "no_profile": "Finish setting up your Daam account, then publish again.",
+        "suspended": "Your account can't publish listings right now. Contact Daam support.",
+        "invalid": "Some answers need another look. Check the highlighted fields.",
+        "catalog_mismatch": "We couldn't match this phone or city to the Daam catalogue. Pick them again and retry.",
+        "cpid_not_allowed": "CPID-patched phones can't be listed on Daam right now.",
+        "listing_limit": "You already have {limit} live listings, the most for a personal account. Mark one as sold, then try again.",
+        "already_listed": "You already have a live listing for this phone (same IMEI).",
+        "photo_missing": "A photo didn't finish uploading. Publish again to retry.",
+        "photo_invalid": "One of the photos couldn't be read. Remove it, add it again and retry.",
+        "photo_too_large": "One of the photos is too large. Remove it, add it again and retry.",
+        "save_failed": "Something went wrong while saving. Nothing was published. Please try again."
+      },
+      "success": {
+        "stampReview": "SUBMITTED",
+        "stampLive": "LISTED",
+        "titleReview": "Listing sent for review",
+        "titleLive": "Your phone is listed",
+        "bodyReview": "The Daam team checks every new listing before it goes live. You can follow it in My listings.",
+        "bodyLive": "Your listing is live on Daam. You can manage it in My listings.",
+        "myListings": "Go to My listings",
+        "another": "List another phone"
+      }
     }
   },
   "Safety": {
@@ -1149,7 +1183,29 @@
       "delete": "Delete",
       "stats": "{views, plural, one {# view} other {# views}} · {saves, plural, one {# save} other {# saves}}",
       "expires": "Expires {time}",
-      "previewAction": "Preview: this action isn't saved yet."
+      "previewAction": "Preview: this action isn't saved yet.",
+      "real": {
+        "tabRejected": "Not approved",
+        "emptyRejected": "Nothing here",
+        "status": {
+          "draft": "Draft",
+          "review": "In review",
+          "active": "Live",
+          "sold": "Sold",
+          "expired": "Expired",
+          "rejected": "Not approved"
+        },
+        "submitted": "Added {date}",
+        "photos": "{count, plural, one {# photo} other {# photos}}",
+        "reviewNote": "The Daam team checks every new listing before buyers can see it.",
+        "signedOut": "Sign in to see your listings",
+        "signedOutBody": "Your listings are saved to your Daam account.",
+        "signIn": "Sign in",
+        "error": "Your listings couldn't be loaded",
+        "errorBody": "Check your connection and reload the page.",
+        "newListing": "List a phone",
+        "noPhoto": "No photo"
+      }
     },
     "favorites": {
       "title": "Favourites"

@@ -35,3 +35,11 @@ export function getAuthMode(): AuthMode {
 export function isRealAuth(): boolean {
   return getAuthMode() === "real";
 }
+
+/**
+ * Same switch as `getAuthMode()`, kept for the sell flow and My listings. With no argument it is
+ * exactly `isRealAuth()`; with an argument it only checks that the value is exactly "real".
+ */
+export function isRealAuthMode(value?: string): boolean {
+  return value === undefined ? isRealAuth() : value === "real";
+}

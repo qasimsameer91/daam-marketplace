@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, Eye, RotateCcw } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Check, Eye, Loader2, RotateCcw } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,7 +9,12 @@ import { useForm } from "react-hook-form";
 import { WizardStepper } from "@/components/daam/wizard-stepper";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-daam-motion";
+import { usePublishListing, type PublishActions } from "@/hooks/use-publish-listing";
 import { useSellDraft } from "@/hooks/use-sell-draft";
+import { isRealAuthMode } from "@/lib/auth/auth-mode";
+import { Link } from "@/lib/i18n/navigation";
+import { createListing, uploadListingPhoto } from "@/lib/listings/actions";
+import type { CreatedListing, SellActionFailure } from "@/lib/listings/create-listing-result";
 import { duration, ease } from "@/lib/motion";
 import {
   STEP_FIELDS,
@@ -35,6 +40,8 @@ import { StepPta } from "./step-pta";
 
 type Screen = number | "preview" | "success";
 const LAST = WIZARD_STEPS.length - 1;
+/** Server actions used when NEXT_PUBLIC_AUTH_MODE=real (stable reference for the hook). */
+const PUBLISH_ACTIONS: PublishActions = { uploadListingPhoto, createListing };
 
 function currentMonth(now: Date) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
@@ -67,6 +74,12 @@ export function SellWizard(data: SellData) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const stepIndex = typeof screen === "number" ? screen : LAST;
   const draft = useSellDraft(form, stepIndex, (n) => setScreen(n));
+  // Real saving only behind the flag; otherwise the wizard is the local preview it always was.
+  const real = isRealAuthMode();
+  const publisher = usePublishListing(PUBLISH_ACTIONS);
+  const [saved, setSaved] = useState<CreatedListing | null>(null);
+  const [submitError, setSubmitError] = useState<SellActionFailure | null>(null);
+  const busy = publisher.progress.phase !== "idle";
 
   // Free photo blob URLs when the wizard goes away.
   useEffect(
@@ -117,29 +130,53 @@ export function SellWizard(data: SellData) {
     go(screen === LAST ? "preview" : screen + 1);
   };
 
-  const publish = () => {
+  /** Send the seller to the first screen with a problem. */
+  const showIssues = (issues: { path: PropertyKey[]; message: string }[]) => {
+    const fields = new Set(issues.map((i) => i.path[0] as ListingField));
+    const target = WIZARD_STEPS.findIndex((s) => STEP_FIELDS[s].some((f) => fields.has(f)));
+    const index = Math.max(target, 0);
+    go(index);
+    const step = WIZARD_STEPS[index]!;
+    requestAnimationFrame(() => applyIssues(issues, STEP_FIELDS[step]));
+  };
+
+  const publish = async () => {
+    if (busy) return;
     const values = form.getValues();
     const result = createListingSchema({ now }).safeParse(values);
     if (!result.success) {
-      // Send the seller to the first screen with a problem.
-      const fields = new Set(result.error.issues.map((i) => i.path[0] as ListingField));
-      const target = WIZARD_STEPS.findIndex((s) => STEP_FIELDS[s].some((f) => fields.has(f)));
-      const index = Math.max(target, 0);
-      go(index);
-      const step = WIZARD_STEPS[index]!;
-      requestAnimationFrame(() => applyIssues(result.error.issues, STEP_FIELDS[step]));
+      showIssues(result.error.issues);
       return;
     }
     const model = data.catalog.models.find((m) => m.slug === values.modelSlug);
     const name = model?.name ?? `${values.customBrand} ${values.customModel}`.trim();
-    setPublishedTitle(
-      values.storageGb ? `${name} ${variantLabel(values.ramGb ?? null, values.storageGb)}` : name,
-    );
+    const title = values.storageGb
+      ? `${name} ${variantLabel(values.ramGb ?? null, values.storageGb)}`
+      : name;
+    if (real) {
+      setSubmitError(null);
+      const outcome = await publisher.publish(values);
+      if (!outcome.ok) {
+        const fieldIssues = (outcome.issues ?? []).filter((i) =>
+          WIZARD_STEPS.some((s) => (STEP_FIELDS[s] as readonly string[]).includes(i.field)),
+        );
+        if (outcome.error === "invalid" && fieldIssues.length) {
+          showIssues(fieldIssues.map((i) => ({ path: [i.field], message: i.code })));
+        }
+        setSubmitError(outcome);
+        return;
+      }
+      setSaved(outcome.data);
+    }
+    setPublishedTitle(title);
     draft.clear();
     go("success");
   };
 
   const startOver = () => {
+    publisher.reset();
+    setSaved(null);
+    setSubmitError(null);
     form.getValues("photos")?.forEach((p) => URL.revokeObjectURL(p.url));
     form.reset(emptyListingDraft());
     draft.clear();
@@ -174,7 +211,9 @@ export function SellWizard(data: SellData) {
             {t("title")}
           </h1>
           <p className="text-muted-foreground">{t("intro")}</p>
-          <p className="text-xs text-muted-foreground">{t("previewNote")}</p>
+          <p className="text-xs text-muted-foreground">
+            {real ? t("real.note") : t("previewNote")}
+          </p>
         </header>
 
         {draft.restored && screen !== "success" ? (
@@ -206,7 +245,7 @@ export function SellWizard(data: SellData) {
             noValidate
             onSubmit={(e) => {
               e.preventDefault();
-              if (screen === "preview") publish();
+              if (screen === "preview") void publish();
               else next();
             }}
             className="flex min-w-0 flex-col gap-6 rounded-card border border-border bg-surface p-5 pb-28 md:p-8"
@@ -236,11 +275,47 @@ export function SellWizard(data: SellData) {
                     <SellPreview now={now} onEdit={(s) => go(WIZARD_STEPS.indexOf(s))} />
                   ) : null}
                   {screen === "success" ? (
-                    <SellSuccess title={publishedTitle} onAnother={startOver} />
+                    <SellSuccess
+                      title={publishedTitle}
+                      onAnother={startOver}
+                      saved={saved ?? undefined}
+                    />
                   ) : null}
                 </motion.div>
               </AnimatePresence>
             </div>
+
+            {real && screen === "preview" && submitError ? (
+              <div
+                role="alert"
+                className="flex gap-3 rounded-card border border-destructive/40 bg-destructive/10 p-4 text-sm"
+              >
+                <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-destructive-text" />
+                <div className="flex flex-col gap-1">
+                  <p className="font-semibold">{t("real.errorTitle")}</p>
+                  <p>{t(`real.errors.${submitError.error}`, { limit: submitError.limit ?? 3 })}</p>
+                  {submitError.error === "not_signed_in" ? (
+                    <Link
+                      href="/login"
+                      className="font-semibold underline underline-offset-4 hover:decoration-2"
+                    >
+                      {t("real.signIn")}
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+            {real && busy ? (
+              <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Loader2 aria-hidden className="size-4 animate-spin reduced-motion:animate-none" />
+                {publisher.progress.phase === "uploading"
+                  ? t("real.progressPhoto", {
+                      n: publisher.progress.n,
+                      total: publisher.progress.total,
+                    })
+                  : t("real.progressSaving")}
+              </p>
+            ) : null}
 
             {screen !== "success" ? (
               <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex gap-3 border-t border-border bg-background/95 p-3 backdrop-blur md:static md:z-auto md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
@@ -248,7 +323,7 @@ export function SellWizard(data: SellData) {
                   type="button"
                   variant="outline"
                   className="flex-1 md:flex-none"
-                  disabled={screen === 0}
+                  disabled={screen === 0 || busy}
                   onClick={() =>
                     go(screen === "preview" ? LAST : Math.max(0, (screen as number) - 1))
                   }
@@ -256,11 +331,20 @@ export function SellWizard(data: SellData) {
                   <ArrowLeft aria-hidden className="rtl:rotate-180" />
                   {common("back")}
                 </Button>
-                <Button type="submit" className="flex-1 md:ms-auto md:flex-none">
+                <Button
+                  type="submit"
+                  className="flex-1 md:ms-auto md:flex-none"
+                  disabled={busy}
+                  aria-busy={busy || undefined}
+                >
                   {screen === "preview" ? (
                     <>
-                      <Check aria-hidden />
-                      {t("publish")}
+                      {busy ? (
+                        <Loader2 aria-hidden className="animate-spin reduced-motion:animate-none" />
+                      ) : (
+                        <Check aria-hidden />
+                      )}
+                      {real ? t("real.publish") : t("publish")}
                     </>
                   ) : screen === LAST ? (
                     <>

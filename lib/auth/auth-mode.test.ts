@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getAuthMode, isRealAuth, resolveAuthMode } from "./auth-mode";
+import { getAuthMode, isRealAuth, isRealAuthMode, resolveAuthMode } from "./auth-mode";
 
 const URL = "https://example.supabase.co";
 const KEY = "anon-key";
@@ -38,5 +38,14 @@ describe("getAuthMode (env)", () => {
     expect(isRealAuth()).toBe(true);
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "");
     expect(getAuthMode()).toBe("demo");
+  });
+});
+
+describe("isRealAuthMode", () => {
+  it("is on only for exactly NEXT_PUBLIC_AUTH_MODE=real", () => {
+    expect(isRealAuthMode("real")).toBe(true);
+    expect(isRealAuthMode(" Real ")).toBe(false);
+    expect(isRealAuthMode("")).toBe(false);
+    expect(isRealAuthMode("preview")).toBe(false);
   });
 });

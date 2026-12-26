@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("server-only", () => ({}));
+
 /** Chainable stand-in for `client.from(table)…` that resolves to `result`. */
 function query(result: { data: unknown; error: unknown }) {
   const chain: Record<string, unknown> = {};
@@ -11,9 +13,9 @@ function query(result: { data: unknown; error: unknown }) {
 }
 
 const auth = {
-  signInWithOtp: vi.fn(),
   verifyOtp: vi.fn(),
   getUser: vi.fn(),
+  updateUser: vi.fn(),
 };
 const from = vi.fn();
 const adminFrom = vi.fn();
@@ -24,13 +26,32 @@ vi.mock("@/lib/supabase/admin", () => ({
   createAdminSupabaseClient: vi.fn(() => ({ from: adminFrom })),
 }));
 
-const { sendPhoneCode, verifyPhoneCode, saveOnboarding } = await import("./user-auth-actions");
+const { saveOnboarding, getSellerPhoneStatus, sendPhoneVerifyCode, verifyPhoneVerifyCode } =
+  await import("./user-auth-actions");
 
-function realMode() {
+function realMode({ phone = false }: { phone?: boolean } = {}) {
   vi.stubEnv("NEXT_PUBLIC_AUTH_MODE", "real");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon");
+  vi.stubEnv("NEXT_PUBLIC_PHONE_VERIFY", phone ? "on" : "");
 }
+
+/** `from(table)` answers per table. */
+function tables(map: Record<string, ReturnType<typeof query>>) {
+  from.mockImplementation((table: string) => {
+    const q = map[table];
+    if (!q) throw new Error(`unexpected table ${table}`);
+    return q;
+  });
+}
+
+const member = {
+  id: "u1",
+  email: "a@example.test",
+  phone: "",
+  phone_confirmed_at: null as string | null,
+  user_metadata: { daam_name: "Ayesha", daam_city_id: 3 } as Record<string, unknown>,
+};
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -41,110 +62,19 @@ afterEach(() => vi.unstubAllEnvs());
 describe("demo mode", () => {
   it("refuses every action and never calls Supabase", async () => {
     vi.stubEnv("NEXT_PUBLIC_AUTH_MODE", "");
-    expect(await sendPhoneCode({ phone: "03001234567" })).toEqual({ ok: false, error: "disabled" });
-    expect(await verifyPhoneCode({ phone: "03001234567", code: "123456" })).toEqual({
-      ok: false,
-      error: "disabled",
-    });
-    expect(await saveOnboarding({ displayName: "Ayesha", cityId: 1 })).toEqual({
-      ok: false,
-      error: "disabled",
-    });
-    expect(auth.signInWithOtp).not.toHaveBeenCalled();
-    expect(auth.verifyOtp).not.toHaveBeenCalled();
-  });
-});
-
-describe("sendPhoneCode", () => {
-  beforeEach(realMode);
-
-  it("sends an SMS code to the E.164 number", async () => {
-    auth.signInWithOtp.mockResolvedValue({ data: {}, error: null });
-    expect(await sendPhoneCode({ phone: "0300 1234567" })).toEqual({
-      ok: true,
-      data: { resendIn: 60 },
-    });
-    expect(auth.signInWithOtp).toHaveBeenCalledWith({
-      phone: "+923001234567",
-      options: { channel: "sms", shouldCreateUser: true },
-    });
-  });
-
-  it("refuses a bad number without calling Supabase", async () => {
-    expect(await sendPhoneCode({ phone: "12345" })).toEqual({ ok: false, error: "invalid_phone" });
-    expect(auth.signInWithOtp).not.toHaveBeenCalled();
-  });
-
-  it("passes the wait time on a rate limit", async () => {
-    auth.signInWithOtp.mockResolvedValue({
-      error: {
-        status: 429,
-        code: "over_sms_send_rate_limit",
-        message: "For security purposes, you can only request this after 37 seconds.",
-      },
-    });
-    expect(await sendPhoneCode({ phone: "03001234567" })).toEqual({
-      ok: false,
-      error: "rate_limited",
-      retryIn: 37,
-    });
-  });
-
-  it("says when no SMS provider is set up", async () => {
-    auth.signInWithOtp.mockResolvedValue({
-      error: { status: 400, code: "phone_provider_disabled", message: "x" },
-    });
-    expect(await sendPhoneCode({ phone: "03001234567" })).toEqual({
-      ok: false,
-      error: "provider_off",
-    });
-  });
-});
-
-describe("verifyPhoneCode", () => {
-  beforeEach(realMode);
-
-  it("verifies and reports a profile that still needs onboarding", async () => {
-    auth.verifyOtp.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
-    from.mockReturnValue(query({ data: { display_name: "", city_id: null }, error: null }));
-    expect(await verifyPhoneCode({ phone: "03001234567", code: "123456" })).toEqual({
-      ok: true,
-      data: { needsOnboarding: true },
-    });
-    expect(auth.verifyOtp).toHaveBeenCalledWith({
-      phone: "+923001234567",
-      token: "123456",
-      type: "sms",
-    });
-  });
-
-  it("reports a complete profile", async () => {
-    auth.verifyOtp.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
-    from.mockReturnValue(query({ data: { display_name: "Ayesha", city_id: 2 }, error: null }));
-    expect(await verifyPhoneCode({ phone: "03001234567", code: "123456" })).toEqual({
-      ok: true,
-      data: { needsOnboarding: false },
-    });
-  });
-
-  it("maps a wrong code and refuses a short one", async () => {
-    auth.verifyOtp.mockResolvedValue({
-      data: { user: null },
-      error: { status: 403, code: "otp_expired", message: "Token has expired or is invalid" },
-    });
-    expect(await verifyPhoneCode({ phone: "03001234567", code: "000000" })).toEqual({
-      ok: false,
-      error: "code_wrong",
-    });
-    expect(await verifyPhoneCode({ phone: "03001234567", code: "123" })).toEqual({
-      ok: false,
-      error: "invalid_code",
-    });
+    vi.stubEnv("NEXT_PUBLIC_PHONE_VERIFY", "on");
+    const disabled = { ok: false, error: "disabled" };
+    expect(await saveOnboarding({ displayName: "Ayesha", cityId: 1 })).toEqual(disabled);
+    expect(await getSellerPhoneStatus()).toEqual(disabled);
+    expect(await sendPhoneVerifyCode({ phone: "03001234567" })).toEqual(disabled);
+    expect(await verifyPhoneVerifyCode({ phone: "03001234567", code: "123456" })).toEqual(disabled);
+    expect(auth.getUser).not.toHaveBeenCalled();
+    expect(auth.updateUser).not.toHaveBeenCalled();
   });
 });
 
 describe("saveOnboarding", () => {
-  beforeEach(realMode);
+  beforeEach(() => realMode());
 
   it("needs a session", async () => {
     auth.getUser.mockResolvedValue({ data: { user: null }, error: null });
@@ -162,31 +92,227 @@ describe("saveOnboarding", () => {
     expect(auth.getUser).not.toHaveBeenCalled();
   });
 
-  it("updates the member's own profile", async () => {
-    auth.getUser.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
-    const q = query({ data: [{ id: "u1" }], error: null });
-    from.mockReturnValue(q);
-    expect(await saveOnboarding({ displayName: " Ayesha ", cityId: 3 })).toEqual({
+  it("refuses a city that isn't in the cities table", async () => {
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    tables({ cities: query({ data: null, error: null }) });
+    expect(await saveOnboarding({ displayName: "Ayesha", cityId: 999 })).toEqual({
+      ok: false,
+      error: "invalid_profile",
+    });
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("saves name + city in user_metadata; no profile row needed", async () => {
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    auth.updateUser.mockResolvedValue({ data: { user: member }, error: null });
+    const profiles = query({ data: [], error: null });
+    tables({ cities: query({ data: { id: 3 }, error: null }), profiles });
+    expect(await saveOnboarding({ displayName: " Ayesha  K ", cityId: 3 })).toEqual({
       ok: true,
       data: null,
     });
-    expect(q.update).toHaveBeenCalledWith({ display_name: "Ayesha", city_id: 3 });
-    expect(q.eq).toHaveBeenCalledWith("id", "u1");
+    expect(auth.updateUser).toHaveBeenCalledWith({
+      data: { daam_name: "Ayesha K", daam_city_id: 3 },
+    });
+    expect(profiles.update).toHaveBeenCalledWith({ display_name: "Ayesha K", city_id: 3 });
+    expect(profiles.eq).toHaveBeenCalledWith("id", "u1");
     expect(adminFrom).not.toHaveBeenCalled();
   });
 
-  it("creates a missing profile from the Auth record's verified phone (service role)", async () => {
-    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
+  it("allows saving without a city when none could be chosen", async () => {
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    auth.updateUser.mockResolvedValue({ data: { user: member }, error: null });
+    tables({ profiles: query({ data: [], error: null }) });
+    expect(await saveOnboarding({ displayName: "Ayesha", cityId: null })).toEqual({
+      ok: true,
+      data: null,
+    });
+    expect(auth.updateUser).toHaveBeenCalledWith({
+      data: { daam_name: "Ayesha", daam_city_id: null },
+    });
+  });
+
+  it("reports a failed metadata save", async () => {
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    auth.updateUser.mockResolvedValue({ data: { user: null }, error: { status: 500 } });
+    tables({ cities: query({ data: { id: 3 }, error: null }) });
+    expect(await saveOnboarding({ displayName: "Ayesha", cityId: 3 })).toEqual({
+      ok: false,
+      error: "failed",
+    });
+  });
+});
+
+describe("getSellerPhoneStatus", () => {
+  it("reports a member with a profile as verified", async () => {
+    realMode();
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    tables({ profiles: query({ data: { display_name: "Ayesha", city_id: 3 }, error: null }) });
+    expect(await getSellerPhoneStatus()).toEqual({
+      ok: true,
+      data: { verified: true, phoneVerifyOn: false, needsDetails: false },
+    });
+  });
+
+  it("reports an email/Google member without a phone, and the phone flag", async () => {
+    realMode({ phone: true });
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    tables({ profiles: query({ data: null, error: null }) });
+    expect(await getSellerPhoneStatus()).toEqual({
+      ok: true,
+      data: { verified: false, phoneVerifyOn: true, needsDetails: false },
+    });
+  });
+
+  it("says when name or city is still missing", async () => {
+    realMode();
+    auth.getUser.mockResolvedValue({
+      data: { user: { ...member, user_metadata: { full_name: "Google Name" } } },
+      error: null,
+    });
+    tables({ profiles: query({ data: null, error: null }) });
+    expect(await getSellerPhoneStatus()).toMatchObject({
+      ok: true,
+      data: { verified: false, needsDetails: true },
+    });
+  });
+
+  it("needs a session", async () => {
+    realMode();
+    auth.getUser.mockResolvedValue({ data: { user: null }, error: null });
+    expect(await getSellerPhoneStatus()).toEqual({ ok: false, error: "no_session" });
+  });
+});
+
+describe("sendPhoneVerifyCode", () => {
+  it("is closed while NEXT_PUBLIC_PHONE_VERIFY is off", async () => {
+    realMode({ phone: false });
+    expect(await sendPhoneVerifyCode({ phone: "03001234567" })).toEqual({
+      ok: false,
+      error: "phone_off",
+    });
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("asks Supabase to text a phone_change code to the E.164 number", async () => {
+    realMode({ phone: true });
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    auth.updateUser.mockResolvedValue({ data: { user: member }, error: null });
+    expect(await sendPhoneVerifyCode({ phone: "0300 1234567" })).toEqual({
+      ok: true,
+      data: { status: "code_sent", resendIn: 60 },
+    });
+    expect(auth.updateUser).toHaveBeenCalledWith({ phone: "+923001234567" });
+  });
+
+  it("refuses a bad number and needs a session", async () => {
+    realMode({ phone: true });
+    expect(await sendPhoneVerifyCode({ phone: "12345" })).toEqual({
+      ok: false,
+      error: "invalid_phone",
+    });
+    auth.getUser.mockResolvedValue({ data: { user: null }, error: null });
+    expect(await sendPhoneVerifyCode({ phone: "03001234567" })).toEqual({
+      ok: false,
+      error: "no_session",
+    });
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("maps a number on another account, rate limits and a missing SMS provider", async () => {
+    realMode({ phone: true });
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    auth.updateUser.mockResolvedValueOnce({
+      data: { user: null },
+      error: { status: 422, code: "phone_exists", message: "x" },
+    });
+    expect(await sendPhoneVerifyCode({ phone: "03001234567" })).toEqual({
+      ok: false,
+      error: "phone_taken",
+    });
+    auth.updateUser.mockResolvedValueOnce({
+      data: { user: null },
+      error: {
+        status: 429,
+        code: "over_sms_send_rate_limit",
+        message: "For security purposes, you can only request this after 37 seconds.",
+      },
+    });
+    expect(await sendPhoneVerifyCode({ phone: "03001234567" })).toEqual({
+      ok: false,
+      error: "rate_limited",
+      retryIn: 37,
+    });
+    auth.updateUser.mockResolvedValueOnce({
+      data: { user: null },
+      error: { status: 400, code: "sms_provider_disabled", message: "x" },
+    });
+    expect(await sendPhoneVerifyCode({ phone: "03001234567" })).toEqual({
+      ok: false,
+      error: "provider_off",
+    });
+  });
+
+  it("skips the SMS when this number is already confirmed", async () => {
+    realMode({ phone: true });
     auth.getUser.mockResolvedValue({
       data: {
-        user: { id: "u1", phone: "923001234567", phone_confirmed_at: "2026-12-26T10:00:00Z" },
+        user: { ...member, phone: "923001234567", phone_confirmed_at: "2026-12-26T10:00:00Z" },
       },
       error: null,
     });
-    from.mockReturnValue(query({ data: [], error: null }));
+    tables({ profiles: query({ data: { id: "u1" }, error: null }) });
+    expect(await sendPhoneVerifyCode({ phone: "03001234567" })).toEqual({
+      ok: true,
+      data: { status: "verified" },
+    });
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+});
+
+describe("verifyPhoneVerifyCode", () => {
+  const confirmed = {
+    ...member,
+    phone: "923001234567",
+    phone_confirmed_at: "2026-12-26T10:00:00Z",
+  };
+
+  it("is closed while NEXT_PUBLIC_PHONE_VERIFY is off", async () => {
+    realMode({ phone: false });
+    expect(await verifyPhoneVerifyCode({ phone: "03001234567", code: "123456" })).toEqual({
+      ok: false,
+      error: "phone_off",
+    });
+    expect(auth.verifyOtp).not.toHaveBeenCalled();
+  });
+
+  it("verifies a phone_change code; the trigger's profile is enough", async () => {
+    realMode({ phone: true });
+    auth.verifyOtp.mockResolvedValue({ data: { user: confirmed }, error: null });
+    auth.getUser.mockResolvedValue({ data: { user: confirmed }, error: null });
+    tables({ profiles: query({ data: { id: "u1" }, error: null }) });
+    expect(await verifyPhoneVerifyCode({ phone: "03001234567", code: "123456" })).toEqual({
+      ok: true,
+      data: null,
+    });
+    expect(auth.verifyOtp).toHaveBeenCalledWith({
+      phone: "+923001234567",
+      token: "123456",
+      type: "phone_change",
+    });
+    expect(adminFrom).not.toHaveBeenCalled();
+  });
+
+  it("creates the profile with the service role from the Auth record if the trigger is missing", async () => {
+    realMode({ phone: true });
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
+    auth.verifyOtp.mockResolvedValue({ data: { user: confirmed }, error: null });
+    auth.getUser.mockResolvedValue({ data: { user: confirmed }, error: null });
+    tables({ profiles: query({ data: null, error: null }) });
+    const cities = query({ data: { id: 3 }, error: null });
     const insert = query({ data: null, error: null });
-    adminFrom.mockReturnValue(insert);
-    expect(await saveOnboarding({ displayName: "Ayesha", cityId: 3 })).toEqual({
+    adminFrom.mockImplementation((table: string) => (table === "cities" ? cities : insert));
+    expect(await verifyPhoneVerifyCode({ phone: "03001234567", code: "123456" })).toEqual({
       ok: true,
       data: null,
     });
@@ -199,15 +325,30 @@ describe("saveOnboarding", () => {
     });
   });
 
-  it("says the account isn't set up when there's no row and no way to make one", async () => {
-    auth.getUser.mockResolvedValue({
-      data: { user: { id: "u1", phone: "923001234567", phone_confirmed_at: null } },
-      error: null,
-    });
-    from.mockReturnValue(query({ data: [], error: null }));
-    expect(await saveOnboarding({ displayName: "Ayesha", cityId: 3 })).toEqual({
+  it("says the account isn't set up when there's no row and no service key", async () => {
+    realMode({ phone: true });
+    auth.verifyOtp.mockResolvedValue({ data: { user: confirmed }, error: null });
+    auth.getUser.mockResolvedValue({ data: { user: confirmed }, error: null });
+    tables({ profiles: query({ data: null, error: null }) });
+    expect(await verifyPhoneVerifyCode({ phone: "03001234567", code: "123456" })).toEqual({
       ok: false,
       error: "profile_missing",
+    });
+  });
+
+  it("maps a wrong code and refuses a short one", async () => {
+    realMode({ phone: true });
+    auth.verifyOtp.mockResolvedValue({
+      data: { user: null },
+      error: { status: 403, code: "otp_expired", message: "Token has expired or is invalid" },
+    });
+    expect(await verifyPhoneVerifyCode({ phone: "03001234567", code: "000000" })).toEqual({
+      ok: false,
+      error: "code_wrong",
+    });
+    expect(await verifyPhoneVerifyCode({ phone: "03001234567", code: "123" })).toEqual({
+      ok: false,
+      error: "invalid_code",
     });
   });
 });

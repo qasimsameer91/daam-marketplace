@@ -12,6 +12,8 @@ const APP_ONLY = [
   "Sell",
   "Login",
   "UserAuth",
+  "MemberAuth",
+  "PhoneVerify",
   "Dashboard",
   "Messages",
   "Notifications",

@@ -1,17 +1,31 @@
 "use client";
 
-import { AlertCircle, ArrowLeft, ArrowRight, Check, Eye, Loader2, RotateCcw } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Clock,
+  Eye,
+  Loader2,
+  RotateCcw,
+  UserRound,
+} from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { PhoneVerifyPanel } from "@/components/auth/phone-verify-panel";
 import { WizardStepper } from "@/components/daam/wizard-stepper";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-daam-motion";
 import { usePublishListing, type PublishActions } from "@/hooks/use-publish-listing";
 import { useSellDraft } from "@/hooks/use-sell-draft";
 import { isRealAuthMode } from "@/lib/auth/auth-mode";
+import { decidePhoneGate } from "@/lib/auth/phone-gate";
+import { isPhoneVerifyOn } from "@/lib/auth/phone-verify-mode";
+import { getSellerPhoneStatus } from "@/lib/auth/user-auth-actions";
 import { Link } from "@/lib/i18n/navigation";
 import { createListing, uploadListingPhoto } from "@/lib/listings/actions";
 import type { CreatedListing, SellActionFailure } from "@/lib/listings/create-listing-result";
@@ -39,6 +53,11 @@ import { StepPrice } from "./step-price";
 import { StepPta } from "./step-pta";
 
 type Screen = number | "preview" | "success";
+/**
+ * Real mode: what stands between a signed-in member and publishing. `verify` = the SMS step
+ * (NEXT_PUBLIC_PHONE_VERIFY=on), `soon` = that step isn't open yet, `details` = name/city first.
+ */
+type PhoneGate = null | "checking" | "verify" | "soon" | "details";
 const LAST = WIZARD_STEPS.length - 1;
 /** Server actions used when NEXT_PUBLIC_AUTH_MODE=real (stable reference for the hook). */
 const PUBLISH_ACTIONS: PublishActions = { uploadListingPhoto, createListing };
@@ -79,7 +98,8 @@ export function SellWizard(data: SellData) {
   const publisher = usePublishListing(PUBLISH_ACTIONS);
   const [saved, setSaved] = useState<CreatedListing | null>(null);
   const [submitError, setSubmitError] = useState<SellActionFailure | null>(null);
-  const busy = publisher.progress.phase !== "idle";
+  const [gate, setGate] = useState<PhoneGate>(null);
+  const busy = publisher.progress.phase !== "idle" || gate === "checking";
 
   // Free photo blob URLs when the wizard goes away.
   useEffect(
@@ -140,7 +160,7 @@ export function SellWizard(data: SellData) {
     requestAnimationFrame(() => applyIssues(issues, STEP_FIELDS[step]));
   };
 
-  const publish = async () => {
+  const publish = async ({ phoneChecked = false }: { phoneChecked?: boolean } = {}) => {
     if (busy) return;
     const values = form.getValues();
     const result = createListingSchema({ now }).safeParse(values);
@@ -155,7 +175,33 @@ export function SellWizard(data: SellData) {
       : name;
     if (real) {
       setSubmitError(null);
+      // Posting needs a verified phone (profiles row). Check before uploading any photo.
+      if (!phoneChecked) {
+        setGate("checking");
+        const status = await getSellerPhoneStatus().catch(() => null);
+        if (!status || !status.ok) {
+          setGate(null);
+          setSubmitError({
+            ok: false,
+            error:
+              status?.ok === false && status.error === "no_session"
+                ? "not_signed_in"
+                : "save_failed",
+          });
+          return;
+        }
+        const decision = decidePhoneGate(status.data, isPhoneVerifyOn());
+        if (decision !== "publish") {
+          setGate(decision);
+          return;
+        }
+        setGate(null);
+      }
       const outcome = await publisher.publish(values);
+      if (!outcome.ok && outcome.error === "no_profile") {
+        setGate(isPhoneVerifyOn() ? "verify" : "soon");
+        return;
+      }
       if (!outcome.ok) {
         const fieldIssues = (outcome.issues ?? []).filter((i) =>
           WIZARD_STEPS.some((s) => (STEP_FIELDS[s] as readonly string[]).includes(i.field)),
@@ -175,6 +221,7 @@ export function SellWizard(data: SellData) {
 
   const startOver = () => {
     publisher.reset();
+    setGate(null);
     setSaved(null);
     setSubmitError(null);
     form.getValues("photos")?.forEach((p) => URL.revokeObjectURL(p.url));
@@ -285,6 +332,44 @@ export function SellWizard(data: SellData) {
               </AnimatePresence>
             </div>
 
+            {real && screen === "preview" && gate === "soon" ? (
+              <div
+                role="status"
+                className="flex gap-3 rounded-card border-2 border-ink bg-warning p-4 text-sm"
+              >
+                <Clock aria-hidden className="mt-0.5 size-5 shrink-0" />
+                <div className="flex flex-col gap-1">
+                  <p className="font-semibold">{t("real.phoneSoonTitle")}</p>
+                  <p>{t("real.phoneSoonBody")}</p>
+                </div>
+              </div>
+            ) : null}
+            {real && screen === "preview" && gate === "details" ? (
+              <div
+                role="status"
+                className="flex gap-3 rounded-card border-2 border-ink bg-card p-4 text-sm"
+              >
+                <UserRound aria-hidden className="mt-0.5 size-5 shrink-0" />
+                <div className="flex flex-col gap-1">
+                  <p className="font-semibold">{t("real.detailsTitle")}</p>
+                  <p>{t("real.detailsBody")}</p>
+                  <Link
+                    href="/login?next=/sell"
+                    className="font-semibold underline underline-offset-4 hover:decoration-2"
+                  >
+                    {t("real.detailsCta")}
+                  </Link>
+                </div>
+              </div>
+            ) : null}
+            {real && screen === "preview" && gate === "verify" ? (
+              <PhoneVerifyPanel
+                onVerified={() => {
+                  setGate(null);
+                  void publish({ phoneChecked: true });
+                }}
+              />
+            ) : null}
             {real && screen === "preview" && submitError ? (
               <div
                 role="alert"
@@ -308,12 +393,14 @@ export function SellWizard(data: SellData) {
             {real && busy ? (
               <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 aria-hidden className="size-4 animate-spin reduced-motion:animate-none" />
-                {publisher.progress.phase === "uploading"
-                  ? t("real.progressPhoto", {
-                      n: publisher.progress.n,
-                      total: publisher.progress.total,
-                    })
-                  : t("real.progressSaving")}
+                {gate === "checking"
+                  ? t("real.checkingAccount")
+                  : publisher.progress.phase === "uploading"
+                    ? t("real.progressPhoto", {
+                        n: publisher.progress.n,
+                        total: publisher.progress.total,
+                      })
+                    : t("real.progressSaving")}
               </p>
             ) : null}
 

@@ -1,17 +1,24 @@
 "use server";
 
-import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { onboardingSchema, sendCodeSchema, verifyCodeSchema } from "@/lib/validation/user-auth";
 import { getAuthMode } from "./auth-mode";
+import { ensureMemberProfile } from "./member-profile";
 import { RESEND_SECONDS, retryAfterSeconds } from "./phone-login";
-import { authPhoneToE164, needsOnboarding } from "./profile-onboarding";
+import { isPhoneVerifyOn } from "./phone-verify-mode";
+import {
+  MEMBER_CITY_KEY,
+  MEMBER_NAME_KEY,
+  authPhoneToE164,
+  memberDetails,
+} from "./profile-onboarding";
 import { mapUserAuthError, type UserAuthErrorCode } from "./user-auth-errors";
 
 /**
- * Member phone sign-in (real mode only). Every action refuses unless `NEXT_PUBLIC_AUTH_MODE=real`
- * and Supabase is configured, re-validates its input with zod and re-reads the session on the
- * server. Phone numbers and codes are never logged or returned.
+ * Member details (onboarding) and the phone check before posting (real mode only). Every action
+ * refuses unless `NEXT_PUBLIC_AUTH_MODE=real` and Supabase is configured, re-validates its input
+ * with zod and re-reads the session on the server. Phone numbers and codes are never logged or
+ * returned. Sign-in itself (Google / email) is in `member-auth-actions.ts`.
  */
 export type UserAuthResult<T> =
   { ok: true; data: T } | { ok: false; error: UserAuthErrorCode; retryIn?: number };
@@ -19,71 +26,20 @@ export type UserAuthResult<T> =
 const fail = <T>(error: UserAuthErrorCode, retryIn?: number): UserAuthResult<T> =>
   retryIn ? { ok: false, error, retryIn } : { ok: false, error };
 
-export async function sendPhoneCode(input: {
-  phone: string;
-}): Promise<UserAuthResult<{ resendIn: number }>> {
-  if (getAuthMode() !== "real") return fail("disabled");
-  const parsed = sendCodeSchema.safeParse(input);
-  if (!parsed.success) return fail("invalid_phone");
-  try {
-    const client = await createServerSupabaseClient();
-    const { error } = await client.auth.signInWithOtp({
-      phone: parsed.data.phone,
-      options: { channel: "sms", shouldCreateUser: true },
-    });
-    if (error) {
-      const code = mapUserAuthError(error, "send");
-      return fail(
-        code,
-        code === "rate_limited" ? (retryAfterSeconds(error.message) ?? RESEND_SECONDS) : undefined,
-      );
-    }
-    return { ok: true, data: { resendIn: RESEND_SECONDS } };
-  } catch {
-    return fail("unreachable");
-  }
-}
-
-export async function verifyPhoneCode(input: {
-  phone: string;
-  code: string;
-}): Promise<UserAuthResult<{ needsOnboarding: boolean }>> {
-  if (getAuthMode() !== "real") return fail("disabled");
-  const parsed = verifyCodeSchema.safeParse(input);
-  if (!parsed.success) {
-    const phoneBad = parsed.error.issues.some((i) => i.path[0] === "phone");
-    return fail(phoneBad ? "invalid_phone" : "invalid_code");
-  }
-  try {
-    const client = await createServerSupabaseClient();
-    const { data, error } = await client.auth.verifyOtp({
-      phone: parsed.data.phone,
-      token: parsed.data.code,
-      type: "sms",
-    });
-    if (error || !data.user) {
-      const code = error ? mapUserAuthError(error, "verify") : "failed";
-      return fail(
-        code,
-        code === "rate_limited" ? (retryAfterSeconds(error?.message) ?? RESEND_SECONDS) : undefined,
-      );
-    }
-    const { data: profile } = await client
-      .from("profiles")
-      .select("display_name, city_id")
-      .eq("id", data.user.id)
-      .maybeSingle();
-    return { ok: true, data: { needsOnboarding: needsOnboarding(profile) } };
-  } catch {
-    return fail("unreachable");
-  }
+function failFrom<T>(error: unknown, stage: "send" | "verify"): UserAuthResult<T> {
+  const code = mapUserAuthError(error, stage);
+  const message =
+    typeof error === "object" && error && "message" in error ? String(error.message) : "";
+  return fail(
+    code,
+    code === "rate_limited" ? (retryAfterSeconds(message) ?? RESEND_SECONDS) : undefined,
+  );
 }
 
 /**
- * Onboarding: display name + city. Updates the member's own profile row (column grant +
- * `profiles_update_own`). If the sign-up trigger hasn't made the row (migration not applied yet),
- * the row is created with the service-role key from the Auth server's own record of the verified
- * phone — never from anything the browser sent.
+ * Onboarding: display name + city. Saved in the member's `user_metadata` (Daam keys), which
+ * every signed-in member can write; no `profiles` row is needed to sign in. If the member already
+ * has a profile (verified phone), its columns are updated too (column grant + `profiles_update_own`).
  */
 export async function saveOnboarding(input: {
   displayName: string;
@@ -101,29 +57,145 @@ export async function saveOnboarding(input: {
     } = await client.auth.getUser();
     if (userError || !user) return fail("no_session");
 
+    if (cityId !== null) {
+      const { data: city, error } = await client
+        .from("cities")
+        .select("id")
+        .eq("id", cityId)
+        .maybeSingle();
+      if (error) return fail("failed");
+      if (!city) return fail("invalid_profile");
+    }
+
+    const { data: updatedUser, error: metaError } = await client.auth.updateUser({
+      data: { [MEMBER_NAME_KEY]: displayName, [MEMBER_CITY_KEY]: cityId },
+    });
+    if (metaError) return fail("failed");
+
     const { data: updated, error } = await client
       .from("profiles")
       .update({ display_name: displayName, city_id: cityId })
       .eq("id", user.id)
       .select("id");
     if (error) return fail(error.code === "23503" ? "invalid_profile" : "failed");
-    if (updated && updated.length > 0) return { ok: true, data: null };
 
-    // No profile row yet.
-    const phone = authPhoneToE164(user.phone);
-    if (!phone || !user.phone_confirmed_at || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      return fail("profile_missing");
+    // A member who confirmed a phone earlier but has no profile yet (trigger not applied).
+    if ((!updated || updated.length === 0) && user.phone_confirmed_at) {
+      await ensureMemberProfile(client, updatedUser.user ?? user).catch(() => undefined);
     }
-    const { error: insertError } = await createAdminSupabaseClient().from("profiles").insert({
-      id: user.id,
-      display_name: displayName,
-      city_id: cityId,
-      phone_e164: phone,
-      phone_verified_at: user.phone_confirmed_at,
-    });
-    if (insertError)
-      return fail(insertError.code === "23503" ? "invalid_profile" : "profile_missing");
     return { ok: true, data: null };
+  } catch {
+    return fail("unreachable");
+  }
+}
+
+export type SellerPhoneStatus = {
+  /** A `profiles` row exists (verified Pakistani mobile): the member may publish. */
+  verified: boolean;
+  /** `NEXT_PUBLIC_PHONE_VERIFY=on`: the wizard can ask for an SMS code. */
+  phoneVerifyOn: boolean;
+  /** Name or city still missing (the profile copies them). */
+  needsDetails: boolean;
+};
+
+/** What the sell wizard needs to know before uploading anything. */
+export async function getSellerPhoneStatus(): Promise<UserAuthResult<SellerPhoneStatus>> {
+  if (getAuthMode() !== "real") return fail("disabled");
+  try {
+    const client = await createServerSupabaseClient();
+    const {
+      data: { user },
+      error: userError,
+    } = await client.auth.getUser();
+    if (userError || !user) return fail("no_session");
+    const { data: profile, error } = await client
+      .from("profiles")
+      .select("display_name, city_id")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (error) return fail("failed");
+    let verified = Boolean(profile);
+    if (!verified && user.phone_confirmed_at) {
+      const made = await ensureMemberProfile(client, user);
+      verified = made === "exists" || made === "created";
+    }
+    return {
+      ok: true,
+      data: {
+        verified,
+        phoneVerifyOn: isPhoneVerifyOn(),
+        needsDetails: memberDetails(user.user_metadata, profile).needsOnboarding,
+      },
+    };
+  } catch {
+    return fail("unreachable");
+  }
+}
+
+/**
+ * Phone check, step 1: Supabase sends an SMS code to the new number for the signed-in member
+ * (`updateUser({ phone })` → phone_change). Only with `NEXT_PUBLIC_PHONE_VERIFY=on`.
+ */
+export async function sendPhoneVerifyCode(input: {
+  phone: string;
+}): Promise<UserAuthResult<{ status: "code_sent"; resendIn: number } | { status: "verified" }>> {
+  if (getAuthMode() !== "real") return fail("disabled");
+  if (!isPhoneVerifyOn()) return fail("phone_off");
+  const parsed = sendCodeSchema.safeParse(input);
+  if (!parsed.success) return fail("invalid_phone");
+  try {
+    const client = await createServerSupabaseClient();
+    const {
+      data: { user },
+      error: userError,
+    } = await client.auth.getUser();
+    if (userError || !user) return fail("no_session");
+
+    // This exact number is already confirmed on the account: just make sure the profile exists.
+    if (user.phone_confirmed_at && authPhoneToE164(user.phone) === parsed.data.phone) {
+      const made = await ensureMemberProfile(client, user);
+      return made === "exists" || made === "created"
+        ? { ok: true, data: { status: "verified" } }
+        : fail("profile_missing");
+    }
+
+    const { error } = await client.auth.updateUser({ phone: parsed.data.phone });
+    if (error) return failFrom(error, "send");
+    return { ok: true, data: { status: "code_sent", resendIn: RESEND_SECONDS } };
+  } catch {
+    return fail("unreachable");
+  }
+}
+
+/** Phone check, step 2: confirm the SMS code, then make sure the profile row exists. */
+export async function verifyPhoneVerifyCode(input: {
+  phone: string;
+  code: string;
+}): Promise<UserAuthResult<null>> {
+  if (getAuthMode() !== "real") return fail("disabled");
+  if (!isPhoneVerifyOn()) return fail("phone_off");
+  const parsed = verifyCodeSchema.safeParse(input);
+  if (!parsed.success) {
+    const phoneBad = parsed.error.issues.some((i) => i.path[0] === "phone");
+    return fail(phoneBad ? "invalid_phone" : "invalid_code");
+  }
+  try {
+    const client = await createServerSupabaseClient();
+    const { error } = await client.auth.verifyOtp({
+      phone: parsed.data.phone,
+      token: parsed.data.code,
+      type: "phone_change",
+    });
+    if (error) return failFrom(error, "verify");
+
+    // Read the Auth server's own record (confirmed phone), never what the browser sent.
+    const {
+      data: { user },
+    } = await client.auth.getUser();
+    if (!user) return fail("no_session");
+    const made = await ensureMemberProfile(client, user);
+    if (made === "exists" || made === "created") return { ok: true, data: null };
+    return fail(made === "no_phone" ? "failed" : "profile_missing");
   } catch {
     return fail("unreachable");
   }

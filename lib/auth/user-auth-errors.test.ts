@@ -47,3 +47,13 @@ describe("mapUserAuthError", () => {
     expect(mapUserAuthError(null, "send")).toBe("unreachable");
   });
 });
+
+describe("phone check before posting", () => {
+  it("maps a number that's on another account", () => {
+    expect(mapUserAuthError({ code: "phone_exists", status: 422 }, "send")).toBe("phone_taken");
+  });
+
+  it("maps a missing session", () => {
+    expect(mapUserAuthError({ code: "session_not_found", status: 403 }, "send")).toBe("no_session");
+  });
+});

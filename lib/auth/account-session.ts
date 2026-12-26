@@ -3,12 +3,13 @@
 import { useSyncExternalStore } from "react";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { getAuthMode } from "./auth-mode";
-import { needsOnboarding } from "./profile-onboarding";
+import { memberDetails, suggestedMemberName } from "./profile-onboarding";
 
 /**
  * The member's session as the browser sees it, shared by the header, dashboard and login page.
  * Demo mode never touches Supabase and always reports `demo`. In real mode it reads the user
- * (`getUser()`, checked by the Auth server) and their own profile row (RLS: own row only), and
+ * (`getUser()`, checked by the Auth server), the name + city they saved in `user_metadata`, and
+ * their own profile row if they have one (only after the phone check; RLS: own row only), and
  * follows sign-in / sign-out events. This is for display; access is enforced in `proxy.ts`.
  */
 export type AccountSession =
@@ -18,11 +19,16 @@ export type AccountSession =
   | {
       status: "signed_in";
       userId: string;
+      email: string | null;
       displayName: string;
+      /** From Google (`full_name` / `name`), to pre-fill onboarding. */
+      suggestedName: string;
       username: string | null;
       cityId: number | null;
       citySlug: string | null;
       needsOnboarding: boolean;
+      /** Has a `profiles` row, i.e. a verified phone: may publish listings. */
+      phoneVerified: boolean;
     };
 
 const DEMO: AccountSession = { status: "demo" };
@@ -62,14 +68,28 @@ async function load(): Promise<void> {
       .maybeSingle();
     if (seq !== loadSeq) return;
     const profile = (data ?? null) as ProfileRow | null;
+    const details = memberDetails(user.user_metadata, profile);
+    let citySlug = profile?.cities?.slug ?? null;
+    if (!citySlug && details.cityId != null) {
+      const { data: city } = await supabase
+        .from("cities")
+        .select("slug")
+        .eq("id", details.cityId)
+        .maybeSingle();
+      if (seq !== loadSeq) return;
+      citySlug = city?.slug ?? null;
+    }
     emit({
       status: "signed_in",
       userId: user.id,
-      displayName: profile?.display_name?.trim() ?? "",
+      email: user.email ?? null,
+      displayName: details.displayName,
+      suggestedName: suggestedMemberName(user.user_metadata),
       username: profile?.username ?? null,
-      cityId: profile?.city_id ?? null,
-      citySlug: profile?.cities?.slug ?? null,
-      needsOnboarding: needsOnboarding(profile),
+      cityId: details.cityId,
+      citySlug,
+      needsOnboarding: details.needsOnboarding,
+      phoneVerified: Boolean(profile),
     });
   } catch {
     if (seq === loadSeq) emit(SIGNED_OUT);
@@ -107,7 +127,7 @@ export function useAccountSession(): AccountSession {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
-/** Re-read after the server changed the session or profile (verify, onboarding). */
+/** Re-read after the server changed the session or profile (sign-in, onboarding, phone check). */
 export function refreshAccountSession(): Promise<void> {
   if (getAuthMode() !== "real") return Promise.resolve();
   start();

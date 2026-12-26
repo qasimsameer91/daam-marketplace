@@ -1,5 +1,5 @@
 /**
- * Supabase Auth errors from the phone sign-in, mapped to a small set of codes the form translates
+ * Supabase Auth errors from the phone check before posting (and onboarding), mapped to a small set of codes the form translates
  * (`UserAuth.errors.*`). Raw messages are never shown: they can be English-only or technical.
  */
 export type UserAuthErrorCode =
@@ -14,6 +14,8 @@ export type UserAuthErrorCode =
   | "no_session"
   | "invalid_profile"
   | "profile_missing"
+  | "phone_off"
+  | "phone_taken"
   | "failed";
 
 function field(error: unknown, key: "code" | "status" | "message"): string {
@@ -34,6 +36,9 @@ export function mapUserAuthError(error: unknown, stage: "send" | "verify"): User
     message.includes("security purposes")
   )
     return "rate_limited";
+  if (code === "phone_exists" || message.includes("already been registered")) return "phone_taken";
+  if (code === "session_not_found" || code === "no_session" || code === "session_expired")
+    return "no_session";
   if (
     code === "phone_provider_disabled" ||
     code === "sms_provider_disabled" ||

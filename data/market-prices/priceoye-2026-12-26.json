@@ -5807,26 +5807,6 @@
     ]
   },
   {
-    "daamName": "Nokia 105 Classic (Power)",
-    "brand": "nokia",
-    "priceoyeName": "Nokia 105 Classic",
-    "variant": "standard",
-    "pricePkr": 3199,
-    "url": "https://priceoye.pk/mobiles/nokia/nokia-105-classic",
-    "matchConfidence": "medium",
-    "fetchedAt": "2026-12-26T03:08:09+00:00",
-    "availability": "In Stock",
-    "productStatus": "launched",
-    "allVariants": [
-      {
-        "variant": "standard",
-        "pricePkr": 3199,
-        "availability": "In Stock"
-      }
-    ],
-    "note": "Daam name has extra qualifier: Power"
-  },
-  {
     "daamName": "Vivo V80 Lite 5G",
     "brand": "vivo",
     "priceoyeName": "Vivo V80 Lite 5G",
@@ -12844,20 +12824,6 @@
     "productStatus": "discontinued",
     "allVariants": [],
     "note": "discontinued on PriceOye; no current price shown"
-  },
-  {
-    "daamName": "Xiaomi Redmi 4 (4X)",
-    "brand": "redmi",
-    "priceoyeName": "Xiaomi Redmi 4",
-    "variant": null,
-    "pricePkr": null,
-    "url": "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-4",
-    "matchConfidence": "medium",
-    "fetchedAt": "2026-12-26T03:12:22+00:00",
-    "availability": null,
-    "productStatus": "discontinued",
-    "allVariants": [],
-    "note": "Daam name has extra qualifier: 4X; discontinued on PriceOye; no current price shown"
   },
   {
     "daamName": "Xiaomi Mi 6",

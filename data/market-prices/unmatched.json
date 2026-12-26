@@ -65,6 +65,11 @@
     "reason": "no PriceOye product with this model name in its product sitemap"
   },
   {
+    "daamName": "Nokia 105 Classic (Power)",
+    "brand": "nokia",
+    "reason": "Daam name has qualifier 'Power' that may be a different model; PriceOye only lists Nokia 105 Classic"
+  },
+  {
     "daamName": "QPhantom",
     "brand": "other",
     "reason": "no PriceOye product with this model name in its product sitemap"
@@ -113,6 +118,11 @@
     "daamName": "Xiaomi Mi A1",
     "brand": "xiaomi",
     "reason": "no PriceOye product with this model name in its product sitemap"
+  },
+  {
+    "daamName": "Xiaomi Redmi 4 (4X)",
+    "brand": "redmi",
+    "reason": "Daam name has qualifier '4X' that may be a different model; PriceOye only lists Xiaomi Redmi 4"
   },
   {
     "daamName": "Infinix Hot 30 Play",

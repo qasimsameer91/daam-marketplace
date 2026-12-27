@@ -144,7 +144,7 @@ export function DaamStore({
       {/* BRAND CHIPS (once a brand is picked, to switch or clear) + SORT */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {brand !== "all" ? (
-          <div className="flex animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] flex-wrap gap-2 motion-reduce:animate-none">
+          <div className="flex animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] flex-wrap gap-2 reduced-motion:animate-none">
             <button
               type="button"
               onClick={() => {
@@ -152,7 +152,7 @@ export function DaamStore({
                 setShown(PAGE);
               }}
               aria-label={t("clearBrand")}
-              className="inline-flex min-h-11 items-center gap-1 border-2 border-ink bg-white px-3 text-[13px] font-bold text-ink"
+              className="store-press inline-flex min-h-11 items-center gap-1 border-2 border-ink bg-white px-3 text-[13px] font-bold text-ink"
             >
               <X aria-hidden className="size-4" />
               {t("allBrands")}
@@ -167,7 +167,7 @@ export function DaamStore({
                   setShown(PAGE);
                 }}
                 className={cn(
-                  "min-h-11 border-2 border-ink px-4 text-[13px] font-bold text-ink",
+                  "store-press min-h-11 border-2 border-ink px-4 text-[13px] font-bold text-ink",
                   brand === b.slug ? "bg-lime" : "bg-white",
                 )}
               >

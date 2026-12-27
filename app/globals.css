@@ -563,6 +563,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .store-lift:hover,
+    .store-lift:focus-visible,
     .store-lift:has(:focus-visible) {
       transform: translateY(-4px);
     }
@@ -692,6 +693,14 @@
 }
 [data-reduced-motion="true"] :is(.store-lift, .store-photo, .store-press) {
   transform: none;
+}
+[data-reduced-motion="true"] .store-picker-item {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+[data-reduced-motion="true"] .store-badge-bump {
+  animation: store-badge-blink var(--duration-slow) var(--ease-standard);
 }
 /* ---- Daam browse motion (marketplace home, /phones, /brands, listing pages, bottom nav) ----
  * Same system as "Daam Store motion" above: CSS-only, so browse pages don't need a motion runtime

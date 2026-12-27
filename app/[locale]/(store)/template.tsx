@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  */
 export default function StoreTemplate({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 animate-[page-enter_200ms_ease-out] flex-col motion-reduce:animate-none">
+    <div className="flex flex-1 animate-[page-enter_200ms_ease-out] flex-col reduced-motion:animate-none">
       {children}
     </div>
   );

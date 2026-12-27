@@ -2054,10 +2054,10 @@
     },
     "home": {
       "eyebrow": "NEW · PHONE DOCTOR",
-      "title": "What's your old phone worth?",
-      "body": "Three photos and a few questions. Get a rough price range in about a minute. Free.",
-      "cta": "Check my phone",
-      "note": "Estimate only, not an offer."
+      "title": "Which phone should I buy?",
+      "body": "Tell us your budget and what matters to you. We pick the best phones for you in a minute. Free.",
+      "cta": "Find my phone",
+      "note": "You can also check what your old phone is worth."
     },
     "sellLink": {
       "title": "Not sure what price to ask?",
@@ -2138,6 +2138,65 @@
       "taken": "Admin was just claimed by another account.",
       "not_allowed": "This email can't claim admin on this deployment.",
       "failed": "Something went wrong. Try again."
+    }
+  },
+  "PhoneFinder": {
+    "tabFind": "Which phone should I buy?",
+    "tabWorth": "What's my phone worth?",
+    "metaTitle": "Phone Doctor: which phone should I buy?",
+    "metaDescription": "Tell us your budget and what matters to you. Daam picks the best phones for you from the Daam Store.",
+    "eyebrow": "PHONE DOCTOR",
+    "title": "Which phone should I buy?",
+    "intro": "Tell us your budget and what matters most. We pick 3 to 5 phones from the Daam Store and tell you why. Free.",
+    "budgetTitle": "Your budget",
+    "budgetUpTo": "Up to {price}",
+    "budgetNoLimit": "No limit",
+    "budgetChip": "{k}k",
+    "budgetChipMax": "300k+",
+    "prioritiesTitle": "What matters most?",
+    "prioritiesHint": "Pick up to 2. Leave empty for a good all-rounder.",
+    "priority": {
+      "camera": "Camera",
+      "battery": "Battery",
+      "performance": "Speed and gaming",
+      "display": "Screen",
+      "compact": "Small and light"
+    },
+    "ptaTitle": "PTA approved?",
+    "pta": {
+      "yes": "Yes, it must be PTA approved",
+      "no": "No",
+      "any": "Doesn't matter"
+    },
+    "brandTitle": "Brand",
+    "brandAny": "Any brand",
+    "find": "Find my phone",
+    "finding": "Finding phones…",
+    "error": "Something went wrong. Please try again.",
+    "resultsTitle": "{n, plural, one {# phone for you} other {# phones for you}}",
+    "emptyTitle": "Nothing in the Daam Store for this budget yet",
+    "emptyBody": "The cheapest matching phone is {price}. Try a higher budget or another brand.",
+    "emptyBodyNone": "Try another brand or remove a filter.",
+    "brandRelaxed": "That brand has nothing near your budget, so these are other brands.",
+    "bestPick": "Best pick",
+    "pickN": "Pick {n}",
+    "overBudgetBadge": "A bit over budget",
+    "view": "See this phone",
+    "footnote": "Picks come from Daam Store prices and the specs on each phone's page. Prices can change.",
+    "reason": {
+      "camera": "{mp} MP main camera",
+      "cameraMulti": "{mp} MP main camera, {n} rear cameras",
+      "battery": "Big {mah} mAh battery",
+      "performance": "Fast chip: {chip}",
+      "performanceRam": "Fast chip: {chip}, {ram} GB RAM",
+      "ram": "{ram} GB RAM",
+      "display": "Good screen: {spec}",
+      "compact": "Easy to hold: {spec}",
+      "underBudget": "Saves you {saving} of your budget",
+      "fitsBudget": "Fits your budget",
+      "overBudget": "{extra} over your budget",
+      "ptaSealed": "Sealed and PTA approved from the Daam Store",
+      "brand": "Your chosen brand"
     }
   }
 }

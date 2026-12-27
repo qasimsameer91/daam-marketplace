@@ -1,5 +1,14 @@
 # Daam project handoff
 
+## 2026-12-27 — Claude (Opus 5.5): Phone Doctor "Which phone should I buy?" (branch `feat/phone-finder`)
+
+- **What:** the owner wants Phone Doctor to help BUYERS: give a budget and what matters, get told which phone to buy. `/[locale]/phone-doctor` now opens on that finder; the old value estimate moved to the second tab (`/phone-doctor?tab=worth`, unchanged). Home Phone Doctor card copy now points to the finder.
+- **Asks:** budget (slider Rs 15k–300k+, chips 30k/50k/80k/120k/200k/300k+), up to 2 priorities (camera, battery, speed and gaming, screen, small and light), PTA approved required or not, optional brand. Answers are re-checked with zod on the server.
+- **Scoring (`lib/phone-doctor/finder.ts`, pure):** each priority 0–1 from specs (camera MP/lens count/front MP, battery mAh, chip tier from a fixed name table + RAM, screen size/Hz/panel, size/weight); 65% fit to the asked priorities (or a general score), 20% use of the budget, 15% general; missing specs score neutral and never produce a reason, with a small penalty for unknown specs. Picks are within budget (prefer at least 45% of it), one per model, max 2 per brand without a brand choice; up to 10% over budget only when needed or clearly better, labelled "A bit over budget". Brand with nothing in reach falls back to other brands and says so. No picks → shows the cheapest matching price.
+- **Data:** in-stock Daam Store phones with a Daam price (`daamListings`, `soldByDaam`), basic phones left out, specs read from `lib/mock/daam-store-specs.ts`: 222 phones, 210 with spec data, 17 brands. Scored on the server (`findPhonesAction`, `server-only` catalogue), so the spec file never reaches the browser. No prices or catalogue data changed. The marketplace "used" option is in the schema but not shown, because marketplace listings are still sample data.
+- **Files:** `lib/phone-doctor/finder{,-specs,-catalog,-schema,-action}.ts` + tests, `components/phone-doctor/phone-finder.tsx`, `app/[locale]/(marketing)/phone-doctor/page.tsx`, `app/globals.css` (pick entrance, off under reduced motion), `messages/{en,ur}.json` (`PhoneFinder`, `PhoneDoctor.home`).
+- **Checks:** lint ✓, typecheck ✓, 575 tests ✓ (13 new), prettier ✓ on changed files (`components/marketplace/reveal.tsx` was already unformatted on main). **Not checked:** real-browser look, Urdu wording by a native reader.
+
 ## 2026-12-26 — Claude (Opus 5.5, subagent): member sign-in with Google / email, phone only before posting (branch `feat/login-google-email`)
 
 - **Owner decision (voice call):** members sign in with **Google**, **email + password**, or a **one-time email code** (all free in Supabase). The SMS phone check stays, but **only as a step before posting a listing**, and stays switched off until an SMS provider exists. Everything is still behind `NEXT_PUBLIC_AUTH_MODE=real`; with the flag off the site is the old demo (verified below).

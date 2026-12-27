@@ -1079,3 +1079,20 @@
     width: 26px;
   }
 }
+
+/* Phone Doctor finder: picks rise in one after another (off with reduced motion). */
+@keyframes finder-pick-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.finder-pick {
+  animation: finder-pick-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder-pick {
+    animation: none;
+  }
+}

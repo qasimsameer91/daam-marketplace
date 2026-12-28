@@ -1198,3 +1198,215 @@
 .ap-ctas-center {
   justify-content: center;
 }
+
+/* ===== Inner pages in the landing's flow (Phone Doctor, Sell, product, cart) ===== */
+.ap.ap-inner,
+.ap.ap-pdp,
+.ap.ap-cart {
+  min-height: auto;
+}
+.ap-dark-hero {
+  min-height: min(92svh, 860px);
+  align-items: center;
+}
+.ap-dark-hero .ap-dark-copy {
+  padding-top: clamp(80px, 10vw, 140px);
+  padding-bottom: clamp(60px, 8vw, 110px);
+}
+.ap-dark-hero .ap-dark-h {
+  max-width: 14ch;
+}
+.ap-dark-sub {
+  margin-top: 18px;
+  max-width: 40ch;
+  color: #a1a1a6;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.4;
+}
+.ap-dark-pill {
+  margin-top: 22px;
+  border-radius: 980px;
+  background: var(--ap-lime);
+  color: var(--ap-plum);
+}
+@media (max-width: 760px) {
+  .ap-dark-hero {
+    min-height: 100svh;
+    align-items: flex-end;
+  }
+  .ap-dark-hero .ap-dark-phone {
+    top: 6%;
+    bottom: auto;
+    height: 44%;
+  }
+}
+.ap-inner-main {
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(80px, 9vw, 130px);
+  font-family: var(--font-ap);
+}
+.ap-inner :is(h1, h2, h3),
+.ap-pdp :is(h1, h2, h3),
+.ap-cart :is(h1, h2, h3) {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+}
+.ap-inner .text-clay-ink {
+  color: #bf4800;
+}
+.ap-inner :is(.border, .rounded-card) {
+  border-color: transparent;
+}
+.ap-inner .bg-sand,
+.ap-inner .bg-white {
+  border-radius: 22px;
+}
+.ap-inner-main > :not(.ap-segs) .bg-white {
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.03);
+}
+.ap-segs {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding: 4px;
+  border-radius: 980px;
+  background: var(--ap-band);
+}
+.ap-seg {
+  padding: 8px 18px;
+  border-radius: 980px;
+  font-size: 15px;
+  color: var(--ap-sub);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.ap-seg[aria-current="page"] {
+  background: #fff;
+  color: var(--ap-ink);
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.14);
+}
+.ap-panel-wrap {
+  max-width: 980px;
+}
+.ap-panel {
+  border-radius: 28px;
+  background: var(--ap-band);
+  padding: clamp(22px, 4vw, 48px);
+}
+.ap-scene-short {
+  min-height: min(520px, 64svh);
+}
+
+/* Brand-site product bar */
+.ap-subnav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgb(251 251 253 / 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ap-line);
+}
+.ap-subnav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+}
+.ap-subnav-name {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ap-subnav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 12px;
+  color: var(--ap-sub);
+}
+.ap-subnav-links a:not(.ap-btn):hover {
+  color: var(--ap-ink);
+}
+.ap-subnav-links .ap-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .ap-subnav-name {
+    font-size: 17px;
+  }
+  .ap-subnav-links a:not(.ap-btn) {
+    display: none;
+  }
+}
+
+/* Product page body */
+.ap-pdp main {
+  font-family: var(--font-ap);
+}
+.ap-pdp h1 {
+  font-size: clamp(34px, 4vw, 56px) !important;
+  line-height: 1.05 !important;
+}
+.ap-pdp .ap-buybox {
+  border: 0;
+  border-radius: 28px;
+  background: var(--ap-band);
+}
+.ap-pdp [data-signature-price] {
+  padding: 0;
+  background: none;
+  font-family: var(--font-ap);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+}
+.ap-pdp :is(span, button, a).border,
+.ap-pdp [class*="border-[1.5px]"] {
+  border-color: transparent;
+  border-radius: 980px;
+}
+.ap-pdp .ap-buybox button {
+  border-radius: 980px;
+}
+.ap-pdp section[aria-labelledby="store-specs"] {
+  border: 0;
+  border-radius: 28px;
+  background: var(--ap-band);
+  padding: clamp(24px, 3vw, 44px);
+  max-width: none;
+}
+.ap-pdp section[aria-labelledby="store-specs"] h2 {
+  font-size: clamp(28px, 3vw, 40px) !important;
+}
+.ap-pdp [data-signature-image] {
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+/* Cart */
+.ap-cart main {
+  font-family: var(--font-ap);
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(80px, 9vw, 130px);
+}
+.ap-cart h1 {
+  font-size: clamp(34px, 4vw, 56px) !important;
+}
+.ap-cart :is(.border) {
+  border-color: transparent;
+}
+.ap-cart :is(article, li).border,
+.ap-cart section.border {
+  border-radius: 22px;
+  background: var(--ap-band);
+}
+.ap-cart button {
+  border-radius: 980px;
+}

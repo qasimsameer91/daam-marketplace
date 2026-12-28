@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { SellWizard } from "@/components/sell/sell-wizard";
+import { ApSceneHero } from "@/components/landing/ap-scene-hero";
+import { ApShell } from "@/components/landing/ap-shell";
+import { RENDER_BASE } from "@/lib/landing/data";
 import { getSellCatalog } from "@/lib/catalog/seed-catalog";
 import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
 import { NETWORK_LOCKS, PTA_STATUSES } from "@/lib/domain/pta";
@@ -16,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SellPage() {
   const common = await getTranslations("Common");
+  const ap = await getTranslations("Ap");
   const locale = await getLocale();
   const [catalog, blocks] = await Promise.all([
     getSellCatalog(),
@@ -29,19 +33,29 @@ export default async function SellPage() {
   const copy = Object.fromEntries(keys.map((k) => [k, blocks.get(k) ?? ""]));
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-8 md:px-8 md:py-12">
-      <Suspense
-        fallback={
-          <div role="status" aria-label={common("loading")} className="space-y-6">
-            <Skeleton className="h-10 w-2/3" />
-            <Skeleton className="h-6 w-full" />
-            <Skeleton className="h-48 w-full" />
-            <Skeleton className="h-11 w-full" />
-          </div>
-        }
-      >
-        <SellWizard catalog={catalog} copy={copy} daamRanges={mockDaamRanges()} />
-      </Suspense>
-    </main>
+    <ApShell className="ap-inner">
+      <ApSceneHero
+        title={ap("sellTitle")}
+        grey={ap("sellGrey")}
+        sub={ap("sellSub")}
+        image={`${RENDER_BASE}market/sell.png`}
+      />
+      <main className="ap-wrap ap-inner-main ap-panel-wrap">
+        <div className="ap-panel">
+          <Suspense
+            fallback={
+              <div role="status" aria-label={common("loading")} className="space-y-6">
+                <Skeleton className="h-10 w-2/3" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-48 w-full" />
+                <Skeleton className="h-11 w-full" />
+              </div>
+            }
+          >
+            <SellWizard catalog={catalog} copy={copy} daamRanges={mockDaamRanges()} />
+          </Suspense>
+        </div>
+      </main>
+    </ApShell>
   );
 }

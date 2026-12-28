@@ -11,15 +11,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function StoreCartPage() {
   return (
-    <main className="mx-auto w-full max-w-[1180px] px-5 py-8 md:px-8">
-      {/* Suggestions are rendered on the server; the cart shows them only while it is empty. */}
-      <StoreCartView
-        suggestions={
-          <Suspense fallback={null}>
-            <StoreCartHot />
-          </Suspense>
-        }
-      />
-    </main>
+    <div className="ap ap-cart">
+      <main className="mx-auto w-full max-w-[1180px] px-5 py-8 md:px-8">
+        {/* Suggestions are rendered on the server; the cart shows them only while it is empty. */}
+        <StoreCartView
+          suggestions={
+            <Suspense fallback={null}>
+              <StoreCartHot />
+            </Suspense>
+          }
+        />
+      </main>
+    </div>
   );
 }

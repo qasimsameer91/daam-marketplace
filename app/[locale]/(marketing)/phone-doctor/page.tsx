@@ -4,6 +4,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PhoneDoctor } from "@/components/phone-doctor/phone-doctor";
 import { PhoneFinder } from "@/components/phone-doctor/phone-finder";
 import { Link } from "@/lib/i18n/navigation";
+import { ApDarkHero } from "@/components/landing/ap-dark-hero";
+import { ApShell } from "@/components/landing/ap-shell";
+import { RENDER_BASE } from "@/lib/landing/data";
 import { getFinderBrands } from "@/lib/phone-doctor/finder-catalog";
 import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
 import { isAppLocale } from "@/lib/i18n/routing";
@@ -39,39 +42,39 @@ export default async function PhoneDoctorPage({ searchParams }: PageProps) {
   const aiEnabled = isAiCheckEnabled();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-8 md:px-8 md:py-12">
-      <DoctorTabs active="worth" />
-      <header className="mb-8 flex flex-col gap-4 border-b border-border pb-8">
-        <p className="text-[0.7rem] font-bold tracking-[0.18em] text-clay-ink uppercase">
-          {t("eyebrow")}
-        </p>
-        <h1 className="font-display text-[clamp(2.2rem,4.4vw,3.7rem)] leading-tight font-extrabold tracking-[-0.04em] rtl:leading-[1.8]">
-          {t("title")}
-        </h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">{t("intro")}</p>
-        <p className="flex items-center gap-2 self-start border border-border bg-lime px-3 py-1.5 text-sm font-semibold text-ink">
+    <ApShell className="ap-inner">
+      <ApDarkHero
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        sub={t("intro")}
+        image={`${RENDER_BASE}iphone-17-pro-max/back-3q-v2.png`}
+      >
+        <p className="ap-dark-pill flex items-center gap-2 self-start px-3 py-1.5 text-sm font-semibold text-ink">
           <Info aria-hidden className="size-4 shrink-0" />
           {t("estimateBadge")}
         </p>
-      </header>
+      </ApDarkHero>
+      <main className="ap-wrap ap-inner-main">
+        <DoctorTabs active="worth" />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <PhoneDoctor
-          catalog={catalog}
-          aiEnabled={aiEnabled}
-          cpidCopy={blocks.get("cpid.banner") ?? ""}
-        />
-        <aside className="flex flex-col gap-2 rounded-card border border-border bg-sand p-5 text-ink lg:sticky lg:top-28">
-          <h2 className="flex items-center gap-2 font-display text-lg font-bold">
-            <Lock aria-hidden className="size-4 shrink-0" />
-            {t("privacyTitle")}
-          </h2>
-          <p className="text-sm leading-relaxed text-body">
-            {aiEnabled ? t("privacyBody") : t("privacyBodyOff")}
-          </p>
-        </aside>
-      </div>
-    </main>
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <PhoneDoctor
+            catalog={catalog}
+            aiEnabled={aiEnabled}
+            cpidCopy={blocks.get("cpid.banner") ?? ""}
+          />
+          <aside className="flex flex-col gap-2 rounded-card border border-border bg-sand p-5 text-ink lg:sticky lg:top-28">
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+              <Lock aria-hidden className="size-4 shrink-0" />
+              {t("privacyTitle")}
+            </h2>
+            <p className="text-sm leading-relaxed text-body">
+              {aiEnabled ? t("privacyBody") : t("privacyBodyOff")}
+            </p>
+          </aside>
+        </div>
+      </main>
+    </ApShell>
   );
 }
 
@@ -82,14 +85,14 @@ async function DoctorTabs({ active }: { active: "find" | "worth" }) {
     { id: "worth", href: "/phone-doctor?tab=worth", label: t("tabWorth") },
   ] as const;
   return (
-    <nav aria-label={t("eyebrow")} className="mb-6 flex flex-wrap gap-2">
+    <nav aria-label={t("eyebrow")} className="ap-segs">
       {tabs.map((tab) => (
         <Link
           key={tab.id}
           href={tab.href}
           prefetch={false}
           aria-current={tab.id === active ? "page" : undefined}
-          className="border border-border px-4 py-2 text-sm font-bold aria-[current=page]:bg-ink aria-[current=page]:text-lime"
+          className="ap-seg"
         >
           {tab.label}
         </Link>
@@ -102,18 +105,17 @@ async function FinderView() {
   const t = await getTranslations("PhoneFinder");
   const brands = getFinderBrands();
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 py-8 md:px-8 md:py-12">
-      <DoctorTabs active="find" />
-      <header className="mb-8 flex flex-col gap-4 border-b border-border pb-8">
-        <p className="text-[0.7rem] font-bold tracking-[0.18em] text-clay-ink uppercase">
-          {t("eyebrow")}
-        </p>
-        <h1 className="font-display text-[clamp(2.2rem,4.4vw,3.7rem)] leading-tight font-extrabold tracking-[-0.04em] rtl:leading-[1.8]">
-          {t("title")}
-        </h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">{t("intro")}</p>
-      </header>
-      <PhoneFinder brands={brands} />
-    </main>
+    <ApShell className="ap-inner">
+      <ApDarkHero
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        sub={t("intro")}
+        image={`${RENDER_BASE}galaxy-s24-ultra/back-3q-v2.png`}
+      />
+      <main className="ap-wrap ap-inner-main">
+        <DoctorTabs active="find" />
+        <PhoneFinder brands={brands} />
+      </main>
+    </ApShell>
   );
 }

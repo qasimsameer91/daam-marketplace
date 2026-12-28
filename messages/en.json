@@ -2283,5 +2283,14 @@
     "fB": "is one tap away.",
     "footer": "Made for Pakistan",
     "footerLink": "Go to the marketplace"
+  },
+  "Ap": {
+    "sellTitle": "Sell your phone.",
+    "sellGrey": "In two minutes.",
+    "sellSub": "Tell us the model, the condition and your price. Buyers across Pakistan see it today.",
+    "cartTitle": "Your bag.",
+    "pdpOverview": "Overview",
+    "pdpSpecs": "Specs",
+    "pdpBuy": "Buy"
   }
 }

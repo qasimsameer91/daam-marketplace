@@ -53,6 +53,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
   const locale = await getLocale();
   const appLocale = isAppLocale(locale) ? locale : "en";
   const t = await getTranslations("DaamStore");
+  const ap = await getTranslations("Ap");
   const brandName = brands.find((b) => b.slug === phone.brand)?.name ?? phone.brand;
   const priceUnknown = phone.comingSoon === true && phone.pricePkr === 0;
   const available = !phone.unavailable;
@@ -81,178 +82,198 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
   ];
 
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 md:px-8 lg:px-10">
-      <JsonLd
-        data={productOfferJsonLd({
-          name: phone.modelName,
-          brand: brandName,
-          url: absoluteUrl(appLocale, phone.href),
-          image: photos[0] ?? null,
-          pricePkr: phone.pricePkr,
-          condition: "brand_new",
-          sold: !available,
-        })}
-      />
-      <StoreViewBeacon slug={phone.slug} />
-
-      <nav aria-label={t("breadcrumb")} className="mb-5 text-sm text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-1">
-          <li>
-            <Link href="/store" className="inline-flex min-h-11 items-center hover:text-foreground">
-              {t("storeName")}
-            </Link>
-          </li>
-          <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
-          <li className="inline-flex min-h-11 items-center">{brandName}</li>
-        </ol>
-      </nav>
-
-      <div
-        data-signature-card
-        className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12"
-      >
-        <div data-signature-image className="min-w-0">
-          <ListingGallery images={images} title={phone.modelName} />
-        </div>
-
-        <div
-          style={storeStagger(1)}
-          className="store-in flex flex-col gap-5 self-start border border-border bg-white p-5 md:p-7"
-        >
-          <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
-              <PackageCheck aria-hidden className="size-[14px]" />
-              {t("boxPackedNew")}
-            </span>
-            <span className="inline-flex items-center gap-1 border-[1.5px] border-border px-2 py-[3px] text-[12px] font-bold">
-              <Smartphone aria-hidden className="size-[14px]" />
-              {brandName}
-            </span>
-          </div>
-          <h1 className="font-display text-[clamp(28px,3.6vw,46px)] leading-[0.98] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
-            {phone.modelName}
-          </h1>
-          <div className="flex items-center justify-between gap-3">
-            <span
-              data-signature-price
-              className="store-price-swing daam-shine-host inline-block bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
-            >
-              {priceUnknown ? t("priceSoon") : formatPKR(phone.pricePkr)}
-            </span>
-            <SignatureSoundToggle className="border border-border text-ink sm:hidden" />
-          </div>
-
-          <StoreBuyBox
-            item={{
-              id: phone.id,
-              name: phone.modelName,
-              price: phone.pricePkr,
-              image: phone.imageUrl,
-              href: phone.href,
-            }}
-            available={available}
-            comingSoon={phone.comingSoon === true}
-          />
-
-          <ul className="flex flex-col gap-3 border-t border-border pt-5">
-            {highlights.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-3 text-[15px] font-semibold">
-                <Icon aria-hidden className="size-5 shrink-0" />
-                {label}
-              </li>
-            ))}
-          </ul>
+    <div className="ap ap-pdp">
+      {/* Brand-site product bar: name on the left, sections and Buy on the right. */}
+      <div className="ap-subnav">
+        <div className="ap-wrap ap-subnav-in">
+          <span className="ap-subnav-name">{phone.modelName}</span>
+          <nav aria-label={phone.modelName} className="ap-subnav-links">
+            <a href="#overview">{ap("pdpOverview")}</a>
+            <a href="#store-specs">{ap("pdpSpecs")}</a>
+            <a href="#buy" className="ap-btn ap-btn-sm">
+              {ap("pdpBuy")}
+            </a>
+          </nav>
         </div>
       </div>
+      <main className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 md:px-8 lg:px-10">
+        <JsonLd
+          data={productOfferJsonLd({
+            name: phone.modelName,
+            brand: brandName,
+            url: absoluteUrl(appLocale, phone.href),
+            image: photos[0] ?? null,
+            pricePkr: phone.pricePkr,
+            condition: "brand_new",
+            sold: !available,
+          })}
+        />
+        <StoreViewBeacon slug={phone.slug} />
 
-      <section
-        aria-labelledby="store-specs"
-        className="store-scroll-in mt-12 max-w-4xl border border-border bg-white p-6"
-      >
-        <h2 id="store-specs" className="mb-4 font-display text-xl font-extrabold">
-          {t("specsTitle")}
-        </h2>
-        <dl className="divide-y divide-border">
-          {specs.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4 py-3 text-[15px]">
-              <dt className="text-muted-foreground">{k}</dt>
-              <dd className="text-end font-semibold">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        {full ? (
-          <>
-            {SPEC_GROUPS.map(({ group, keys }) => {
-              const rows = keys.filter((k) => full[k]);
-              if (rows.length === 0) return null;
-              return (
-                <div key={group} className="mt-6">
-                  <h3 className="border-b border-border pb-2 font-display text-[16px] font-extrabold">
-                    {t(`specGroups.${group}`)}
-                  </h3>
-                  <dl className="divide-y divide-border">
-                    {rows.map((k) => (
-                      <div
-                        key={k}
-                        className="grid grid-cols-[minmax(110px,35%)_1fr] gap-4 py-3 text-[15px]"
-                      >
-                        <dt className="text-muted-foreground">{t(`specLabels.${k}`)}</dt>
-                        <dd className="font-mono text-[14px] font-semibold break-words">
-                          {full[k]}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              );
-            })}
-            <p className="mt-5 text-[12px] text-muted-foreground">{t("specSource")}</p>
-          </>
-        ) : (
-          <p className="mt-4 text-[13px] text-muted-foreground">{t("specsPending")}</p>
-        )}
-      </section>
-
-      {more.length > 0 ? (
-        <section aria-labelledby="store-more" className="mt-14">
-          <h2
-            id="store-more"
-            className="mb-5 font-display text-2xl font-extrabold tracking-[-0.6px]"
-          >
-            {t("moreFromStore")}
-          </h2>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {more.map((p, i) => (
+        <nav aria-label={t("breadcrumb")} className="mb-5 text-sm text-muted-foreground">
+          <ol className="flex flex-wrap items-center gap-1">
+            <li>
               <Link
-                key={p.id}
-                href={p.href}
-                prefetch={false}
-                style={storeColumn(i)}
-                className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                href="/store"
+                className="inline-flex min-h-11 items-center hover:text-foreground"
               >
-                <div className="relative aspect-[4/3] overflow-hidden border-b border-border bg-sand">
-                  {p.imageUrl ? (
-                    <CatalogImage
-                      src={p.imageUrl}
-                      alt={p.modelName}
-                      fill
-                      loading="lazy"
-                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                      className="store-photo object-cover"
-                    />
-                  ) : null}
-                </div>
-                <div className="p-3">
-                  <div className="truncate font-display text-[15px] font-bold">{p.modelName}</div>
-                  <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold">
-                    {p.comingSoon && p.pricePkr === 0 ? t("priceSoon") : formatPKR(p.pricePkr)}
-                  </span>
-                </div>
+                {t("storeName")}
               </Link>
-            ))}
+            </li>
+            <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
+            <li className="inline-flex min-h-11 items-center">{brandName}</li>
+          </ol>
+        </nav>
+
+        <div
+          id="overview"
+          data-signature-card
+          className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12"
+        >
+          <div data-signature-image className="min-w-0">
+            <ListingGallery images={images} title={phone.modelName} />
           </div>
+
+          <div
+            id="buy"
+            style={storeStagger(1)}
+            className="ap-buybox store-in flex flex-col gap-5 self-start border border-border bg-white p-5 md:p-7"
+          >
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
+                <PackageCheck aria-hidden className="size-[14px]" />
+                {t("boxPackedNew")}
+              </span>
+              <span className="inline-flex items-center gap-1 border-[1.5px] border-border px-2 py-[3px] text-[12px] font-bold">
+                <Smartphone aria-hidden className="size-[14px]" />
+                {brandName}
+              </span>
+            </div>
+            <h1 className="font-display text-[clamp(28px,3.6vw,46px)] leading-[0.98] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
+              {phone.modelName}
+            </h1>
+            <div className="flex items-center justify-between gap-3">
+              <span
+                data-signature-price
+                className="store-price-swing daam-shine-host inline-block bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
+              >
+                {priceUnknown ? t("priceSoon") : formatPKR(phone.pricePkr)}
+              </span>
+              <SignatureSoundToggle className="border border-border text-ink sm:hidden" />
+            </div>
+
+            <StoreBuyBox
+              item={{
+                id: phone.id,
+                name: phone.modelName,
+                price: phone.pricePkr,
+                image: phone.imageUrl,
+                href: phone.href,
+              }}
+              available={available}
+              comingSoon={phone.comingSoon === true}
+            />
+
+            <ul className="flex flex-col gap-3 border-t border-border pt-5">
+              {highlights.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-3 text-[15px] font-semibold">
+                  <Icon aria-hidden className="size-5 shrink-0" />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <section
+          aria-labelledby="store-specs"
+          className="store-scroll-in mt-12 max-w-4xl border border-border bg-white p-6"
+        >
+          <h2 id="store-specs" className="mb-4 font-display text-xl font-extrabold">
+            {t("specsTitle")}
+          </h2>
+          <dl className="divide-y divide-border">
+            {specs.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 py-3 text-[15px]">
+                <dt className="text-muted-foreground">{k}</dt>
+                <dd className="text-end font-semibold">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {full ? (
+            <>
+              {SPEC_GROUPS.map(({ group, keys }) => {
+                const rows = keys.filter((k) => full[k]);
+                if (rows.length === 0) return null;
+                return (
+                  <div key={group} className="mt-6">
+                    <h3 className="border-b border-border pb-2 font-display text-[16px] font-extrabold">
+                      {t(`specGroups.${group}`)}
+                    </h3>
+                    <dl className="divide-y divide-border">
+                      {rows.map((k) => (
+                        <div
+                          key={k}
+                          className="grid grid-cols-[minmax(110px,35%)_1fr] gap-4 py-3 text-[15px]"
+                        >
+                          <dt className="text-muted-foreground">{t(`specLabels.${k}`)}</dt>
+                          <dd className="font-mono text-[14px] font-semibold break-words">
+                            {full[k]}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                );
+              })}
+              <p className="mt-5 text-[12px] text-muted-foreground">{t("specSource")}</p>
+            </>
+          ) : (
+            <p className="mt-4 text-[13px] text-muted-foreground">{t("specsPending")}</p>
+          )}
         </section>
-      ) : null}
-    </main>
+
+        {more.length > 0 ? (
+          <section aria-labelledby="store-more" className="mt-14">
+            <h2
+              id="store-more"
+              className="mb-5 font-display text-2xl font-extrabold tracking-[-0.6px]"
+            >
+              {t("moreFromStore")}
+            </h2>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+              {more.map((p, i) => (
+                <Link
+                  key={p.id}
+                  href={p.href}
+                  prefetch={false}
+                  style={storeColumn(i)}
+                  className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden border-b border-border bg-sand">
+                    {p.imageUrl ? (
+                      <CatalogImage
+                        src={p.imageUrl}
+                        alt={p.modelName}
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                        className="store-photo object-cover"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="p-3">
+                    <div className="truncate font-display text-[15px] font-bold">{p.modelName}</div>
+                    <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold">
+                      {p.comingSoon && p.pricePkr === 0 ? t("priceSoon") : formatPKR(p.pricePkr)}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </main>
+    </div>
   );
 }

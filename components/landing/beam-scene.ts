@@ -9,10 +9,10 @@ import {
 } from "three";
 
 /**
- * Three.js backdrop for the landing hero: slow, soft light in the Daam colours (cream, lime,
- * plum) that drifts with time and leans toward the pointer. The phones float in front of it.
+ * Three.js light for the dark "flagship" scene: one beam falling from above onto a soft pool of
+ * light on the floor, slowly breathing, leaning a little toward the pointer. The phone stands in it.
  */
-export interface AuroraScene {
+export interface BeamScene {
   setPointer: (x: number, y: number) => void;
   setProgress: (p: number) => void;
   dispose: () => void;
@@ -32,38 +32,43 @@ const frag = /* glsl */ `
     vec2 u = f * f * (3.0 - 2.0 * f);
     return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
   }
-  float fbm(vec2 p) {
-    float v = 0.0, a = 0.5;
-    for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.02; a *= 0.5; }
-    return v;
-  }
 
   void main() {
     vec2 uv = vUv;
-    vec2 p = (uv - 0.5) * vec2(uRes.x / uRes.y, 1.0);
-    float t = uTime * 0.045;
-    vec3 cream = vec3(0.984, 0.984, 0.992);
-    vec3 lime = vec3(0.847, 0.961, 0.0);
-    vec3 plum = vec3(0.169, 0.059, 0.110);
+    float aspect = uRes.x / uRes.y;
+    vec2 p = vec2((uv.x - 0.5) * aspect, uv.y);
+    float t = uTime;
+    float lean = uPointer.x * 0.04;
 
-    // lime light behind the phones, leaning toward the pointer
-    vec2 c1 = vec2(0.18 + uPointer.x * 0.08, 0.02 - uPointer.y * 0.06) + vec2(sin(t * 3.0), cos(t * 2.0)) * 0.05;
-    float g1 = exp(-dot(p - c1, p - c1) * 3.2);
-    // warm shadow low on the left, under the headline
-    vec2 c2 = vec2(-0.55, -0.45) + vec2(cos(t * 2.3), sin(t * 1.7)) * 0.06;
-    float g2 = exp(-dot(p - c2, p - c2) * 2.4);
+    // cone: narrow at the top, wider toward the floor
+    float y = clamp(1.0 - p.y, 0.0, 1.0);
+    float width = mix(0.035, 0.34, y);
+    float d = abs(p.x - lean * y);
+    float beam = smoothstep(width, 0.0, d) * smoothstep(0.0, 0.25, y);
+    float dust = noise(vec2(p.x * 18.0, p.y * 6.0 - t * 0.25));
+    beam *= 0.55 + 0.25 * dust + 0.08 * sin(t * 0.7);
 
-    float n = fbm(p * 2.2 + vec2(t, -t * 0.7));
-    vec3 col = cream;
-    col = mix(col, mix(cream, lime, 0.35), g1 * (0.35 + 0.25 * n) * (1.0 - uProgress * 0.35));
-    col = mix(col, mix(cream, plum, 0.05), g2 * (0.6 + 0.4 * n));
-    // faint vignette
-    col *= 1.0 - 0.06 * dot(p, p);
+    // pool of light on the floor
+    vec2 f = vec2(p.x - lean, (p.y - 0.12) * 4.2);
+    float pool = exp(-dot(f, f) * 6.0);
+
+    // the lamp itself
+    vec2 l = vec2(p.x, (p.y - 0.97) * 3.0);
+    float lamp = exp(-dot(l, l) * 220.0);
+
+    float open = smoothstep(0.0, 0.35, uProgress + 0.15);
+    vec3 cool = vec3(0.82, 0.86, 1.0);
+    vec3 col = vec3(0.0);
+    col += cool * beam * 0.42 * open;
+    col += vec3(0.85, 0.96, 0.35) * pool * 0.10 * open; // faint Daam lime on the floor
+    col += cool * pool * 0.28 * open;
+    col += vec3(1.0) * lamp * 1.4;
+    col += (hash(uv * uRes + t) - 0.5) * 0.012; // film grain
     gl_FragColor = vec4(col, 1.0);
   }
 `;
 
-export function createAuroraScene(canvas: HTMLCanvasElement, reduced: boolean): AuroraScene {
+export function createBeamScene(canvas: HTMLCanvasElement, reduced: boolean): BeamScene {
   const renderer = new WebGLRenderer({
     canvas,
     antialias: false,
@@ -71,14 +76,13 @@ export function createAuroraScene(canvas: HTMLCanvasElement, reduced: boolean): 
     powerPreference: "low-power",
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
-
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const uniforms = {
     uTime: { value: 0 },
     uRes: { value: new Vector2(1, 1) },
     uPointer: { value: new Vector2(0, 0) },
-    uProgress: { value: 0 },
+    uProgress: { value: reduced ? 1 : 0 },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -90,18 +94,19 @@ export function createAuroraScene(canvas: HTMLCanvasElement, reduced: boolean): 
   scene.add(quad);
 
   const target = new Vector2(0, 0);
+  const draw = () => renderer.render(scene, camera);
   const resize = () => {
     const w = canvas.clientWidth || innerWidth;
     const h = canvas.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
     uniforms.uRes.value.set(w, h);
-    if (reduced) renderer.render(scene, camera);
+    draw();
   };
   resize();
   addEventListener("resize", resize);
 
   let raf = 0;
-  let visible = true;
+  let visible = false;
   const io = new IntersectionObserver(([e]) => (visible = Boolean(e?.isIntersecting)));
   io.observe(canvas);
   const start = performance.now();
@@ -109,17 +114,16 @@ export function createAuroraScene(canvas: HTMLCanvasElement, reduced: boolean): 
     raf = requestAnimationFrame(loop);
     if (!visible || document.hidden) return;
     uniforms.uTime.value = (performance.now() - start) / 1000;
-    uniforms.uPointer.value.lerp(target, 0.04);
-    renderer.render(scene, camera);
+    uniforms.uPointer.value.lerp(target, 0.05);
+    draw();
   };
-  if (reduced) renderer.render(scene, camera);
-  else loop();
+  if (!reduced) loop();
 
   return {
     setPointer: (x, y) => target.set(x, y),
     setProgress: (p) => {
       uniforms.uProgress.value = p;
-      if (reduced) renderer.render(scene, camera);
+      if (reduced) draw();
     },
     dispose: () => {
       cancelAnimationFrame(raf);

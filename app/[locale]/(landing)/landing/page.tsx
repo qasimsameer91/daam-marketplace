@@ -33,6 +33,15 @@ function rendersFor(modelName: string): LandingPhone["renders"] {
     : undefined;
 }
 
+/** "Samsung Galaxy S24 Ultra" -> "Galaxy S24 Ultra"; also fixes catalog casing like "Iphone". */
+function shortName(model: string, brand?: string): string {
+  const s =
+    brand && model.toLowerCase().startsWith(brand.toLowerCase() + " ")
+      ? model.slice(brand.length + 1)
+      : model;
+  return s.replace(/\biphone\b/i, "iPhone");
+}
+
 /** Five Daam Store phones across budgets, with their studio photos as they are. */
 const FEATURED = [
   /galaxy s24 ultra/i,
@@ -53,6 +62,7 @@ export default function LandingPage() {
       picked.push({
         id: l.id,
         name: l.modelName,
+        short: shortName(l.modelName, brands.find((b) => b.slug === l.brand)?.name),
         brand: brands.find((b) => b.slug === l.brand)?.name ?? l.brand,
         price: formatPKR(l.pricePkr),
         href: l.href,
@@ -67,6 +77,7 @@ export default function LandingPage() {
     picked.push({
       id: l.id,
       name: l.modelName,
+      short: shortName(l.modelName, brands.find((b) => b.slug === l.brand)?.name),
       brand: brands.find((b) => b.slug === l.brand)?.name ?? l.brand,
       price: formatPKR(l.pricePkr),
       href: l.href,
@@ -75,15 +86,14 @@ export default function LandingPage() {
   }
 
   const inStock = daamListings.filter((l) => !l.unavailable && !l.comingSoon).length;
-  const brandNames = [...new Set(daamListings.filter((l) => !l.unavailable).map((l) => l.brand))]
-    .map((slug) => brands.find((b) => b.slug === slug)?.name)
-    .filter((n): n is string => Boolean(n) && n !== "Other");
+  const brandsInStock = new Set(daamListings.filter((l) => !l.unavailable).map((l) => l.brand));
+  const storeBrands = brands.filter((b) => brandsInStock.has(b.slug) && b.name !== "Other");
 
   return (
     <DaamLanding
       phones={picked}
-      stats={{ inStock, brands: brandNames.length }}
-      brandNames={brandNames}
+      stats={{ inStock, brands: storeBrands.length }}
+      brands={storeBrands}
     />
   );
 }

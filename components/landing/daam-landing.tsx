@@ -16,7 +16,7 @@ export interface LandingPhone {
   /** Studio photos as they are: hero, camera, profile, pedestal. */
   photos: string[];
   /** Muse's photoreal cut-out renders (transparent PNG), when they exist. */
-  renders?: { front: string; back: string };
+  renders?: { front: string; back: string; side: string };
 }
 
 interface Props {
@@ -461,11 +461,11 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
                   <div className="lp-fl-in">
                     <div className="lp-fl-img lp-fl-front">
                       <CatalogImage
-                        src={p.renders?.front ?? p.photos[0] ?? ""}
+                        src={(i === 1 ? p.renders?.back : p.renders?.front) ?? p.photos[0] ?? ""}
                         alt=""
                         fill
                         priority={i === 0}
-                        unoptimized={Boolean(p.renders)}
+
                         sizes="(max-width: 760px) 92vw, 50vw"
                         className="object-contain"
                       />
@@ -476,7 +476,7 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
                           src={p.renders?.back ?? p.photos[1] ?? ""}
                           alt=""
                           fill
-                          unoptimized={Boolean(p.renders)}
+
                           sizes="(max-width: 760px) 92vw, 50vw"
                           className="object-contain"
                         />

@@ -42,7 +42,7 @@ const frag = /* glsl */ `
     vec2 uv = vUv;
     vec2 p = (uv - 0.5) * vec2(uRes.x / uRes.y, 1.0);
     float t = uTime * 0.045;
-    vec3 cream = vec3(0.957, 0.937, 0.894);
+    vec3 cream = vec3(0.984, 0.984, 0.992);
     vec3 lime = vec3(0.847, 0.961, 0.0);
     vec3 plum = vec3(0.169, 0.059, 0.110);
 
@@ -55,8 +55,8 @@ const frag = /* glsl */ `
 
     float n = fbm(p * 2.2 + vec2(t, -t * 0.7));
     vec3 col = cream;
-    col = mix(col, mix(cream, lime, 0.55), g1 * (0.55 + 0.25 * n) * (1.0 - uProgress * 0.35));
-    col = mix(col, mix(cream, plum, 0.10), g2 * (0.6 + 0.4 * n));
+    col = mix(col, mix(cream, lime, 0.35), g1 * (0.35 + 0.25 * n) * (1.0 - uProgress * 0.35));
+    col = mix(col, mix(cream, plum, 0.05), g2 * (0.6 + 0.4 * n));
     // faint vignette
     col *= 1.0 - 0.06 * dot(p, p);
     gl_FragColor = vec4(col, 1.0);

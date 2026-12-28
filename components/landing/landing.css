@@ -2,19 +2,25 @@
  * letters that rise, clip-path wipes, a loader curtain, hotspots with a pinging dot, a leader
  * line and a glass tag, a hold-to-zoom lens and a labelled cursor. Colours are Daam's own. */
 .lp {
-  --lp-bg: #f4efe4;
-  --lp-ink: #2b0f1c;
+  --font-lp:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-lp-inter),
+    "Helvetica Neue", Arial, sans-serif;
+  --lp-bg: #fbfbfd;
+  --lp-ink: #1d1d1f;
+  --lp-grey: #86868b;
+  --lp-plum: #2b0f1c;
   --lp-lime: #d8f500;
-  --lp-mute: #8a7b80;
-  --lp-line: rgb(43 15 28 / 0.14);
+  --lp-mute: #86868b;
+  --lp-line: rgb(0 0 0 / 0.1);
   --lp-out: cubic-bezier(0.16, 1, 0.3, 1);
   --lp-pad: clamp(16px, 2.6vw, 38px);
   position: relative;
   background: var(--lp-bg);
   color: var(--lp-ink);
   overflow-x: clip;
-  font-family: var(--font-lp), var(--font-inter), ui-sans-serif, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+  font-family: var(--font-lp);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.022em;
 }
 .lp-has-cursor,
 .lp-has-cursor a,
@@ -88,7 +94,7 @@
   font-size: 13.5px;
   font-weight: 600;
   mix-blend-mode: difference;
-  color: #f4efe4;
+  color: #f5f5f7;
 }
 .lp-logo {
   font-family: var(--font-lp), sans-serif;
@@ -128,7 +134,7 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 60% 45%, #faf6ee 0%, #f4efe4 55%, #ebe3d3 100%);
+  background: #fbfbfd;
 }
 .lp-grain {
   position: absolute;
@@ -151,7 +157,7 @@
   font-size: clamp(120px, 22vw, 420px);
   letter-spacing: -0.07em;
   line-height: 0.8;
-  color: #ebe2d0;
+  color: #e8e8ed;
   z-index: 1;
   mix-blend-mode: multiply;
 }
@@ -200,7 +206,7 @@
   margin-top: 16px;
   max-width: 44ch;
   font-size: clamp(15px, 1.2vw, 18px);
-  color: #5a4a50;
+  color: #6e6e73;
 }
 .lp-ctas {
   display: flex;
@@ -287,7 +293,7 @@
 }
 .lp-chapter > span:last-child {
   font-size: 14px;
-  color: #5a4a50;
+  color: #6e6e73;
   line-height: 1.55;
 }
 .lp-story-bar {
@@ -339,7 +345,7 @@
 }
 .lp-g-head p {
   max-width: 34ch;
-  color: #5a4a50;
+  color: #6e6e73;
 }
 .lp-g-stage {
   position: relative;
@@ -657,7 +663,7 @@
   width: 84px;
   aspect-ratio: 1;
   overflow: hidden;
-  background: #ebe3d3;
+  background: #e8e8ed;
   border-radius: 3px;
   opacity: 0.55;
   transition:
@@ -736,7 +742,7 @@
 }
 .lp-numbers .lp-line {
   margin-top: 10px;
-  color: #5a4a50;
+  color: #6e6e73;
 }
 
 /* final */
@@ -747,7 +753,7 @@
   place-items: center;
   overflow: hidden;
   background: var(--lp-ink);
-  color: #f4efe4;
+  color: #f5f5f7;
 }
 .lp-final-media {
   position: absolute;
@@ -773,7 +779,7 @@
   margin-top: 34px;
   padding: 18px 28px;
   font-size: 16px;
-  background: #f4efe4;
+  background: #f5f5f7;
   color: var(--lp-ink);
 }
 .lp-cta-big > * {
@@ -1107,4 +1113,45 @@
   font-family: var(--font-noto-nastaliq), var(--font-lp), serif;
   font-style: normal;
   letter-spacing: 0;
+}
+
+/* ── Apple-like pass (Dec 28) ───────────────────────────────────────── */
+.lp-bgtype,
+.lp-grain {
+  display: none;
+}
+.lp-h1 {
+  font-weight: 600;
+  font-size: clamp(48px, 6.2vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.lp-h1 em,
+.lp-final em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: inherit;
+  background: none;
+  padding: 0;
+  color: var(--lp-grey);
+}
+.lp-kicker {
+  color: #bf4800;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+.lp-sub {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.38;
+  color: var(--lp-ink);
+  letter-spacing: -0.01em;
+}
+.lp-cta {
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  padding: 12px 22px;
 }

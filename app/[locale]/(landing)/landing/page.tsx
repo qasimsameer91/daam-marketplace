@@ -15,13 +15,21 @@ export async function generateMetadata(): Promise<Metadata> {
  * hero floats its studio photo instead.
  */
 const RENDER_BASE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/";
-const LANDING_RENDERS: Record<string, string> = {};
+const LANDING_RENDERS: Record<string, string> = {
+  "galaxy-s24-ultra": "galaxy s24 ultra",
+  "iphone-17-pro-max": "iphone 17 pro max",
+  "redmi-note-14-pro": "redmi note 14 pro\\b",
+};
 function rendersFor(modelName: string): LandingPhone["renders"] {
   const slug = Object.keys(LANDING_RENDERS).find((k) =>
     new RegExp(LANDING_RENDERS[k] ?? "^$", "i").test(modelName),
   );
   return slug
-    ? { front: `${RENDER_BASE}${slug}/front-3q.png`, back: `${RENDER_BASE}${slug}/back-3q.png` }
+    ? {
+        front: `${RENDER_BASE}${slug}/front-3q.png`,
+        back: `${RENDER_BASE}${slug}/back-3q.png`,
+        side: `${RENDER_BASE}${slug}/side.png`,
+      }
     : undefined;
 }
 

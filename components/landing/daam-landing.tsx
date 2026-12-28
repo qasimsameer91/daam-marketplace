@@ -248,7 +248,7 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
                 <Link href={p.href} prefetch={false} className="ap-model">
                   <span className="ap-model-img">
                     <CatalogImage
-                      src={pic(p)}
+                      src={pic(p, "pair")}
                       alt=""
                       fill
                       sizes="64px"

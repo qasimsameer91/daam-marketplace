@@ -31,7 +31,11 @@ function rendersFor(modelName: string): LandingPhone["renders"] {
     lineup: `${base}lineup.png`,
     pair: `${base}pair.png`,
     ...(r.set === "full"
-      ? { front: `${base}front-3q.png`, back: `${base}back-3q.png`, side: `${base}side.png` }
+      ? {
+          front: `${base}front-3q-v2.png`,
+          back: `${base}back-3q-v2.png`,
+          side: `${base}side-v2.png`,
+        }
       : {}),
   };
 }

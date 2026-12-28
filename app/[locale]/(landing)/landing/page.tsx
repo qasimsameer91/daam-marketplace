@@ -39,7 +39,7 @@ function shortName(model: string, brand?: string): string {
     brand && model.toLowerCase().startsWith(brand.toLowerCase() + " ")
       ? model.slice(brand.length + 1)
       : model;
-  return s.replace(/\biphone\b/i, "iPhone");
+  return s.replace(/^xiaomi\s+(?=redmi|poco)/i, "").replace(/\biphone\b/i, "iPhone");
 }
 
 /** Five Daam Store phones across budgets, with their studio photos as they are. */

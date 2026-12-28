@@ -12,6 +12,7 @@ import { getThemeScript } from "@/lib/design/theme-script";
 import { cn } from "@/lib/utils";
 import "../globals.css";
 import { SiteRise } from "@/components/motion/site-rise";
+import "@/components/landing/landing.css";
 import { Suspense } from "react";
 
 const inter = Inter({

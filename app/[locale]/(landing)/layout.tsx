@@ -1,4 +1,3 @@
-import "@/components/landing/landing.css";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 

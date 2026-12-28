@@ -1,10 +1,13 @@
-import { BadgeCheck, PackageCheck, ShieldCheck } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { CatalogImage } from "@/components/daam/catalog-image";
 import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
+import { DaamLanding } from "@/components/landing/daam-landing";
+import { getLandingProps } from "@/lib/landing/data";
+import { Link } from "@/lib/i18n/navigation";
 import { formatPKR } from "@/lib/domain/pricing";
 import { brands, daamListings } from "@/lib/mock/marketplace";
-import { storeStagger } from "@/lib/store/motion";
 import { getTrendingSlugs } from "@/lib/store/trending";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,6 +20,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
   const brandParam = typeof sp.brand === "string" ? sp.brand : "all";
   const brand = brands.some((b) => b.slug === brandParam) ? brandParam : "all";
+  const sort = sp.sort === "low" || sp.sort === "high" ? sp.sort : "default";
   const [t, trending] = await Promise.all([getTranslations("DaamStore"), getTrendingSlugs()]);
 
   const phones: StorePhone[] = daamListings.map((l) => ({
@@ -34,58 +38,101 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   }));
   const inStock = phones.filter((p) => p.available).length;
 
-  const points = [
-    { Icon: PackageCheck, label: t("hlSealed") },
-    { Icon: BadgeCheck, label: t("hlPta") },
-    { Icon: ShieldCheck, label: t("hlSoldByDaam") },
+  const TILE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/store/";
+  const tiles = [
+    {
+      href: "/store?sort=high",
+      image: `${TILE}store-new.png`,
+      title: t("tileTopTitle"),
+      sub: t("tileTopSub"),
+      cta: t("tileShop"),
+    },
+    {
+      href: "/store?sort=low",
+      image: `${TILE}store-budget.png`,
+      title: t("tileBudgetTitle"),
+      sub: t("tileBudgetSub"),
+      cta: t("tileShop"),
+    },
+    {
+      href: "/phone-doctor",
+      image: `${TILE}store-finder.png`,
+      title: t("tileFinderTitle"),
+      sub: t("tileFinderSub"),
+      cta: t("tileAsk"),
+    },
   ];
 
+  const catalog = (
+    <DaamStore
+      key={`${q}|${brand}|${sort}`}
+      phones={phones}
+      brands={brands}
+      trending={trending}
+      initialQuery={q}
+      initialBrand={brand}
+      initialSort={sort}
+      focusSearch={sp.focus === "search"}
+    />
+  );
+
+  // Searching, a brand or a sort: straight to the phones, in the same Apple-style frame.
+  if (q !== "" || brand !== "all" || sort !== "default") {
+    return (
+      <div className="ap ap-store">
+        <main className="ap-wrap ap-store-list">
+          <h1 className="ap-store-title">{t("storeName")}</h1>
+          <p className="ap-store-count">{t("inStockCount", { count: inStock })}</p>
+          <div className="ap-catalog">{catalog}</div>
+        </main>
+      </div>
+    );
+  }
+
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 py-7 md:px-8 lg:px-10">
-      {q === "" && brand === "all" ? (
-        <section className="mb-7 grid gap-5 border border-border bg-white p-5 text-ink md:grid-cols-[1.3fr_1fr] md:items-center md:p-8">
-          <div>
-            <h1
-              style={storeStagger(0)}
-              className="store-in font-display text-[clamp(30px,4.4vw,56px)] leading-[0.95] font-extrabold tracking-[-1.6px] rtl:leading-[1.25]"
-            >
-              {t("heroTitle")}
-            </h1>
-            <p
-              style={storeStagger(1)}
-              className="store-in mt-3 max-w-[560px] text-[15px] font-medium text-body"
-            >
-              {t("intro")}
-            </p>
-            <p style={storeStagger(2)} className="store-in mt-3 font-mono text-[13px] font-bold">
-              {t("inStockCount", { count: inStock })}
-            </p>
+    <DaamLanding mode="store" {...getLandingProps()}>
+      {/* STORE TILES: Muse's scenes, one door each. */}
+      <section className="ap-wrap ap-tiles-sec" aria-labelledby="ap-tiles-title">
+        <h2 id="ap-tiles-title" className="ap-h2 ap-rise">
+          {t("tilesTitle")}
+        </h2>
+        <ul className="ap-tiles ap-stagger">
+          {tiles.map((tile) => (
+            <li key={tile.href}>
+              <Link href={tile.href} prefetch={false} className="ap-tile">
+                <CatalogImage
+                  src={tile.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 760px) 33vw, 100vw"
+                  className="ap-tile-img object-cover"
+                />
+                <span className="ap-tile-copy">
+                  <span className="ap-tile-h">{tile.title}</span>
+                  <span className="ap-tile-p">{tile.sub}</span>
+                  <span className="ap-link">
+                    {tile.cta}
+                    <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* EVERY PHONE: the full store, search, sort, cart and all. */}
+      <section id="all-phones" className="ap-band ap-catalog-sec" aria-labelledby="ap-all-title">
+        <div className="ap-wrap">
+          <div className="ap-row-head">
+            <h2 id="ap-all-title" className="ap-h2 ap-rise">
+              {t("allTitle")}
+            </h2>
+            <p className="ap-store-count">{t("inStockCount", { count: inStock })}</p>
           </div>
-          <ul className="flex flex-col gap-3">
-            {points.map(({ Icon, label }, i) => (
-              <li
-                key={label}
-                style={storeStagger(i + 3)}
-                className="store-in flex items-center gap-3 border border-border bg-sand px-4 py-3 text-[15px] font-bold"
-              >
-                <Icon aria-hidden className="size-5 shrink-0" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : (
-        <h1 className="sr-only">{t("storeName")}</h1>
-      )}
-      <DaamStore
-        key={`${q}|${brand}`}
-        phones={phones}
-        brands={brands}
-        trending={trending}
-        initialQuery={q}
-        initialBrand={brand}
-        focusSearch={sp.focus === "search"}
-      />
-    </main>
+          <div className="ap-catalog">{catalog}</div>
+        </div>
+      </section>
+    </DaamLanding>
   );
 }

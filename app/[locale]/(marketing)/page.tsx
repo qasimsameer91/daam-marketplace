@@ -1,12 +1,23 @@
-import { ArrowRight, Stethoscope } from "lucide-react";
-import Image from "next/image";
+import {
+  BadgeCheck,
+  ChevronRight,
+  Grid2x2,
+  PackageCheck,
+  Search,
+  ShieldCheck,
+  Stethoscope,
+  Tag,
+  Tags,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/lib/i18n/navigation";
-import { listings } from "@/lib/mock/marketplace";
-import { formatPKR } from "@/lib/domain/pricing";
-import { HeroCarousel } from "@/components/marketplace/hero-carousel";
+import { CatalogImage } from "@/components/daam/catalog-image";
 import { MarketListingCard, type MarketCard } from "@/components/daam/market-listing-card";
-import { browseScrollReveal, browseStagger } from "@/lib/browse/motion";
+import { ApShell } from "@/components/landing/ap-shell";
+import { HeroCarousel } from "@/components/marketplace/hero-carousel";
+import { formatPKR } from "@/lib/domain/pricing";
+import { Link } from "@/lib/i18n/navigation";
+import { getLandingProps, RENDER_BASE } from "@/lib/landing/data";
+import { listings } from "@/lib/mock/marketplace";
 
 const CITY_LABEL: Record<string, string> = {
   lahore: "Lahore",
@@ -16,15 +27,13 @@ const CITY_LABEL: Record<string, string> = {
   rawalpindi: "Rawalpindi",
 };
 
+/**
+ * Marketplace home in the landing page's flow: title and a row of doors, a full-bleed scene with
+ * search, fresh listings in a band, the dark Three.js Phone Doctor scene, two scene cards, Daam's
+ * own campaigns, brand tiles and a closing call. Every link and listing works as before.
+ */
 export default async function HomePage() {
   const t = await getTranslations("DaamHome");
-  const pd = await getTranslations("PhoneDoctor");
-
-  // Box-packed Daam stock lives on its own "New mobiles" page, not in the home/search flow.
-  const tabs: { label: string; href: string }[] = [
-    { label: t("tabAll"), href: "/phones" },
-    { label: t("tabUsed"), href: "/phones" },
-  ];
 
   const cards: MarketCard[] = listings.slice(0, 8).map((l) => {
     const approved = l.ptaStatus === "pta_approved";
@@ -47,193 +56,240 @@ export default async function HomePage() {
       battery: l.batteryHealth ? `${l.batteryHealth}%` : "100%",
     };
   });
+  const cities = new Set(listings.map((l) => l.citySlug)).size;
+  const { brands } = getLandingProps();
+
+  const doors = [
+    { href: "/phones", label: t("mRowAll"), Icon: Grid2x2 },
+    { href: "/store", label: t("mRowNew"), Icon: PackageCheck },
+    { href: "/sell", label: t("mRowSell"), Icon: Tag },
+    { href: "/phone-doctor", label: t("mRowDoctor"), Icon: Stethoscope },
+    { href: "/brands", label: t("mRowBrands"), Icon: Tags },
+    { href: "/pta-guide", label: t("mRowPta"), Icon: BadgeCheck },
+    { href: "/safety", label: t("mRowSafety"), Icon: ShieldCheck },
+  ] as const;
+
+  const scenes = [
+    {
+      href: "/safety",
+      image: `${RENDER_BASE}market/market-check.png`,
+      title: t("mCheckTitle"),
+      sub: t("mCheckSub"),
+      cta: t("mCheckCta"),
+    },
+    {
+      href: "/sell",
+      image: `${RENDER_BASE}market/sell.png`,
+      title: t("mSellTitle"),
+      sub: t("sellerBody"),
+      cta: t("startSelling"),
+    },
+  ];
 
   return (
-    <main className="mx-auto w-full max-w-[1440px]">
-      {/* HERO CAROUSEL */}
-      <section className="border-b border-border">
-        <HeroCarousel />
-        <div className="flex flex-wrap items-center gap-4 border-t border-border px-5 py-5 md:px-10">
-          <h1
-            style={browseStagger(1)}
-            className="browse-in font-display text-[clamp(22px,2.4vw,30px)] font-extrabold tracking-[-0.8px] md:me-auto"
-          >
-            {t("heroHeading")}
-          </h1>
-          <form
-            style={browseStagger(2)}
-            className="browse-in flex min-w-full flex-1 gap-3 md:max-w-[620px] md:min-w-[320px]"
-          >
-            <div className="flex flex-1 items-center gap-[10px] border border-border bg-white px-4">
-              <span className="text-[17px] opacity-60">⌕</span>
-              <input
-                placeholder={t("searchPlaceholder")}
-                className="w-full border-none bg-transparent py-[13px] text-[15px] text-ink outline-none"
-              />
-            </div>
-            <Link
-              href="/phones"
-              className="browse-press flex items-center border border-border bg-lime px-6 font-display text-base font-bold whitespace-nowrap text-ink"
-            >
-              {t("findPhones")}
-            </Link>
-          </form>
-        </div>
-      </section>
-
-      {/* FILTER BAR — stacks on mobile, horizontal .dc.html bar on md+ */}
-      <section className="flex flex-col border-b border-border md:flex-row md:flex-wrap md:items-stretch">
-        <div className="flex items-stretch border-b border-border md:border-b-0">
-          {tabs.map((tab, i) => (
-            <Link
-              key={tab.label}
-              href={tab.href}
-              className={`browse-press flex-1 py-[14px] text-center font-display text-[15px] font-bold md:flex-none md:px-[26px] ${i > 0 ? "border-s border-border" : ""} ${i === 0 ? "bg-lime" : "bg-transparent"} text-ink`}
-            >
-              {tab.label}
-            </Link>
-          ))}
-        </div>
-        <div className="flex flex-col gap-3 px-5 py-4 md:min-w-[280px] md:flex-1 md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-[22px] md:border-s md:border-border md:px-10 md:py-3">
-          <label className="flex items-center justify-between gap-[10px] text-sm font-semibold md:justify-start">
-            {t("budget")}:
-            <select className="min-w-0 flex-1 border border-border bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
-              <option>{t("budgetAny")}</option>
-              <option>{t("budgetU50")}</option>
-              <option>{t("budget50to100")}</option>
-              <option>{t("budgetOver100")}</option>
-            </select>
-          </label>
-          <label className="flex items-center justify-between gap-[10px] text-sm font-semibold md:justify-start">
-            {t("cityLabel")}:
-            <select className="min-w-0 flex-1 border border-border bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
-              <option>Lahore</option>
-              <option>Karachi</option>
-              <option>Islamabad</option>
-              <option>Faisalabad</option>
-            </select>
-          </label>
-          <label className="flex items-center justify-between gap-[10px] text-sm font-semibold md:justify-start">
-            {t("sort")}:
-            <select className="min-w-0 flex-1 border border-border bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
-              <option>{t("sortNewest")}</option>
-              <option>{t("sortLow")}</option>
-              <option>{t("sortHigh")}</option>
-            </select>
-          </label>
-        </div>
-      </section>
-
-      {/* FRESH LISTINGS */}
-      <section className="px-5 pt-[34px] pb-12 md:px-10">
-        <div className="mb-[22px] flex items-end justify-between">
-          <h2 className="font-display text-[clamp(30px,3.6vw,46px)] font-extrabold tracking-[-1.5px]">
-            {t("fresh")}
-          </h2>
-          <Link
-            href="/phones"
-            className="flex items-center gap-[7px] border-b border-border pb-[3px] text-[15px] font-bold"
-          >
-            {t("viewAll")}
-          </Link>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-6">
-          {cards.map((card, index) => {
-            const reveal = browseScrollReveal(index);
-            return (
-              <MarketListingCard
-                key={card.id}
-                card={card}
-                className={reveal.className}
-                style={reveal.style}
-              />
-            );
-          })}
-        </div>
-      </section>
-
-      {/* PHONE DOCTOR — value estimate entry point (estimate only, not an offer) */}
-      <section className="mb-[54px] px-5 md:px-10" aria-labelledby="home-phone-doctor">
-        <div className="grid overflow-hidden border border-border bg-surface md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <div className="flex flex-col justify-center gap-4 px-6 py-8 md:px-11 md:py-[46px]">
-            <div className="text-[13px] font-bold tracking-[2px] text-clay-ink">
-              {pd("home.eyebrow")}
-            </div>
-            <h2
-              id="home-phone-doctor"
-              className="font-display text-[clamp(28px,3.4vw,42px)] leading-none font-extrabold tracking-[-1px] rtl:leading-[1.6]"
-            >
-              {pd("home.title")}
-            </h2>
-            <p className="max-w-[440px] text-[15px] font-medium text-muted-foreground">
-              {pd("home.body")}
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/phone-doctor"
-                prefetch={false}
-                className="inline-flex items-center gap-2 border border-border bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink transition-transform duration-(--duration-fast) active:scale-[0.98] reduced-motion:active:scale-100"
-              >
-                <Stethoscope aria-hidden className="size-4" />
-                {pd("home.cta")}
-                <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
-              </Link>
-              <span className="text-xs text-muted-foreground">{pd("home.note")}</span>
-            </div>
-          </div>
-          <ul
-            aria-hidden
-            className="grid grid-cols-3 gap-3 border-t border-border bg-sand p-6 md:border-s-2 md:border-t-0 md:p-10"
-          >
-            {(["front", "back", "sides"] as const).map((slot) => (
-              <li
-                key={slot}
-                className="flex aspect-[3/4] flex-col items-center justify-end gap-2 border border-border bg-paper p-2 text-ink"
-              >
-                <span className="flex size-full items-center justify-center">
-                  <span
-                    className={
-                      slot === "sides"
-                        ? "h-3/4 w-2 rounded-full border border-border"
-                        : "h-3/4 w-1/2 rounded-[10px] border border-border"
-                    }
-                  />
-                </span>
-                <span className="text-xs font-bold">{pd(`photos.slots.${slot}`)}</span>
+    <ApShell className="ap-market">
+      <main>
+        {/* TITLE + DOORS */}
+        <header className="ap-wrap ap-head">
+          <h1 className="ap-title">{t("mTitle")}</h1>
+          <ul className="ap-models" aria-label={t("mTitle")}>
+            {doors.map(({ href, label, Icon }) => (
+              <li key={href}>
+                <Link href={href} prefetch={false} className="ap-model">
+                  <span className="ap-model-img ap-model-icon">
+                    <Icon aria-hidden strokeWidth={1.6} />
+                  </span>
+                  <span>{label}</span>
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </header>
 
-      {/* CAMPAIGN STRIP */}
-      <section className="mb-[54px] px-5 md:px-10">
-        <div className="browse-scroll-in grid min-h-[300px] grid-cols-1 overflow-hidden border border-border md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="flex flex-col justify-center gap-4 bg-ink px-11 py-[46px] text-paper">
-            <div className="text-[13px] font-bold tracking-[2px] text-lime">{t("forSellers")}</div>
-            <h3 className="font-display text-[clamp(28px,3.4vw,42px)] leading-none font-extrabold tracking-[-1px]">
-              {t("sellerTitle")}
-            </h3>
-            <p className="max-w-[360px] text-[15px] font-medium text-paper/80">{t("sellerBody")}</p>
-            <Link
-              href="/sell"
-              prefetch={false}
-              className="browse-press self-start border border-lime bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink"
-            >
+        {/* HERO SCENE WITH SEARCH */}
+        <section className="ap-wrap" aria-labelledby="ap-m-hero">
+          <div className="ap-scene">
+            <CatalogImage
+              src={`${RENDER_BASE}market/market-hero.png`}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 760px) 100vw, 1260px"
+              className="ap-scene-img object-cover"
+            />
+            <div className="ap-scene-copy">
+              <h2 id="ap-m-hero" className="ap-h2">
+                {t("mHeroA")} <span className="ap-grey">{t("mHeroB")}</span>
+              </h2>
+              <p className="ap-lead">{t("mHeroSub")}</p>
+              <form action="/phones" method="get" role="search" className="ap-search">
+                <Search aria-hidden className="ap-search-icon" />
+                <input
+                  name="q"
+                  placeholder={t("searchPlaceholder")}
+                  aria-label={t("searchPlaceholder")}
+                  autoComplete="off"
+                />
+                <button type="submit" className="ap-btn ap-btn-sm">
+                  {t("findPhones")}
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        {/* FRESH LISTINGS */}
+        <section className="ap-band" aria-labelledby="ap-m-fresh">
+          <div className="ap-wrap">
+            <div className="ap-row-head">
+              <h2 id="ap-m-fresh" className="ap-h2 ap-rise">
+                {t("fresh")}
+              </h2>
+              <Link href="/phones" prefetch={false} className="ap-link">
+                {t("viewAll")}
+                <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
+              </Link>
+            </div>
+            <div className="ap-mcards ap-stagger">
+              {cards.map((card) => (
+                <MarketListingCard key={card.id} card={card} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* DARK PHONE DOCTOR SCENE */}
+        <section className="ap-dark" aria-labelledby="ap-m-dark">
+          <canvas className="ap-beam" aria-hidden />
+          <div className="ap-beam-css" aria-hidden />
+          <div className="ap-dark-phone" aria-hidden>
+            <CatalogImage
+              src={`${RENDER_BASE}galaxy-s24-ultra/back-3q-v2.png`}
+              alt=""
+              fill
+              sizes="(max-width: 760px) 80vw, 40vw"
+              className="object-contain"
+            />
+          </div>
+          <div className="ap-wrap ap-dark-copy">
+            <p className="ap-dark-name">{t("mDarkName")}</p>
+            <h2 id="ap-m-dark" className="ap-dark-h ap-rise">
+              {t("mDarkLine")}
+            </h2>
+            <dl className="ap-stats">
+              <div>
+                <dt>{t("mStatListings")}</dt>
+                <dd>{listings.length.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>{t("mStatCities")}</dt>
+                <dd>{cities}</dd>
+              </div>
+              <div>
+                <dt>{t("mStatFree")}</dt>
+                <dd>{t("mFree")}</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="ap-buybar">
+            <p>
+              <strong>{t("mDarkName")}</strong>
+              <span>{t("mDarkNote")}</span>
+            </p>
+            <Link href="/phone-doctor" prefetch={false} className="ap-btn ap-btn-lime">
+              {t("mDarkCta")}
+            </Link>
+          </div>
+        </section>
+
+        {/* TWO SCENES: BUY SMART, SELL FAST */}
+        <section className="ap-wrap ap-tiles-sec" aria-labelledby="ap-m-scenes">
+          <h2 id="ap-m-scenes" className="ap-h2 ap-rise">
+            {t("mScenesTitle")}
+          </h2>
+          <ul className="ap-tiles ap-tiles-2 ap-stagger">
+            {scenes.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} prefetch={false} className="ap-tile">
+                  <CatalogImage
+                    src={s.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 760px) 50vw, 100vw"
+                    className="ap-tile-img object-cover"
+                  />
+                  <span className="ap-tile-copy">
+                    <span className="ap-tile-h">{s.title}</span>
+                    <span className="ap-tile-p">{s.sub}</span>
+                    <span className="ap-link">
+                      {s.cta}
+                      <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* DAAM'S OWN CAMPAIGNS (set in admin) */}
+        <section className="ap-wrap ap-campaign" aria-labelledby="ap-m-camp">
+          <h2 id="ap-m-camp" className="ap-h2 ap-rise">
+            {t("mCampaign")}
+          </h2>
+          <div className="ap-campaign-frame">
+            <HeroCarousel />
+          </div>
+        </section>
+
+        {/* BRANDS */}
+        <section className="ap-band ap-brands" aria-labelledby="ap-m-brands">
+          <div className="ap-wrap">
+            <h2 id="ap-m-brands" className="ap-h2 ap-rise">
+              {t("mBrandsTitle")}
+            </h2>
+            <ul className="ap-brand-list ap-stagger">
+              {brands.map((b) => (
+                <li key={b.slug}>
+                  <Link
+                    href={`/phones/${b.slug}`}
+                    prefetch={false}
+                    className={b.image ? "ap-brand ap-brand-tile" : "ap-brand"}
+                  >
+                    {b.image ? (
+                      <span className="ap-brand-img">
+                        <CatalogImage
+                          src={b.image}
+                          alt=""
+                          fill
+                          sizes="120px"
+                          className="object-contain"
+                        />
+                      </span>
+                    ) : null}
+                    <span>{b.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* CLOSING */}
+        <section className="ap-wrap ap-final" aria-labelledby="ap-m-final">
+          <h2 id="ap-m-final" className="ap-h2 ap-rise">
+            {t("mFinalTitle")}
+          </h2>
+          <div className="ap-ctas ap-ctas-center">
+            <Link href="/phones" prefetch={false} className="ap-btn">
+              {t("findPhones")}
+            </Link>
+            <Link href="/sell" prefetch={false} className="ap-btn ap-btn-ghost">
               {t("startSelling")}
             </Link>
           </div>
-          <div className="relative min-h-[220px] overflow-hidden">
-            <Image
-              src="/campaigns/seller-titanium.png"
-              alt=""
-              fill
-              sizes="(min-width:768px) 55vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </ApShell>
   );
 }

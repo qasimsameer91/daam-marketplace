@@ -51,17 +51,15 @@ export function SiteHeader() {
   ] as const;
   return (
     <>
-      <div className="bg-sand px-4 py-2 text-center text-[0.65rem] tracking-wide text-muted-foreground sm:text-xs">
-        {r("announcement")}
-      </div>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="ap-gribbon">{r("announcement")}</div>
+      <header className="ap-gnav sticky top-0 z-40">
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-button focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
         >
           {t("skipToContent")}
         </a>
-        <div className="mx-auto flex min-h-20 max-w-[1380px] items-center gap-4 px-5 md:px-8 lg:px-10">
+        <div className="mx-auto flex min-h-14 max-w-[1380px] items-center gap-4 px-5 md:px-8 lg:px-10">
           <Link
             href="/"
             aria-label={`DAAM ${t("home")}`}
@@ -257,7 +255,7 @@ export function SiteFooter() {
   const r = useTranslations("Redesign");
   const shops = useTranslations("Shops");
   return (
-    <footer className="mt-20 border-t border-border bg-sand/60 pt-12 pb-24 md:pt-16 md:pb-8">
+    <footer className="ap-gfoot pt-12 pb-24 md:pt-16 md:pb-8">
       <div className="mx-auto max-w-[1380px] px-5 md:px-8 lg:px-10">
         <div className="grid gap-10 pb-12 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>

@@ -60,7 +60,7 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
   const headerSearch = path !== "/store";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 text-foreground backdrop-blur-md">
+    <header className="ap-gnav sticky top-0 z-40 text-foreground">
       <a
         href="#store-content"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
@@ -114,11 +114,7 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
 /** Honest status line under the store header. */
 export function StoreNotice() {
   const t = useTranslations("DaamStore");
-  return (
-    <div className="bg-lime px-4 py-2 text-center text-[12px] font-semibold text-ink sm:text-[13px]">
-      {t("orderingNotice")}
-    </div>
-  );
+  return <div className="ap-gribbon">{t("orderingNotice")}</div>;
 }
 
 /** Store's own bottom bar on phones: store home, search, cart, back to the marketplace. */
@@ -142,7 +138,7 @@ export function StoreMobileNav() {
   return (
     <nav
       aria-label={t("storeNav")}
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] text-muted-foreground backdrop-blur-md md:hidden"
+      className="ap-gtab fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 pb-[env(safe-area-inset-bottom)] text-muted-foreground md:hidden"
     >
       {items.map(({ href, label, Icon, active }) => (
         <Link
@@ -194,7 +190,7 @@ export function StoreMobileNav() {
 export function StoreFooter() {
   const t = useTranslations("DaamStore");
   return (
-    <footer className="mt-16 border-t border-border bg-muted px-4 pt-8 pb-28 text-foreground md:px-8 md:pb-10 lg:px-10">
+    <footer className="ap-gfoot px-4 pt-8 pb-28 text-foreground md:px-8 md:pb-10 lg:px-10">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <StoreLogo label={t("storeName")} />

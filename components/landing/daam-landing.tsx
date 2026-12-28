@@ -2,9 +2,10 @@
 
 import { ArrowRight, ChevronRight, Grid2x2, Stethoscope } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { Link } from "@/lib/i18n/navigation";
+import { useApMotion } from "./use-ap-motion";
 
 export interface LandingPhone {
   id: string;
@@ -23,17 +24,13 @@ export interface LandingPhone {
 interface Props {
   phones: LandingPhone[];
   stats: { inStock: number; brands: number };
-  brands: { slug: string; name: string }[];
+  brands: { slug: string; name: string; image?: string }[];
   /** Muse's full-bleed scenes for the four "why Daam" tabs, in tab order. */
   highlightImages?: string[];
-}
-
-function prefersReduced(): boolean {
-  if (typeof window === "undefined") return false;
-  return (
-    document.documentElement.dataset.reducedMotion === "true" ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  /** "store": the same page inside the Daam Store, whose own header and footer frame it. */
+  mode?: "landing" | "store";
+  /** Extra sections placed after the brands (the store's catalog). */
+  children?: ReactNode;
 }
 
 /** Best cut-out picture of a phone: Muse's render, or its studio photo. */
@@ -49,7 +46,16 @@ function pic(
  * a hero card with floating 3D phones, the lineup cards, a dark flagship scene lit by a Three.js
  * beam, the "why Daam" highlights, brands and a closing call. Buttons stay in Daam's own colours.
  */
-export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
+export function DaamLanding({
+  phones,
+  stats,
+  brands,
+  highlightImages,
+  mode = "landing",
+  children,
+}: Props) {
+  const store = mode === "store";
+  const shopHref = store ? "/store#all-phones" : "/store";
   const t = useTranslations("Landing");
   const root = useRef<HTMLDivElement>(null);
   const beam = useRef<HTMLCanvasElement>(null);
@@ -86,157 +92,45 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
     },
   ];
 
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const reduced = prefersReduced();
-    let disposed = false;
-    const cleanups: (() => void)[] = [];
-
-    (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (disposed) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const q = gsap.utils.selector(el);
-
-      // Three.js beam for the dark scene; the CSS glow stays if WebGL can't start.
-      let scene: import("./beam-scene").BeamScene | null = null;
-      if (beam.current) {
-        try {
-          const { createBeamScene } = await import("./beam-scene");
-          if (disposed) return;
-          scene = createBeamScene(beam.current, reduced);
-          cleanups.push(() => scene?.dispose());
-        } catch {
-          setWebgl(false);
-        }
-      }
-
-      // Floating hero phones lean with the mouse, by depth.
-      const fl = el.querySelector<HTMLElement>(".ap-float");
-      const setX = fl ? gsap.quickTo(fl, "--mx", { duration: 1.2, ease: "power3.out" }) : null;
-      const setY = fl ? gsap.quickTo(fl, "--my", { duration: 1.2, ease: "power3.out" }) : null;
-      const onMove = (e: PointerEvent) => {
-        const x = (e.clientX / innerWidth) * 2 - 1;
-        const y = (e.clientY / innerHeight) * 2 - 1;
-        scene?.setPointer(x, y);
-        if (!reduced && e.pointerType === "mouse") {
-          setX?.(x);
-          setY?.(y);
-        }
-      };
-      addEventListener("pointermove", onMove, { passive: true });
-      cleanups.push(() => removeEventListener("pointermove", onMove));
-
-      if (reduced) {
-        scene?.setProgress(1);
-        return;
-      }
-
-      // Headings rise and darken into place, as on Apple's pages.
-      q(".ap-rise").forEach((node: Element) => {
-        gsap.fromTo(
-          node,
-          { y: 36, opacity: 0.15 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: node, start: "top 88%" },
-          },
-        );
-      });
-      // Cards come in one after another.
-      q(".ap-stagger").forEach((group: Element) => {
-        gsap.from(group.children, {
-          y: 48,
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: group, start: "top 85%" },
-        });
-      });
-      // Hero phones settle in from below.
-      gsap.from(q(".ap-fl"), {
-        yPercent: 24,
-        opacity: 0,
-        duration: 1.6,
-        ease: "expo.out",
-        stagger: 0.12,
-        delay: 0.15,
-      });
-      // Dark scene: the light opens, the phone rises and turns toward you.
-      const dark = q(".ap-dark")[0];
-      if (dark) {
-        const st = ScrollTrigger.create({
-          trigger: dark,
-          start: "top 75%",
-          end: "center center",
-          scrub: true,
-          onUpdate: (self) => scene?.setProgress(self.progress),
-        });
-        cleanups.push(() => st.kill());
-        gsap.fromTo(
-          q(".ap-dark-phone"),
-          { yPercent: 18, scale: 0.86, rotate: -6 },
-          {
-            yPercent: 0,
-            scale: 1,
-            rotate: 0,
-            ease: "none",
-            scrollTrigger: { trigger: dark, start: "top bottom", end: "center center", scrub: 1 },
-          },
-        );
-      }
-    })();
-
-    return () => {
-      disposed = true;
-      cleanups.forEach((fn) => fn());
-      import("gsap/ScrollTrigger").then(({ ScrollTrigger }) =>
-        ScrollTrigger.getAll().forEach((s) => s.kill()),
-      );
-    };
-  }, []);
+  useApMotion(root, beam, setWebgl);
 
   return (
     <div ref={root} className="ap">
-      {/* NAV */}
-      <nav className="ap-nav" aria-label={t("navLabel")}>
-        <div className="ap-wrap ap-nav-in">
-          <Link href="/" prefetch={false} className="ap-logo">
-            [ DAAM ]
-          </Link>
-          <div className="ap-nav-links">
-            <Link href="/store" prefetch={false}>
-              {t("navStore")}
-            </Link>
-            <Link href="/phone-doctor" prefetch={false}>
-              {t("navDoctor")}
-            </Link>
-            <Link href="/sell" prefetch={false}>
-              {t("navSell")}
-            </Link>
-            <Link href="/" prefetch={false}>
-              {t("navMarket")}
-            </Link>
-          </div>
-        </div>
-      </nav>
+      {store ? null : (
+        <>
+          {/* NAV */}
+          <nav className="ap-nav" aria-label={t("navLabel")}>
+            <div className="ap-wrap ap-nav-in">
+              <Link href="/" prefetch={false} className="ap-logo">
+                [ DAAM ]
+              </Link>
+              <div className="ap-nav-links">
+                <Link href="/store" prefetch={false}>
+                  {t("navStore")}
+                </Link>
+                <Link href="/phone-doctor" prefetch={false}>
+                  {t("navDoctor")}
+                </Link>
+                <Link href="/sell" prefetch={false}>
+                  {t("navSell")}
+                </Link>
+                <Link href="/" prefetch={false}>
+                  {t("navMarket")}
+                </Link>
+              </div>
+            </div>
+          </nav>
 
-      {/* RIBBON */}
-      <p className="ap-ribbon">
-        {t("ribbon")}{" "}
-        <Link href="/store" prefetch={false}>
-          {t("ribbonLink")}
-          <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
-        </Link>
-      </p>
+          {/* RIBBON */}
+          <p className="ap-ribbon">
+            {t("ribbon")}{" "}
+            <Link href="/store" prefetch={false}>
+              {t("ribbonLink")}
+              <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
+            </Link>
+          </p>
+        </>
+      )}
 
       <main>
         {/* TITLE + MODEL ROW */}
@@ -260,7 +154,7 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
               </li>
             ))}
             <li>
-              <Link href="/store" prefetch={false} className="ap-model">
+              <Link href={shopHref} prefetch={false} className="ap-model">
                 <span className="ap-model-img ap-model-icon">
                   <Grid2x2 aria-hidden />
                 </span>
@@ -287,7 +181,7 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
               </h2>
               <p className="ap-lead">{t("sub")}</p>
               <div className="ap-ctas">
-                <Link href="/store" prefetch={false} className="ap-btn">
+                <Link href={shopHref} prefetch={false} className="ap-btn">
                   {t("ctaShop")}
                 </Link>
                 <Link href="/phone-doctor" prefetch={false} className="ap-btn ap-btn-ghost">
@@ -324,7 +218,7 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
               <h2 id="ap-lineup-title" className="ap-h2 ap-rise">
                 {t("lineupTitle")}
               </h2>
-              <Link href="/store" prefetch={false} className="ap-link">
+              <Link href={shopHref} prefetch={false} className="ap-link">
                 {t("lineupAll")}
                 <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
               </Link>
@@ -456,8 +350,23 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
             <ul className="ap-brand-list ap-stagger">
               {brands.map((b) => (
                 <li key={b.slug}>
-                  <Link href={`/store?brand=${b.slug}`} prefetch={false} className="ap-brand">
-                    {b.name}
+                  <Link
+                    href={`/store?brand=${b.slug}`}
+                    prefetch={false}
+                    className={b.image ? "ap-brand ap-brand-tile" : "ap-brand"}
+                  >
+                    {b.image ? (
+                      <span className="ap-brand-img">
+                        <CatalogImage
+                          src={b.image}
+                          alt=""
+                          fill
+                          sizes="120px"
+                          className="object-contain"
+                        />
+                      </span>
+                    ) : null}
+                    <span>{b.name}</span>
                   </Link>
                 </li>
               ))}
@@ -465,26 +374,34 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
           </div>
         </section>
 
-        {/* CLOSING */}
-        <section className="ap-wrap ap-final" aria-labelledby="ap-final-title">
-          <h2 id="ap-final-title" className="ap-h2 ap-rise">
-            {t("fA")} <span className="ap-grey">{t("fB")}</span>
-          </h2>
-          <Link href="/store" prefetch={false} className="ap-btn">
-            {t("ctaShop")}
-            <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
-          </Link>
-        </section>
+        {children}
+
+        {store ? null : (
+          <>
+            {/* CLOSING */}
+            <section className="ap-wrap ap-final" aria-labelledby="ap-final-title">
+              <h2 id="ap-final-title" className="ap-h2 ap-rise">
+                {t("fA")} <span className="ap-grey">{t("fB")}</span>
+              </h2>
+              <Link href="/store" prefetch={false} className="ap-btn">
+                {t("ctaShop")}
+                <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
+              </Link>
+            </section>
+          </>
+        )}
       </main>
 
-      <footer className="ap-foot">
-        <div className="ap-wrap ap-foot-in">
-          <span>[ DAAM ] · {t("footer")}</span>
-          <Link href="/" prefetch={false}>
-            {t("footerLink")}
-          </Link>
-        </div>
-      </footer>
+      {store ? null : (
+        <footer className="ap-foot">
+          <div className="ap-wrap ap-foot-in">
+            <span>[ DAAM ] · {t("footer")}</span>
+            <Link href="/" prefetch={false}>
+              {t("footerLink")}
+            </Link>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

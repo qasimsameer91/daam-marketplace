@@ -1,8 +1,8 @@
 /* Daam landing page, in Apple's flow. Buttons keep Daam's own plum and lime. */
 .ap {
   --font-ap:
-    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-lp-inter),
-    "Helvetica Neue", Arial, sans-serif;
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    var(--font-lp-inter, var(--font-inter)), "Helvetica Neue", Arial, sans-serif;
   --ap-bg: #fff;
   --ap-band: #f5f5f7;
   --ap-ink: #1d1d1f;
@@ -612,6 +612,58 @@
   background: var(--ap-plum);
   color: #fff !important;
 }
+/* Brand tiles with Muse's phone of each brand, Apple "shop by product" style. */
+.ap-brand-list:has(.ap-brand-tile) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+.ap-brand-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 14px 18px;
+  border-radius: 18px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ap-brand-tile:hover {
+  background: #fff;
+  color: inherit !important;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.3);
+}
+.ap-brand-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 120px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ap-brand-tile:hover .ap-brand-img {
+  transform: scale(1.06);
+}
+@media (max-width: 760px) {
+  .ap-brand-list:has(.ap-brand-tile) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .ap-brand-tile {
+    padding: 14px 6px 12px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-brand-tile,
+  .ap-brand-img {
+    transition: none;
+  }
+}
 
 /* closing + footer */
 .ap-final {
@@ -723,4 +775,426 @@
 .ap-hl-stage[data-scenes] .ap-hl-img img {
   object-fit: cover !important;
   filter: none;
+}
+
+/* ===== Daam Store in the landing's flow ===== */
+.ap.ap-store {
+  min-height: auto;
+}
+.ap-store-list {
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: 120px;
+}
+.ap-store-title {
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.ap-store-count {
+  margin-top: 8px;
+  color: var(--ap-sub);
+  font-size: 17px;
+}
+
+/* Store tiles: Muse's three scenes */
+.ap-tiles-sec {
+  padding-top: clamp(80px, 9vw, 130px);
+  padding-bottom: clamp(60px, 7vw, 100px);
+}
+.ap-tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+}
+.ap-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--ap-band);
+  isolation: isolate;
+}
+.ap-tile-img {
+  object-position: 72% 78%;
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ap-tile:hover .ap-tile-img {
+  transform: scale(1.045);
+}
+.ap-tile-copy {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(24px, 2.6vw, 36px);
+}
+.ap-tile-h {
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ap-tile-p {
+  max-width: 17rem;
+  color: var(--ap-sub);
+  font-size: 17px;
+  line-height: 1.35;
+}
+.ap-tile .ap-link {
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  .ap-tiles {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ap-tile {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* The full catalog, restyled to sit in the landing's band */
+.ap-catalog-sec {
+  padding-bottom: clamp(90px, 10vw, 140px);
+}
+.ap-catalog h2 {
+  font-family: var(--font-ap);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ap-catalog [role="search"] > div {
+  border: 0;
+  border-radius: 980px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
+}
+.ap-catalog [role="search"] button {
+  border-radius: 980px;
+}
+.ap-catalog select {
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+.ap-catalog .store-press {
+  border-radius: 980px;
+}
+.ap-catalog :is(.store-card, .store-lift) {
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ap-catalog :is(.store-card, .store-lift):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 26px 50px -30px rgb(0 0 0 / 0.38);
+}
+.ap-catalog :is(.store-card, .store-lift) > :first-child {
+  border-bottom: 0;
+  background: #fff;
+}
+.ap-catalog .store-photo,
+.ap-catalog .store-photo-alt {
+  object-fit: contain;
+  padding: 8%;
+  mix-blend-mode: multiply;
+  filter: brightness(1.11) contrast(1.06);
+}
+.ap-catalog .daam-shine-host {
+  padding: 0;
+  background: none;
+  font-family: var(--font-ap);
+  font-size: 17px;
+  font-weight: 500;
+}
+.ap-catalog .store-card :is(a, div) {
+  font-family: var(--font-ap);
+}
+.ap-catalog .store-card button {
+  border: 0;
+  border-radius: 980px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ap-catalog .store-card button:first-child {
+  background: var(--ap-plum);
+  color: #fff;
+}
+.ap-catalog .store-card button.bg-lime,
+.ap-catalog .store-card button:last-child {
+  background: var(--ap-lime);
+  color: var(--ap-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-tile-img,
+  .ap-catalog :is(.store-card, .store-lift) {
+    transition: none;
+  }
+}
+
+/* ===== Site-wide brand chrome, matching the landing's nav, ribbon and footer ===== */
+.ap-gnav {
+  background: rgb(251 251 253 / 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.ap-gnav :is(a, button) {
+  font-size: 13px;
+  font-weight: 400;
+}
+.ap-gnav :is(a, button).border,
+.ap-gnav .store-press {
+  border-color: transparent;
+  background: transparent;
+  border-radius: 980px;
+}
+.ap-gnav :is(a, button).bg-lime {
+  background: var(--color-plum, #2b0f1c);
+  color: #fff;
+  border-color: transparent;
+  min-height: 32px;
+  padding-inline: 14px;
+}
+.ap-gnav :is(a, button):hover {
+  opacity: 1;
+}
+.ap-gnav .nav-editorial-link::after {
+  display: none;
+}
+.ap-gribbon {
+  background: #f5f5f7;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
+}
+.ap-gfoot {
+  margin-top: 0;
+  border-top: 0;
+  background: #f5f5f7;
+  color: #6e6e73;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+.ap-gfoot :is(h2, h3) {
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+}
+.ap-gfoot a {
+  color: #424245;
+  font-size: 12px;
+  font-weight: 400;
+}
+.ap-gfoot a:hover {
+  color: #1d1d1f;
+  text-decoration: underline;
+}
+.ap-gtab {
+  background: rgb(251 251 253 / 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+}
+.ap-gtab .bg-lime {
+  background: transparent;
+  color: #1d1d1f;
+}
+
+/* ===== Marketplace home in the landing's flow ===== */
+.ap.ap-market {
+  min-height: auto;
+}
+.ap-scene {
+  position: relative;
+  margin-top: clamp(28px, 4vw, 48px);
+  min-height: min(680px, 80svh);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--ap-band);
+  isolation: isolate;
+}
+.ap-scene-img {
+  z-index: -1;
+  object-position: 70% 50%;
+}
+.ap-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.92) 0%,
+    rgb(255 255 255 / 0.72) 38%,
+    transparent 64%
+  );
+}
+:dir(rtl) .ap-scene::before {
+  background: linear-gradient(
+    270deg,
+    rgb(255 255 255 / 0.92) 0%,
+    rgb(255 255 255 / 0.72) 38%,
+    transparent 64%
+  );
+}
+.ap-scene-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  padding: clamp(36px, 5vw, 72px) clamp(24px, 4vw, 56px);
+}
+.ap-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  max-width: 520px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 980px;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.04),
+    0 18px 40px -26px rgb(0 0 0 / 0.35);
+}
+.ap-search-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ap-grey);
+}
+.ap-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ap-ink);
+  outline: none;
+  padding: 8px 0;
+}
+.ap-search input::placeholder {
+  color: var(--ap-grey);
+}
+@media (max-width: 760px) {
+  .ap-scene {
+    min-height: 620px;
+  }
+  .ap-scene-img {
+    object-position: 60% 100%;
+  }
+  .ap-scene::before {
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.95) 0%,
+      rgb(255 255 255 / 0.8) 46%,
+      transparent 72%
+    );
+  }
+}
+
+/* listing cards inside the band */
+.ap-mcards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+.ap-mcards > * {
+  border: 0 !important;
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+  font-family: var(--font-ap);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ap-mcards > *:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 26px 50px -30px rgb(0 0 0 / 0.38) !important;
+}
+.ap-mcards > * > :first-child {
+  border-bottom: 0;
+  background: #fbfbfd;
+}
+.ap-mcards .bg-lime {
+  padding: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 500;
+}
+.ap-mcards :is(span, div).border {
+  border-color: transparent;
+  background: #f5f5f7;
+  border-radius: 980px;
+}
+@media (max-width: 1000px) {
+  .ap-mcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* two scene tiles */
+.ap-tiles.ap-tiles-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.ap-tiles-2 .ap-tile {
+  aspect-ratio: 16 / 12;
+}
+.ap-tiles-2 .ap-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(255 255 255 / 0.55) 34%,
+    transparent 58%
+  );
+}
+.ap-tiles-2 .ap-tile-copy {
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  .ap-tiles.ap-tiles-2 {
+    grid-template-columns: 1fr;
+  }
+  .ap-tiles-2 .ap-tile {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Daam campaigns, framed */
+.ap-campaign {
+  padding-bottom: clamp(70px, 8vw, 110px);
+}
+.ap-campaign-frame {
+  margin-top: 32px;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.ap-ctas-center {
+  justify-content: center;
 }

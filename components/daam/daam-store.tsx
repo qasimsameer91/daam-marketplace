@@ -42,6 +42,7 @@ interface DaamStoreProps {
   trending?: string[];
   initialQuery?: string;
   initialBrand?: string;
+  initialSort?: "default" | "low" | "high";
   /** Put the cursor in the search box (store bottom bar "Search"). */
   focusSearch?: boolean;
 }
@@ -57,6 +58,7 @@ export function DaamStore({
   trending = [],
   initialQuery = "",
   initialBrand = "all",
+  initialSort = "default",
   focusSearch = false,
 }: DaamStoreProps) {
   const cardMotion = useCardMotion();
@@ -65,7 +67,7 @@ export function DaamStore({
   const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(initialQuery);
   const [brand, setBrand] = useState<string>(initialBrand);
-  const [sort, setSort] = useState<"default" | "low" | "high">("default");
+  const [sort, setSort] = useState<"default" | "low" | "high">(initialSort);
   const [shown, setShown] = useState(PAGE);
   const cart = useStoreCart();
   const signature = useAddToCartSignature();

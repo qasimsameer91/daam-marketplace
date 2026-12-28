@@ -52,7 +52,7 @@ export default function LandingPage() {
   const inStock = daamListings.filter((l) => !l.unavailable && !l.comingSoon).length;
   const brandNames = [...new Set(daamListings.filter((l) => !l.unavailable).map((l) => l.brand))]
     .map((slug) => brands.find((b) => b.slug === slug)?.name)
-    .filter((n): n is string => Boolean(n));
+    .filter((n): n is string => Boolean(n) && n !== "Other");
 
   return (
     <DaamLanding

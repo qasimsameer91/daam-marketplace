@@ -889,3 +889,19 @@
     transition: none;
   }
 }
+
+/* Studio photos sit on a light grey sweep: multiply melts it into the cream page. */
+.lp-layer-img img,
+.lp-fallback img,
+.lp-thumb img {
+  mix-blend-mode: multiply;
+}
+.lp-fallback {
+  position: absolute;
+  inset: 8% 4% 8% 40%;
+}
+@media (max-width: 760px) {
+  .lp-fallback {
+    inset: 22% 6% 34% 6%;
+  }
+}

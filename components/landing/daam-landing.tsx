@@ -17,13 +17,15 @@ export interface LandingPhone {
   /** Studio photos as they are: hero, camera, profile, pedestal. */
   photos: string[];
   /** Muse's photoreal cut-out renders (transparent PNG), when they exist. */
-  renders?: { front: string; back: string; side: string };
+  renders?: { front?: string; back?: string; side?: string; lineup?: string; pair?: string };
 }
 
 interface Props {
   phones: LandingPhone[];
   stats: { inStock: number; brands: number };
   brands: { slug: string; name: string }[];
+  /** Muse's full-bleed scenes for the four "why Daam" tabs, in tab order. */
+  highlightImages?: string[];
 }
 
 function prefersReduced(): boolean {
@@ -35,7 +37,10 @@ function prefersReduced(): boolean {
 }
 
 /** Best cut-out picture of a phone: Muse's render, or its studio photo. */
-function pic(p: LandingPhone, view: "front" | "back" | "side" = "front"): string {
+function pic(
+  p: LandingPhone,
+  view: "front" | "back" | "side" | "lineup" | "pair" = "front",
+): string {
   return p.renders?.[view] ?? p.photos[view === "back" ? 1 : 0] ?? p.photos[0] ?? "";
 }
 
@@ -44,21 +49,41 @@ function pic(p: LandingPhone, view: "front" | "back" | "side" = "front"): string
  * a hero card with floating 3D phones, the lineup cards, a dark flagship scene lit by a Three.js
  * beam, the "why Daam" highlights, brands and a closing call. Buttons stay in Daam's own colours.
  */
-export function DaamLanding({ phones, stats, brands }: Props) {
+export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
   const t = useTranslations("Landing");
   const root = useRef<HTMLDivElement>(null);
   const beam = useRef<HTMLCanvasElement>(null);
   const [webgl, setWebgl] = useState(true);
   const [tab, setTab] = useState(0);
 
-  const hero = phones.filter((p) => p.renders).slice(0, 3);
+  const hero = phones.filter((p) => p.renders?.front && p.renders.back).slice(0, 3);
   const heroPhones = hero.length === 3 ? hero : phones.slice(0, 1);
   const flagship = phones[0];
   const highlights = [
-    { k: t("ch1k"), h: t("ch1h"), p: t("ch1p"), img: phones[0] ? pic(phones[0], "front") : "" },
-    { k: t("ch2k"), h: t("ch2h"), p: t("ch2p"), img: phones[2] ? pic(phones[2], "front") : "" },
-    { k: t("ch3k"), h: t("ch3h"), p: t("ch3p"), img: phones[1] ? pic(phones[1], "back") : "" },
-    { k: t("ch4k"), h: t("ch4h"), p: t("ch4p"), img: phones[0] ? pic(phones[0], "side") : "" },
+    {
+      k: t("ch1k"),
+      h: t("ch1h"),
+      p: t("ch1p"),
+      img: highlightImages?.[0] ?? (phones[0] ? pic(phones[0], "front") : ""),
+    },
+    {
+      k: t("ch2k"),
+      h: t("ch2h"),
+      p: t("ch2p"),
+      img: highlightImages?.[1] ?? (phones[2] ? pic(phones[2], "front") : ""),
+    },
+    {
+      k: t("ch3k"),
+      h: t("ch3h"),
+      p: t("ch3p"),
+      img: highlightImages?.[2] ?? (phones[1] ? pic(phones[1], "back") : ""),
+    },
+    {
+      k: t("ch4k"),
+      h: t("ch4h"),
+      p: t("ch4p"),
+      img: highlightImages?.[3] ?? (phones[0] ? pic(phones[0], "side") : ""),
+    },
   ];
 
   useEffect(() => {
@@ -310,7 +335,7 @@ export function DaamLanding({ phones, stats, brands }: Props) {
               <li key={p.id} className="ap-card">
                 <Link href={p.href} prefetch={false} className="ap-card-img" tabIndex={-1}>
                   <CatalogImage
-                    src={p.renders ? pic(p, "back") : pic(p)}
+                    src={pic(p, "lineup")}
                     alt={p.name}
                     fill
                     sizes="(max-width: 760px) 78vw, 320px"
@@ -386,7 +411,7 @@ export function DaamLanding({ phones, stats, brands }: Props) {
             {t("hlTitle")}
           </h2>
           <div className="ap-hl-card">
-            <div className="ap-hl-stage">
+            <div className="ap-hl-stage" data-scenes={highlightImages?.length === 4 || undefined}>
               {highlights.map((h, i) =>
                 h.img ? (
                   <div key={h.k} className="ap-hl-img" data-on={i === tab || undefined}>

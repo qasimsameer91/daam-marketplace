@@ -15,22 +15,25 @@ export async function generateMetadata(): Promise<Metadata> {
  * hero floats its studio photo instead.
  */
 const RENDER_BASE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/";
-const LANDING_RENDERS: Record<string, string> = {
-  "galaxy-s24-ultra": "galaxy s24 ultra",
-  "iphone-17-pro-max": "iphone 17 pro max",
-  "redmi-note-14-pro": "redmi note 14 pro\\b",
-};
+/** Which Muse renders exist per phone: "full" = 3/4 front, 3/4 back, side, lineup and pair; "card" = lineup and pair only. */
+const LANDING_RENDERS: { slug: string; match: RegExp; set: "full" | "card" }[] = [
+  { slug: "galaxy-s24-ultra", match: /galaxy s24 ultra/i, set: "full" },
+  { slug: "iphone-17-pro-max", match: /iphone 17 pro max/i, set: "full" },
+  { slug: "redmi-note-14-pro", match: /redmi note 14 pro\b/i, set: "full" },
+  { slug: "galaxy-a17", match: /galaxy a17\b/i, set: "card" },
+  { slug: "infinix-note-60-edge-5g", match: /infinix note 60 edge/i, set: "card" },
+];
 function rendersFor(modelName: string): LandingPhone["renders"] {
-  const slug = Object.keys(LANDING_RENDERS).find((k) =>
-    new RegExp(LANDING_RENDERS[k] ?? "^$", "i").test(modelName),
-  );
-  return slug
-    ? {
-        front: `${RENDER_BASE}${slug}/front-3q.png`,
-        back: `${RENDER_BASE}${slug}/back-3q.png`,
-        side: `${RENDER_BASE}${slug}/side.png`,
-      }
-    : undefined;
+  const r = LANDING_RENDERS.find((x) => x.match.test(modelName));
+  if (!r) return undefined;
+  const base = `${RENDER_BASE}${r.slug}/`;
+  return {
+    lineup: `${base}lineup.png`,
+    pair: `${base}pair.png`,
+    ...(r.set === "full"
+      ? { front: `${base}front-3q.png`, back: `${base}back-3q.png`, side: `${base}side.png` }
+      : {}),
+  };
 }
 
 /** "Samsung Galaxy S24 Ultra" -> "Galaxy S24 Ultra"; also fixes catalog casing like "Iphone". */
@@ -50,6 +53,11 @@ const FEATURED = [
   /galaxy a17\b/i,
   /infinix note 60/i,
 ];
+
+/** Muse's four "why Daam" scenes (1600x1000, full-bleed). */
+const HIGHLIGHT_IMAGES = ["sealed", "pta", "price", "backed"].map(
+  (n) => `${RENDER_BASE}highlights/${n}.png`,
+);
 
 export default function LandingPage() {
   const stocked = daamListings.filter(
@@ -94,6 +102,7 @@ export default function LandingPage() {
       phones={picked}
       stats={{ inStock, brands: storeBrands.length }}
       brands={storeBrands}
+      highlightImages={HIGHLIGHT_IMAGES}
     />
   );
 }

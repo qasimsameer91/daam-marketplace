@@ -711,3 +711,16 @@
 :root[data-reduced-motion="true"] .ap-fl-shadow {
   animation: none;
 }
+
+/* Muse's full-bleed "why Daam" scenes fill the left half of the card */
+.ap-hl-stage[data-scenes] .ap-hl-img {
+  inset: 0;
+  transform: scale(1.04);
+}
+.ap-hl-stage[data-scenes] .ap-hl-img[data-on] {
+  transform: none;
+}
+.ap-hl-stage[data-scenes] .ap-hl-img img {
+  object-fit: cover !important;
+  filter: none;
+}

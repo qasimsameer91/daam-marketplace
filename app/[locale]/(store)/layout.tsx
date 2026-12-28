@@ -1,3 +1,4 @@
+import { FloatingDoctor } from "@/components/daam/floating-doctor";
 import { Suspense, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import {
@@ -36,6 +37,7 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
       </div>
       <StoreFooter />
       <Toaster position="top-center" />
+      <FloatingDoctor />
       <Suspense>
         <StoreMobileNav />
       </Suspense>

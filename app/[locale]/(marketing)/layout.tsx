@@ -1,3 +1,4 @@
+import { FloatingDoctor } from "@/components/daam/floating-doctor";
 import { Suspense, type ReactNode } from "react";
 import { SiteHeader, MobileNav, SiteFooter } from "@/components/marketplace/site-shell";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -13,6 +14,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       </div>
       <SiteFooter />
       <Toaster position="top-center" />
+      <FloatingDoctor />
       <Suspense>
         <MobileNav />
       </Suspense>

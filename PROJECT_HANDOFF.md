@@ -1,5 +1,11 @@
 # Daam project handoff
 
+## 2026-12-28 — Claude (Opus 5.5): floating Phone Doctor button + touch lift (branch `feat/floating-doctor`)
+
+- Owner asked (voice) for a "floating" feel and couldn't find Phone Doctor. New `components/daam/floating-doctor.tsx`: a lime pill (stethoscope + "Phone Doctor: which phone?", icon only under `sm`) fixed bottom-end, above the mobile bottom bar, on marketplace and store pages; hidden on /phone-doctor, /sell, /listing/* and /store/cart (they have their own bottom bars). It springs in once and bobs gently; press pushes it down.
+- Phone cards (`.store-lift`, `.browse-lift`) now use a spring easing, and on touch screens lift 6px when pressed and settle back on release. All motion off with prefers-reduced-motion and the app's reduced-motion setting.
+- Files: `components/daam/floating-doctor.tsx`, marketing + store layouts, `app/globals.css` (end block), `messages/{en,ur}.json` (`PhoneFinder.fab`). Checks: lint, typecheck, 575 tests. Not checked: feel on a real phone.
+
 ## 2026-12-27 — Claude (Opus 5.5): Phone Doctor "Which phone should I buy?" (branch `feat/phone-finder`)
 
 - **What:** the owner wants Phone Doctor to help BUYERS: give a budget and what matters, get told which phone to buy. `/[locale]/phone-doctor` now opens on that finder; the old value estimate moved to the second tab (`/phone-doctor?tab=worth`, unchanged). Home Phone Doctor card copy now points to the finder.

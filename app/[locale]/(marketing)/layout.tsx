@@ -14,7 +14,9 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       </div>
       <SiteFooter />
       <Toaster position="top-center" />
-      <FloatingDoctor />
+      <Suspense>
+        <FloatingDoctor />
+      </Suspense>
       <Suspense>
         <MobileNav />
       </Suspense>

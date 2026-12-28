@@ -37,7 +37,9 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
       </div>
       <StoreFooter />
       <Toaster position="top-center" />
-      <FloatingDoctor />
+      <Suspense>
+        <FloatingDoctor />
+      </Suspense>
       <Suspense>
         <StoreMobileNav />
       </Suspense>

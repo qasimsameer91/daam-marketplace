@@ -253,11 +253,11 @@
 
 .lp-chapters {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   inset-inline-end: var(--lp-pad);
   top: 50%;
   transform: translateY(-50%);
-  width: min(300px, 38vw);
+  width: min(250px, 22vw);
   list-style: none;
 }
 .lp-chapter {
@@ -921,9 +921,9 @@
   will-change: transform;
 }
 .lp-fl-0 {
-  inset-inline-end: 3vw;
+  inset-inline-end: max(20vw, 250px);
   top: 6vh;
-  width: min(50vw, 820px);
+  width: min(44vw, 760px);
   height: 86vh;
   z-index: 3;
 }
@@ -989,6 +989,8 @@
 /* studio photo (before Muse's cut-outs): melt the grey sweep into the page, soften its edges */
 .lp-float:not([data-renders]) .lp-fl-img img {
   mix-blend-mode: multiply;
+  /* lift the light-grey studio sweep to white so multiply drops it completely */
+  filter: brightness(1.11) contrast(1.06);
   -webkit-mask-image: radial-gradient(62% 58% at 50% 48%, #000 62%, transparent 100%);
   mask-image: radial-gradient(62% 58% at 50% 48%, #000 62%, transparent 100%);
 }
@@ -1066,10 +1068,10 @@
 }
 @media (max-width: 760px) {
   .lp-fl-0 {
-    inset-inline-end: 4vw;
-    width: 92vw;
-    top: 7vh;
-    height: 52vh;
+    inset-inline-end: 6vw;
+    width: 88vw;
+    top: 22vh;
+    height: 40vh;
   }
   .lp-fl-1,
   .lp-fl-2 {

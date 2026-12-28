@@ -324,10 +324,7 @@
     text-wrap: balance;
     letter-spacing: -0.015em;
   }
-  /* Apple-like weight: headings are semibold, never black-heavy. */
-  :where(h1, h2, h3, h4):is(.font-extrabold, .font-black, .font-bold) {
-    font-weight: 600;
-  }
+
   /* Urdu headings keep the Nastaliq face, not the Latin display font. */
   :lang(ur) :where(h1, h2, h3, h4) {
     font-family: var(--font-urdu);
@@ -1322,4 +1319,10 @@
     ):not([class*="rounded"]) {
     border-radius: 7px;
   }
+}
+
+/* Apple-like weight: headings are semibold, never black-heavy. Unlayered on purpose so it
+   wins over the font-weight utilities on the older pages. */
+:is(h1, h2, h3, h4):is(.font-extrabold, .font-black, .font-bold) {
+  font-weight: 600;
 }

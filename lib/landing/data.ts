@@ -30,6 +30,11 @@ const BRAND_TILES = new Set([
   "zte",
 ]);
 
+/** Muse's tile for a brand, when one exists. */
+export function brandTileImage(slug: string): string | undefined {
+  return BRAND_TILES.has(slug) ? `${RENDER_BASE}brands/${slug}.png` : undefined;
+}
+
 const LANDING_RENDERS: { slug: string; match: RegExp; set: "full" | "card" }[] = [
   { slug: "galaxy-s24-ultra", match: /galaxy s24 ultra/i, set: "full" },
   { slug: "iphone-17-pro-max", match: /iphone 17 pro max/i, set: "full" },
@@ -122,7 +127,7 @@ export function getLandingProps() {
     brands: storeBrands.map((b) => ({
       slug: b.slug,
       name: b.name,
-      image: BRAND_TILES.has(b.slug) ? `${RENDER_BASE}brands/${b.slug}.png` : undefined,
+      image: brandTileImage(b.slug),
     })),
     highlightImages: HIGHLIGHT_IMAGES,
   };

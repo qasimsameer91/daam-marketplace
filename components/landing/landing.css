@@ -1424,3 +1424,129 @@
   font-size: 1.5rem;
   font-weight: 800;
 }
+
+/* ===== Info pages (help, PTA guide, safety, about, terms...) in the landing's flow ===== */
+.ap-static-head {
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+.ap-static-inner {
+  max-width: calc(820px + var(--ap-pad) * 2);
+  margin-inline: auto;
+}
+.ap-static-inner.ap-static-wide {
+  max-width: none;
+}
+.ap-static-intro {
+  margin-top: 16px;
+  max-width: 40ch;
+  color: var(--ap-sub);
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.ap-static-draft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 8px 14px;
+  border-radius: 980px;
+  background: var(--ap-band);
+  color: var(--ap-sub);
+  font-size: 14px;
+}
+.ap-static-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: clamp(80px, 10vw, 140px);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.ap-static-sec {
+  border-radius: 28px;
+  background: var(--ap-band);
+  padding: clamp(24px, 3.6vw, 44px);
+}
+.ap-static-h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* All brands page: Muse's tiles, larger grid */
+.ap-brand-page {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.ap-brand-list.ap-brand-page {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+.ap-brand-page .ap-brand-tile {
+  background: var(--ap-band);
+  border-radius: 24px;
+  padding: 26px 16px 22px;
+}
+.ap-brand-page .ap-brand-tile:hover {
+  background: #fff;
+}
+.ap-brand-meta {
+  color: var(--ap-sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+.ap-brand-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ap-ink);
+  font-size: 40px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .ap-brand-list.ap-brand-page {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Browse (phones) pages: Apple title scale */
+.ap-browse .ap-store-title {
+  margin-top: clamp(16px, 3vw, 40px);
+}
+
+/* Marketplace listing page: same buy box and soft panels as the store's product page */
+.ap-listing .rounded-card.border {
+  border: 0;
+  border-radius: 28px;
+  background: var(--ap-band);
+}
+.ap-listing [data-signature-price] {
+  font-size: clamp(28px, 2.8vw, 36px);
+}
+
+/* Sign-in pages: clean form beside a black scene */
+.ap-login-dark {
+  border-radius: 28px;
+  background: #000;
+  isolation: isolate;
+}
+.ap-login-dark .ap-beam-css {
+  z-index: -1;
+}
+.ap.ap-static,
+.ap.ap-browse,
+.ap.ap-login,
+.ap.ap-listing {
+  min-height: auto;
+}
+.ap-static-body a:not([class]) {
+  color: var(--ap-plum);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

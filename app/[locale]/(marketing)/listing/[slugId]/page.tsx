@@ -104,7 +104,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   }));
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-36 md:px-6 md:pb-16 lg:px-8">
+    <main className="ap ap-pdp ap-listing mx-auto w-full max-w-7xl px-4 pt-6 pb-36 md:px-6 md:pb-16 lg:px-8">
       {LISTING_VIEW_BEACON_ENABLED ? <ListingViewBeacon shortId={listing.shortId} /> : null}
       <JsonLd
         data={productOfferJsonLd({
@@ -157,7 +157,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
 
         <div
           style={browseStagger(1)}
-          className="browse-in flex flex-col gap-5 self-start rounded-card border border-border bg-surface p-5 md:p-7"
+          className="browse-in ap-buybox flex flex-col gap-5 self-start p-5 md:p-7"
         >
           {requiresCpidBanner(listing.ptaStatus) ? (
             <CpidBanner body={copy.get("cpid.banner") ?? ""} />
@@ -165,13 +165,13 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
 
           <div className="flex flex-col gap-3">
             <div>
-              <h1 className="font-display text-[clamp(32px,4vw,52px)] leading-[0.95] font-extrabold tracking-[-1.6px] rtl:leading-[1.3]">
+              <h1 className="font-semibold tracking-[-0.03em] rtl:leading-[1.3]">
                 {listing.modelName}
               </h1>
               <div className="mt-1 text-lg font-semibold text-body">{listing.variantLabel}</div>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="browse-price-swing bg-lime px-3 py-[5px] font-display text-[30px] font-extrabold text-ink">
+              <span data-signature-price className="browse-price-swing text-ink">
                 {priceUnknown ? store("priceSoon") : formatPKR(listing.pricePkr)}
               </span>
               {listing.comingSoon ? (

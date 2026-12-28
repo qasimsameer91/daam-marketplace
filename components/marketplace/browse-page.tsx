@@ -35,22 +35,16 @@ export async function BrowsePage({
 }) {
   const r = await getTranslations("Redesign");
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 py-7 md:px-8 md:py-9 lg:px-10">
+    <main className="ap ap-browse mx-auto w-full max-w-[1440px] px-5 py-7 md:px-8 md:py-9 lg:px-10">
       {searchFirst ? (
         // Keep an accessible page title but hide it visually on the search-first tab.
         <h1 className="sr-only">{title ?? r("browseTitle")}</h1>
       ) : (
         <>
-          <h1
-            style={browseStagger(0)}
-            className="browse-in font-display text-[clamp(38px,5vw,64px)] leading-[0.95] font-extrabold tracking-[-2px] rtl:leading-[1.3]"
-          >
+          <h1 style={browseStagger(0)} className="browse-in ap-store-title rtl:leading-[1.3]">
             {title ?? r("browseTitle")}
           </h1>
-          <p
-            style={browseStagger(1)}
-            className="browse-in mt-2 mb-7 text-[17px] font-medium text-body"
-          >
+          <p style={browseStagger(1)} className="browse-in ap-store-count mb-8">
             {r("browseBody")}
           </p>
         </>

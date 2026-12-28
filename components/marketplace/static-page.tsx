@@ -1,6 +1,7 @@
 import { FileWarning } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { ApShell } from "@/components/landing/ap-shell";
 import { cn } from "@/lib/utils";
 
 interface StaticPageProps {
@@ -22,26 +23,23 @@ export function StaticPage({
 }: StaticPageProps) {
   const t = useTranslations("Pages");
   return (
-    <main
-      className={cn(
-        "mx-auto w-full px-5 py-12 md:px-8 md:py-16 lg:px-10",
-        wide ? "max-w-6xl" : "max-w-3xl",
-      )}
-    >
-      <header className="mb-10 flex flex-col gap-4 border-b border-border pb-9">
-        <h1 className="text-[clamp(2.2rem,4vw,3.7rem)] leading-tight font-semibold tracking-[-0.05em] rtl:leading-[1.8]">
-          {title}
-        </h1>
-        {intro ? <p className="text-lg text-muted-foreground">{intro}</p> : null}
-        {legalDraft ? (
-          <p className="flex items-center gap-2 rounded-button bg-warning px-3 py-2 text-sm text-ink">
-            <FileWarning aria-hidden className="size-4 shrink-0" />
-            {t("legalDraft")}
-          </p>
-        ) : null}
+    <ApShell className="ap-static">
+      <header className="ap-static-head">
+        <div className={cn("ap-wrap ap-static-inner", wide && "ap-static-wide")}>
+          <h1 className="ap-store-title ap-rise">{title}</h1>
+          {intro ? <p className="ap-static-intro ap-rise">{intro}</p> : null}
+          {legalDraft ? (
+            <p className="ap-static-draft">
+              <FileWarning aria-hidden className="size-4 shrink-0" />
+              {t("legalDraft")}
+            </p>
+          ) : null}
+        </div>
       </header>
-      <div className="flex flex-col gap-10">{children}</div>
-    </main>
+      <main className={cn("ap-wrap ap-static-inner ap-static-body", wide && "ap-static-wide")}>
+        {children}
+      </main>
+    </ApShell>
   );
 }
 
@@ -56,11 +54,8 @@ export function PageSection({
   children: ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={id}
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 leading-relaxed md:p-8"
-    >
-      <h2 id={id} className="text-xl font-semibold tracking-display">
+    <section aria-labelledby={id} className="ap-static-sec flex flex-col gap-4 leading-relaxed">
+      <h2 id={id} className="ap-static-h2">
         {title}
       </h2>
       {children}

@@ -13,6 +13,8 @@
   background: var(--lp-bg);
   color: var(--lp-ink);
   overflow-x: clip;
+  font-family: var(--font-lp), var(--font-inter), ui-sans-serif, sans-serif;
+  font-feature-settings: "ss01", "cv11";
 }
 .lp-has-cursor,
 .lp-has-cursor a,
@@ -60,8 +62,8 @@
   clip-path: inset(0 0 0 0);
 }
 .lp-loader-w {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 600;
   font-size: clamp(64px, 14vw, 220px);
   line-height: 0.8;
   letter-spacing: -0.05em;
@@ -89,8 +91,8 @@
   color: #f4efe4;
 }
 .lp-logo {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 .lp-nav-r {
@@ -144,17 +146,19 @@
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 600;
   font-size: clamp(120px, 22vw, 420px);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.07em;
   line-height: 0.8;
   color: #ebe2d0;
+  z-index: 1;
+  mix-blend-mode: multiply;
 }
 .lp-canvas-wrap {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
 }
 .lp-canvas {
   width: 100%;
@@ -163,7 +167,7 @@
 }
 .lp-hero-copy {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   inset-inline-start: var(--lp-pad);
   bottom: clamp(28px, 7vh, 80px);
   max-width: min(560px, 90vw);
@@ -177,15 +181,18 @@
 }
 .lp-h1 {
   margin-top: 12px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(44px, 6.4vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 500;
+  font-size: clamp(46px, 6.6vw, 112px);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
 }
 .lp-h1 em,
 .lp-final em {
-  font-style: normal;
+  font-family: var(--font-lp-serif), serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   background: var(--lp-lime);
   padding: 0 0.12em;
 }
@@ -272,7 +279,8 @@
   color: var(--lp-mute);
 }
 .lp-chapter strong {
-  font-family: var(--font-display);
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 500;
   font-size: clamp(22px, 2.2vw, 34px);
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -323,11 +331,11 @@
   gap: 16px;
 }
 .lp-g-head h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(38px, 5vw, 80px);
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 84px);
   line-height: 0.95;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.05em;
 }
 .lp-g-head p {
   max-width: 34ch;
@@ -350,8 +358,8 @@
   left: 50%;
   top: 46%;
   transform: translate(-50%, -50%);
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 600;
   font-size: clamp(110px, 20vw, 360px);
   letter-spacing: -0.06em;
   color: #e3d9c5;
@@ -583,7 +591,7 @@
   max-width: 300px;
 }
 .lp-g-name {
-  font-family: var(--font-display);
+  font-family: var(--font-lp), sans-serif;
   font-size: clamp(18px, 1.6vw, 24px);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -685,8 +693,8 @@
   align-items: center;
   gap: 28px;
   padding-inline-end: 28px;
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 300;
   font-size: clamp(26px, 3vw, 46px);
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -719,9 +727,9 @@
 }
 .lp-numbers b {
   display: block;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(48px, 7vw, 120px);
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 200;
+  font-size: clamp(56px, 8vw, 140px);
   line-height: 0.9;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
@@ -752,8 +760,8 @@
   padding: var(--lp-pad);
 }
 .lp-final h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-lp), sans-serif;
+  font-weight: 500;
   font-size: clamp(46px, 8vw, 140px);
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -892,16 +900,209 @@
 
 /* Studio photos sit on a light grey sweep: multiply melts it into the cream page. */
 .lp-layer-img img,
-.lp-fallback img,
 .lp-thumb img {
   mix-blend-mode: multiply;
 }
-.lp-fallback {
+
+/* ── Floating hero phones ───────────────────────────────────────────── */
+.lp-float {
+  z-index: 2 !important;
+  --mx: 0;
+  --my: 0;
+  --turn: 0;
   position: absolute;
-  inset: 8% 4% 8% 40%;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  perspective: 1400px;
+}
+.lp-fl {
+  position: absolute;
+  will-change: transform;
+}
+.lp-fl-0 {
+  inset-inline-end: 3vw;
+  top: 6vh;
+  width: min(50vw, 820px);
+  height: 86vh;
+  z-index: 3;
+}
+.lp-fl-1,
+.lp-fl-2 {
+  width: min(26vw, 420px);
+  height: 52vh;
+  z-index: 2;
+  filter: saturate(0.9) blur(0.4px);
+}
+.lp-fl-1 {
+  inset-inline-end: 42vw;
+  top: 14vh;
+}
+.lp-fl-2 {
+  inset-inline-end: -2vw;
+  top: 30vh;
+}
+/* depth: the near phone moves most with the pointer */
+.lp-fl-px {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+      calc(var(--mx) * var(--d, 22px)),
+      calc(var(--my) * var(--d, 22px) * 0.7),
+      0
+    )
+    rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -4deg));
+  transform-style: preserve-3d;
+}
+.lp-fl-1 .lp-fl-px {
+  --d: 10px;
+}
+.lp-fl-2 .lp-fl-px {
+  --d: 14px;
+}
+.lp-fl-in {
+  position: absolute;
+  inset: 0 0 8% 0;
+  animation: lp-bob 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.lp-fl-1 .lp-fl-in {
+  animation-duration: 7.6s;
+  animation-delay: -2.4s;
+}
+.lp-fl-2 .lp-fl-in {
+  animation-duration: 8.4s;
+  animation-delay: -4.1s;
+}
+.lp-fl-img {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease;
+}
+.lp-fl-front {
+  opacity: calc(1 - var(--turn));
+  transform: rotateY(calc(var(--turn) * 28deg));
+}
+.lp-fl-back {
+  opacity: var(--turn);
+  transform: rotateY(calc((1 - var(--turn)) * -28deg));
+}
+/* studio photo (before Muse's cut-outs): melt the grey sweep into the page, soften its edges */
+.lp-float:not([data-renders]) .lp-fl-img img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(62% 58% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(62% 58% at 50% 48%, #000 62%, transparent 100%);
+}
+/* cut-out renders get a real contact shadow from their own outline */
+.lp-float[data-renders] .lp-fl-img img {
+  filter: drop-shadow(0 40px 38px rgb(43 15 28 / 0.22))
+    drop-shadow(0 10px 12px rgb(43 15 28 / 0.18));
+}
+/* a slow light sweep across the glass */
+.lp-fl-glint {
+  position: absolute;
+  inset: 6% 18%;
+  border-radius: 40px;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.38) 48%,
+    transparent 58%
+  );
+  background-size: 260% 100%;
+  mix-blend-mode: soft-light;
+  animation: lp-glint 7s ease-in-out infinite;
+}
+.lp-float:not([data-renders]) .lp-fl-glint {
+  display: none;
+}
+/* ground shadow: tighter and darker when the phone dips, wider and fainter when it rises */
+.lp-fl-shadow {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 2%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(43 15 28 / 0.34), transparent);
+  filter: blur(6px);
+  animation: lp-shadow 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.lp-fl-1 .lp-fl-shadow {
+  animation-duration: 7.6s;
+  animation-delay: -2.4s;
+}
+.lp-fl-2 .lp-fl-shadow {
+  animation-duration: 8.4s;
+  animation-delay: -4.1s;
+}
+@keyframes lp-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(1deg);
+  }
+}
+@keyframes lp-shadow {
+  0%,
+  100% {
+    transform: scaleX(0.9);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleX(1.08);
+    opacity: 0.55;
+  }
+}
+@keyframes lp-glint {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -130% 0;
+  }
 }
 @media (max-width: 760px) {
-  .lp-fallback {
-    inset: 22% 6% 34% 6%;
+  .lp-fl-0 {
+    inset-inline-end: 4vw;
+    width: 92vw;
+    top: 7vh;
+    height: 52vh;
   }
+  .lp-fl-1,
+  .lp-fl-2 {
+    width: 38vw;
+    height: 30vh;
+  }
+  .lp-fl-1 {
+    inset-inline-end: 60vw;
+    top: 12vh;
+  }
+  .lp-fl-2 {
+    inset-inline-end: -6vw;
+    top: 26vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-fl-in,
+  .lp-fl-shadow,
+  .lp-fl-glint {
+    animation: none;
+  }
+}
+:root[data-reduced-motion="true"] .lp-fl-in,
+:root[data-reduced-motion="true"] .lp-fl-shadow,
+:root[data-reduced-motion="true"] .lp-fl-glint {
+  animation: none;
+}
+
+/* Urdu keeps its Nastaliq face on the landing page too */
+[dir="rtl"] .lp,
+[dir="rtl"] .lp-h1,
+[dir="rtl"] .lp-h1 em {
+  font-family: var(--font-noto-nastaliq), var(--font-lp), serif;
+  font-style: normal;
+  letter-spacing: 0;
 }

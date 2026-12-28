@@ -9,6 +9,22 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${t("metaTitle")} | Daam`, description: t("metaDescription") };
 }
 
+/**
+ * Photoreal 3D renders made by Muse for the hero (transparent PNGs in the daam-phones R2 bucket,
+ * under landing-3d/). A phone listed here floats as a cut-out render; until its renders exist the
+ * hero floats its studio photo instead.
+ */
+const RENDER_BASE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/";
+const LANDING_RENDERS: Record<string, string> = {};
+function rendersFor(modelName: string): LandingPhone["renders"] {
+  const slug = Object.keys(LANDING_RENDERS).find((k) =>
+    new RegExp(LANDING_RENDERS[k] ?? "^$", "i").test(modelName),
+  );
+  return slug
+    ? { front: `${RENDER_BASE}${slug}/front-3q.png`, back: `${RENDER_BASE}${slug}/back-3q.png` }
+    : undefined;
+}
+
 /** Five Daam Store phones across budgets, with their studio photos as they are. */
 const FEATURED = [
   /galaxy s24 ultra/i,
@@ -33,6 +49,7 @@ export default function LandingPage() {
         price: formatPKR(l.pricePkr),
         href: l.href,
         photos: [...(l.gallery ?? [])].slice(0, 4),
+        renders: rendersFor(l.modelName),
       });
     }
   }

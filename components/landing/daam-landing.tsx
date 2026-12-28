@@ -15,6 +15,8 @@ export interface LandingPhone {
   href: string;
   /** Studio photos as they are: hero, camera, profile, pedestal. */
   photos: string[];
+  /** Muse's photoreal cut-out renders (transparent PNG), when they exist. */
+  renders?: { front: string; back: string };
 }
 
 interface Props {
@@ -58,6 +60,7 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
   const t = useTranslations("Landing");
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const floatRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [webgl, setWebgl] = useState(true);
@@ -101,20 +104,31 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
         });
       }
 
-      // 3D phone (three.js only loads here).
-      let scene: import("./phone-scene").PhoneScene | null = null;
+      // Light backdrop (three.js only loads here); the CSS gradient stays if WebGL can't start.
+      let scene: import("./aurora-scene").AuroraScene | null = null;
       if (canvas.current) {
         try {
-          const { createPhoneScene } = await import("./phone-scene");
+          const { createAuroraScene } = await import("./aurora-scene");
           if (disposed) return;
-          scene = createPhoneScene(canvas.current, reduced);
+          scene = createAuroraScene(canvas.current, reduced);
           cleanups.push(() => scene?.dispose());
         } catch {
           setWebgl(false);
         }
       }
-      const onMove = (e: PointerEvent) =>
-        scene?.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+      // Pointer: the floating phones lean by depth, the light follows.
+      const fl = floatRef.current;
+      const setX = fl ? gsap.quickTo(fl, "--mx", { duration: 1.2, ease: "power3.out" }) : null;
+      const setY = fl ? gsap.quickTo(fl, "--my", { duration: 1.2, ease: "power3.out" }) : null;
+      const onMove = (e: PointerEvent) => {
+        const x = (e.clientX / innerWidth) * 2 - 1;
+        const y = (e.clientY / innerHeight) * 2 - 1;
+        scene?.setPointer(x, y);
+        if (!reduced && e.pointerType === "mouse") {
+          setX?.(x);
+          setY?.(y);
+        }
+      };
       addEventListener("pointermove", onMove, { passive: true });
       cleanups.push(() => removeEventListener("pointermove", onMove));
 
@@ -152,7 +166,12 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
           { yPercent: 110, duration: 1.1, stagger: 0.08 },
           "<0.15",
         )
-        .from(q(".lp-canvas-wrap"), { scale: 0.86, opacity: 0, duration: 1.6 }, "<")
+        .from(q(".lp-canvas-wrap"), { opacity: 0, duration: 1.6 }, "<")
+        .from(
+          q(".lp-fl"),
+          { yPercent: 40, opacity: 0, scale: 0.9, duration: 1.8, stagger: 0.12, ease: "expo.out" },
+          "<0.1",
+        )
         .call(() => setLoaded(true));
       if (reduced) intro.progress(1);
 
@@ -164,6 +183,11 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
         scrub: true,
         onUpdate: (self) => {
           scene?.setProgress(self.progress);
+          // front of the hero phone turns to its back halfway through
+          fl?.style.setProperty(
+            "--turn",
+            String(Math.min(1, Math.max(0, (self.progress - 0.2) * 4))),
+          );
           const idx = Math.min(chapters.length - 1, Math.floor(self.progress * chapters.length));
           el.querySelectorAll<HTMLElement>(".lp-chapter").forEach((c, i) =>
             c.toggleAttribute("data-on", i === idx),
@@ -174,6 +198,30 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
       });
       cleanups.push(() => st.kill());
       if (!reduced) {
+        // the side phones drift outwards and away, the hero phone settles back
+        const story = {
+          trigger: q(".lp-story")[0],
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1,
+        };
+        gsap.to(q(".lp-fl-1"), {
+          xPercent: -38,
+          yPercent: 10,
+          rotate: -10,
+          opacity: 0.0,
+          ease: "none",
+          scrollTrigger: story,
+        });
+        gsap.to(q(".lp-fl-2"), {
+          xPercent: 38,
+          yPercent: 14,
+          rotate: 10,
+          opacity: 0.0,
+          ease: "none",
+          scrollTrigger: story,
+        });
+        gsap.to(q(".lp-fl-0"), { scale: 0.92, yPercent: -4, ease: "none", scrollTrigger: story });
         gsap.to(q(".lp-bgtype"), {
           xPercent: -18,
           ease: "none",
@@ -359,6 +407,10 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
   }, []);
 
   const current = phones[slide];
+  // The hero floats up to three phones once Muse's cut-out renders exist, one studio photo before.
+  const heroPhones = phones.every((p, i) => i > 2 || p.renders)
+    ? phones.slice(0, 3)
+    : phones.slice(0, 1);
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
@@ -394,18 +446,48 @@ export function DaamLanding({ phones, stats, brandNames }: Props) {
           <div className="lp-bgtype" aria-hidden>
             <Letters text="SAHI DAAM" />
           </div>
-          <div className="lp-canvas-wrap">
-            {webgl ? (
-              <canvas ref={canvas} className="lp-canvas" aria-hidden />
-            ) : current?.photos[0] ? (
-              <CatalogImage
-                src={current.photos[0]}
-                alt=""
-                fill
-                sizes="50vw"
-                className="object-contain"
-              />
-            ) : null}
+          <div className="lp-canvas-wrap" aria-hidden>
+            {webgl ? <canvas ref={canvas} className="lp-canvas" /> : null}
+          </div>
+          <div
+            ref={floatRef}
+            className="lp-float"
+            data-renders={heroPhones.every((p) => p.renders) || undefined}
+            aria-hidden
+          >
+            {heroPhones.map((p, i) => (
+              <div key={p.id} className={`lp-fl lp-fl-${i}`}>
+                <div className="lp-fl-px">
+                  <div className="lp-fl-in">
+                    <div className="lp-fl-img lp-fl-front">
+                      <CatalogImage
+                        src={p.renders?.front ?? p.photos[0] ?? ""}
+                        alt=""
+                        fill
+                        priority={i === 0}
+                        unoptimized={Boolean(p.renders)}
+                        sizes="(max-width: 760px) 92vw, 50vw"
+                        className="object-contain"
+                      />
+                    </div>
+                    {i === 0 && (p.renders?.back ?? p.photos[1]) ? (
+                      <div className="lp-fl-img lp-fl-back">
+                        <CatalogImage
+                          src={p.renders?.back ?? p.photos[1] ?? ""}
+                          alt=""
+                          fill
+                          unoptimized={Boolean(p.renders)}
+                          sizes="(max-width: 760px) 92vw, 50vw"
+                          className="object-contain"
+                        />
+                      </div>
+                    ) : null}
+                    <span className="lp-fl-glint" />
+                  </div>
+                  <span className="lp-fl-shadow" />
+                </div>
+              </div>
+            ))}
           </div>
           <div className="lp-hero-copy">
             <p className="lp-kicker">

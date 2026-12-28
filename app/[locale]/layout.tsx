@@ -12,6 +12,7 @@ import { getThemeScript } from "@/lib/design/theme-script";
 import { cn } from "@/lib/utils";
 import "../globals.css";
 import { SiteRise } from "@/components/motion/site-rise";
+import { Suspense } from "react";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -78,7 +79,9 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={pickClientMessages(await getMessages())}>
           <AppProviders dir={dir}>{children}</AppProviders>
-          <SiteRise />
+          <Suspense>
+            <SiteRise />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

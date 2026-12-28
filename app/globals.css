@@ -1298,3 +1298,28 @@
     transform: none;
   }
 }
+
+/* Apple-like corners for the older square boxes across the site, without touching anything
+   that sets its own corners (zero specificity, so every rounded-* utility still wins). */
+@layer base {
+  :where(.border:not([class*="rounded"])) {
+    border-radius: 14px;
+  }
+  :where(.browse-lift, article.border) {
+    overflow: clip;
+  }
+  :where(a, button):where(.bg-lime, .bg-ink, .bg-secondary):not([class*="rounded"]) {
+    border-radius: 980px;
+  }
+  :where(span, small, b, strong):where(
+      .bg-lime,
+      .bg-success,
+      .bg-warning,
+      .bg-danger,
+      .bg-info,
+      .bg-mist,
+      .bg-sand
+    ):not([class*="rounded"]) {
+    border-radius: 7px;
+  }
+}

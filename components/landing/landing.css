@@ -1550,3 +1550,9 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Cards inside a grey info section read as white tiles, no outline */
+.ap-static-sec :is(li, div, article).border {
+  border-color: transparent;
+  background: #fff;
+  border-radius: 18px;
+}

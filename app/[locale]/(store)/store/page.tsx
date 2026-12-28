@@ -30,6 +30,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
     available: !l.unavailable,
     comingSoon: l.comingSoon === true,
     image: l.imageUrl,
+    image2: l.gallery?.[1] ?? null,
   }));
   const inStock = phones.filter((p) => p.available).length;
 

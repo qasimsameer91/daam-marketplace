@@ -41,6 +41,7 @@ export default async function BoxPackedPage({
     available: !l.unavailable,
     comingSoon: l.comingSoon === true,
     image: l.imageUrl,
+    image2: l.gallery?.[1] ?? null,
   }));
 
   const cityLabel = (slug: string) =>

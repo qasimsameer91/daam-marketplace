@@ -1,5 +1,6 @@
 "use client";
 import { CatalogImage } from "@/components/daam/catalog-image";
+import { useCardMotion } from "@/hooks/use-card-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ShoppingCart, Check, Clock, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -30,6 +31,8 @@ export interface StorePhone {
   comingSoon: boolean;
   /** Studio hero photo (lossless WebP, served as-is), or null for the placeholder. */
   image: string | null;
+  /** Second studio angle (camera close-up), shown on hover or a long press. */
+  image2?: string | null;
 }
 
 interface DaamStoreProps {
@@ -56,6 +59,7 @@ export function DaamStore({
   initialBrand = "all",
   focusSearch = false,
 }: DaamStoreProps) {
+  const cardMotion = useCardMotion();
   const t = useTranslations("DaamStore");
   const router = useRouter();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -243,7 +247,7 @@ export function DaamStore({
         <p className="border-2 border-ink bg-white p-6 text-sm text-slate">{t("noResults")}</p>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" {...cardMotion}>
             {filtered.slice(0, shown).map((p, i) => {
               const reveal = storeReveal(i);
               return (
@@ -252,7 +256,7 @@ export function DaamStore({
                   data-signature-card
                   style={reveal.style}
                   className={cn(
-                    "store-lift flex flex-col border-2 border-ink bg-white text-ink",
+                    "store-lift store-card flex flex-col border-2 border-ink bg-white text-ink",
                     reveal.className,
                     !p.available && !p.comingSoon && "opacity-70",
                   )}
@@ -261,7 +265,7 @@ export function DaamStore({
                     href={p.href}
                     prefetch={false}
                     data-signature-image
-                    className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="store-wipe relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {p.image ? (
                       <CatalogImage
@@ -275,6 +279,17 @@ export function DaamStore({
                     ) : (
                       "⌁"
                     )}
+                    {p.image && p.image2 ? (
+                      <CatalogImage
+                        src={p.image2}
+                        alt=""
+                        aria-hidden
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        className="store-photo-alt object-cover"
+                      />
+                    ) : null}
                     {p.comingSoon ? (
                       <span className="absolute start-[10px] top-[10px] inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[11px] font-bold text-ink">
                         <Clock aria-hidden className="size-3" />

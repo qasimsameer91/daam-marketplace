@@ -1137,30 +1137,124 @@
   transform: translateY(4px);
   box-shadow: 0 2px 0 0 var(--color-ink);
 }
-/* Cards spring up a little when touched (phones/tablets) and settle back down on release. */
-.store-lift,
-.browse-lift {
-  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@media (hover: none), (pointer: coarse) {
-  .store-lift:active,
-  .browse-lift:active {
-    transform: translateY(-6px) scale(1.01);
-    transition-duration: 160ms;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .floating-doctor {
     animation: none;
-  }
-  .store-lift:active,
-  .browse-lift:active {
-    transform: none;
   }
 }
 [data-reduced-motion="true"] .floating-doctor {
   animation: none;
 }
-[data-reduced-motion="true"] :is(.store-lift, .browse-lift):active {
+
+/* ---- Store cards, Dec 28 (studied from Apple, Samsung and Back Market grids + the Obverse lookbook) ----
+ * Scroll: the photo panel wipes open from the bottom and the photo settles from a slight zoom.
+ * Mouse: the card tilts toward the pointer, a soft light follows it, and the camera angle fades in.
+ * Touch: the card presses in and the photo zooms a touch; hold it to see the camera angle.
+ * One ease for everything: the lookbook's cubic-bezier(.77,0,.18,1) for wipes, (.16,1,.3,1) for settles.
+ */
+.store-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.store-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 30%),
+    rgb(255 255 255 / 0.45),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 400ms ease;
+}
+.store-card .store-photo,
+.store-card .store-photo-alt {
+  transition:
+    transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 700ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+.store-card .store-photo-alt {
+  opacity: 0;
+  transform: scale(1.08);
+  clip-path: inset(0 0 100% 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .store-card:hover::after {
+    opacity: 1;
+  }
+  .store-card:hover .store-photo {
+    transform: scale(1.05);
+  }
+  .store-card:hover .store-photo-alt {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Touch: press in, then a soft spring back out when the finger lifts. */
+.store-card:active {
+  transform: perspective(900px) scale(0.975);
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+.store-card:active .store-photo {
+  transform: scale(1.06);
+  transition-duration: 300ms;
+}
+.store-card[data-peek] .store-photo-alt {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0 0 0 0);
+}
+@supports (animation-timeline: view()) {
+  @keyframes store-wipe-open {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes store-photo-settle {
+    from {
+      transform: scale(1.18);
+    }
+  }
+  .store-wipe {
+    animation: store-wipe-open linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  .store-wipe .store-photo {
+    animation: store-photo-settle linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-card,
+  .store-card:active {
+    transform: none;
+  }
+  .store-card .store-photo,
+  .store-card .store-photo-alt,
+  .store-wipe,
+  .store-wipe .store-photo {
+    animation: none;
+    transition: none;
+  }
+}
+[data-reduced-motion="true"] .store-card,
+[data-reduced-motion="true"] .store-card:active {
   transform: none;
+}
+[data-reduced-motion="true"] :is(.store-wipe, .store-wipe .store-photo) {
+  animation: none;
 }

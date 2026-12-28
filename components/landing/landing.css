@@ -1302,7 +1302,7 @@
 /* Brand-site product bar */
 .ap-subnav {
   position: sticky;
-  top: 0;
+  top: 72px;
   z-index: 30;
   background: rgb(251 251 253 / 0.82);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -1338,7 +1338,10 @@
   padding: 5px 12px;
   font-size: 12px;
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
+  .ap-subnav {
+    top: 64px;
+  }
   .ap-subnav-name {
     font-size: 17px;
   }

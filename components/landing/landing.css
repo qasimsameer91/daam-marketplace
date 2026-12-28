@@ -1162,7 +1162,7 @@
 .ap-tiles-2 .ap-tile {
   aspect-ratio: 16 / 12;
 }
-.ap-tiles-2 .ap-tile::before {
+.ap-tile::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1174,7 +1174,7 @@
     transparent 58%
   );
 }
-.ap-tiles-2 .ap-tile-copy {
+.ap-tile .ap-tile-copy {
   z-index: 2;
 }
 @media (max-width: 760px) {
@@ -1409,4 +1409,9 @@
 }
 .ap-cart button {
   border-radius: 980px;
+}
+/* The [ DAAM ] logo keeps its own size inside the slim nav. */
+.ap-gnav a.font-display {
+  font-size: 1.5rem;
+  font-weight: 800;
 }

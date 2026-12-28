@@ -1289,6 +1289,12 @@
 }
 .ap-panel-wrap {
   max-width: 980px;
+  margin-inline: auto;
+}
+/* The scene above already names the page: keep only the wizard's notes. */
+.ap-panel .sell-head > p:first-child,
+.ap-panel .sell-head > h1 {
+  display: none;
 }
 .ap-panel {
   border-radius: 28px;

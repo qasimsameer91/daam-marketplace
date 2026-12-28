@@ -250,7 +250,7 @@ export function SellWizard(data: SellData) {
   return (
     <SellFormProvider form={form} data={data}>
       <div className="flex flex-col gap-6">
-        <header className="mb-5 flex flex-col items-center gap-4 text-center">
+        <header className="sell-head mb-5 flex flex-col items-center gap-4 text-center">
           <p className="text-[0.65rem] font-bold tracking-[0.18em] text-clay-ink uppercase">
             {r("sellEyebrow")}
           </p>

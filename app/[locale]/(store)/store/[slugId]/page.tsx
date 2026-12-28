@@ -117,14 +117,14 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
 
         <div
           style={storeStagger(1)}
-          className="store-in flex flex-col gap-5 self-start border-2 border-ink bg-white p-5 md:p-7"
+          className="store-in flex flex-col gap-5 self-start border border-border bg-white p-5 md:p-7"
         >
           <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
+            <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
               <PackageCheck aria-hidden className="size-[14px]" />
               {t("boxPackedNew")}
             </span>
-            <span className="inline-flex items-center gap-1 border-[1.5px] border-ink px-2 py-[3px] text-[12px] font-bold">
+            <span className="inline-flex items-center gap-1 border-[1.5px] border-border px-2 py-[3px] text-[12px] font-bold">
               <Smartphone aria-hidden className="size-[14px]" />
               {brandName}
             </span>
@@ -139,7 +139,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             >
               {priceUnknown ? t("priceSoon") : formatPKR(phone.pricePkr)}
             </span>
-            <SignatureSoundToggle className="border-2 border-ink text-ink sm:hidden" />
+            <SignatureSoundToggle className="border border-border text-ink sm:hidden" />
           </div>
 
           <StoreBuyBox
@@ -154,7 +154,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             comingSoon={phone.comingSoon === true}
           />
 
-          <ul className="flex flex-col gap-3 border-t-2 border-ink pt-5">
+          <ul className="flex flex-col gap-3 border-t border-border pt-5">
             {highlights.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-3 text-[15px] font-semibold">
                 <Icon aria-hidden className="size-5 shrink-0" />
@@ -167,7 +167,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
 
       <section
         aria-labelledby="store-specs"
-        className="store-scroll-in mt-12 max-w-4xl border-2 border-ink bg-white p-6"
+        className="store-scroll-in mt-12 max-w-4xl border border-border bg-white p-6"
       >
         <h2 id="store-specs" className="mb-4 font-display text-xl font-extrabold">
           {t("specsTitle")}
@@ -187,7 +187,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
               if (rows.length === 0) return null;
               return (
                 <div key={group} className="mt-6">
-                  <h3 className="border-b-2 border-ink pb-2 font-display text-[16px] font-extrabold">
+                  <h3 className="border-b border-border pb-2 font-display text-[16px] font-extrabold">
                     {t(`specGroups.${group}`)}
                   </h3>
                   <dl className="divide-y divide-border">
@@ -228,9 +228,9 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
                 href={p.href}
                 prefetch={false}
                 style={storeColumn(i)}
-                className="store-scroll-in store-lift flex flex-col border-2 border-ink bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-ink bg-sand">
+                <div className="relative aspect-[4/3] overflow-hidden border-b border-border bg-sand">
                   {p.imageUrl ? (
                     <CatalogImage
                       src={p.imageUrl}

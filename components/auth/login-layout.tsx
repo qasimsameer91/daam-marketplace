@@ -13,7 +13,7 @@ export async function LoginLayout({ children }: { children: ReactNode }) {
   return (
     <main className="mx-auto grid w-full max-w-6xl grid-cols-1 items-stretch md:grid-cols-2">
       {/* FORM */}
-      <div className="flex items-center justify-center border-ink px-6 py-10 md:border-e-2 md:px-12 md:py-16">
+      <div className="flex items-center justify-center border-border px-6 py-10 md:border-e-2 md:px-12 md:py-16">
         <div className="w-full max-w-[420px]">{children}</div>
       </div>
 
@@ -25,7 +25,7 @@ export async function LoginLayout({ children }: { children: ReactNode }) {
         <div className="mt-10 flex max-w-[420px] flex-col gap-4">
           {perks.map((p) => (
             <div key={p.title} className="flex items-start gap-3">
-              <span className="flex size-[30px] shrink-0 items-center justify-center border-2 border-lime bg-lime font-extrabold text-ink">
+              <span className="flex size-[30px] shrink-0 items-center justify-center border border-lime bg-lime font-extrabold text-ink">
                 ✓
               </span>
               <div>
@@ -37,7 +37,7 @@ export async function LoginLayout({ children }: { children: ReactNode }) {
         </div>
         <span
           aria-hidden
-          className="pointer-events-none absolute -end-[60px] -bottom-[60px] size-[260px] rounded-full border-2 border-lime/40"
+          className="pointer-events-none absolute -end-[60px] -bottom-[60px] size-[260px] rounded-full border border-lime/40"
         />
       </div>
     </main>

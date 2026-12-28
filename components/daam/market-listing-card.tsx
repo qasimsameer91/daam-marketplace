@@ -40,12 +40,12 @@ export function MarketListingCard({
       prefetch={false}
       style={style}
       className={cn(
-        "browse-lift group flex flex-col border-2 border-ink bg-white hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:shadow-none",
+        "browse-lift group flex flex-col border border-border bg-white hover:shadow-lift reduced-motion:hover:shadow-none",
         className,
       )}
     >
-      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden border-b-2 border-ink bg-sand">
-        <span className="browse-photo flex size-12 items-center justify-center rounded-full border-2 border-ink/40 text-[22px] text-ink/50">
+      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden border-b border-border bg-sand">
+        <span className="browse-photo flex size-12 items-center justify-center rounded-full border border-border text-[22px] text-ink/50">
           ⌁
         </span>
         <span className="text-xs font-semibold tracking-wide text-ink/50">{t("sellerPhoto")}</span>
@@ -59,7 +59,7 @@ export function MarketListingCard({
           aria-pressed={saved}
           aria-label={card.name}
           className={cn(
-            "browse-press absolute end-[10px] top-[10px] flex size-[34px] items-center justify-center border-[1.5px] border-ink text-base text-ink",
+            "browse-press absolute end-[10px] top-[10px] flex size-[34px] items-center justify-center border-[1.5px] border-border text-base text-ink",
             saved ? "bg-lime" : "bg-paper/90",
           )}
         >
@@ -67,7 +67,7 @@ export function MarketListingCard({
             {saved ? "★" : "☆"}
           </span>
         </button>
-        <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-paper px-2 py-[3px] text-[11px] font-bold">
+        <span className="absolute start-[10px] top-[10px] border-[1.5px] border-border bg-paper px-2 py-[3px] text-[11px] font-bold">
           {card.badge}
         </span>
       </div>
@@ -82,17 +82,17 @@ export function MarketListingCard({
         <div className="mt-[10px] flex flex-wrap gap-[6px]">
           <span
             className={cn(
-              "border-[1.5px] border-ink px-2 py-[3px] text-[11px] font-bold",
+              "border-[1.5px] border-border px-2 py-[3px] text-[11px] font-bold",
               card.ptaApproved ? "bg-success" : "bg-danger",
             )}
           >
             {card.pta}
           </span>
-          <span className="border-[1.5px] border-ink bg-white px-2 py-[3px] text-[11px] font-bold">
+          <span className="border-[1.5px] border-border bg-white px-2 py-[3px] text-[11px] font-bold">
             🔋 {card.battery}
           </span>
         </div>
-        <div className="mt-[11px] flex items-center gap-[7px] border-t-[1.5px] border-ink/[0.18] pt-[11px] text-[12.5px] font-semibold text-slate">
+        <div className="mt-[11px] flex items-center gap-[7px] border-t border-border pt-[11px] text-[12.5px] font-semibold text-slate">
           <span>◉ {card.city}</span>
           <span className="opacity-40">|</span>
           <span>{card.condition}</span>

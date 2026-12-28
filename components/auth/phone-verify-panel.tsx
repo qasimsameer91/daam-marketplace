@@ -93,7 +93,7 @@ export function PhoneVerifyPanel({ onVerified }: { onVerified: () => void }) {
     <section
       aria-labelledby={`${id}-title`}
       aria-busy={pending}
-      className="space-y-4 rounded-card border-2 border-ink bg-card p-4 md:p-5"
+      className="space-y-4 rounded-card border border-border bg-card p-4 md:p-5"
     >
       <div className="flex items-start gap-3">
         <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0" />

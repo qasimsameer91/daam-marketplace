@@ -118,7 +118,7 @@ export function Settings() {
             <select
               name="city"
               defaultValue={profile.city}
-              className="h-11 w-full rounded-button border border-input bg-background px-3"
+              className="h-11 w-full rounded-lg border border-input bg-background px-3"
             >
               {cities.map((city) => (
                 <option key={city} value={city}>
@@ -145,7 +145,7 @@ export function Settings() {
             <select
               name="language"
               defaultValue={locale}
-              className="h-11 w-full rounded-button border border-input bg-background px-3"
+              className="h-11 w-full rounded-lg border border-input bg-background px-3"
             >
               <option value="en">English</option>
               <option value="ur">اردو</option>
@@ -236,7 +236,7 @@ export function Settings() {
             <select
               name="showPhone"
               defaultValue={profile.showPhone}
-              className="h-11 w-full rounded-button border border-input bg-background px-3"
+              className="h-11 w-full rounded-lg border border-input bg-background px-3"
             >
               <option value="onRequest">{t("showPhoneRequest")}</option>
               <option value="all">{t("showPhoneAll")}</option>

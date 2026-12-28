@@ -14,7 +14,7 @@ function SubmitButton({ className }: { className?: string }) {
       type="submit"
       variant="outline"
       disabled={pending}
-      className={cn("rounded-none border-2 border-ink", className)}
+      className={cn("border border-border", className)}
     >
       <LogOut aria-hidden className="rtl:-scale-x-100" />
       {t("signOut")}

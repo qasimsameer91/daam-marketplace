@@ -33,7 +33,7 @@ export default async function ShopsDirectoryPage() {
 
       {/* SEARCH */}
       <form className="mt-6 flex max-w-[860px] gap-3">
-        <div className="flex flex-1 items-center gap-[10px] border-2 border-ink bg-white px-4">
+        <div className="flex flex-1 items-center gap-[10px] border border-border bg-white px-4">
           <span className="text-[17px] opacity-60">⌕</span>
           <input
             placeholder={t("searchPlaceholder")}
@@ -42,7 +42,7 @@ export default async function ShopsDirectoryPage() {
         </div>
         <Link
           href="/shops"
-          className="flex items-center border-2 border-ink bg-lime px-[26px] font-display text-base font-bold whitespace-nowrap text-ink"
+          className="flex items-center border border-border bg-lime px-[26px] font-display text-base font-bold whitespace-nowrap text-ink"
         >
           {t("searchShops")}
         </Link>
@@ -63,10 +63,10 @@ export default async function ShopsDirectoryPage() {
           return (
             <div
               key={shop.slug}
-              className="group flex gap-[18px] border-2 border-ink bg-white p-[14px] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:translate-y-0 reduced-motion:hover:shadow-none"
+              className="group flex gap-[18px] border border-border bg-white p-[14px] transition-transform duration-200 hover:-translate-y-1 hover:shadow-lift reduced-motion:hover:translate-y-0 reduced-motion:hover:shadow-none"
             >
               <div
-                className="flex h-[140px] shrink-0 basis-[150px] items-center justify-center border-2 border-ink p-2 text-center"
+                className="flex h-[140px] shrink-0 basis-[150px] items-center justify-center border border-border p-2 text-center"
                 style={{ background: TILE_BG[i % TILE_BG.length] }}
               >
                 <span className="font-display text-base leading-tight font-bold text-white">
@@ -96,7 +96,7 @@ export default async function ShopsDirectoryPage() {
                 </p>
                 <Link
                   href={`/shop/${shop.slug}`}
-                  className="mt-[10px] self-start border-2 border-ink bg-lime px-4 py-[9px] font-display text-sm font-bold text-ink"
+                  className="mt-[10px] self-start border border-border bg-lime px-4 py-[9px] font-display text-sm font-bold text-ink"
                 >
                   {t("viewShop")}
                 </Link>

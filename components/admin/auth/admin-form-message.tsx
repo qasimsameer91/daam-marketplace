@@ -21,7 +21,7 @@ export function AdminFormMessage({
       <p
         id={id}
         role="alert"
-        className="flex items-start gap-2 border-2 border-ink bg-danger p-3 text-sm font-medium text-danger-ink"
+        className="flex items-start gap-2 border border-border bg-danger p-3 text-sm font-medium text-danger-ink"
       >
         <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
         {t(`errors.${key}`)}
@@ -38,7 +38,7 @@ export function AdminFormMessage({
     <p
       id={id}
       role="status"
-      className="flex items-start gap-2 border-2 border-ink bg-success p-3 text-sm font-medium text-success-ink"
+      className="flex items-start gap-2 border border-border bg-success p-3 text-sm font-medium text-success-ink"
     >
       <MailCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
       {text}

@@ -17,7 +17,7 @@ export function AdminNotice({
     <div
       role={tone === "warning" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-3 border-2 border-ink p-4 text-sm",
+        "flex items-start gap-3 border border-border p-4 text-sm",
         tone === "warning" ? "bg-warning text-warning-ink" : "bg-surface text-foreground",
       )}
     >

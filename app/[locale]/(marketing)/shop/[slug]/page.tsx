@@ -62,22 +62,22 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shop/[sl
 
           <div className="mt-4 grid gap-[14px] sm:grid-cols-[230px_minmax(0,1fr)]">
             <div
-              className="flex aspect-[3/2] items-center justify-center border-2 border-ink p-2"
+              className="flex aspect-[3/2] items-center justify-center border border-border p-2"
               style={{ background: tileBg }}
             >
               <span className="font-display text-lg font-bold text-white">{shop.name}</span>
             </div>
-            <div className="flex aspect-[16/8] flex-col items-center justify-center gap-1.5 border-2 border-ink bg-sand">
+            <div className="flex aspect-[16/8] flex-col items-center justify-center gap-1.5 border border-border bg-sand">
               <span className="text-2xl text-ink/40">⌁</span>
               <span className="text-[12.5px] font-semibold text-ink/50">{t("stock")}</span>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-stretch border-2 border-ink bg-white">
+          <div className="mt-4 flex flex-wrap items-stretch border border-border bg-white">
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className={`min-w-[120px] flex-1 px-[18px] py-[14px] ${i < stats.length - 1 ? "border-e-2 border-ink" : ""}`}
+                className={`min-w-[120px] flex-1 px-[18px] py-[14px] ${i < stats.length - 1 ? "border-e border-border" : ""}`}
               >
                 <div className="font-display text-2xl font-extrabold">{s.value}</div>
                 <div className="text-[12.5px] font-semibold text-slate">{s.label}</div>
@@ -86,7 +86,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shop/[sl
           </div>
         </div>
 
-        <aside className="border-2 border-ink bg-white p-5">
+        <aside className="border border-border bg-white p-5">
           <div className="flex items-center gap-2 font-display text-xl font-extrabold">
             <MapPin aria-hidden className="size-5" /> {t("location")}
           </div>
@@ -97,25 +97,25 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shop/[sl
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex w-fit items-center gap-1.5 border-b-2 border-ink pb-0.5 text-sm font-bold"
+            className="mt-2 inline-flex w-fit items-center gap-1.5 border-b border-border pb-0.5 text-sm font-bold"
           >
             {t("openMaps")}
             <ExternalLink aria-hidden className="size-3.5" />
           </a>
 
-          <div className="mt-5 border-t-[1.5px] border-ink/[0.18] pt-[18px]">
+          <div className="mt-5 border-t border-border pt-[18px]">
             <div className="font-display text-xl font-extrabold">☎ {t("contactShop")}</div>
             <p className="mt-1.5 text-[13.5px] font-medium text-slate">{t("contactIntro")}</p>
             <Link
               href="/messages"
               prefetch={false}
-              className="mt-3 flex items-center justify-center gap-2.5 border-2 border-ink bg-lime py-[13px] font-display text-[15px] font-bold text-ink"
+              className="mt-3 flex items-center justify-center gap-2.5 border border-border bg-lime py-[13px] font-display text-[15px] font-bold text-ink"
             >
               💬 {t("chatShop")}
             </Link>
           </div>
 
-          <div className="mt-5 border-t-[1.5px] border-ink/[0.18] pt-[18px]">
+          <div className="mt-5 border-t border-border pt-[18px]">
             <div className="flex items-center gap-2 font-display text-lg font-extrabold">
               <Clock aria-hidden className="size-4" /> {t("hours")}
             </div>
@@ -143,7 +143,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shop/[sl
       </div>
 
       {/* INVENTORY */}
-      <section aria-labelledby="stock-title" className="mt-10 border-t-2 border-ink pt-6">
+      <section aria-labelledby="stock-title" className="mt-10 border-t border-border pt-6">
         <h2
           id="stock-title"
           className="mb-5 font-display text-[clamp(26px,3vw,38px)] font-extrabold tracking-[-1px]"

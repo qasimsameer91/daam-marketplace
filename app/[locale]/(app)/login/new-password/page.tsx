@@ -55,7 +55,7 @@ async function NewPasswordContent() {
   if (email === null) {
     return (
       <div className="space-y-5">
-        <p role="status" className="rounded-card border-2 border-ink bg-warning p-3 text-sm">
+        <p role="status" className="rounded-card border border-border bg-warning p-3 text-sm">
           {m("newPasswordNoSession")}
         </p>
         <Button asChild variant="outline" className="w-full">

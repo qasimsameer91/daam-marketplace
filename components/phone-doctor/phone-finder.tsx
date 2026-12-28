@@ -78,7 +78,7 @@ export function PhoneFinder({ brands }: PhoneFinderProps) {
     <div className="flex flex-col gap-8">
       <form
         onSubmit={submit}
-        className="flex flex-col gap-7 rounded-card border-2 border-ink bg-surface p-5 md:p-7"
+        className="flex flex-col gap-7 rounded-card border border-border bg-surface p-5 md:p-7"
       >
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-1 font-display text-lg font-bold">{t("budgetTitle")}</legend>
@@ -100,7 +100,7 @@ export function PhoneFinder({ brands }: PhoneFinderProps) {
                 type="button"
                 onClick={() => setBudget(b)}
                 aria-pressed={budget === b}
-                className="border-2 border-ink px-3 py-1 text-sm font-semibold aria-pressed:bg-lime"
+                className="border border-border px-3 py-1 text-sm font-semibold aria-pressed:bg-lime"
               >
                 {b >= BUDGET_MAX ? t("budgetChipMax") : t("budgetChip", { k: b / 1000 })}
               </button>
@@ -120,7 +120,7 @@ export function PhoneFinder({ brands }: PhoneFinderProps) {
                   type="button"
                   onClick={() => togglePriority(p)}
                   aria-pressed={on}
-                  className="inline-flex items-center gap-1.5 border-2 border-ink px-3 py-1.5 text-sm font-semibold aria-pressed:bg-lime"
+                  className="inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-sm font-semibold aria-pressed:bg-lime"
                 >
                   {on ? <Check aria-hidden className="size-3.5" /> : null}
                   {t(`priority.${p}`)}
@@ -152,7 +152,7 @@ export function PhoneFinder({ brands }: PhoneFinderProps) {
             <select
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              className="h-11 border-2 border-ink bg-surface px-3 text-sm font-medium"
+              className="h-11 border border-border bg-surface px-3 text-sm font-medium"
             >
               <option value="">{t("brandAny")}</option>
               {brands.map((b) => (
@@ -167,7 +167,7 @@ export function PhoneFinder({ brands }: PhoneFinderProps) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center gap-2 self-start border-2 border-ink bg-lime px-6 py-3 font-display text-base font-bold text-ink transition-transform duration-(--duration-fast) active:scale-[0.98] disabled:opacity-60 reduced-motion:active:scale-100"
+          className="inline-flex items-center justify-center gap-2 self-start border border-border bg-lime px-6 py-3 font-display text-base font-bold text-ink transition-transform duration-(--duration-fast) active:scale-[0.98] disabled:opacity-60 reduced-motion:active:scale-100"
         >
           {pending ? (
             <Loader2 aria-hidden className="size-4 animate-spin" />
@@ -220,7 +220,7 @@ function PickCard({ pick, rank }: { pick: FinderPick; rank: number }) {
   const t = useTranslations("PhoneFinder");
   return (
     <li
-      className="finder-pick flex gap-4 rounded-card border-2 border-ink bg-surface p-4"
+      className="finder-pick flex gap-4 rounded-card border border-border bg-surface p-4"
       style={{ "--i": rank - 1 } as React.CSSProperties}
     >
       <div className="relative size-24 shrink-0 overflow-hidden bg-sand">
@@ -242,7 +242,7 @@ function PickCard({ pick, rank }: { pick: FinderPick; rank: number }) {
         <p className="font-display text-xl font-extrabold">
           {formatPKR(pick.price)}
           {pick.overBudget ? (
-            <span className="ms-2 border border-ink bg-sand px-1.5 py-0.5 align-middle text-[11px] font-bold">
+            <span className="ms-2 border border-border bg-sand px-1.5 py-0.5 align-middle text-[11px] font-bold">
               {t("overBudgetBadge")}
             </span>
           ) : null}

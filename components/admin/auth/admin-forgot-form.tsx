@@ -32,7 +32,7 @@ export function AdminForgotForm() {
         type="submit"
         size="lg"
         disabled={pending}
-        className="w-full rounded-none border-2 border-ink font-display text-base"
+        className="w-full border border-border font-display text-base"
       >
         {pending ? t("sending") : t("sendReset")}
       </Button>

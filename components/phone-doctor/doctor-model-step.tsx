@@ -46,7 +46,7 @@ export function DoctorModelStep({
     const storageMissing = showProblems && storages.length > 1 && storageGb === null;
     return (
       <div className="flex flex-col gap-6">
-        <div className="flex items-center justify-between gap-3 rounded-card border-2 border-border bg-muted p-4">
+        <div className="flex items-center justify-between gap-3 rounded-card border border-border bg-muted p-4">
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">{t("selected")}</p>
             <p className="truncate font-display text-lg font-bold">{model.name}</p>
@@ -56,7 +56,7 @@ export function DoctorModelStep({
             type="button"
             variant="outline"
             size="sm"
-            className="border-2"
+            className="border"
             onClick={() => onModel(null)}
           >
             <X aria-hidden />
@@ -65,7 +65,7 @@ export function DoctorModelStep({
         </div>
 
         {!model.priced ? (
-          <div className="flex flex-col gap-3 rounded-card border-2 border-ink bg-warning p-4 text-ink">
+          <div className="flex flex-col gap-3 rounded-card border border-border bg-warning p-4 text-ink">
             <p className="flex gap-2 text-sm">
               <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
               {t("noPrice")}
@@ -73,7 +73,7 @@ export function DoctorModelStep({
             <Link
               href={sellHref(model.slug, null)}
               prefetch={false}
-              className="self-start border-b-2 border-ink pb-0.5 text-sm font-bold"
+              className="self-start border-b border-border pb-0.5 text-sm font-bold"
             >
               {tr("sellCta")}
             </Link>
@@ -124,7 +124,7 @@ export function DoctorModelStep({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("searchPlaceholder")}
           autoComplete="off"
-          className="h-12 border-2 ps-9"
+          className="h-12 border ps-9"
           aria-controls={`${id}-results`}
           aria-describedby={showProblems ? `${id}-problem` : undefined}
           data-doctor-invalid={showProblems || undefined}
@@ -150,7 +150,7 @@ export function DoctorModelStep({
                   onModel(m.slug);
                   setQuery("");
                 }}
-                className="flex min-h-12 w-full items-center justify-between gap-2 rounded-button border-2 border-input bg-surface px-4 text-start text-sm transition-transform duration-(--duration-fast) outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] reduced-motion:active:scale-100"
+                className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg border border-input bg-surface px-4 text-start text-sm transition-transform duration-(--duration-fast) outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] reduced-motion:active:scale-100"
               >
                 <span className="font-medium">{m.name}</span>
                 <span className="text-xs text-muted-foreground">{brandName(m.brandSlug)}</span>

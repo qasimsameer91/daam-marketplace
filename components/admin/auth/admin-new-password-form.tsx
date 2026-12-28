@@ -19,7 +19,7 @@ export function AdminNewPasswordForm() {
     return (
       <div className="space-y-4">
         <AdminFormMessage id={`${id}-msg`} state={state} />
-        <Button asChild size="lg" className="w-full rounded-none border-2 border-ink font-display">
+        <Button asChild size="lg" className="w-full border border-border font-display">
           <Link href="/admin-login">{t("continue")}</Link>
         </Button>
       </div>
@@ -54,7 +54,7 @@ export function AdminNewPasswordForm() {
         type="submit"
         size="lg"
         disabled={pending}
-        className="w-full rounded-none border-2 border-ink font-display text-base"
+        className="w-full border border-border font-display text-base"
       >
         {pending ? t("saving") : t("savePassword")}
       </Button>

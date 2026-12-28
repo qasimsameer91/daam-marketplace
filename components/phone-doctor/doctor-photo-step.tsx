@@ -45,7 +45,7 @@ export function DoctorPhotoStep({ aiEnabled, photos, onPhoto, showProblems }: Pr
 
   if (!aiEnabled) {
     return (
-      <div className="flex gap-3 rounded-card border-2 border-ink bg-info p-4 text-ink">
+      <div className="flex gap-3 rounded-card border border-border bg-info p-4 text-ink">
         <Info aria-hidden className="mt-0.5 size-5 shrink-0" />
         <div className="flex flex-col gap-1">
           <p className="font-semibold">{t("aiOffTitle")}</p>
@@ -118,7 +118,7 @@ function PhotoSlotCard({
   return (
     <li
       className={cn(
-        "flex flex-col gap-3 rounded-card border-2 p-3",
+        "flex flex-col gap-3 rounded-card border p-3",
         invalid ? "border-destructive-text" : "border-border",
       )}
     >
@@ -161,7 +161,7 @@ function PhotoSlotCard({
           <Button
             type="button"
             variant="outline"
-            className="flex-1 border-2"
+            className="flex-1 border"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
             aria-label={t("replace", { slot: label })}
@@ -171,7 +171,7 @@ function PhotoSlotCard({
           <Button
             type="button"
             variant="outline"
-            className="flex-1 border-2"
+            className="flex-1 border"
             onClick={() => onPhoto(null)}
             disabled={busy}
             aria-label={t("remove", { slot: label })}

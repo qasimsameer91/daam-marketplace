@@ -51,9 +51,9 @@ export default async function HomePage() {
   return (
     <main className="mx-auto w-full max-w-[1440px]">
       {/* HERO CAROUSEL */}
-      <section className="border-b-2 border-ink">
+      <section className="border-b border-border">
         <HeroCarousel />
-        <div className="flex flex-wrap items-center gap-4 border-t-2 border-ink px-5 py-5 md:px-10">
+        <div className="flex flex-wrap items-center gap-4 border-t border-border px-5 py-5 md:px-10">
           <h1
             style={browseStagger(1)}
             className="browse-in font-display text-[clamp(22px,2.4vw,30px)] font-extrabold tracking-[-0.8px] md:me-auto"
@@ -64,7 +64,7 @@ export default async function HomePage() {
             style={browseStagger(2)}
             className="browse-in flex min-w-full flex-1 gap-3 md:max-w-[620px] md:min-w-[320px]"
           >
-            <div className="flex flex-1 items-center gap-[10px] border-2 border-ink bg-white px-4">
+            <div className="flex flex-1 items-center gap-[10px] border border-border bg-white px-4">
               <span className="text-[17px] opacity-60">⌕</span>
               <input
                 placeholder={t("searchPlaceholder")}
@@ -73,7 +73,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/phones"
-              className="browse-press flex items-center border-2 border-ink bg-lime px-6 font-display text-base font-bold whitespace-nowrap text-ink"
+              className="browse-press flex items-center border border-border bg-lime px-6 font-display text-base font-bold whitespace-nowrap text-ink"
             >
               {t("findPhones")}
             </Link>
@@ -82,22 +82,22 @@ export default async function HomePage() {
       </section>
 
       {/* FILTER BAR — stacks on mobile, horizontal .dc.html bar on md+ */}
-      <section className="flex flex-col border-b-2 border-ink md:flex-row md:flex-wrap md:items-stretch">
-        <div className="flex items-stretch border-b-2 border-ink md:border-b-0">
+      <section className="flex flex-col border-b border-border md:flex-row md:flex-wrap md:items-stretch">
+        <div className="flex items-stretch border-b border-border md:border-b-0">
           {tabs.map((tab, i) => (
             <Link
               key={tab.label}
               href={tab.href}
-              className={`browse-press flex-1 py-[14px] text-center font-display text-[15px] font-bold md:flex-none md:px-[26px] ${i > 0 ? "border-s-2 border-ink" : ""} ${i === 0 ? "bg-lime" : "bg-transparent"} text-ink`}
+              className={`browse-press flex-1 py-[14px] text-center font-display text-[15px] font-bold md:flex-none md:px-[26px] ${i > 0 ? "border-s border-border" : ""} ${i === 0 ? "bg-lime" : "bg-transparent"} text-ink`}
             >
               {tab.label}
             </Link>
           ))}
         </div>
-        <div className="flex flex-col gap-3 px-5 py-4 md:min-w-[280px] md:flex-1 md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-[22px] md:border-s-2 md:border-ink md:px-10 md:py-3">
+        <div className="flex flex-col gap-3 px-5 py-4 md:min-w-[280px] md:flex-1 md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-[22px] md:border-s md:border-border md:px-10 md:py-3">
           <label className="flex items-center justify-between gap-[10px] text-sm font-semibold md:justify-start">
             {t("budget")}:
-            <select className="min-w-0 flex-1 border-2 border-ink bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
+            <select className="min-w-0 flex-1 border border-border bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
               <option>{t("budgetAny")}</option>
               <option>{t("budgetU50")}</option>
               <option>{t("budget50to100")}</option>
@@ -106,7 +106,7 @@ export default async function HomePage() {
           </label>
           <label className="flex items-center justify-between gap-[10px] text-sm font-semibold md:justify-start">
             {t("cityLabel")}:
-            <select className="min-w-0 flex-1 border-2 border-ink bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
+            <select className="min-w-0 flex-1 border border-border bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
               <option>Lahore</option>
               <option>Karachi</option>
               <option>Islamabad</option>
@@ -115,7 +115,7 @@ export default async function HomePage() {
           </label>
           <label className="flex items-center justify-between gap-[10px] text-sm font-semibold md:justify-start">
             {t("sort")}:
-            <select className="min-w-0 flex-1 border-2 border-ink bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
+            <select className="min-w-0 flex-1 border border-border bg-white px-3 py-[9px] text-sm font-semibold md:flex-none">
               <option>{t("sortNewest")}</option>
               <option>{t("sortLow")}</option>
               <option>{t("sortHigh")}</option>
@@ -132,7 +132,7 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/phones"
-            className="flex items-center gap-[7px] border-b-2 border-ink pb-[3px] text-[15px] font-bold"
+            className="flex items-center gap-[7px] border-b border-border pb-[3px] text-[15px] font-bold"
           >
             {t("viewAll")}
           </Link>
@@ -154,7 +154,7 @@ export default async function HomePage() {
 
       {/* PHONE DOCTOR — value estimate entry point (estimate only, not an offer) */}
       <section className="mb-[54px] px-5 md:px-10" aria-labelledby="home-phone-doctor">
-        <div className="grid overflow-hidden border-2 border-ink bg-surface md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <div className="grid overflow-hidden border border-border bg-surface md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div className="flex flex-col justify-center gap-4 px-6 py-8 md:px-11 md:py-[46px]">
             <div className="text-[13px] font-bold tracking-[2px] text-clay-ink">
               {pd("home.eyebrow")}
@@ -172,7 +172,7 @@ export default async function HomePage() {
               <Link
                 href="/phone-doctor"
                 prefetch={false}
-                className="inline-flex items-center gap-2 border-2 border-ink bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink transition-transform duration-(--duration-fast) active:scale-[0.98] reduced-motion:active:scale-100"
+                className="inline-flex items-center gap-2 border border-border bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink transition-transform duration-(--duration-fast) active:scale-[0.98] reduced-motion:active:scale-100"
               >
                 <Stethoscope aria-hidden className="size-4" />
                 {pd("home.cta")}
@@ -183,19 +183,19 @@ export default async function HomePage() {
           </div>
           <ul
             aria-hidden
-            className="grid grid-cols-3 gap-3 border-t-2 border-ink bg-sand p-6 md:border-s-2 md:border-t-0 md:p-10"
+            className="grid grid-cols-3 gap-3 border-t border-border bg-sand p-6 md:border-s-2 md:border-t-0 md:p-10"
           >
             {(["front", "back", "sides"] as const).map((slot) => (
               <li
                 key={slot}
-                className="flex aspect-[3/4] flex-col items-center justify-end gap-2 border-2 border-ink bg-paper p-2 text-ink"
+                className="flex aspect-[3/4] flex-col items-center justify-end gap-2 border border-border bg-paper p-2 text-ink"
               >
                 <span className="flex size-full items-center justify-center">
                   <span
                     className={
                       slot === "sides"
-                        ? "h-3/4 w-2 rounded-full border-2 border-ink"
-                        : "h-3/4 w-1/2 rounded-[10px] border-2 border-ink"
+                        ? "h-3/4 w-2 rounded-full border border-border"
+                        : "h-3/4 w-1/2 rounded-[10px] border border-border"
                     }
                   />
                 </span>
@@ -208,7 +208,7 @@ export default async function HomePage() {
 
       {/* CAMPAIGN STRIP */}
       <section className="mb-[54px] px-5 md:px-10">
-        <div className="browse-scroll-in grid min-h-[300px] grid-cols-1 overflow-hidden border-2 border-ink md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="browse-scroll-in grid min-h-[300px] grid-cols-1 overflow-hidden border border-border md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="flex flex-col justify-center gap-4 bg-ink px-11 py-[46px] text-paper">
             <div className="text-[13px] font-bold tracking-[2px] text-lime">{t("forSellers")}</div>
             <h3 className="font-display text-[clamp(28px,3.4vw,42px)] leading-none font-extrabold tracking-[-1px]">
@@ -218,7 +218,7 @@ export default async function HomePage() {
             <Link
               href="/sell"
               prefetch={false}
-              className="browse-press self-start border-2 border-lime bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink"
+              className="browse-press self-start border border-lime bg-lime px-[22px] py-3 font-display text-[15px] font-bold text-ink"
             >
               {t("startSelling")}
             </Link>

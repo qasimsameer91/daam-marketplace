@@ -50,8 +50,8 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
         <h1 className="mb-6 font-display text-[clamp(28px,3.6vw,44px)] font-extrabold tracking-[-1px]">
           {t("cartTitle")}
         </h1>
-        <div className="store-in flex flex-col items-center gap-4 border-2 border-ink bg-white px-6 py-12 text-center text-ink">
-          <span className="grid size-16 place-items-center border-2 border-ink bg-lime">
+        <div className="store-in flex flex-col items-center gap-4 border border-border bg-white px-6 py-12 text-center text-ink">
+          <span className="grid size-16 place-items-center border border-border bg-lime">
             <ShoppingCart aria-hidden className="size-8" strokeWidth={1.6} />
           </span>
           <p className="font-display text-[22px] font-extrabold tracking-[-0.4px]">
@@ -60,7 +60,7 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
           <p className="max-w-[420px] text-[14px] text-body">{t("cartEmptyHint")}</p>
           <Link
             href="/store"
-            className="store-press inline-flex min-h-12 items-center border-2 border-ink bg-lime px-6 font-bold text-ink"
+            className="store-press inline-flex min-h-12 items-center border border-border bg-lime px-6 font-bold text-ink"
           >
             {t("continueShopping")}
           </Link>
@@ -101,7 +101,7 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
         <aside
           aria-labelledby="cart-summary-title"
           style={storeStagger(1)}
-          className="store-in flex flex-col gap-4 border-2 border-ink bg-white p-5 text-ink lg:sticky lg:top-24"
+          className="store-in flex flex-col gap-4 border border-border bg-white p-5 text-ink lg:sticky lg:top-24"
         >
           <h2 id="cart-summary-title" className="font-display text-[20px] font-extrabold">
             {t("orderSummary")}
@@ -115,7 +115,7 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
               <dt>{t("delivery")}</dt>
               <dd className="text-end text-[14px] text-slate">{t("deliveryAtCheckout")}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 border-t-2 border-ink pt-4">
+            <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
               <dt className="text-[17px] font-extrabold">{t("totalBeforeDelivery")}</dt>
               <dd className="bg-lime px-2 py-0.5 font-mono text-[20px] font-extrabold">
                 {formatPKR(subtotal)}
@@ -124,7 +124,7 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
           </dl>
           <CheckoutButton />
           <p className="text-[13px] text-slate">{t("checkoutSoon")}</p>
-          <ul className="flex flex-col gap-2 border-t-2 border-ink/15 pt-4 text-[13px] font-semibold">
+          <ul className="flex flex-col gap-2 border-t border-border pt-4 text-[13px] font-semibold">
             {[
               { Icon: PackageCheck, label: t("hlSealed") },
               { Icon: BadgeCheck, label: t("hlPta") },
@@ -143,7 +143,7 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
       <div
         role="region"
         aria-label={t("checkoutBar")}
-        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 -mx-5 mt-6 flex items-center gap-3 border-t-2 border-ink bg-surface/95 px-5 py-3 backdrop-blur-md md:bottom-0 md:-mx-8 md:px-8 lg:hidden"
+        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 -mx-5 mt-6 flex items-center gap-3 border-t border-border bg-surface/95 px-5 py-3 backdrop-blur-md md:bottom-0 md:-mx-8 md:px-8 lg:hidden"
       >
         <div className="min-w-0 flex-1">
           <p className="text-[12px] text-muted-foreground">
@@ -166,8 +166,8 @@ function CheckoutButton({ compact = false }: { compact?: boolean }) {
       title={t("checkoutSoonShort")}
       className={
         compact
-          ? "inline-flex min-h-12 shrink-0 flex-col items-center justify-center border-2 border-ink bg-lime px-4 leading-tight font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70"
-          : "inline-flex min-h-12 items-center justify-center gap-2 border-2 border-ink bg-lime font-bold text-ink disabled:cursor-not-allowed disabled:opacity-60"
+          ? "inline-flex min-h-12 shrink-0 flex-col items-center justify-center border border-border bg-lime px-4 leading-tight font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70"
+          : "inline-flex min-h-12 items-center justify-center gap-2 border border-border bg-lime font-bold text-ink disabled:cursor-not-allowed disabled:opacity-60"
       }
     >
       {compact ? (
@@ -207,13 +207,13 @@ function CartLine({ item, index }: { item: CartItem; index: number }) {
   return (
     <li
       style={storeStagger(index)}
-      className="store-in flex gap-3 border-2 border-ink bg-white p-3 text-ink sm:gap-4"
+      className="store-in flex gap-3 border border-border bg-white p-3 text-ink sm:gap-4"
     >
       <Link
         href={item.href}
         tabIndex={-1}
         aria-hidden
-        className="store-lift relative size-24 shrink-0 overflow-hidden border-2 border-ink bg-sand sm:size-28"
+        className="store-lift relative size-24 shrink-0 overflow-hidden border border-border bg-sand sm:size-28"
       >
         {item.image ? (
           <CatalogImage
@@ -240,7 +240,7 @@ function CartLine({ item, index }: { item: CartItem; index: number }) {
               {variant ? (
                 <span
                   dir="ltr"
-                  className="border-[1.5px] border-ink bg-sand px-1.5 py-px font-semibold"
+                  className="border-[1.5px] border-border bg-sand px-1.5 py-px font-semibold"
                 >
                   {variant}
                 </span>
@@ -265,7 +265,7 @@ function CartLine({ item, index }: { item: CartItem; index: number }) {
           <div
             role="group"
             aria-label={t("qtyFor", { name: model })}
-            className="inline-flex items-center border-2 border-ink"
+            className="inline-flex items-center border border-border"
           >
             <button
               type="button"
@@ -279,7 +279,7 @@ function CartLine({ item, index }: { item: CartItem; index: number }) {
             <output
               aria-live="polite"
               aria-label={t("qtyLabel")}
-              className="grid h-11 min-w-10 place-items-center border-x-2 border-ink font-mono text-[15px] font-bold"
+              className="grid h-11 min-w-10 place-items-center border-x border-border font-mono text-[15px] font-bold"
             >
               {item.qty}
             </output>
@@ -315,21 +315,21 @@ function CartSkeleton() {
   const t = useTranslations("Common");
   return (
     <div role="status" aria-label={t("loading")} aria-busy>
-      <Skeleton className="mb-6 h-11 w-56 rounded-none" />
+      <Skeleton className="mb-6 h-11 w-56 rounded-xl" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]">
         <div className="flex flex-col gap-3">
           {[0, 1].map((i) => (
-            <div key={i} className="flex gap-4 border-2 border-ink/20 bg-white p-3">
-              <Skeleton className="size-24 shrink-0 rounded-none sm:size-28" />
+            <div key={i} className="flex gap-4 border border-border bg-white p-3">
+              <Skeleton className="size-24 shrink-0 rounded-xl sm:size-28" />
               <div className="flex flex-1 flex-col gap-2">
-                <Skeleton className="h-5 w-2/3 rounded-none" />
-                <Skeleton className="h-4 w-1/3 rounded-none" />
-                <Skeleton className="mt-auto h-11 w-36 rounded-none" />
+                <Skeleton className="h-5 w-2/3 rounded-xl" />
+                <Skeleton className="h-4 w-1/3 rounded-xl" />
+                <Skeleton className="mt-auto h-11 w-36 rounded-xl" />
               </div>
             </div>
           ))}
         </div>
-        <Skeleton className="h-72 rounded-none" />
+        <Skeleton className="h-72 rounded-xl" />
       </div>
     </div>
   );

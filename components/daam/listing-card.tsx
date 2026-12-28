@@ -81,14 +81,14 @@ export function ListingCard({
       data-slot="listing-card"
       style={style}
       className={cn(
-        "group relative flex flex-col border-2 border-ink bg-white",
+        "group relative flex flex-col border border-border bg-white",
         // Lift + slow photo zoom on mouse/trackpad hover: "Daam browse motion" in globals.css.
-        "browse-lift hover:shadow-[6px_6px_0_var(--color-ink)] reduced-motion:hover:shadow-none",
+        "browse-lift hover:shadow-lift reduced-motion:hover:shadow-none",
         listing.unavailable && "opacity-70",
         className,
       )}
     >
-      <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] overflow-hidden border-b-2 border-ink bg-sand">
+      <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] overflow-hidden border-b border-border bg-sand">
         {listing.imageUrl ? (
           <CatalogImage
             src={listing.imageUrl}
@@ -100,7 +100,7 @@ export function ListingCard({
           />
         ) : (
           <>
-            <span className="flex size-11 items-center justify-center rounded-full border-2 border-ink/40 text-[20px] text-ink/50">
+            <span className="flex size-11 items-center justify-center rounded-full border border-border text-[20px] text-ink/50">
               ⌁
             </span>
             <span className="text-xs font-semibold text-ink/50">{t("sellerPhoto")}</span>
@@ -112,7 +112,7 @@ export function ListingCard({
           className="absolute end-[10px] top-[10px]"
         />
         {listing.unavailable ? (
-          <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
+          <span className="absolute start-[10px] top-[10px] border-[1.5px] border-border bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
             {t("notAvailable")}
           </span>
         ) : null}
@@ -137,19 +137,19 @@ export function ListingCard({
         <div className="mt-[10px] flex flex-wrap gap-[6px]">
           <span
             className={cn(
-              "border-[1.5px] border-ink px-2 py-[3px] text-[11px] font-bold",
+              "border-[1.5px] border-border px-2 py-[3px] text-[11px] font-bold",
               approved ? "bg-success" : "bg-danger",
             )}
           >
             {pta(`status.${listing.ptaStatus}`)}
           </span>
           {listing.batteryHealth !== null ? (
-            <span className="border-[1.5px] border-ink bg-white px-2 py-[3px] text-[11px] font-bold">
+            <span className="border-[1.5px] border-border bg-white px-2 py-[3px] text-[11px] font-bold">
               🔋 {listing.batteryHealth}%
             </span>
           ) : null}
         </div>
-        <div className="mt-auto flex items-center gap-[7px] border-t-[1.5px] border-ink/[0.18] pt-[11px] text-[12.5px] font-semibold text-slate">
+        <div className="mt-auto flex items-center gap-[7px] border-t border-border pt-[11px] text-[12.5px] font-semibold text-slate">
           <span className="min-w-0 truncate">◉ {listing.city}</span>
           <span className="opacity-40">|</span>
           <span className="shrink-0">{condition(listing.condition)}</span>

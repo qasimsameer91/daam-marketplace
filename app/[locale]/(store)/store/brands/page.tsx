@@ -28,7 +28,7 @@ export default async function StoreBrandsPage() {
         {t("brandsTitle")}
       </h1>
       {tiles.length === 0 ? (
-        <p className="border-2 border-ink bg-white p-6 text-sm">{t("noResults")}</p>
+        <p className="border border-border bg-white p-6 text-sm">{t("noResults")}</p>
       ) : (
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {tiles.map((b, i) => {
@@ -38,9 +38,9 @@ export default async function StoreBrandsPage() {
                 <Link
                   href={`/store?brand=${b.slug}`}
                   prefetch={false}
-                  className="store-lift group flex flex-col border-2 border-ink bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="store-lift group flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <div className="relative aspect-square overflow-hidden border-b-2 border-ink bg-sand">
+                  <div className="relative aspect-square overflow-hidden border-b border-border bg-sand">
                     {b.cover ? (
                       <CatalogImage
                         src={b.cover}

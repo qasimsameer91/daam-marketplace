@@ -11,6 +11,7 @@ import { brandColors } from "@/lib/design/tokens";
 import { getThemeScript } from "@/lib/design/theme-script";
 import { cn } from "@/lib/utils";
 import "../globals.css";
+import { SiteRise } from "@/components/motion/site-rise";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -47,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: brandColors.paper },
-    { media: "(prefers-color-scheme: dark)", color: brandColors.night },
+    { media: "(prefers-color-scheme: dark)", color: brandColors.paper },
   ],
 };
 
@@ -77,6 +78,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={pickClientMessages(await getMessages())}>
           <AppProviders dir={dir}>{children}</AppProviders>
+          <SiteRise />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -104,7 +104,7 @@ export function DoctorQuestionsStep({
         <div
           id="doctor-self"
           tabIndex={-1}
-          className="flex flex-col gap-6 rounded-card border-2 border-border bg-muted/60 p-4 outline-none md:p-5"
+          className="flex flex-col gap-6 rounded-card border border-border bg-muted/60 p-4 outline-none md:p-5"
         >
           <div className="flex flex-col gap-1">
             <h3 className="font-display text-lg font-bold">{t("selfTitle")}</h3>
@@ -153,7 +153,7 @@ export function DoctorQuestionsStep({
           value={answers.batteryText}
           onChange={(e) => set("batteryText", e.target.value)}
           placeholder={t("batteryPlaceholder")}
-          className="h-12 max-w-40 border-2 font-mono"
+          className="h-12 max-w-40 border font-mono"
           aria-invalid={problems.has("battery") || undefined}
           aria-describedby={
             problems.has("battery") ? `${id}-battery-hint ${id}-battery-err` : `${id}-battery-hint`

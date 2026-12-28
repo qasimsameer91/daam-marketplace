@@ -41,7 +41,7 @@ export default async function PhoneDoctorPage({ searchParams }: PageProps) {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 py-8 md:px-8 md:py-12">
       <DoctorTabs active="worth" />
-      <header className="mb-8 flex flex-col gap-4 border-b-2 border-ink pb-8">
+      <header className="mb-8 flex flex-col gap-4 border-b border-border pb-8">
         <p className="text-[0.7rem] font-bold tracking-[0.18em] text-clay-ink uppercase">
           {t("eyebrow")}
         </p>
@@ -49,7 +49,7 @@ export default async function PhoneDoctorPage({ searchParams }: PageProps) {
           {t("title")}
         </h1>
         <p className="max-w-2xl text-lg text-muted-foreground">{t("intro")}</p>
-        <p className="flex items-center gap-2 self-start border-2 border-ink bg-lime px-3 py-1.5 text-sm font-semibold text-ink">
+        <p className="flex items-center gap-2 self-start border border-border bg-lime px-3 py-1.5 text-sm font-semibold text-ink">
           <Info aria-hidden className="size-4 shrink-0" />
           {t("estimateBadge")}
         </p>
@@ -61,7 +61,7 @@ export default async function PhoneDoctorPage({ searchParams }: PageProps) {
           aiEnabled={aiEnabled}
           cpidCopy={blocks.get("cpid.banner") ?? ""}
         />
-        <aside className="flex flex-col gap-2 rounded-card border-2 border-border bg-sand p-5 text-ink lg:sticky lg:top-28">
+        <aside className="flex flex-col gap-2 rounded-card border border-border bg-sand p-5 text-ink lg:sticky lg:top-28">
           <h2 className="flex items-center gap-2 font-display text-lg font-bold">
             <Lock aria-hidden className="size-4 shrink-0" />
             {t("privacyTitle")}
@@ -89,7 +89,7 @@ async function DoctorTabs({ active }: { active: "find" | "worth" }) {
           href={tab.href}
           prefetch={false}
           aria-current={tab.id === active ? "page" : undefined}
-          className="border-2 border-ink px-4 py-2 text-sm font-bold aria-[current=page]:bg-ink aria-[current=page]:text-lime"
+          className="border border-border px-4 py-2 text-sm font-bold aria-[current=page]:bg-ink aria-[current=page]:text-lime"
         >
           {tab.label}
         </Link>
@@ -104,7 +104,7 @@ async function FinderView() {
   return (
     <main className="mx-auto w-full max-w-4xl px-5 py-8 md:px-8 md:py-12">
       <DoctorTabs active="find" />
-      <header className="mb-8 flex flex-col gap-4 border-b-2 border-ink pb-8">
+      <header className="mb-8 flex flex-col gap-4 border-b border-border pb-8">
         <p className="text-[0.7rem] font-bold tracking-[0.18em] text-clay-ink uppercase">
           {t("eyebrow")}
         </p>

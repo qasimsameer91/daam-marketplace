@@ -55,7 +55,7 @@ export default async function BoxPackedPage({
   return (
     <main className="mx-auto w-full max-w-[1440px] px-5 py-8 md:px-8 lg:px-10">
       {/* TABS: Daam store vs seller listings */}
-      <div className="mb-6 flex border-2 border-ink">
+      <div className="mb-6 flex border border-border">
         {tabs.map((tab, i) => (
           <Link
             key={tab.key}
@@ -63,7 +63,7 @@ export default async function BoxPackedPage({
             aria-current={active === tab.key ? "page" : undefined}
             className={cn(
               "flex-1 py-[13px] text-center font-display text-[14px] font-bold md:text-[15px]",
-              i > 0 && "border-s-2 border-ink",
+              i > 0 && "border-s border-border",
               active === tab.key ? "bg-lime text-ink" : "bg-white text-ink",
             )}
           >
@@ -83,7 +83,7 @@ export default async function BoxPackedPage({
             💬 {t("sellersNote")}
           </p>
           {fromSellers.length === 0 ? (
-            <p className="border-2 border-ink bg-white p-6 text-sm text-muted-foreground">
+            <p className="border border-border bg-white p-6 text-sm text-muted-foreground">
               {t("empty")}
             </p>
           ) : (

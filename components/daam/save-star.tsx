@@ -34,7 +34,7 @@ export function SaveStar({
         onToggle?.(next);
       }}
       className={cn(
-        "browse-press z-10 flex size-[34px] items-center justify-center border-[1.5px] border-ink text-base text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "browse-press z-10 flex size-[34px] items-center justify-center border-[1.5px] border-border text-base text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring",
         saved ? "bg-lime" : "bg-paper/90",
         className,
       )}

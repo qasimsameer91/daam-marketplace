@@ -22,7 +22,7 @@ function CartLink({ className }: { className?: string }) {
       href="/store/cart"
       aria-label={t("cartWithCount", { count })}
       className={cn(
-        "store-press relative inline-flex min-h-11 items-center gap-2 border-2 border-border bg-surface px-3 text-[13px] font-semibold text-foreground hover:bg-lime hover:text-ink",
+        "store-press relative inline-flex min-h-11 items-center gap-2 border border-border bg-surface px-3 text-[13px] font-semibold text-foreground hover:bg-lime hover:text-ink",
         className,
       )}
     >
@@ -38,7 +38,7 @@ function CartLink({ className }: { className?: string }) {
         <span
           key={`badge-${bump}`}
           className={cn(
-            "min-w-5 border border-ink bg-lime px-1 text-center font-mono text-[12px] font-bold text-ink",
+            "min-w-5 border border-border bg-lime px-1 text-center font-mono text-[12px] font-bold text-ink",
             bump > 0 && "store-badge-bump",
           )}
         >
@@ -91,7 +91,7 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
               href="/store?focus=search"
               prefetch={false}
               aria-label={t("navSearch")}
-              className="store-press grid size-11 place-items-center border-2 border-border bg-surface text-foreground hover:bg-lime hover:text-ink md:hidden"
+              className="store-press grid size-11 place-items-center border border-border bg-surface text-foreground hover:bg-lime hover:text-ink md:hidden"
             >
               <Search aria-hidden className="size-[18px]" />
             </Link>
@@ -178,7 +178,7 @@ export function StoreMobileNav() {
             <span
               key={`badge-${bump}`}
               className={cn(
-                "absolute end-[calc(50%-22px)] top-1.5 min-w-4 border border-ink bg-lime px-1 text-center font-mono text-[10px] font-bold text-ink",
+                "absolute end-[calc(50%-22px)] top-1.5 min-w-4 border border-border bg-lime px-1 text-center font-mono text-[10px] font-bold text-ink",
                 bump > 0 && "store-badge-bump",
               )}
             >

@@ -39,9 +39,9 @@ export async function StoreCartHot() {
             <Link
               href={p.href}
               prefetch={false}
-              className="store-lift flex h-full flex-col border-2 border-ink bg-white text-ink"
+              className="store-lift flex h-full flex-col border border-border bg-white text-ink"
             >
-              <span className="relative aspect-square overflow-hidden border-b-2 border-ink bg-sand">
+              <span className="relative aspect-square overflow-hidden border-b border-border bg-sand">
                 {p.image ? (
                   <CatalogImage
                     src={p.image}

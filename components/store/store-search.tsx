@@ -167,8 +167,8 @@ export function StoreSearch({
     >
       <div
         className={cn(
-          "flex items-center gap-2 border-2 border-ink bg-white text-ink",
-          hero ? "ps-4 pe-1.5 focus-within:shadow-[4px_4px_0_var(--color-ink)]" : "ps-3 pe-1",
+          "flex items-center gap-2 border border-border bg-white text-ink",
+          hero ? "ps-4 pe-1.5 focus-within:shadow-lift" : "ps-3 pe-1",
         )}
       >
         <Search aria-hidden className={cn("shrink-0 opacity-60", hero ? "size-5" : "size-4")} />
@@ -228,7 +228,7 @@ export function StoreSearch({
         {hero ? (
           <button
             type="submit"
-            className="store-press my-1.5 inline-flex min-h-11 shrink-0 items-center gap-1.5 border-2 border-ink bg-lime px-3 text-[13px] font-bold text-ink sm:px-4"
+            className="store-press my-1.5 inline-flex min-h-11 shrink-0 items-center gap-1.5 border border-border bg-lime px-3 text-[13px] font-bold text-ink sm:px-4"
           >
             <Search aria-hidden className="size-4" />
             <span className="hidden sm:inline">{t("searchSubmit")}</span>
@@ -242,7 +242,7 @@ export function StoreSearch({
         data-open={open ? "true" : "false"}
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-full z-50 mt-2 max-h-[min(70vh,560px)] overflow-y-auto border-2 border-ink bg-white text-ink shadow-[6px_6px_0_var(--color-ink)] transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:translate-y-0 motion-reduce:transition-none",
+          "absolute inset-x-0 top-full z-50 mt-2 max-h-[min(70vh,560px)] overflow-y-auto border border-border bg-white text-ink shadow-lift transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:translate-y-0 motion-reduce:transition-none",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1.5 opacity-0",
         )}
       >
@@ -308,7 +308,7 @@ export function StoreSearch({
                   aria-selected={selected}
                   className={cn(
                     base,
-                    "mt-1 border-t-2 border-ink/15 text-[13px] font-bold",
+                    "mt-1 border-t border-border text-[13px] font-bold",
                     selected && "border-transparent",
                   )}
                   {...pointer}
@@ -332,7 +332,7 @@ export function StoreSearch({
                 className={base}
                 {...pointer}
               >
-                <span className="relative size-11 shrink-0 overflow-hidden border-[1.5px] border-ink bg-sand">
+                <span className="relative size-11 shrink-0 overflow-hidden border-[1.5px] border-border bg-sand">
                   {phone.image ? (
                     <CatalogImage
                       src={phone.image}
@@ -394,7 +394,7 @@ export function StoreSearch({
                     onBrand(b.slug);
                   }}
                   style={storeStagger(i)}
-                  className="store-picker-item inline-flex min-h-11 items-center border-2 border-ink px-3 text-[13px] font-bold hover:bg-lime"
+                  className="store-picker-item inline-flex min-h-11 items-center border border-border px-3 text-[13px] font-bold hover:bg-lime"
                 >
                   {b.name}
                 </button>

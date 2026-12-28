@@ -156,7 +156,7 @@ export function DaamStore({
                 setShown(PAGE);
               }}
               aria-label={t("clearBrand")}
-              className="store-press inline-flex min-h-11 items-center gap-1 border-2 border-ink bg-white px-3 text-[13px] font-bold text-ink"
+              className="store-press inline-flex min-h-11 items-center gap-1 border border-border bg-white px-3 text-[13px] font-bold text-ink"
             >
               <X aria-hidden className="size-4" />
               {t("allBrands")}
@@ -171,7 +171,7 @@ export function DaamStore({
                   setShown(PAGE);
                 }}
                 className={cn(
-                  "store-press min-h-11 border-2 border-ink px-4 text-[13px] font-bold text-ink",
+                  "store-press min-h-11 border border-border px-4 text-[13px] font-bold text-ink",
                   brand === b.slug ? "bg-lime" : "bg-white",
                 )}
               >
@@ -180,13 +180,13 @@ export function DaamStore({
             ))}
           </div>
         ) : null}
-        <SignatureSoundToggle className="ms-auto border-2 border-ink bg-white text-ink sm:hidden" />
+        <SignatureSoundToggle className="ms-auto border border-border bg-white text-ink sm:hidden" />
         <label className="flex items-center gap-2 text-[13px] font-semibold sm:ms-auto">
           {t("sortLabel")}:
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as "default" | "low" | "high")}
-            className="min-h-11 border-2 border-ink bg-white px-3 text-[13px] font-semibold text-ink"
+            className="min-h-11 border border-border bg-white px-3 text-[13px] font-semibold text-ink"
           >
             <option value="default">{query.trim() ? t("bestMatch") : t("hotDeals")}</option>
             <option value="low">{t("priceLow")}</option>
@@ -208,9 +208,9 @@ export function DaamStore({
                 href={p.href}
                 prefetch={false}
                 style={storeStagger(i)}
-                className="store-in store-lift w-[180px] shrink-0 snap-start border-2 border-ink bg-white text-ink"
+                className="store-in store-lift w-[180px] shrink-0 snap-start border border-border bg-white text-ink"
               >
-                <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40">
+                <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b border-border bg-sand text-[26px] text-ink/40">
                   {p.image ? (
                     <CatalogImage
                       src={p.image}
@@ -244,7 +244,7 @@ export function DaamStore({
       </h2>
 
       {filtered.length === 0 ? (
-        <p className="border-2 border-ink bg-white p-6 text-sm text-slate">{t("noResults")}</p>
+        <p className="border border-border bg-white p-6 text-sm text-slate">{t("noResults")}</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" {...cardMotion}>
@@ -256,7 +256,7 @@ export function DaamStore({
                   data-signature-card
                   style={reveal.style}
                   className={cn(
-                    "store-lift store-card flex flex-col border-2 border-ink bg-white text-ink",
+                    "store-lift store-card flex flex-col border border-border bg-white text-ink",
                     reveal.className,
                     !p.available && !p.comingSoon && "opacity-70",
                   )}
@@ -265,7 +265,7 @@ export function DaamStore({
                     href={p.href}
                     prefetch={false}
                     data-signature-image
-                    className="store-wipe relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-ink bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="store-wipe relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {p.image ? (
                       <CatalogImage
@@ -291,12 +291,12 @@ export function DaamStore({
                       />
                     ) : null}
                     {p.comingSoon ? (
-                      <span className="absolute start-[10px] top-[10px] inline-flex items-center gap-1 border-[1.5px] border-ink bg-lime px-2 py-[3px] text-[11px] font-bold text-ink">
+                      <span className="absolute start-[10px] top-[10px] inline-flex items-center gap-1 border-[1.5px] border-border bg-lime px-2 py-[3px] text-[11px] font-bold text-ink">
                         <Clock aria-hidden className="size-3" />
                         {t("comingSoon")}
                       </span>
                     ) : !p.available ? (
-                      <span className="absolute start-[10px] top-[10px] border-[1.5px] border-ink bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
+                      <span className="absolute start-[10px] top-[10px] border-[1.5px] border-border bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
                         {t("notAvailable")}
                       </span>
                     ) : null}
@@ -325,7 +325,7 @@ export function DaamStore({
                             onClick={(e) => addWithSignature(p, e.currentTarget)}
                             disabled={inCart(p.id)}
                             className={cn(
-                              "store-press inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-ink text-[12px] font-bold disabled:opacity-60",
+                              "store-press inline-flex min-h-11 flex-1 items-center justify-center gap-1 border border-border text-[12px] font-bold disabled:opacity-60",
                               inCart(p.id) ? "bg-success" : "bg-white",
                             )}
                           >
@@ -344,18 +344,18 @@ export function DaamStore({
                           <button
                             type="button"
                             onClick={() => buyNow(p)}
-                            className="store-press inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink bg-lime text-[12px] font-bold text-ink"
+                            className="store-press inline-flex min-h-11 flex-1 items-center justify-center border border-border bg-lime text-[12px] font-bold text-ink"
                           >
                             {t("buyNow")}
                           </button>
                         </>
                       ) : p.comingSoon ? (
-                        <span className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 border-2 border-dashed border-ink bg-sand px-2 text-center text-[12px] font-bold text-ink">
+                        <span className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 border border-dashed border-border bg-sand px-2 text-center text-[12px] font-bold text-ink">
                           <Clock aria-hidden className="size-[14px] shrink-0" />
                           {t("availableSoon")}
                         </span>
                       ) : (
-                        <span className="inline-flex min-h-11 flex-1 items-center justify-center border-2 border-ink/30 text-[12px] font-bold text-ink/40">
+                        <span className="inline-flex min-h-11 flex-1 items-center justify-center border border-border text-[12px] font-bold text-ink/40">
                           {t("notAvailable")}
                         </span>
                       )}
@@ -371,7 +371,7 @@ export function DaamStore({
               <button
                 type="button"
                 onClick={() => setShown((n) => n + PAGE)}
-                className="store-press border-2 border-ink bg-white px-6 py-3 font-display font-bold text-ink hover:bg-lime"
+                className="store-press border border-border bg-white px-6 py-3 font-display font-bold text-ink hover:bg-lime"
               >
                 {t("loadMore")}
               </button>

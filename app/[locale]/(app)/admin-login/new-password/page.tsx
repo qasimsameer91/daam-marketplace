@@ -53,12 +53,7 @@ async function NewPasswordContent() {
     return (
       <div className="space-y-5">
         <AdminNotice tone="warning">{t("newPasswordNoSession")}</AdminNotice>
-        <Button
-          asChild
-          variant="outline"
-          size="lg"
-          className="w-full rounded-none border-2 border-ink"
-        >
+        <Button asChild variant="outline" size="lg" className="w-full border border-border">
           <Link href="/admin-login">{t("requestNewLink")}</Link>
         </Button>
       </div>

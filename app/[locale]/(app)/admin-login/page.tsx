@@ -66,7 +66,7 @@ async function AdminLoginContent({
     return (
       <div className="space-y-5">
         <AdminNotice title={t("staffTitle")}>{t("staffBody", { email: view.email })}</AdminNotice>
-        <Button asChild size="lg" className="w-full rounded-none border-2 border-ink font-display">
+        <Button asChild size="lg" className="w-full border border-border font-display">
           <Link href="/admin">{t("openConsole")}</Link>
         </Button>
         <AdminSignOutButton className="w-full" />

@@ -195,7 +195,7 @@ export function StepPhone() {
                       type="button"
                       onClick={() => chooseModel(m.slug)}
                       className={cn(
-                        "flex min-h-12 w-full items-center justify-between gap-2 rounded-button border border-input bg-surface px-4 text-start text-sm hover:bg-muted",
+                        "flex min-h-12 w-full items-center justify-between gap-2 rounded-lg border border-input bg-surface px-4 text-start text-sm hover:bg-muted",
                         "outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       )}
                     >

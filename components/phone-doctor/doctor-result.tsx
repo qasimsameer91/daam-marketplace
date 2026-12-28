@@ -64,7 +64,7 @@ export function DoctorResult({
   return (
     <div className="flex flex-col gap-8">
       {/* Always first: this is an estimate, not an offer. Icon + words, not colour alone. */}
-      <div className="flex gap-3 rounded-card border-2 border-ink bg-warning p-4 text-ink">
+      <div className="flex gap-3 rounded-card border border-border bg-warning p-4 text-ink">
         <Info aria-hidden className="mt-0.5 size-5 shrink-0" />
         <div className="flex flex-col gap-1">
           <p className="font-semibold">{t("notOffer")}</p>
@@ -73,7 +73,7 @@ export function DoctorResult({
       </div>
 
       {estimate.ok ? (
-        <div className="flex flex-col gap-2 border-2 border-ink bg-lime p-5 text-ink md:p-7">
+        <div className="flex flex-col gap-2 border border-border bg-lime p-5 text-ink md:p-7">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <Tag aria-hidden className="size-4" />
             {t("rangeLabel", { model })}
@@ -85,7 +85,7 @@ export function DoctorResult({
           </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-2 rounded-card border-2 border-border bg-muted p-5">
+        <div className="flex flex-col gap-2 rounded-card border border-border bg-muted p-5">
           <p className="font-display text-lg font-bold">{t("noEstimateTitle")}</p>
           <p className="text-sm text-muted-foreground">{t("noEstimateBody", { model })}</p>
         </div>
@@ -111,11 +111,11 @@ export function DoctorResult({
             <p className="text-xs text-muted-foreground">{t("aiFailed")}</p>
           ) : null}
           <dl className="grid grid-cols-2 gap-3">
-            <div className="rounded-card border-2 border-border p-3">
+            <div className="rounded-card border border-border p-3">
               <dt className="text-xs text-muted-foreground">{t("screen")}</dt>
               <dd className="font-semibold">{q(`screenValues.${grade.screen}`)}</dd>
             </div>
-            <div className="rounded-card border-2 border-border p-3">
+            <div className="rounded-card border border-border p-3">
               <dt className="text-xs text-muted-foreground">{t("body")}</dt>
               <dd className="font-semibold">{q(`bodyValues.${grade.body}`)}</dd>
             </div>
@@ -149,7 +149,7 @@ export function DoctorResult({
               price: formatPKR(estimate.reference.amount),
             })}
           </p>
-          <ul className="flex flex-col divide-y divide-mist border-y-2 border-border">
+          <ul className="flex flex-col divide-y divide-mist border-y border-border">
             {estimate.adjustments.map((a) => (
               <li key={a.factor} className="flex items-center justify-between gap-4 py-2.5 text-sm">
                 <span>{factorLabel(a)}</span>
@@ -193,7 +193,7 @@ export function DoctorResult({
 
       <section
         aria-labelledby="doctor-sell"
-        className="flex flex-col gap-4 border-2 border-ink bg-ink p-5 text-paper md:flex-row md:items-center md:justify-between md:p-7"
+        className="flex flex-col gap-4 border border-border bg-ink p-5 text-paper md:flex-row md:items-center md:justify-between md:p-7"
       >
         <div className="flex flex-col gap-1">
           <h3 id="doctor-sell" className="font-display text-xl font-extrabold">
@@ -204,14 +204,14 @@ export function DoctorResult({
         <Link
           href={sellHref(result.modelSlug, result.storageGb)}
           prefetch={false}
-          className="inline-flex min-h-11 items-center justify-center gap-2 border-2 border-lime bg-lime px-5 font-display font-bold text-ink transition-transform duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.98] reduced-motion:active:scale-100"
+          className="inline-flex min-h-11 items-center justify-center gap-2 border border-lime bg-lime px-5 font-display font-bold text-ink transition-transform duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.98] reduced-motion:active:scale-100"
         >
           {t("sellCta")}
           <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
         </Link>
       </section>
 
-      <Button type="button" variant="outline" className="self-start border-2" onClick={onAgain}>
+      <Button type="button" variant="outline" className="self-start border" onClick={onAgain}>
         <RotateCcw aria-hidden />
         {t("again")}
       </Button>

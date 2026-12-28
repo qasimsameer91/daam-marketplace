@@ -109,7 +109,7 @@ function FilterControls({
             ...(key === "city" ? { area: "" } : {}),
           })
         }
-        className="h-11 w-full min-w-0 rounded-button border border-input bg-background px-3 text-foreground"
+        className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-foreground"
       >
         <option value={numberKeys.includes(key as (typeof numberKeys)[number]) ? 0 : ""}>
           {t("all")}
@@ -331,7 +331,7 @@ export function BrowseClient({
               aria-label={t("sort")}
               value={filters.sort}
               onChange={(e) => update({ sort: e.target.value })}
-              className="h-11 max-w-44 rounded-button border border-input bg-background px-3"
+              className="h-11 max-w-44 rounded-lg border border-input bg-background px-3"
             >
               {(["relevant", "newest", "low", "high", "deals"] as const).map((value) => (
                 <option key={value} value={value}>

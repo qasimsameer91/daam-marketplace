@@ -13,7 +13,7 @@ export function AdminField({
       <span className="text-sm font-semibold text-ink dark:text-night-text">{label}</span>
       <Input
         dir="ltr"
-        className="rounded-none border-2 border-ink bg-surface focus-visible:border-ink focus-visible:ring-lime"
+        className="rounded-xl border border-border bg-surface focus-visible:border-ink focus-visible:ring-lime"
         aria-describedby={hintId}
         {...props}
       />

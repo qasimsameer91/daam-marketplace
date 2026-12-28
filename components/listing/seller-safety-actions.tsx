@@ -46,7 +46,7 @@ export function SellerSafetyActions({ sellerName }: { sellerName: string }) {
 
   if (blocked) {
     return (
-      <div className="flex flex-col gap-2 border-t-[1.5px] border-ink/[0.18] pt-4">
+      <div className="flex flex-col gap-2 border-t border-border pt-4">
         <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <ShieldOff aria-hidden className="mt-0.5 size-4 shrink-0" />
           {t("blockedNote")}
@@ -67,7 +67,7 @@ export function SellerSafetyActions({ sellerName }: { sellerName: string }) {
   }
 
   return (
-    <div className="flex flex-wrap gap-2 border-t-[1.5px] border-ink/[0.18] pt-4">
+    <div className="flex flex-wrap gap-2 border-t border-border pt-4">
       {/* REPORT */}
       <Dialog open={reportOpen} onOpenChange={setReportOpen}>
         <DialogTrigger asChild>

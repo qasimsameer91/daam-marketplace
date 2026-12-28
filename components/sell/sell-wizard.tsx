@@ -335,7 +335,7 @@ export function SellWizard(data: SellData) {
             {real && screen === "preview" && gate === "soon" ? (
               <div
                 role="status"
-                className="flex gap-3 rounded-card border-2 border-ink bg-warning p-4 text-sm"
+                className="flex gap-3 rounded-card border border-border bg-warning p-4 text-sm"
               >
                 <Clock aria-hidden className="mt-0.5 size-5 shrink-0" />
                 <div className="flex flex-col gap-1">
@@ -347,7 +347,7 @@ export function SellWizard(data: SellData) {
             {real && screen === "preview" && gate === "details" ? (
               <div
                 role="status"
-                className="flex gap-3 rounded-card border-2 border-ink bg-card p-4 text-sm"
+                className="flex gap-3 rounded-card border border-border bg-card p-4 text-sm"
               >
                 <UserRound aria-hidden className="mt-0.5 size-5 shrink-0" />
                 <div className="flex flex-col gap-1">

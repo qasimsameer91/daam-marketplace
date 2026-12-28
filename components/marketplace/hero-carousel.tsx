@@ -84,7 +84,7 @@ export function HeroCarousel() {
         type="button"
         onClick={() => go(slide - 1)}
         aria-label={t("carouselPrev")}
-        className="browse-press absolute start-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
+        className="browse-press absolute start-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border border-border bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
       >
         ‹
       </button>
@@ -92,7 +92,7 @@ export function HeroCarousel() {
         type="button"
         onClick={() => go(slide + 1)}
         aria-label={t("carouselNext")}
-        className="browse-press absolute end-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
+        className="browse-press absolute end-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border border-border bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
       >
         ›
       </button>
@@ -105,7 +105,7 @@ export function HeroCarousel() {
             aria-label={`${t("goToSlide")} ${i + 1}`}
             aria-current={slide === i ? "true" : undefined}
             className={cn(
-              "h-3 border-2 border-ink transition-[width] duration-300",
+              "h-3 border border-border transition-[width] duration-300",
               slide === i ? "w-7 bg-lime" : "w-3 bg-paper/70",
             )}
           />

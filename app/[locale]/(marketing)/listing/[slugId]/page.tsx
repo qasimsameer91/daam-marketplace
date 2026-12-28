@@ -175,7 +175,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
                 {priceUnknown ? store("priceSoon") : formatPKR(listing.pricePkr)}
               </span>
               {listing.comingSoon ? (
-                <span className="inline-flex items-center gap-1 border-2 border-dashed border-ink bg-sand px-3 py-[5px] text-sm font-bold text-ink">
+                <span className="inline-flex items-center gap-1 border border-dashed border-border bg-sand px-3 py-[5px] text-sm font-bold text-ink">
                   <Clock aria-hidden className="size-4" />
                   {store("availableSoon")}
                 </span>

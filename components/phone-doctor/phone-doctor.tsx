@@ -183,7 +183,7 @@ export function PhoneDoctor({ catalog, aiEnabled, cpidCopy }: PhoneDoctorProps) 
   return (
     <section
       aria-labelledby="doctor-step-heading"
-      className="flex min-w-0 flex-col gap-6 rounded-card border-2 border-border bg-surface p-5 md:p-8"
+      className="flex min-w-0 flex-col gap-6 rounded-card border border-border bg-surface p-5 md:p-8"
     >
       <WizardStepper steps={stepNames} current={step} />
 
@@ -234,18 +234,18 @@ export function PhoneDoctor({ catalog, aiEnabled, cpidCopy }: PhoneDoctorProps) 
 
       <div role="alert" aria-live="assertive" className="empty:hidden">
         {error ? (
-          <p className="rounded-card border-2 border-ink bg-danger p-3 text-sm text-ink">
+          <p className="rounded-card border border-border bg-danger p-3 text-sm text-ink">
             {t(`errors.${error.code}`, { minutes: error.minutes ?? 10 })}
           </p>
         ) : null}
       </div>
 
       {step < 3 ? (
-        <div className="flex gap-3 border-t-2 border-border pt-5">
+        <div className="flex gap-3 border-t border-border pt-5">
           <Button
             type="button"
             variant="outline"
-            className="flex-1 border-2 md:flex-none"
+            className="flex-1 border md:flex-none"
             disabled={step === 0 || busy}
             onClick={() => go((step - 1) as Step)}
           >
@@ -255,7 +255,7 @@ export function PhoneDoctor({ catalog, aiEnabled, cpidCopy }: PhoneDoctorProps) 
           {step === 2 ? (
             <Button
               type="button"
-              className="flex-1 border-2 border-ink md:ms-auto md:flex-none"
+              className="flex-1 border border-border md:ms-auto md:flex-none"
               onClick={submit}
               disabled={busy}
               aria-busy={busy || undefined}
@@ -270,7 +270,7 @@ export function PhoneDoctor({ catalog, aiEnabled, cpidCopy }: PhoneDoctorProps) 
           ) : (
             <Button
               type="button"
-              className="flex-1 border-2 border-ink md:ms-auto md:flex-none"
+              className="flex-1 border border-border md:ms-auto md:flex-none"
               onClick={next}
               disabled={step === 0 && !!model && !model.priced}
             >

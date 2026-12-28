@@ -15,7 +15,7 @@ export function AdminAuthPanel({ canSignUp }: { canSignUp: boolean }) {
   return (
     <div className="space-y-5">
       {current === "signup" && (
-        <div className="space-y-1 border-2 border-ink bg-lime p-4 text-ink">
+        <div className="space-y-1 border border-border bg-lime p-4 text-ink">
           <h2 className="font-display text-lg font-bold">{t("createTitle")}</h2>
           <p className="text-sm font-medium">{t("createBody")}</p>
         </div>

@@ -255,7 +255,7 @@ export function MemberAuth({ initialView = "signin" }: { initialView?: "signin" 
     return (
       <div className="space-y-6">
         <h1 className="text-3xl font-semibold">{m("checkEmailTitle")}</h1>
-        <div role="status" className="flex items-start gap-3 rounded-card border-2 border-ink p-4">
+        <div role="status" className="flex items-start gap-3 rounded-card border border-border p-4">
           <MailCheck aria-hidden className="mt-0.5 size-5 shrink-0" />
           <p className="text-sm">
             {checkEmailFor
@@ -318,7 +318,7 @@ export function MemberAuth({ initialView = "signin" }: { initialView?: "signin" 
       </div>
 
       {notice && (
-        <p role="status" className="rounded-card border-2 border-ink bg-warning p-3 text-sm">
+        <p role="status" className="rounded-card border border-border bg-warning p-3 text-sm">
           {m(`notices.${notice}`)}
         </p>
       )}

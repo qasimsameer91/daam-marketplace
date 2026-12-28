@@ -65,7 +65,7 @@ export function ChoiceCards<T extends string>({
                 <span
                   aria-hidden
                   className={cn(
-                    "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2",
+                    "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
                     checked ? "border-foreground" : "border-input",
                   )}
                 >

@@ -20,7 +20,7 @@ export function FloatingDoctor() {
       href="/phone-doctor"
       prefetch={false}
       aria-label={t("fab")}
-      className="floating-doctor fixed end-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lime px-4 py-3 font-display text-sm font-bold text-ink shadow-[0_6px_0_0_var(--color-ink)] md:end-6 md:bottom-6"
+      className="floating-doctor fixed end-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 inline-flex items-center gap-2 rounded-full border border-border bg-lime px-4 py-3 font-display text-sm font-bold text-ink shadow-lift md:end-6 md:bottom-6"
     >
       <Stethoscope aria-hidden className="size-5" />
       <span className="hidden sm:inline">{t("fab")}</span>

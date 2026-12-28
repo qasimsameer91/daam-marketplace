@@ -21,7 +21,7 @@ export function AdminClaimForm() {
         type="submit"
         size="lg"
         disabled={pending}
-        className="w-full rounded-none border-2 border-ink font-display text-base whitespace-normal"
+        className="w-full border border-border font-display text-base whitespace-normal"
       >
         <ShieldCheck aria-hidden />
         {pending ? t("claiming") : t("claimButton")}

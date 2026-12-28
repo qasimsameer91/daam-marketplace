@@ -33,17 +33,19 @@
 
 @theme {
   /* ---- Brand palette (DAAM editorial: ink / ivory / lime — from the .dc.html design pack) ---- */
-  --color-ink: #2b0f1c; /* primary text, 2px borders, dark fills, footers */
-  --color-paper: #f4efe4; /* ivory page ground */
+  --color-ink: #1d1d1f; /* Apple-like text ink */
+  --color-plum: #2b0f1c; /* Daam plum: primary dark buttons */
+  --color-line: #d2d2d7; /* hairline borders */
+  --color-paper: #ffffff; /* ivory page ground */
   --color-lime: #d8f500; /* CTAs, price chips, active states, highlights */
-  --color-graphite: #3a1826; /* dark plum surface (dark-mode cards) */
-  --color-slate: #6a5560; /* secondary / muted text */
-  --color-mist: #e3dccb; /* light dividers, neutral chips */
+  --color-graphite: #2b0f1c; /* dark plum surface (dark-mode cards) */
+  --color-slate: #6e6e73; /* secondary / muted text */
+  --color-mist: #e8e8ed; /* light dividers, neutral chips */
   --color-clay: #ad7456;
   --color-clay-ink: #915b3f;
-  --color-sand: #efe9dc; /* placeholder beige (image placeholders) */
-  --color-pearl: #eeece8;
-  --color-body: #44303a; /* paragraph ink */
+  --color-sand: #f5f5f7; /* placeholder beige (image placeholders) */
+  --color-pearl: #f5f5f7;
+  --color-body: #1d1d1f; /* paragraph ink */
   /* Status badge fills (pastel bg + dark ink text, over a 2px ink border) */
   --color-success: #cfe8c4; /* PTA Approved */
   --color-success-ink: #234016;
@@ -59,11 +61,17 @@
   --color-night-text: #f4efe4;
 
   /* ---- Typography: Bricolage Grotesque (display + prices) + Inter (UI/body) ---- */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial,
+    sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial,
+    sans-serif;
   --font-heading: var(--font-display);
   /* Prices, specs and grades use the display face (big, tight, editorial). */
-  --font-mono: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial,
+    sans-serif;
   --font-urdu: var(--font-noto-nastaliq), "Noto Naskh Arabic", var(--font-inter), serif;
 
   --text-xs: 0.75rem;
@@ -89,9 +97,9 @@
   --tracking-display: -0.02em;
 
   /* ---- Shape: hard-edged editorial look (radius 0 everywhere) ---- */
-  --radius-card: 0px;
-  --radius-button: 0px;
-  --radius-chip: 0px;
+  --radius-card: 18px;
+  --radius-button: 980px;
+  --radius-chip: 980px;
 
   /* ---- Motion (§14) ---- */
   --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
@@ -125,8 +133,8 @@
   /* Primary CTA = lime fill with ink text (the .dc.html signature). */
   --primary: var(--color-lime);
   --primary-foreground: var(--color-ink);
-  --secondary: var(--color-ink);
-  --secondary-foreground: var(--color-paper);
+  --secondary: var(--color-plum);
+  --secondary-foreground: #ffffff;
   --muted: var(--color-sand);
   --muted-foreground: var(--color-slate);
   --accent: var(--color-sand);
@@ -136,12 +144,12 @@
   /* Destructive as readable text on the ivory ground. */
   --destructive-text: var(--color-danger-ink);
   /* Signature 2px ink border on nearly every surface. */
-  --border: var(--color-ink);
-  --input: var(--color-ink);
-  --ring: var(--color-ink);
-  --radius: 0px;
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-plum);
+  --radius: 12px;
   /* Hard editorial drop shadow (6px 6px 0 ink) used on card hover. */
-  --shadow-lift: 6px 6px 0 var(--color-ink);
+  --shadow-lift: 0 18px 40px -18px rgb(0 0 0 / 0.22), 0 2px 8px -4px rgb(0 0 0 / 0.08);
   --skeleton-base: var(--color-sand);
   --skeleton-shine: color-mix(in oklab, var(--color-sand) 40%, white);
   color-scheme: light;
@@ -314,7 +322,11 @@
   :where(h1, h2, h3, h4) {
     font-family: var(--font-display);
     text-wrap: balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
+  }
+  /* Apple-like weight: headings are semibold, never black-heavy. */
+  :where(h1, h2, h3, h4):is(.font-extrabold, .font-black, .font-bold) {
+    font-weight: 600;
   }
   /* Urdu headings keep the Nastaliq face, not the Latin display font. */
   :lang(ur) :where(h1, h2, h3, h4) {
@@ -332,9 +344,11 @@
 
 /* Reference-pack art direction. The consumer shell boots into the light palette. */
 .editorial-serif {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.055em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-slate);
 }
 :lang(ur) .editorial-serif {
   font-family: var(--font-urdu);
@@ -358,14 +372,20 @@
 }
 .nav-editorial-link {
   position: relative;
-  color: var(--color-graphite);
+  color: var(--color-ink);
+  opacity: 0.8;
+  transition: opacity 200ms var(--ease-standard);
+}
+.nav-editorial-link:hover,
+.nav-editorial-link[aria-current] {
+  opacity: 1;
 }
 .nav-editorial-link::after {
   position: absolute;
   inset-inline: 0;
   bottom: 5px;
   height: 1px;
-  background: var(--color-clay);
+  background: var(--color-plum);
   content: "";
   transform: scaleX(0);
   transform-origin: center;
@@ -392,8 +412,8 @@
 .editorial-headline {
   font-size: clamp(2.6rem, 5vw, 4.8rem);
   line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -0.065em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 .editorial-headline em {
   margin-top: 6px;
@@ -1257,4 +1277,24 @@
 }
 [data-reduced-motion="true"] :is(.store-wipe, .store-wipe .store-photo) {
   animation: none;
+}
+
+/* Site-wide Apple-style rise (components/motion/site-rise.tsx). Only elements below the fold
+   get .rise, so nothing on the first screen ever waits. */
+.rise {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+.rise.rise-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--ease-standard),
+    transform 0.9s var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
 }

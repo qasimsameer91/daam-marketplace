@@ -15,7 +15,7 @@ export function ListingCardSkeleton({ className }: { className?: string }) {
         className,
       )}
     >
-      <Skeleton className="aspect-[4/5] w-full rounded-none" />
+      <Skeleton className="aspect-[4/5] w-full rounded-xl" />
       <div className="flex flex-col gap-2 p-3">
         <div className="flex items-center justify-between gap-2">
           <Skeleton className="h-6 w-24" />

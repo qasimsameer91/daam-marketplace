@@ -142,7 +142,7 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
               href={`/messages/${th.id}`}
               aria-current={th.id === threadId ? "page" : undefined}
               className={cn(
-                "group flex items-start gap-3 border-2 border-ink p-4 transition-colors hover:bg-muted/60",
+                "group flex items-start gap-3 border border-border p-4 transition-colors hover:bg-muted/60",
                 th.id === threadId ? "bg-muted" : "bg-card",
               )}
             >
@@ -168,9 +168,9 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
             <EmptyState icon={MessageCircle} title={t("choose")} description={t("previewNote")} />
           </div>
         ) : (
-          <section className="flex min-h-[70dvh] min-w-0 flex-col border-2 border-ink bg-card md:h-[72vh] md:min-h-0">
+          <section className="flex min-h-[70dvh] min-w-0 flex-col border border-border bg-card md:h-[72vh] md:min-h-0">
             {/* Compact chat header */}
-            <header className="flex items-center gap-3 border-b-2 border-ink bg-sand/60 p-3">
+            <header className="flex items-center gap-3 border-b border-border bg-sand/60 p-3">
               <Link
                 href="/messages"
                 aria-label={t("back")}
@@ -180,7 +180,7 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
               </Link>
               <span
                 aria-hidden
-                className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface font-semibold"
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-surface font-semibold"
               >
                 {thread.name.charAt(0)}
               </span>
@@ -237,17 +237,17 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
               aria-live="polite"
               className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-muted/20 p-4"
             >
-              <p className="mx-auto flex items-center gap-1.5 border border-ink/15 bg-sand/60 px-3 py-1.5 text-[11px] text-muted-foreground">
+              <p className="mx-auto flex items-center gap-1.5 border border-border bg-sand/60 px-3 py-1.5 text-[11px] text-muted-foreground">
                 <ShieldCheck aria-hidden className="size-3.5 shrink-0" /> {safety}
               </p>
 
               {/* received */}
-              <div className="w-fit max-w-[85%] border-2 border-ink bg-white p-3 text-sm">
+              <div className="w-fit max-w-[85%] border border-border bg-white p-3 text-sm">
                 {shell("sampleMessage")}
               </div>
 
               {/* seller's offer */}
-              <div className="w-fit max-w-[85%] space-y-2 border-2 border-ink bg-white p-3">
+              <div className="w-fit max-w-[85%] space-y-2 border border-border bg-white p-3">
                 <p className="text-sm font-semibold">{t("offer")}</p>
                 <p dir="ltr" className="font-display text-xl font-bold">
                   {formatPKR(thread.offer)}
@@ -274,7 +274,7 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
               {threadMessages.map((m) => (
                 <div
                   key={m.id}
-                  className="ms-auto w-fit max-w-[85%] border-2 border-ink bg-ink p-3 text-sm break-words text-paper"
+                  className="ms-auto w-fit max-w-[85%] border border-border bg-ink p-3 text-sm break-words text-paper"
                 >
                   {m.voice ? (
                     <span className="flex items-center gap-2">
@@ -308,11 +308,11 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
 
             {/* Composer */}
             {isBlocked ? (
-              <p role="status" className="border-t-2 border-ink bg-muted p-4 text-sm">
+              <p role="status" className="border-t border-border bg-muted p-4 text-sm">
                 {shell("blockedLocal")}
               </p>
             ) : recording ? (
-              <div className="flex items-center gap-3 border-t-2 border-ink bg-sand/60 p-3">
+              <div className="flex items-center gap-3 border-t border-border bg-sand/60 p-3">
                 <span className="size-3 shrink-0 animate-pulse rounded-full bg-danger-ink" />
                 <span className="flex-1 text-sm font-semibold">
                   {t("recording")} ·{" "}
@@ -329,11 +329,11 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
                 </Button>
               </div>
             ) : (
-              <div className="border-t-2 border-ink p-3">
+              <div className="border-t border-border p-3">
                 {risky && (
                   <p
                     role="alert"
-                    className="mb-2 border-2 border-ink bg-warning p-2 text-xs text-ink"
+                    className="mb-2 border border-border bg-warning p-2 text-xs text-ink"
                   >
                     {t("scamBody")}
                   </p>
@@ -393,7 +393,7 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
                 </div>
                 {offerOpen && (
                   <form
-                    className="mt-2 flex flex-wrap items-end gap-2 border-2 border-ink p-3"
+                    className="mt-2 flex flex-wrap items-end gap-2 border border-border p-3"
                     onSubmit={(e) => {
                       e.preventDefault();
                       const value = parsePKR(amount);

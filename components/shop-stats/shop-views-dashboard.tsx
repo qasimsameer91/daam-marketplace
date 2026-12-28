@@ -143,7 +143,7 @@ export function ShopViewsDashboard({ stats }: { stats: ShopStats }) {
           <p className="mt-2 text-xs text-muted-foreground">{t("liveListings", { count: live })}</p>
         </section>
 
-        <section className="rounded-card border-2 border-ink bg-card p-4 sm:col-span-2 sm:p-5 lg:col-span-1">
+        <section className="rounded-card border border-border bg-card p-4 sm:col-span-2 sm:p-5 lg:col-span-1">
           <span className="inline-flex items-center gap-1.5 rounded-chip bg-lime px-2.5 py-1 text-xs font-semibold text-ink">
             <Trophy aria-hidden className="size-3.5" />
             {t("mostViewed")}

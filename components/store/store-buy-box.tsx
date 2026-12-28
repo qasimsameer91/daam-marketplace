@@ -32,8 +32,8 @@ export function StoreBuyBox({
     return (
       <div
         className={cn(
-          "inline-flex min-h-12 items-center justify-center gap-2 border-2 px-4 text-[15px] font-bold",
-          comingSoon ? "border-dashed border-ink bg-sand text-ink" : "border-ink/30 text-ink/50",
+          "inline-flex min-h-12 items-center justify-center gap-2 border px-4 text-[15px] font-bold",
+          comingSoon ? "border-dashed border-border bg-sand text-ink" : "border-border text-ink/50",
         )}
       >
         {comingSoon ? <Clock aria-hidden className="size-4" /> : null}
@@ -47,7 +47,7 @@ export function StoreBuyBox({
       {inCart ? (
         <Link
           href="/store/cart"
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink bg-success text-[15px] font-bold"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-border bg-success text-[15px] font-bold"
         >
           <Check aria-hidden className="size-4" />
           {t("inCart")}
@@ -62,7 +62,7 @@ export function StoreBuyBox({
               toast.success(t("addedToCart"));
             })
           }
-          className="store-press inline-flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-ink bg-white text-[15px] font-bold hover:bg-sand"
+          className="store-press inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-border bg-white text-[15px] font-bold hover:bg-sand"
         >
           <ShoppingCart aria-hidden className="size-4" />
           {t("addToCart")}
@@ -74,7 +74,7 @@ export function StoreBuyBox({
           addToCart(item);
           router.push("/store/cart");
         }}
-        className="store-press inline-flex min-h-12 flex-1 items-center justify-center border-2 border-ink bg-lime text-[15px] font-bold text-ink"
+        className="store-press inline-flex min-h-12 flex-1 items-center justify-center border border-border bg-lime text-[15px] font-bold text-ink"
       >
         {t("buyNow")}
       </button>

@@ -43,7 +43,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   return (
     <main className="mx-auto w-full max-w-[1440px] px-5 py-7 md:px-8 lg:px-10">
       {q === "" && brand === "all" ? (
-        <section className="mb-7 grid gap-5 border-2 border-ink bg-white p-5 text-ink md:grid-cols-[1.3fr_1fr] md:items-center md:p-8">
+        <section className="mb-7 grid gap-5 border border-border bg-white p-5 text-ink md:grid-cols-[1.3fr_1fr] md:items-center md:p-8">
           <div>
             <h1
               style={storeStagger(0)}
@@ -66,7 +66,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
               <li
                 key={label}
                 style={storeStagger(i + 3)}
-                className="store-in flex items-center gap-3 border-2 border-ink bg-sand px-4 py-3 text-[15px] font-bold"
+                className="store-in flex items-center gap-3 border border-border bg-sand px-4 py-3 text-[15px] font-bold"
               >
                 <Icon aria-hidden className="size-5 shrink-0" />
                 {label}

@@ -12,15 +12,15 @@ export function StoreCardSkeleton() {
     <div
       role="status"
       aria-label={t("loading")}
-      className="flex flex-col border-2 border-ink/20 bg-white"
+      className="flex flex-col border border-border bg-white"
     >
-      <Skeleton className="aspect-[4/3] w-full rounded-none" />
+      <Skeleton className="aspect-[4/3] w-full rounded-xl" />
       <div className="flex flex-col px-[13px] pt-[12px] pb-[13px]">
-        <Skeleton className="h-5 w-3/4 rounded-none" />
-        <Skeleton className="mt-[9px] h-6 w-24 rounded-none" />
+        <Skeleton className="h-5 w-3/4 rounded-xl" />
+        <Skeleton className="mt-[9px] h-6 w-24 rounded-xl" />
         <div className="mt-[13px] flex gap-2">
-          <Skeleton className="h-11 flex-1 rounded-none" />
-          <Skeleton className="h-11 flex-1 rounded-none" />
+          <Skeleton className="h-11 flex-1 rounded-xl" />
+          <Skeleton className="h-11 flex-1 rounded-xl" />
         </div>
       </div>
     </div>

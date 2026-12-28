@@ -7,7 +7,7 @@ export async function AdminAuthFrame({ title, children }: { title: string; child
   const points = [t("panelPoint1"), t("panelPoint2"), t("panelPoint3")];
   return (
     <main className="mx-auto grid w-full max-w-6xl grid-cols-1 items-stretch md:grid-cols-2">
-      <div className="flex items-center justify-center border-ink px-5 py-10 md:border-e-2 md:px-12 md:py-16">
+      <div className="flex items-center justify-center border-border px-5 py-10 md:border-e-2 md:px-12 md:py-16">
         <div className="w-full max-w-[420px] space-y-6">
           <div>
             <p className="text-[0.7rem] font-bold tracking-[0.18em] text-slate uppercase dark:text-night-text/70">
@@ -27,7 +27,7 @@ export async function AdminAuthFrame({ title, children }: { title: string; child
             <li key={point} className="flex items-start gap-3">
               <span
                 aria-hidden
-                className="flex size-[30px] shrink-0 items-center justify-center border-2 border-lime bg-lime font-extrabold text-ink"
+                className="flex size-[30px] shrink-0 items-center justify-center border border-lime bg-lime font-extrabold text-ink"
               >
                 ✓
               </span>
@@ -37,7 +37,7 @@ export async function AdminAuthFrame({ title, children }: { title: string; child
         </ul>
         <span
           aria-hidden
-          className="pointer-events-none absolute -end-[60px] -bottom-[60px] size-[240px] rounded-full border-2 border-lime/40"
+          className="pointer-events-none absolute -end-[60px] -bottom-[60px] size-[240px] rounded-full border border-lime/40"
         />
       </div>
     </main>

@@ -54,7 +54,7 @@ export function Overview() {
   return (
     <div className="space-y-6">
       {real?.needsOnboarding && (
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-card border-2 border-ink bg-card p-4">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-card p-4">
           <div className="min-w-0">
             <h2 className="font-semibold">{u("finishProfileTitle")}</h2>
             <p className="text-sm text-muted-foreground">{u("finishProfileBody")}</p>
@@ -114,7 +114,7 @@ export function Overview() {
 
       <Link
         href="/dashboard/shop"
-        className="group flex items-center gap-4 rounded-card border-2 border-ink bg-card p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:p-5"
+        className="group flex items-center gap-4 rounded-card border border-border bg-card p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:p-5"
       >
         <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
           <BarChart3 aria-hidden className="size-5" />

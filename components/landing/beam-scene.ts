@@ -24,6 +24,7 @@ const frag = /* glsl */ `
   uniform vec2 uRes;
   uniform vec2 uPointer;
   uniform float uProgress;
+  uniform float uCenter;
   varying vec2 vUv;
 
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -36,7 +37,7 @@ const frag = /* glsl */ `
   void main() {
     vec2 uv = vUv;
     float aspect = uRes.x / uRes.y;
-    vec2 p = vec2((uv.x - 0.5) * aspect, uv.y);
+    vec2 p = vec2((uv.x - uCenter) * aspect, uv.y);
     float t = uTime;
     float lean = uPointer.x * 0.04;
 
@@ -83,6 +84,8 @@ export function createBeamScene(canvas: HTMLCanvasElement, reduced: boolean): Be
     uRes: { value: new Vector2(1, 1) },
     uPointer: { value: new Vector2(0, 0) },
     uProgress: { value: reduced ? 1 : 0 },
+    // the beam falls where the phone stands: right of centre on wide screens, centred on phones
+    uCenter: { value: 0.66 },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -100,6 +103,7 @@ export function createBeamScene(canvas: HTMLCanvasElement, reduced: boolean): Be
     const h = canvas.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
     uniforms.uRes.value.set(w, h);
+    uniforms.uCenter.value = w > 760 ? 0.66 : 0.5;
     draw();
   };
   resize();

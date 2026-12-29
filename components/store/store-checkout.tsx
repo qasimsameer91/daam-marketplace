@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, CreditCard, Lock, ShieldCheck } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useId, useState, type FormEvent } from "react";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -32,7 +32,9 @@ export function StoreCheckout() {
   const [details, setDetails] = useState<CheckoutDetails>(EMPTY_CHECKOUT);
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [notice, setNotice] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const ready = cardGatewayReady();
+  const locale = useLocale();
 
   if (!hydrated) {
     return (
@@ -73,7 +75,57 @@ export function StoreCheckout() {
       return;
     }
     // No card gateway yet: stop here. Nothing is sent, saved or charged.
-    setNotice(ready ? t("redirecting") : t("notOpen"));
+    if (!ready) {
+      setNotice(t("notOpen"));
+      return;
+    }
+    void startCardPayment();
+  }
+
+  /** Save the order on our server, then send the browser to Bank Alfalah's card page. */
+  async function startCardPayment() {
+    setBusy(true);
+    setNotice(t("redirecting"));
+    try {
+      const res = await fetch("/api/store/checkout/alfalah", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          locale,
+          details,
+          lines: items.map((i) => ({ id: i.id, qty: i.qty, color: i.color })),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        action?: string;
+        fields?: [string, string][];
+        error?: string;
+      };
+      if (!res.ok || !data.action || !data.fields) {
+        setNotice(
+          data.error === "variant" || data.error === "unavailable"
+            ? t("cartChanged")
+            : t("payError"),
+        );
+        setBusy(false);
+        return;
+      }
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = data.action;
+      for (const [name, value] of data.fields) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      }
+      document.body.appendChild(form);
+      form.submit();
+    } catch {
+      setNotice(t("payError"));
+      setBusy(false);
+    }
   }
 
   return (
@@ -236,7 +288,7 @@ export function StoreCheckout() {
             </dd>
           </div>
         </dl>
-        <button type="submit" className="ap-co-pay">
+        <button type="submit" className="ap-co-pay" disabled={busy} aria-busy={busy}>
           <Lock aria-hidden className="size-4" />
           {t("pay", { amount: formatPKR(subtotal) })}
         </button>

@@ -1967,6 +1967,25 @@
           "required": "",
           "invalid": "Keep notes under 300 letters."
         }
+      },
+      "cartChanged": "Something in your cart can't be bought right now. Please check your cart and try again.",
+      "payError": "We couldn't open the card page just now. Nothing was charged. Please try again.",
+      "done": {
+        "ref": "Order number:",
+        "shopMore": "Keep shopping",
+        "tryAgain": "Back to checkout",
+        "paid": {
+          "title": "Payment received.",
+          "body": "Thank you. We'll call you to confirm delivery, and your order confirmation goes to your email."
+        },
+        "pending": {
+          "title": "Payment is being checked.",
+          "body": "Bank Alfalah hasn't confirmed this payment yet. Don't pay again; we'll update you once it's confirmed."
+        },
+        "failed": {
+          "title": "Payment didn't go through.",
+          "body": "No money was taken for this order. You can try again with the same or another card."
+        }
       }
     }
   },

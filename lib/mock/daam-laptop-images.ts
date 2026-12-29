@@ -227,12 +227,12 @@ export const DAAM_LAPTOP_IMAGES: Readonly<Record<string, SectionImageSet>> = {
     ],
   },
   "infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/laptops/acer/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/01-hero.png",
+    hero: "https://daam-photos.qzm-daam.workers.dev/laptops/infinix/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/01-hero.png",
     gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/laptops/acer/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/laptops/acer/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/02-keyboard.png",
-      "https://daam-photos.qzm-daam.workers.dev/laptops/acer/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/03-profile.png",
-      "https://daam-photos.qzm-daam.workers.dev/laptops/acer/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/04-pedestal.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/infinix/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/01-hero.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/infinix/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/02-keyboard.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/infinix/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/03-profile.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/infinix/infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd/04-pedestal.png",
     ],
   },
   "acer-nitro-v15-13th-gen-core-i9-13900h-16gb-512gb-ssd-rtx-5060-8gb-graphics": {

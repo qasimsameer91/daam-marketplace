@@ -1,3 +1,4 @@
+import type { CardSpecs } from "./card-specs";
 import { rankPhones } from "./search";
 
 /** One row of the store search suggestions (no seller or contact data: Daam's own stock). */
@@ -10,6 +11,8 @@ export interface StoreSuggestion {
   image: string | null;
   available: boolean;
   comingSoon: boolean;
+  /** Storage, battery and screen size (unknown ones left out). */
+  specs?: CardSpecs;
 }
 
 export const SUGGESTION_LIMIT = 6;

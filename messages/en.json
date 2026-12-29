@@ -2849,5 +2849,82 @@
       "psu": "power supplies",
       "monitor": "monitors"
     }
+  },
+  "SectionProduct": {
+    "photoSoon": "Photos are being added.",
+    "badgeNew": "Brand new · Sealed box",
+    "outOfStock": "Out of stock",
+    "outOfStockNote": "Out of stock at our suppliers right now. Stock is checked every day.",
+    "confirmNote": "Daam confirms stock before shipping.",
+    "trust": {
+      "sealed": "Brand new in a sealed box",
+      "warranty": "Warranty as listed by the seller",
+      "daam": "Sold and backed by Daam"
+    },
+    "overview": {
+      "eyebrow": "Overview",
+      "title": "{name} at a glance.",
+      "intro": "The numbers that matter most; the full list is below."
+    },
+    "tiles": {
+      "processor": "Processor",
+      "memory": "Memory",
+      "storage": "Storage",
+      "display": "Display",
+      "graphics": "Graphics",
+      "vram": "Video memory",
+      "boostClock": "Boost clock",
+      "power": "Power draw",
+      "psuRecommended": "Recommended power supply",
+      "outputs": "Outputs",
+      "coresThreads": "Cores / threads",
+      "cores": "Cores",
+      "socket": "Socket",
+      "cache": "Cache",
+      "capacity": "Capacity",
+      "speed": "Speed",
+      "latency": "Latency",
+      "memoryType": "Memory type",
+      "interface": "Interface",
+      "readSpeed": "Read speed",
+      "formFactor": "Form factor",
+      "chipset": "Chipset",
+      "wifi": "Wi-Fi",
+      "wattage": "Wattage",
+      "efficiency": "Efficiency",
+      "cables": "Cables",
+      "standard": "Standard",
+      "screenSize": "Screen size",
+      "resolution": "Resolution",
+      "refresh": "Refresh rate",
+      "panel": "Panel"
+    },
+    "subs": {
+      "storage": "{v} storage",
+      "packaging": "{v} pack",
+      "kit": "Kit of {v}",
+      "gpuConnector": "{v} connector",
+      "response": "{v} response time",
+      "dedicatedVram": "Dedicated · {v}",
+      "psu": "{v} power supply recommended",
+      "integrated": "Built-in graphics",
+      "dedicated": "Dedicated graphics",
+      "desktop": "For desktops (DIMM)",
+      "laptop": "For laptops (SO-DIMM)",
+      "curved": "Curved screen"
+    },
+    "similar": {
+      "laptops": "Similar laptops at this price",
+      "gpu": "Similar graphics cards at this price",
+      "cpu": "Similar processors at this price",
+      "ram": "Similar RAM at this price",
+      "ssd": "Similar SSDs at this price",
+      "motherboard": "Similar motherboards at this price",
+      "psu": "Similar power supplies at this price",
+      "monitor": "Similar monitors at this price"
+    },
+    "metaDesc": "{name}, brand new in a sealed box, for {price} at the Daam Store. Sold and backed by Daam.",
+    "metaDescOut": "{name} at the Daam Store. Out of stock right now; stock is checked every day.",
+    "photoAlt": "{name}, photo {n} of {total}"
   }
 }

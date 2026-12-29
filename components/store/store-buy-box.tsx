@@ -18,15 +18,41 @@ export function StoreBuyBox({
   item,
   available,
   comingSoon,
+  variantPriceSoon = false,
 }: {
   item: Omit<CartItem, "qty">;
   available: boolean;
   comingSoon: boolean;
+  /** The picked variant has no store price yet: show that instead of the buy buttons. */
+  variantPriceSoon?: boolean;
 }) {
   const t = useTranslations("DaamStore");
   const router = useRouter();
   const inCart = useStoreCart().some((i) => i.id === item.id);
   const signature = useAddToCartSignature();
+
+  if (available && variantPriceSoon) {
+    // Add to cart stays off until this variant has a store price.
+    return (
+      <div className="flex gap-3">
+        <button
+          type="button"
+          disabled
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-border bg-white text-[15px] font-bold disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <ShoppingCart aria-hidden className="size-4" />
+          {t("addToCart")}
+        </button>
+        <button
+          type="button"
+          disabled
+          className="inline-flex min-h-12 flex-1 items-center justify-center border border-border bg-lime text-[15px] font-bold text-ink disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {t("buyNow")}
+        </button>
+      </div>
+    );
+  }
 
   if (!available) {
     return (

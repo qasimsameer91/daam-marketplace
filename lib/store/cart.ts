@@ -1,11 +1,18 @@
 /** Daam Store cart, kept in this browser only (no account needed). */
 export interface CartItem {
+  /** Line id: the phone id, plus the chosen variant and colour when the phone has them. */
   id: string;
   name: string;
   price: number;
   image: string | null;
   href: string;
   qty: number;
+  /** Chosen colour name ("Shadow Black"). Older cart lines have none. */
+  color?: string;
+  /** Swatch colour for `color` (#RRGGBB), when known. */
+  colorHex?: string | null;
+  /** Chosen RAM/storage ("8GB / 256GB"). Older cart lines have none. */
+  variant?: string;
 }
 
 export const CART_KEY = "daam-cart-v2";
@@ -18,10 +25,22 @@ export function readCart(): CartItem[] {
   try {
     const raw = window.localStorage.getItem(CART_KEY);
     const items = raw ? (JSON.parse(raw) as CartItem[]) : [];
-    return Array.isArray(items) ? items.filter((i) => i && typeof i.id === "string") : [];
+    return Array.isArray(items)
+      ? items.filter((i) => i && typeof i.id === "string").map(cleanOptions)
+      : [];
   } catch {
     return [];
   }
+}
+
+/** Keep a line's colour/variant only when they're well-formed (older lines have none). */
+function cleanOptions(item: CartItem): CartItem {
+  const { color, colorHex, variant, ...rest } = item;
+  const out: CartItem = { ...rest };
+  if (typeof color === "string" && color.trim()) out.color = color.trim().slice(0, 60);
+  if (typeof colorHex === "string" && /^#[0-9a-f]{6}$/i.test(colorHex)) out.colorHex = colorHex;
+  if (typeof variant === "string" && variant.trim()) out.variant = variant.trim().slice(0, 40);
+  return out;
 }
 
 export function writeCart(items: CartItem[]) {

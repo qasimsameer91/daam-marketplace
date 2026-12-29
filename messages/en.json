@@ -2621,5 +2621,46 @@
     "show": "Show {count}",
     "hint": "Pick price, brand and specs. The list updates as you tap.",
     "empty": "Nothing matches these filters. Try removing one."
+  },
+  "PcHome": {
+    "featuredLabel": "Top PC parts in stock",
+    "allParts": "All parts",
+    "buildPc": "Build a PC",
+    "heroA": "Every part for your next PC.",
+    "heroB": "At the right price.",
+    "ctaShop": "Shop parts",
+    "ctaBuild": "Build my PC",
+    "shopByTitle": "Shop by part.",
+    "inStock": "{count, plural, =0 {None in stock} other {# in stock}}",
+    "findTitle": "Find yours.",
+    "shop": "Shop",
+    "find": {
+      "gpu1080": {
+        "title": "Graphics cards for 1080p gaming",
+        "sub": "8GB cards for smooth Full HD play."
+      },
+      "gpu4k": {
+        "title": "Graphics cards for 1440p and 4K",
+        "sub": "16GB and up, for high resolutions and new games."
+      },
+      "ddr5": {
+        "title": "DDR5 RAM",
+        "sub": "Fast memory for new Intel and AMD boards."
+      },
+      "nvme": {
+        "title": "Fast NVMe SSDs",
+        "sub": "Quicker start-ups and shorter loading screens."
+      },
+      "monitorFast": {
+        "title": "High-refresh gaming monitors",
+        "sub": "200Hz and faster."
+      },
+      "gpuBudget": {
+        "title": "Graphics cards under Rs 1 lac",
+        "sub": "Lowest price first."
+      }
+    },
+    "allTitle": "Every part in the store.",
+    "switcherLabel": "Part categories"
   }
 }

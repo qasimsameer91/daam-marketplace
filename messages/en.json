@@ -2415,5 +2415,57 @@
     "pdpOverview": "Overview",
     "pdpSpecs": "Specs",
     "pdpBuy": "Buy"
+  },
+  "CaseStudio": {
+    "title": "Custom phone cases",
+    "intro": "Pick your phone, add your own photo, a colour or your name, and see it on your phone's case as you go.",
+    "modelLabel": "Phone",
+    "modelSearch": "Search your phone model",
+    "noMatch": "No phone found with that name.",
+    "sizeFromSpecs": "Case shape uses this phone's real size.",
+    "sizeTypical": "Case shape shows a typical phone; this model's exact size isn't on file.",
+    "cameraNote": "The camera cut-out is shown roughly; the printed case fits your exact model.",
+    "previewAlt": "Case preview for {model}",
+    "download": "Download preview",
+    "photo": "Your photo",
+    "uploadPhoto": "Add a photo",
+    "removePhoto": "Remove photo",
+    "rotate": "Rotate",
+    "photoPrivate": "Your photo stays on this device; nothing is uploaded.",
+    "photoType": "Please choose a JPG, PNG or WebP picture.",
+    "photoTooBig": "That picture is too large (max 15 MB).",
+    "zoom": "Zoom",
+    "moveX": "Left / right",
+    "moveY": "Up / down",
+    "colour": "Case colour",
+    "colours": {
+      "clear": "Clear",
+      "black": "Black",
+      "plum": "Plum",
+      "ivory": "Ivory",
+      "lime": "Lime",
+      "navy": "Navy",
+      "rose": "Rose",
+      "sage": "Sage"
+    },
+    "text": "Name or text",
+    "textPlaceholder": "e.g. your name",
+    "textColour": "Text colour",
+    "textPosition": "Text position",
+    "fonts": {
+      "sans": "Modern",
+      "serif": "Classic",
+      "mono": "Tech"
+    },
+    "finish": "Finish",
+    "finishes": {
+      "glossy": "Glossy",
+      "matte": "Matte",
+      "soft": "Soft touch"
+    },
+    "order": "Order this case",
+    "orderSoon": "Custom case orders aren't open yet. You can design and download your preview now.",
+    "entry": "Custom case",
+    "entryLink": "Design a custom case for this phone"
   }
 }

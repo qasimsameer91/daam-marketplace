@@ -815,7 +815,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 328990,
+   "price": 330000,
    "specs": [
     [
      "gpu",
@@ -831,7 +831,7 @@
     ]
    ],
    "available": true,
-   "market_price": 306990,
+   "market_price": 308000,
    "offers": [
     {
      "shop": "czone.com.pk",
@@ -849,7 +849,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 326990,
+   "price": 331900,
    "specs": [
     [
      "gpu",
@@ -873,7 +873,7 @@
     ]
    ],
    "available": true,
-   "market_price": 304990,
+   "market_price": 309900,
    "offers": [
     {
      "shop": "czone.com.pk",

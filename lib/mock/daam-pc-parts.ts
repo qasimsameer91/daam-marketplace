@@ -599,7 +599,7 @@ export const DAAM_PC_PARTS: StorePart[] = [
   "brand": "Gigabyte",
   "category": "gpu",
   "series": "RTX 50 series",
-  "price": 328990,
+  "price": 330000,
   "available": true,
   "specs": [
    [
@@ -622,7 +622,7 @@ export const DAAM_PC_PARTS: StorePart[] = [
   "brand": "Gigabyte",
   "category": "gpu",
   "series": "RX 9000 series",
-  "price": 326990,
+  "price": 331900,
   "available": true,
   "specs": [
    [

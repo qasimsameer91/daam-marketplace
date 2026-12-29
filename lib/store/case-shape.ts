@@ -60,7 +60,12 @@ export const CASE_COLOURS = [
   { id: "sage", value: "#9fb59a" },
 ] as const;
 
-export const CASE_TEXT_COLOURS = ["#ffffff", "#151515", "#d8f500", "#2b0f1c"] as const;
+export const CASE_TEXT_COLOURS = [
+  { id: "white", value: "#ffffff" },
+  { id: "black", value: "#151515" },
+  { id: "lime", value: "#d8f500" },
+  { id: "plum", value: "#2b0f1c" },
+] as const;
 
 export const CASE_FONTS = {
   sans: "700 1em system-ui, sans-serif",

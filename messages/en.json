@@ -2494,9 +2494,35 @@
       "soft": "Soft touch"
     },
     "order": "Order this case",
-    "orderSoon": "Custom case orders aren't open yet. You can design and download your preview now.",
+    "orderSoon": "Ordering opens once we set the price for custom cases. Until then you can design your case and download the preview.",
     "entry": "Custom case",
-    "entryLink": "Design a custom case for this phone"
+    "entryLink": "Design a custom case for this phone",
+    "changePhoto": "Change photo",
+    "templateNote": "Shown on a picture of this phone's own case.",
+    "downloadFailed": "The preview couldn't be saved. Please try again.",
+    "tabsLabel": "Design your case",
+    "tabs": {
+      "phone": "Phone",
+      "photo": "Photo",
+      "colour": "Colour",
+      "text": "Text",
+      "finish": "Finish"
+    },
+    "sections": {
+      "phone": "Your phone",
+      "photo": "Your photo",
+      "colour": "Case colour",
+      "text": "Name or text",
+      "finish": "Finish"
+    },
+    "textColours": {
+      "white": "White",
+      "black": "Black",
+      "lime": "Lime",
+      "plum": "Plum"
+    },
+    "priceLabel": "Price",
+    "priceSoon": "Price soon"
   },
   "StorePc": {
     "title": "PC parts",
@@ -2621,5 +2647,409 @@
     "show": "Show {count}",
     "hint": "Pick price, brand and specs. The list updates as you tap.",
     "empty": "Nothing matches these filters. Try removing one."
+  },
+  "LaptopFinder": {
+    "metaTitle": "Which laptop should I buy? Laptop finder",
+    "metaDescription": "Tell us your budget and what you'll use it for. Daam picks 3 to 5 laptops in stock at the Daam Store and tells you why.",
+    "breadcrumb": "Breadcrumb",
+    "crumb": "Laptop finder",
+    "eyebrow": "LAPTOP FINDER",
+    "title": "Which laptop should I buy?",
+    "titleGrey": "Tell us how you'll use it.",
+    "intro": "Pick your budget and what you need it for. We choose 3 to 5 laptops in stock at the Daam Store and tell you why. Free.",
+    "budgetTitle": "Your budget",
+    "budgetUpTo": "Up to {price}",
+    "budgetNoLimit": "No limit",
+    "budgetChipMax": "No limit",
+    "useTitle": "What will you use it for?",
+    "use": {
+      "office": "Office work",
+      "student": "Study",
+      "gaming": "Gaming",
+      "creative": "Video editing and design",
+      "programming": "Programming"
+    },
+    "rule": {
+      "office": "We favour good value: at least 8GB RAM, and light when the weight is listed.",
+      "student": "We favour lower prices and laptops that are easy to carry.",
+      "gaming": "Only laptops with dedicated graphics, like NVIDIA RTX.",
+      "creative": "We look for 16GB RAM or more and a strong processor.",
+      "programming": "We look for 16GB RAM and a Core i7 / Ultra 7 class processor or better."
+    },
+    "screenTitle": "Screen size",
+    "screen": {
+      "17": "17\"+",
+      "any": "Any size",
+      "13-14": "13–14\"",
+      "15-16": "15–16\""
+    },
+    "brandTitle": "Brand",
+    "brandAny": "Any brand",
+    "weightTitle": "Weight",
+    "light": "Light, easy to carry",
+    "lightHint": "Laptops with a listed weight under 1.6 kg come first.",
+    "find": "Find my laptop",
+    "finding": "Finding laptops…",
+    "resultsTitle": "{n, plural, one {# laptop for you} other {# laptops for you}}",
+    "fewNote": "Only {n, plural, one {# laptop fits} other {# laptops fit}} all your choices.",
+    "emptyTitle": "No laptop fits these choices yet",
+    "emptyWiden": "The cheapest one that fits your other choices costs {price}.",
+    "widenCta": "Show laptops up to {price}",
+    "emptyNone": "Nothing in stock matches these choices. Try any brand or any screen size.",
+    "resetCta": "Any brand, any size",
+    "bestPick": "Best pick",
+    "pickN": "Pick {n}",
+    "footnote": "Picks use Daam Store prices and the specs listed on each laptop's page. A spec that isn't listed is never counted. Prices can change.",
+    "reason": {
+      "gpuNamed": "Dedicated {gpu} graphics for games",
+      "gpu": "Dedicated graphics for games",
+      "ramCpuEdit": "{ram}GB RAM and {cpu} for video editing",
+      "ramCpuCode": "{ram}GB RAM and {cpu} for coding",
+      "ramEdit": "{ram}GB RAM for video editing",
+      "ramCode": "{ram}GB RAM for coding",
+      "cpuEdit": "{cpu} for video editing",
+      "cpuCode": "{cpu} for coding",
+      "light": "Only {kg} kg, easy to carry",
+      "compact": "{inches}\" screen, easy to carry",
+      "everyday": "{cpu} and {ram}GB RAM for everyday work",
+      "underBudget": "Saves you {saving} of your budget",
+      "fitsBudget": "Fits your budget"
+    }
+  },
+  "PcBuild": {
+    "metaTitle": "PC builder",
+    "metaDescription": "Build a PC from parts in stock at Daam. Choose a budget and a use, or pick each part. We check that the parts fit together.",
+    "back": "All PC parts",
+    "titleA": "Build your PC.",
+    "titleB": "We check every part fits.",
+    "intro": "Give us a budget and what the PC is for, or pick each part yourself. Only parts in stock today.",
+    "modesLabel": "How do you want to build?",
+    "tabAuto": "Build for me",
+    "tabPick": "Pick my own",
+    "budgetTitle": "Your budget",
+    "budgetUpTo": "Up to {price}",
+    "useTitle": "What is it for?",
+    "use": {
+      "gaming1080": "Gaming at 1080p",
+      "gaming1440": "Gaming at 1440p or 4K",
+      "editing": "Video editing",
+      "office": "Office and study"
+    },
+    "useHint": {
+      "gaming1080": "Most of the money goes to the graphics card.",
+      "gaming1440": "A bigger graphics card, with at least 12GB of video memory.",
+      "editing": "A strong processor, more memory and a 1TB or bigger SSD.",
+      "office": "No graphics card: the processor's own graphics run the screen."
+    },
+    "monitorToggle": "Add a monitor",
+    "monitorHint": "The monitor comes out of the same budget.",
+    "build": "Build my PC",
+    "building": "Building…",
+    "emptyTitle": "Your build will show here",
+    "emptyBody": "Choose a budget and a use, then tap Build my PC.",
+    "resultTitle": "Your suggested build",
+    "resultFor": "{use} · up to {budget}",
+    "overBudget": "This is the cheapest build that works for this use, and it costs {extra} more than your budget.",
+    "noBuild": "We can't put a working build together from the parts in stock right now. Try another use, or pick parts yourself.",
+    "autoNote": "Suggested builds only use parts in stock whose fit we can confirm from their specs. Pick my own shows every part in stock.",
+    "editParts": "Change parts",
+    "slot": {
+      "cpu": "Processor (CPU)",
+      "motherboard": "Motherboard",
+      "ram": "Memory (RAM)",
+      "ssd": "Storage (SSD)",
+      "gpu": "Graphics card",
+      "psu": "Power supply",
+      "monitor": "Monitor"
+    },
+    "optional": "Optional",
+    "choose": "Choose…",
+    "noneGpu": "None: use the processor's graphics",
+    "noneMonitor": "No monitor",
+    "noFit": "doesn't fit",
+    "noOptions": "None in stock right now.",
+    "viewPart": "View part",
+    "updating": "Updating…",
+    "pickStart": "Start from a suggested build",
+    "pickEmpty": "Choose parts to see the total and the fit checks.",
+    "total": "Total",
+    "partsCount": "{n, plural, one {# part} other {# parts}}",
+    "left": "{amount} left in your budget",
+    "addAll": "Add whole build to cart",
+    "added": "Build added to your cart",
+    "goCart": "Go to cart",
+    "notIncluded": "Case and CPU cooler not included yet: the Daam Store doesn't sell them yet.",
+    "notChecked": "We check the socket, memory and power. Case size, cooler and SSD slots aren't checked: ask Daam before you order.",
+    "powerRule": "Power estimate: the graphics card maker's recommended power supply when listed; otherwise card power + processor + 100W spare.",
+    "checksTitle": "Does it fit?",
+    "summary": {
+      "ok": "Socket, memory and power all check out.",
+      "problem": "Something in this build doesn't fit.",
+      "unknown": "We can't confirm every fit from the specs."
+    },
+    "status": {
+      "ok": "Fits",
+      "problem": "Doesn't fit",
+      "unknown": "Can't confirm",
+      "pending": "Waiting"
+    },
+    "checkName": {
+      "socket": "Socket",
+      "memory": "Memory",
+      "power": "Power",
+      "graphics": "Screen output"
+    },
+    "check": {
+      "socketOk": "Processor and motherboard both use {socket}.",
+      "socketProblem": "The processor uses {cpu} but the motherboard is {board}.",
+      "memoryOk": "{type} memory, which the motherboard takes.",
+      "memoryType": "The motherboard takes {board}, but this memory is {ram}.",
+      "memoryLaptop": "This is laptop memory (SO-DIMM). It doesn't fit a desktop motherboard.",
+      "powerOk": "{psu}W power supply; this build needs about {need}W.",
+      "powerProblem": "This build needs about {need}W, but the power supply is {psu}W.",
+      "graphicsOk": "No graphics card: the screen runs on the processor's built-in graphics.",
+      "graphicsProblem": "This processor has no built-in graphics. Add a graphics card, or the screen stays blank.",
+      "unknown": "Can't confirm from the specs: check with Daam.",
+      "pendingSocket": "Choose a processor and a motherboard.",
+      "pendingMemory": "Choose memory and a motherboard.",
+      "pendingPower": "Choose a power supply and a processor or graphics card.",
+      "pendingGraphics": "Choose a processor."
+    }
+  },
+  "SectionCompare": {
+    "toggleAdd": "Compare",
+    "toggleAdded": "Added",
+    "toggleAddLabel": "Add {name} to compare",
+    "toggleRemoveLabel": "Remove {name} from compare",
+    "added": "Added to compare",
+    "removed": "Removed from compare",
+    "openCompare": "Compare now",
+    "fullLaptops": "You can compare up to {max} laptops. Remove one first.",
+    "fullPc": "You can compare up to {max} parts. Remove one first.",
+    "otherGroup": "Your compare list has {current}. Parts are compared with parts of the same type.",
+    "newList": "Start a new list",
+    "pillLabelLaptops": "Compare {count, plural, one {# laptop} other {# laptops}}",
+    "pillLabelPc": "Compare {count, plural, one {# part} other {# parts}}: {category}",
+    "titleLaptops": "Compare laptops",
+    "titlePc": "Compare {category}",
+    "titlePcAll": "Compare PC parts",
+    "introLaptops": "Up to <n>{max}</n> Daam Store laptops side by side: price and specs.",
+    "introPc": "Up to <n>{max}</n> parts of the same type side by side: price and specs.",
+    "backLaptops": "Back to laptops",
+    "backPc": "Back to PC parts",
+    "emptyTitleLaptops": "No laptops picked yet",
+    "emptyBodyLaptops": "Tap Compare on any laptop in the list to add it here.",
+    "emptyTitlePc": "No parts picked yet",
+    "emptyBodyPc": "Tap Compare on any part in the list. Graphics cards are compared with graphics cards, processors with processors.",
+    "browseLaptops": "Browse laptops",
+    "browsePc": "Browse {category}",
+    "browsePcAll": "Browse PC parts",
+    "addLaptop": "Add a laptop",
+    "addPart": "Add a part",
+    "addHintLaptops": "Pick another laptop from the list.",
+    "addHintPc": "Pick another part of the same type from the list.",
+    "oneMoreLaptops": "Add one more laptop to see them side by side.",
+    "oneMorePc": "Add one more part to see them side by side.",
+    "fullHintLaptops": "Three laptops picked. Remove one to add another.",
+    "fullHintPc": "Three parts picked. Remove one to add another.",
+    "tableLabelLaptops": "Laptops compared side by side",
+    "tableLabelPc": "PC parts compared side by side",
+    "scrollHintLaptops": "Swipe sideways to see every laptop.",
+    "scrollHintPc": "Swipe sideways to see every part.",
+    "differs": "differs",
+    "diffHint": "A dot marks the specs that differ.",
+    "leftOut": "{count, plural, one {# part was} other {# parts were}} left out: only parts of the same type can be compared.",
+    "brand": "Brand",
+    "groups": {
+      "performance": "Performance",
+      "screen": "Screen",
+      "design": "Software and design",
+      "specs": "Specifications"
+    },
+    "cats": {
+      "gpu": "graphics cards",
+      "cpu": "processors",
+      "ram": "RAM",
+      "ssd": "SSDs",
+      "motherboard": "motherboards",
+      "psu": "power supplies",
+      "monitor": "monitors"
+    }
+  },
+  "SectionProduct": {
+    "photoSoon": "Photos are being added.",
+    "badgeNew": "Brand new · Sealed box",
+    "outOfStock": "Out of stock",
+    "outOfStockNote": "Out of stock at our suppliers right now. Stock is checked every day.",
+    "confirmNote": "Daam confirms stock before shipping.",
+    "trust": {
+      "sealed": "Brand new in a sealed box",
+      "warranty": "Warranty as listed by the seller",
+      "daam": "Sold and backed by Daam"
+    },
+    "overview": {
+      "eyebrow": "Overview",
+      "title": "{name} at a glance.",
+      "intro": "The numbers that matter most; the full list is below."
+    },
+    "tiles": {
+      "processor": "Processor",
+      "memory": "Memory",
+      "storage": "Storage",
+      "display": "Display",
+      "graphics": "Graphics",
+      "vram": "Video memory",
+      "boostClock": "Boost clock",
+      "power": "Power draw",
+      "psuRecommended": "Recommended power supply",
+      "outputs": "Outputs",
+      "coresThreads": "Cores / threads",
+      "cores": "Cores",
+      "socket": "Socket",
+      "cache": "Cache",
+      "capacity": "Capacity",
+      "speed": "Speed",
+      "latency": "Latency",
+      "memoryType": "Memory type",
+      "interface": "Interface",
+      "readSpeed": "Read speed",
+      "formFactor": "Form factor",
+      "chipset": "Chipset",
+      "wifi": "Wi-Fi",
+      "wattage": "Wattage",
+      "efficiency": "Efficiency",
+      "cables": "Cables",
+      "standard": "Standard",
+      "screenSize": "Screen size",
+      "resolution": "Resolution",
+      "refresh": "Refresh rate",
+      "panel": "Panel"
+    },
+    "subs": {
+      "storage": "{v} storage",
+      "packaging": "{v} pack",
+      "kit": "Kit of {v}",
+      "gpuConnector": "{v} connector",
+      "response": "{v} response time",
+      "dedicatedVram": "Dedicated · {v}",
+      "psu": "{v} power supply recommended",
+      "integrated": "Built-in graphics",
+      "dedicated": "Dedicated graphics",
+      "desktop": "For desktops (DIMM)",
+      "laptop": "For laptops (SO-DIMM)",
+      "curved": "Curved screen"
+    },
+    "similar": {
+      "laptops": "Similar laptops at this price",
+      "gpu": "Similar graphics cards at this price",
+      "cpu": "Similar processors at this price",
+      "ram": "Similar RAM at this price",
+      "ssd": "Similar SSDs at this price",
+      "motherboard": "Similar motherboards at this price",
+      "psu": "Similar power supplies at this price",
+      "monitor": "Similar monitors at this price"
+    },
+    "metaDesc": "{name}, brand new in a sealed box, for {price} at the Daam Store. Sold and backed by Daam.",
+    "metaDescOut": "{name} at the Daam Store. Out of stock right now; stock is checked every day.",
+    "photoAlt": "{name}, photo {n} of {total}"
+  },
+  "LaptopsHome": {
+    "modelsLabel": "Laptops in the Daam Store",
+    "allLaptops": "All laptops",
+    "finder": "Find yours",
+    "heroA": "The right laptop.",
+    "heroB": "The right price.",
+    "heroSub": "New laptops from HP, Lenovo, Dell, Acer and more, sold by Daam.",
+    "ctaShop": "Shop all laptops",
+    "ctaFind": "Find my laptop",
+    "factsLabel": "Laptops at a glance",
+    "factInStock": "{count, plural, one {# in stock} other {# in stock}}",
+    "factBrands": "{count, plural, one {# brand} other {# brands}}",
+    "factFrom": "From <mono>{price}</mono>",
+    "brandsTitle": "Shop by brand.",
+    "brandCount": "{count, plural, one {# in stock} other {# in stock}}",
+    "findTitle": "Find yours.",
+    "doorCount": "{count, plural, one {# laptop} other {# laptops}}",
+    "shop": "Shop",
+    "doors": {
+      "top": {
+        "title": "Top picks",
+        "sub": "16GB RAM or more, under <mono>{price}</mono>."
+      },
+      "low": {
+        "title": "Best prices",
+        "sub": "Lowest price first."
+      },
+      "gaming": {
+        "title": "Gaming",
+        "sub": "With a dedicated graphics card."
+      },
+      "office": {
+        "title": "Office & study",
+        "sub": "Core i5, Core Ultra 5 or Ryzen 5 for work and classes."
+      }
+    },
+    "allTitle": "Every laptop in the store.",
+    "empty": "No laptops in stock right now."
+  },
+  "PcHome": {
+    "featuredLabel": "Top PC parts in stock",
+    "allParts": "All parts",
+    "buildPc": "Build a PC",
+    "heroA": "Every part for your next PC.",
+    "heroB": "At the right price.",
+    "ctaShop": "Shop parts",
+    "ctaBuild": "Build my PC",
+    "shopByTitle": "Shop by part.",
+    "inStock": "{count, plural, =0 {None in stock} other {# in stock}}",
+    "findTitle": "Find yours.",
+    "shop": "Shop",
+    "find": {
+      "gpu1080": {
+        "title": "Graphics cards for 1080p gaming",
+        "sub": "8GB cards for smooth Full HD play."
+      },
+      "gpu4k": {
+        "title": "Graphics cards for 1440p and 4K",
+        "sub": "16GB and up, for high resolutions and new games."
+      },
+      "ddr5": {
+        "title": "DDR5 RAM",
+        "sub": "Fast memory for new Intel and AMD boards."
+      },
+      "nvme": {
+        "title": "Fast NVMe SSDs",
+        "sub": "Quicker start-ups and shorter loading screens."
+      },
+      "monitorFast": {
+        "title": "High-refresh gaming monitors",
+        "sub": "200Hz and faster."
+      },
+      "gpuBudget": {
+        "title": "Graphics cards under Rs 1 lac",
+        "sub": "Lowest price first."
+      }
+    },
+    "allTitle": "Every part in the store.",
+    "switcherLabel": "Part categories"
+  },
+  "CaseHome": {
+    "heroAlt": "A phone in a custom floral case with a name printed on it",
+    "heroA": "Your photo. Your name.",
+    "heroB": "Made for your exact phone.",
+    "lead": "Design a case in a minute and see it on your own phone model as you go.",
+    "start": "Start designing",
+    "stepsLabel": "How it works",
+    "stepNumber": "Step {n}",
+    "step1Title": "Pick your phone",
+    "step1Body": "Choose your model so the case is shaped for it.",
+    "step2Title": "Add your photo or name",
+    "step2Body": "Upload a picture, pick a colour, write a name.",
+    "step3Title": "Preview and order",
+    "step3Body": "See it on your case. Ordering opens once the price is set.",
+    "popularTitle": "Popular phones",
+    "popularSub": "Tap one to start designing.",
+    "studioTitle": "Design your case",
+    "empty": "No phones to design for right now. Please check back soon."
   }
 }

@@ -1,5 +1,24 @@
 # Daam project handoff
 
+## 2026-12-30 (00:20) — Claude (Opus 5.5, lead) + 10 agents: laptops, PC parts, custom case brought to phone level
+
+Owner sent a Claude Doc prompt ("laptops, PC parts and custom builds on Daam") and asked for 10 agents. Each agent worked in its own git worktree (/home/claude/wt/<name>, branch feat/agent-<name>); the lead reviewed and merged.
+
+- **Live before this:** shared card/filters (#19), laptop photo slots (#21), first 15 Acer laptop photo sets from Muse (#22), sitemap + robots + Urdu review (#23).
+- **This merge (#31, merge commit, contains agent PRs #24–#30):** laptop finder `/store/laptops/finder` (#24); PC parts home with Shop by part + Find yours (#25); compare for laptops and PC parts with separate storage keys (#26); laptops home like /store (#27); laptop and PC product pages on a shared `components/store/section-product-page.tsx` with at-a-glance tiles, similar items, JSON-LD (#28); custom case page frame, mobile-sticky preview, 40 Muse case templates drawn under the design (#29); PC build helper `/store/pc/build` with socket/DDR/PSU checks (#30). Phone Doctor button hidden on laptop and PC pages.
+- **Alfalah branch:** #20 merged into `feat/alfalah-apg` only (server prices laptop-/pc- cart ids). Still off; not on main.
+- **Checks (lead's runs):** combined branch lint ✓, typecheck ✓, 914 tests ✓; preview: 12 pages (en/ur, 390px + 1440px) return 200 with no page errors; screenshots reviewed.
+- **Open:** PC parts margin % (owner to choose; config still uses tiers); PC photos from Muse (DAAM-PC zips not yet on relay); canonical/alternates on /store list pages and phone pages (`lib/seo/alternates.ts` exists); only 26 of 72 GPUs list PSU advice so "Build for me" skips the rest; a HP Victus row is filed under brand lenovo in the laptop data; marketplace PC-parts listings for users (rules proposed, not built); case price and printer (ordering off).
+- **Tip for agents:** git stash is shared across worktrees; don't use it when several agents run.
+
+## 2026-12-29 (late night) — Claude (Opus 5.5, subagent "compare"): compare for laptops and PC parts (branch `feat/agent-compare`)
+
+- Laptops and PC parts get the phone compare: "Compare" / "Added" pill on every card (`components/store/store-compare-card-toggle.tsx`, via a new optional `extra` slot on `StoreProductCard`), the floating compare pill follows the section of the page, and two compare pages `/store/laptops/compare` and `/store/pc/compare` reuse `StoreCompareView` (new optional `section` prop; phones pass nothing and behave as before).
+- Lists: `lib/store/compare.ts` keeps the phone list as it was (`daam-compare-v1`); laptops use `daam-compare-laptops-v1`, PC parts `daam-compare-pc-v1` with the part category stored next to the slugs. Max 3. A 4th item or a part of another type gives a message (with "Compare now" / "Start a new list"); nothing is replaced silently. PC compare links with mixed types show the first type and say how many were left out.
+- Rows: `lib/store/compare-rows.ts` (laptops: processor, RAM, storage, graphics, screen, OS, weight, colours; PC: that category's spec keys, labels from `StorePc.spec`). Rows that differ get a small dot + tint (with screen-reader text); "Best" marks only where more/less is plainly better (RAM, storage, VRAM, capacity, cores, threads, read speed, refresh rate, response time). Photos from `lib/store/section-images.ts` when they exist, section icon otherwise.
+- Strings: new `SectionCompare` namespace (en + ur).
+- Checks (my runs, after merging main): prettier ✓, typecheck ✓, lint ✓, 815 tests ✓ (new: `lib/store/compare-section.test.ts`, `lib/store/compare-rows.test.ts`). Not checked: real-browser look (no local dev server; Vercel preview only).
+
 ## 2026-12-29 (late night) — Claude (Opus 5.5): sections on every page, PC parts price watch
 
 - **Sections strip** (#15, live): `components/daam/section-strip.tsx` — Phones · Laptops · PC parts · Custom case under the header on every store and marketplace page (4 tiles, no sideways scroll at 360px); also in the marketplace mobile menu. Owner reported these sections were hidden on mobile.

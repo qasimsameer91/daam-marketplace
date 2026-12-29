@@ -15,6 +15,9 @@ const HIDDEN = [
   /^\/store\/checkout/,
   // Case studio: its controls fill the bottom of the screen.
   /^\/store\/cases/,
+  // Laptops and PC parts have their own finders (laptop finder, PC build helper).
+  /^\/store\/laptops/,
+  /^\/store\/pc/,
   // Store product pages: the buy box and its sticky bar sit where the button would.
   /^\/store\/[^/]+-box-[a-z0-9]+$/,
 ];

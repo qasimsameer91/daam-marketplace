@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Clock, Plus, ShoppingCart, X } from "lucide-react";
+import { ArrowLeft, Check, Clock, Info, Plus, ShoppingCart, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Fragment, useEffect, useRef, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -11,10 +11,9 @@ import { Link, useRouter } from "@/lib/i18n/navigation";
 import { addToCart } from "@/lib/store/cart";
 import {
   MAX_COMPARE,
-  compareHref,
-  readCompare,
+  compareStoreFor,
   shortIdFromHref,
-  writeCompare,
+  type CompareSection,
 } from "@/lib/store/compare";
 import type { StoreSuggestion } from "@/lib/store/suggest";
 import { cn } from "@/lib/utils";
@@ -43,6 +42,8 @@ export interface CompareRow {
   values: (string | null)[];
   /** Columns with the best value (bigger battery, more RAM...). */
   best: number[];
+  /** Laptops / PC parts: the listed values differ (marked with a dot). */
+  diff?: boolean;
 }
 
 export interface CompareGroup {
@@ -53,10 +54,38 @@ export interface CompareGroup {
 
 const NO_BRANDS: { slug: string; name: string }[] = [];
 
+/** Laptops and PC parts: their own list, copy and "pick more" links instead of phone search. */
+export interface SectionCompareConfig {
+  kind: CompareSection;
+  /** PC part category of the columns; null for laptops. */
+  group: string | null;
+  /** The section list to pick items from. */
+  listHref: string;
+  /** Shown where a photo would be. */
+  placeholder: ReactNode;
+  text: {
+    title: string;
+    back: string;
+    emptyTitle: string;
+    emptyBody: string;
+    browse: string;
+    add: string;
+    addHint: string;
+    oneMore: string;
+    fullHint: string;
+    tableLabel: string;
+    scrollHint: string;
+    differs: string;
+    diffHint: string;
+    /** Why some asked-for items aren't shown (another PC part type). */
+    notice?: string | null;
+  };
+}
+
 /**
- * Daam Store compare: up to three phones side by side. The URL (`?ids=`) is what is shown; the
- * browser's compare list follows it. On phones the table scrolls sideways and the spec names
- * stay put.
+ * Daam Store compare: up to three phones (or laptops, or PC parts of one type) side by side.
+ * The URL (`?ids=`) is what is shown; the browser's compare list follows it. On phones the
+ * table scrolls sideways and the spec names stay put.
  */
 export function StoreCompareView({
   requested,
@@ -64,6 +93,7 @@ export function StoreCompareView({
   groups,
   priceBest,
   intro,
+  section,
 }: {
   /** Keys asked for in the URL (before resolving). Empty: open the browser's own list. */
   requested: string[];
@@ -71,6 +101,8 @@ export function StoreCompareView({
   groups: CompareGroup[];
   priceBest: number[];
   intro: ReactNode;
+  /** Set for laptops / PC parts; phones leave it out. */
+  section?: SectionCompareConfig;
 }) {
   const t = useTranslations("StoreCompare");
   const ds = useTranslations("DaamStore");
@@ -81,21 +113,26 @@ export function StoreCompareView({
   const keys = columns.map((c) => c.key);
   const keyList = keys.join(",");
   const canAdd = columns.length < MAX_COMPARE;
+  const kind = section?.kind ?? "phones";
+  const group = section?.group ?? null;
+  const st = section?.text;
 
   // Keep the URL and this browser's compare list in step.
   useEffect(() => {
+    const store = compareStoreFor(kind, group);
     const shown = keyList ? keyList.split(",") : [];
     if (requested.length === 0) {
-      const saved = readCompare();
-      if (saved.length > 0) router.replace(compareHref(saved), { scroll: false });
+      const saved = store.read();
+      if (saved.length > 0) router.replace(store.href(saved), { scroll: false });
       return;
     }
-    if (readCompare().join(",") !== keyList) writeCompare(shown);
-  }, [keyList, requested.length, router]);
+    if (store.read().join(",") !== keyList) store.write(shown);
+  }, [keyList, requested.length, router, kind, group]);
 
   function show(next: string[]) {
-    writeCompare(next);
-    startTransition(() => router.replace(compareHref(next), { scroll: false }));
+    const store = compareStoreFor(kind, group);
+    store.write(next);
+    startTransition(() => router.replace(store.href(next), { scroll: false }));
   }
 
   function remove(key: string) {
@@ -146,17 +183,39 @@ export function StoreCompareView({
 
   const slot = canAdd && columns.length > 0;
   const colCount = columns.length + (slot ? 1 : 0);
+  const hasDiff = groups.some((g) => g.rows.some((r) => r.diff));
+
+  const browse = section ? (
+    <Link href={section.listHref} prefetch={false} className="store-press ap-cmp-browse">
+      <Plus aria-hidden className="size-4" />
+      {st!.browse}
+    </Link>
+  ) : null;
 
   return (
     <div className="ap-cmp">
-      <Link href="/store" className="ap-cmp-back">
+      <Link href={section?.listHref ?? "/store"} className="ap-cmp-back">
         <ArrowLeft aria-hidden className="size-4 rtl:rotate-180" />
-        {t("backToStore")}
+        {st ? st.back : t("backToStore")}
       </Link>
-      <h1 className="ap-cmp-h1">{t("title")}</h1>
+      <h1 className="ap-cmp-h1">{st ? st.title : t("title")}</h1>
       <p className="ap-cmp-intro">{intro}</p>
+      {st?.notice ? (
+        <p role="status" className="ap-cmp-notice">
+          <Info aria-hidden className="size-4 shrink-0" />
+          {st.notice}
+        </p>
+      ) : null}
 
-      {columns.length === 0 ? (
+      {columns.length === 0 && section ? (
+        <section className="ap-cmp-panel ap-cmp-empty" aria-labelledby="cmp-empty">
+          <h2 id="cmp-empty" className="text-[22px] font-semibold">
+            {st!.emptyTitle}
+          </h2>
+          <p className="text-[15px] text-[#6e6e73]">{st!.emptyBody}</p>
+          {browse}
+        </section>
+      ) : columns.length === 0 ? (
         <section className="ap-cmp-panel ap-cmp-empty" aria-labelledby="cmp-empty">
           <h2 id="cmp-empty" className="text-[22px] font-semibold">
             {t("emptyTitle")}
@@ -166,7 +225,19 @@ export function StoreCompareView({
         </section>
       ) : (
         <>
-          {canAdd ? (
+          {canAdd && section ? (
+            <section className="ap-cmp-panel ap-cmp-add" aria-labelledby="cmp-add">
+              <div className="min-w-0">
+                <h2 id="cmp-add" className="text-[17px] font-semibold">
+                  {st!.add}
+                </h2>
+                <p className="text-[14px] text-[#6e6e73]">
+                  {columns.length === 1 ? st!.oneMore : st!.addHint}
+                </p>
+              </div>
+              <div className="md:justify-self-end">{browse}</div>
+            </section>
+          ) : canAdd ? (
             <section className="ap-cmp-panel ap-cmp-add" aria-labelledby="cmp-add">
               <div className="min-w-0">
                 <h2 id="cmp-add" className="text-[17px] font-semibold">
@@ -179,13 +250,18 @@ export function StoreCompareView({
               {search}
             </section>
           ) : (
-            <p className="ap-cmp-note">{t("fullHint")}</p>
+            <p className="ap-cmp-note">{st ? st.fullHint : t("fullHint")}</p>
           )}
 
-          <p className="ap-cmp-swipe md:hidden">{t("scrollHint")}</p>
+          <p className="ap-cmp-swipe md:hidden">{st ? st.scrollHint : t("scrollHint")}</p>
+          {st && hasDiff ? (
+            <p className="ap-cmp-note">
+              <span aria-hidden className="ap-cmp-dot" /> {st.diffHint}
+            </p>
+          ) : null}
           <div
             role="region"
-            aria-label={t("tableLabel")}
+            aria-label={st ? st.tableLabel : t("tableLabel")}
             tabIndex={0}
             aria-busy={pending || undefined}
             className={cn("ap-cmp-scroll", pending && "opacity-60")}
@@ -207,6 +283,8 @@ export function StoreCompareView({
                             sizes="(min-width: 768px) 240px, 160px"
                             className="object-contain"
                           />
+                        ) : section ? (
+                          <span className="ap-cmp-ph">{section.placeholder}</span>
                         ) : null}
                         <button
                           type="button"
@@ -224,10 +302,17 @@ export function StoreCompareView({
                   ))}
                   {slot ? (
                     <th scope="col" className="ap-cmp-phone">
-                      <button type="button" onClick={focusSearch} className="ap-cmp-slot">
-                        <Plus aria-hidden className="size-6" />
-                        {t("addPhone")}
-                      </button>
+                      {section ? (
+                        <Link href={section.listHref} prefetch={false} className="ap-cmp-slot">
+                          <Plus aria-hidden className="size-6" />
+                          {st!.add}
+                        </Link>
+                      ) : (
+                        <button type="button" onClick={focusSearch} className="ap-cmp-slot">
+                          <Plus aria-hidden className="size-6" />
+                          {t("addPhone")}
+                        </button>
+                      )}
                     </th>
                   ) : null}
                 </tr>
@@ -279,9 +364,15 @@ export function StoreCompareView({
                       <td colSpan={colCount} />
                     </tr>
                     {g.rows.map((r) => (
-                      <tr key={r.key}>
+                      <tr key={r.key} className={cn(r.diff && "ap-cmp-diff")}>
                         <th scope="row" className="ap-cmp-sticky">
                           {r.label}
+                          {r.diff && st ? (
+                            <>
+                              <span aria-hidden className="ap-cmp-dot ms-1.5" />
+                              <span className="sr-only"> ({st.differs})</span>
+                            </>
+                          ) : null}
                         </th>
                         {r.values.map((v, i) => (
                           <td

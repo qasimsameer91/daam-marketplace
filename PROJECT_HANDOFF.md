@@ -1,5 +1,13 @@
 # Daam project handoff
 
+## 2026-12-29 (late night) — Claude (Opus 5.5, subagent "compare"): compare for laptops and PC parts (branch `feat/agent-compare`)
+
+- Laptops and PC parts get the phone compare: "Compare" / "Added" pill on every card (`components/store/store-compare-card-toggle.tsx`, via a new optional `extra` slot on `StoreProductCard`), the floating compare pill follows the section of the page, and two compare pages `/store/laptops/compare` and `/store/pc/compare` reuse `StoreCompareView` (new optional `section` prop; phones pass nothing and behave as before).
+- Lists: `lib/store/compare.ts` keeps the phone list as it was (`daam-compare-v1`); laptops use `daam-compare-laptops-v1`, PC parts `daam-compare-pc-v1` with the part category stored next to the slugs. Max 3. A 4th item or a part of another type gives a message (with "Compare now" / "Start a new list"); nothing is replaced silently. PC compare links with mixed types show the first type and say how many were left out.
+- Rows: `lib/store/compare-rows.ts` (laptops: processor, RAM, storage, graphics, screen, OS, weight, colours; PC: that category's spec keys, labels from `StorePc.spec`). Rows that differ get a small dot + tint (with screen-reader text); "Best" marks only where more/less is plainly better (RAM, storage, VRAM, capacity, cores, threads, read speed, refresh rate, response time). Photos from `lib/store/section-images.ts` when they exist, section icon otherwise.
+- Strings: new `SectionCompare` namespace (en + ur).
+- Checks (my runs, after merging main): prettier ✓, typecheck ✓, lint ✓, 815 tests ✓ (new: `lib/store/compare-section.test.ts`, `lib/store/compare-rows.test.ts`). Not checked: real-browser look (no local dev server; Vercel preview only).
+
 ## 2026-12-29 (late night) — Claude (Opus 5.5): sections on every page, PC parts price watch
 
 - **Sections strip** (#15, live): `components/daam/section-strip.tsx` — Phones · Laptops · PC parts · Custom case under the header on every store and marketplace page (4 tiles, no sideways scroll at 360px); also in the marketplace mobile menu. Owner reported these sections were hidden on mobile.

@@ -13,6 +13,8 @@ import { useStoreCart } from "@/hooks/use-store-cart";
 import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
 import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
 import { StoreSearch } from "@/components/store/store-search";
+import { CardSpecLine } from "@/components/store/card-spec-line";
+import type { CardSpecs } from "@/lib/store/card-specs";
 import { pickHotPhones } from "@/lib/store/hot";
 import { matchesSearch, rankPhones } from "@/lib/store/search";
 
@@ -33,6 +35,8 @@ export interface StorePhone {
   image: string | null;
   /** Second studio angle (camera close-up), shown on hover or a long press. */
   image2?: string | null;
+  /** Storage, battery and screen size for the card (unknown ones left out). */
+  specs?: CardSpecs;
 }
 
 interface DaamStoreProps {
@@ -227,6 +231,7 @@ export function DaamStore({
                 </div>
                 <div className="p-3">
                   <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
+                  <CardSpecLine specs={p.specs} className="mt-0.5" />
                   <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-display text-[14px] font-bold">
                     {p.priceLabel}
                   </span>
@@ -311,6 +316,7 @@ export function DaamStore({
                     >
                       {p.name}
                     </Link>
+                    <CardSpecLine specs={p.specs} className="mt-1" />
                     <div className="mt-[9px]">
                       <span
                         data-signature-price

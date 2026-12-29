@@ -8,6 +8,7 @@ import { getLandingProps } from "@/lib/landing/data";
 import { Link } from "@/lib/i18n/navigation";
 import { formatPKR } from "@/lib/domain/pricing";
 import { brands, daamListings } from "@/lib/mock/marketplace";
+import { cardSpecsFor } from "@/lib/store/card-specs";
 import { getTrendingSlugs } from "@/lib/store/trending";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,6 +36,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
     comingSoon: l.comingSoon === true,
     image: l.imageUrl,
     image2: l.gallery?.[1] ?? null,
+    specs: cardSpecsFor(l.modelName),
   }));
   const inStock = phones.filter((p) => p.available).length;
 

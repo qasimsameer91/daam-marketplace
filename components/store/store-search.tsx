@@ -12,6 +12,7 @@ import {
   type RefObject,
 } from "react";
 import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardSpecLine } from "@/components/store/card-spec-line";
 import { formatPKR } from "@/lib/domain/pricing";
 import { storeStagger } from "@/lib/store/motion";
 import { addRecent, readRecent, splitVariant, writeRecent } from "@/lib/store/search";
@@ -349,6 +350,11 @@ export function StoreSearch({
                   </span>
                   <span className="flex items-center gap-2 truncate text-[12px] text-slate">
                     {v ? <span dir="ltr">{v}</span> : null}
+                    <CardSpecLine
+                      specs={phone.specs}
+                      omitStorage={Boolean(v)}
+                      className="min-w-0 text-inherit"
+                    />
                     {phone.comingSoon ? (
                       <span className="inline-flex items-center gap-1 font-semibold text-ink">
                         <Clock aria-hidden className="size-3" />

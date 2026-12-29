@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { daamListings } from "@/lib/mock/marketplace";
+import { cardSpecsFor } from "@/lib/store/card-specs";
 import { suggestPhones, type StoreSuggestion } from "@/lib/store/suggest";
 
 // Daam Store phones only (never marketplace listings). Public catalogue data, no personal data.
@@ -11,6 +12,7 @@ const STORE_INDEX: StoreSuggestion[] = daamListings.map((l) => ({
   image: l.imageUrl,
   available: !l.unavailable,
   comingSoon: l.comingSoon === true,
+  specs: cardSpecsFor(l.modelName),
 }));
 
 /** Instant suggestions for the store header search: `GET /api/store/suggest?q=iphone`. */

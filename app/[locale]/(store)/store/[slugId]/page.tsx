@@ -6,6 +6,7 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
+import { CardSpecLine } from "@/components/store/card-spec-line";
 import { StorePurchase } from "@/components/store/store-purchase";
 import { StoreViewBeacon } from "@/components/store/store-view-beacon";
 import { formatPKR } from "@/lib/domain/pricing";
@@ -16,6 +17,7 @@ import { productOfferJsonLd } from "@/lib/seo/json-ld";
 import { storeColumn, storeStagger } from "@/lib/store/motion";
 import { DAAM_STORE_SPECS, type StoreSpecs } from "@/lib/mock/daam-store-specs";
 import { DAAM_STORE_VARIANTS } from "@/lib/mock/daam-store-variants";
+import { cardSpecsFor } from "@/lib/store/card-specs";
 import { variantOptions } from "@/lib/store/variants";
 import { absoluteUrl } from "@/lib/site";
 
@@ -271,6 +273,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
                   </div>
                   <div className="p-3">
                     <div className="truncate font-display text-[15px] font-bold">{p.modelName}</div>
+                    <CardSpecLine specs={cardSpecsFor(p.modelName)} className="mt-0.5" />
                     <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold">
                       {p.comingSoon && p.pricePkr === 0 ? t("priceSoon") : formatPKR(p.pricePkr)}
                     </span>

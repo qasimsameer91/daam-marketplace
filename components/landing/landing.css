@@ -1399,6 +1399,75 @@
   overflow: hidden;
 }
 
+/* Cart line colour dot (the swatch picked on the product page). */
+.cart-color-dot {
+  background: var(--dot, #c7c7cc);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
+}
+
+/* Product page: colour + memory pickers (soft pills; picked = plum). */
+.ap-pdp .ap-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ap-pdp .ap-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ap-ink);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--ap-line);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.ap-pdp .ap-opt:hover {
+  box-shadow: inset 0 0 0 1px rgb(43 15 28 / 0.35);
+}
+.ap-pdp .ap-opt[aria-pressed="true"] {
+  background: var(--ap-plum);
+  color: #fff;
+  box-shadow: none;
+}
+.ap-pdp .ap-opt:focus-visible {
+  outline: 2px solid var(--ap-plum);
+  outline-offset: 2px;
+}
+.ap-pdp .ap-opt-dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--dot, #c7c7cc);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+}
+.ap-pdp .ap-opt[aria-pressed="true"] .ap-opt-dot {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.16),
+    0 0 0 2px #fff;
+}
+.ap-pdp .ap-opt-note {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ap-sub);
+}
+.ap-pdp .ap-opt[aria-pressed="true"] .ap-opt-note {
+  color: rgb(255 255 255 / 0.75);
+}
+.ap-pdp .ap-price-soon {
+  font-family: var(--font-ap);
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 500;
+  color: var(--ap-sub);
+}
+
 /* Cart */
 .ap-cart main {
   font-family: var(--font-ap);

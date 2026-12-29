@@ -12,7 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { toast } from "sonner";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -191,7 +191,10 @@ function CheckoutButton({ compact = false }: { compact?: boolean }) {
 
 function CartLine({ item, index }: { item: CartItem; index: number }) {
   const t = useTranslations("DaamStore");
-  const { model, variant } = splitVariant(item.name);
+  const split = splitVariant(item.name);
+  const model = split.model;
+  // A variant picked on the product page wins over one written in the name.
+  const variant = item.variant ?? split.variant;
 
   function remove() {
     const removed = removeFromCart(item.id);
@@ -238,11 +241,22 @@ function CartLine({ item, index }: { item: CartItem; index: number }) {
             </Link>
             <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px]">
               {variant ? (
-                <span
-                  dir="ltr"
-                  className="border-[1.5px] border-border bg-sand px-1.5 py-px font-semibold"
-                >
-                  {variant}
+                <span className="border-[1.5px] border-border bg-sand px-1.5 py-px font-semibold">
+                  <span className="sr-only">{t("cartVariant")}: </span>
+                  <bdi dir="ltr">{variant}</bdi>
+                </span>
+              ) : null}
+              {item.color ? (
+                <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-sand px-1.5 py-px font-semibold">
+                  <span
+                    aria-hidden
+                    className="cart-color-dot size-2.5 rounded-full"
+                    style={
+                      item.colorHex ? ({ "--dot": item.colorHex } as CSSProperties) : undefined
+                    }
+                  />
+                  <span className="sr-only">{t("cartColor")}: </span>
+                  <bdi>{item.color}</bdi>
                 </span>
               ) : null}
               <span className="text-slate">{t("boxPackedNew")}</span>

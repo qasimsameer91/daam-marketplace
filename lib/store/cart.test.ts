@@ -58,4 +58,28 @@ describe("store cart", () => {
     expect(insertCartItem(list, item("c", 3), -4).map((i) => i.id)).toEqual(["c", "a", "b"]);
     expect(insertCartItem(list, item("a", 1, 2), 1).map((i) => i.id)).toEqual(["b", "a"]);
   });
+
+  it("keeps a line's colour and variant, and old lines without them still work", () => {
+    window.localStorage.setItem(
+      CART_KEY,
+      JSON.stringify([
+        item("old", 500),
+        {
+          ...item("daam-1|v:8-256|c:mistblue", 1000),
+          color: "Mist Blue",
+          colorHex: "#9FB8D0",
+          variant: "8GB / 256GB",
+        },
+        { ...item("bad", 10), color: 42, colorHex: "url(x)", variant: "" },
+      ]),
+    );
+    const [old, picked, bad] = readCart();
+    expect(old).toEqual(item("old", 500));
+    expect(picked).toMatchObject({
+      color: "Mist Blue",
+      colorHex: "#9FB8D0",
+      variant: "8GB / 256GB",
+    });
+    expect(bad).toEqual(item("bad", 10));
+  });
 });

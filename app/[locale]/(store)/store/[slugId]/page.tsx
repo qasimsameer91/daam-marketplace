@@ -6,15 +6,17 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
-import { StoreBuyBox } from "@/components/store/store-buy-box";
+import { StorePurchase } from "@/components/store/store-purchase";
 import { StoreViewBeacon } from "@/components/store/store-view-beacon";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
-import { brands, findStorePhone, moreFromStore } from "@/lib/mock/marketplace";
+import { brands, daamListings, findStorePhone, moreFromStore } from "@/lib/mock/marketplace";
 import { productOfferJsonLd } from "@/lib/seo/json-ld";
 import { storeColumn, storeStagger } from "@/lib/store/motion";
 import { DAAM_STORE_SPECS, type StoreSpecs } from "@/lib/mock/daam-store-specs";
+import { DAAM_STORE_VARIANTS } from "@/lib/mock/daam-store-variants";
+import { variantOptions } from "@/lib/store/variants";
 import { absoluteUrl } from "@/lib/site";
 
 const SHOTS = ["hero", "camera", "profile", "pedestal"] as const;
@@ -67,6 +69,13 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
       : [{ src: "/phone-preview.svg", alt: phone.modelName }];
   const more = moreFromStore(phone, 8);
   const full = DAAM_STORE_SPECS[phone.modelName];
+  const optionData = DAAM_STORE_VARIANTS[phone.modelName];
+  const colors = optionData?.colors ?? [];
+  // A variant that is its own listing links there only when that listing can be bought.
+  const variants = variantOptions(optionData, (name) => {
+    const sibling = daamListings.find((l) => l.modelName === name);
+    return sibling && !sibling.unavailable && sibling.pricePkr > 0 ? sibling.href : null;
+  });
 
   const highlights = [
     { icon: PackageCheck, label: t("hlSealed") },
@@ -152,17 +161,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             <h1 className="font-display text-[clamp(28px,3.6vw,46px)] leading-[0.98] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
               {phone.modelName}
             </h1>
-            <div className="flex items-center justify-between gap-3">
-              <span
-                data-signature-price
-                className="store-price-swing daam-shine-host inline-block bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
-              >
-                {priceUnknown ? t("priceSoon") : formatPKR(phone.pricePkr)}
-              </span>
-              <SignatureSoundToggle className="border border-border text-ink sm:hidden" />
-            </div>
-
-            <StoreBuyBox
+            <StorePurchase
               item={{
                 id: phone.id,
                 name: phone.modelName,
@@ -172,6 +171,12 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
               }}
               available={available}
               comingSoon={phone.comingSoon === true}
+              priceUnknown={priceUnknown}
+              colors={colors}
+              variants={variants}
+              soundToggle={
+                <SignatureSoundToggle className="border border-border text-ink sm:hidden" />
+              }
             />
 
             <ul className="flex flex-col gap-3 border-t border-border pt-5">

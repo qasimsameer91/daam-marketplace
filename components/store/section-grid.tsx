@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { CardSpecLine } from "@/components/store/card-spec-line";
 import { FacetFilterBar, type FilterPill } from "@/components/store/facet-filter-bar";
+import { StoreCompareCardToggle } from "@/components/store/store-compare-card-toggle";
 import { StoreProductCard, type StoreCardItem } from "@/components/store/store-product-card";
 import { useCardMotion } from "@/hooks/use-card-motion";
 import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
@@ -12,6 +13,7 @@ import { useStoreCart } from "@/hooks/use-store-cart";
 import { formatPKRShort } from "@/lib/domain/pricing";
 import { useRouter } from "@/lib/i18n/navigation";
 import { addToCart as addItem } from "@/lib/store/cart";
+import { pcGroupFromParam } from "@/lib/store/compare";
 import {
   activeSectionFilterCount,
   matchesSectionFilters,
@@ -61,6 +63,8 @@ export function SectionGrid({
   const searchParams = useSearchParams();
   const filters = parseSectionFilters(searchParams, kind, groups);
   const sort = parseSectionSort(searchParams);
+  // PC parts are compared within the category the page shows (`?cat=`, graphics cards by default).
+  const compareGroup = kind === "pc" ? pcGroupFromParam(searchParams.get("cat")) : null;
 
   function push(next: { filters?: SectionFilters; sort?: SectionSort }) {
     const q = writeSectionFilters(
@@ -194,6 +198,14 @@ export function SectionGrid({
                   add(item, true);
                   router.push("/store/cart");
                 }}
+                extra={
+                  <StoreCompareCardToggle
+                    section={kind}
+                    href={item.href}
+                    group={compareGroup}
+                    name={item.name}
+                  />
+                }
               />
             ))}
           </div>

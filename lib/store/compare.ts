@@ -170,3 +170,251 @@ export function bestIndexes(values: (number | null)[], prefer: "max" | "min" = "
   if (known.every((v) => v === target)) return [];
   return values.flatMap((v, i) => (v === target ? [i] : []));
 }
+
+/* ----- Laptops and PC parts: the same compare, one list per section ----- */
+
+/**
+ * Store sections besides phones that have their own compare list. Each keeps its own browser
+ * list, so phones, laptops and PC parts never mix. PC parts also keep a `group` (the part
+ * category): a graphics card is only compared with graphics cards.
+ */
+export type CompareSection = "laptops" | "pc";
+
+export const SECTION_COMPARE_KEYS: Record<CompareSection, string> = {
+  laptops: "daam-compare-laptops-v1",
+  pc: "daam-compare-pc-v1",
+};
+export const SECTION_COMPARE_EVENT = "daam-section-compare-change";
+
+/**
+ * PC part categories that can be compared, in the PC page's order. Kept here (not imported from
+ * lib/store/pc-parts) so the browser code doesn't pull in the parts catalogue; a test keeps the
+ * two lists equal.
+ */
+export const PC_COMPARE_GROUPS = [
+  "gpu",
+  "cpu",
+  "ram",
+  "ssd",
+  "motherboard",
+  "psu",
+  "monitor",
+] as const;
+export type PcCompareGroup = (typeof PC_COMPARE_GROUPS)[number];
+
+export function isPcCompareGroup(value: unknown): value is PcCompareGroup {
+  return typeof value === "string" && (PC_COMPARE_GROUPS as readonly string[]).includes(value);
+}
+
+/** The PC page's category from its `?cat=` value (the page shows graphics cards without one). */
+export function pcGroupFromParam(value: string | null | undefined): PcCompareGroup {
+  return isPcCompareGroup(value) ? value : "gpu";
+}
+
+/** A section's compare list: item slugs in order, plus the PC part category (null for laptops). */
+export interface SectionCompareList {
+  group: string | null;
+  ids: string[];
+}
+
+const EMPTY_LIST: SectionCompareList = { group: null, ids: [] };
+
+export function isSectionCompareId(value: unknown): value is string {
+  return typeof value === "string" && PARAM_KEY.test(value);
+}
+
+/** The slug of a laptop / PC part link (`/store/pc/msi-rtx-4060?x=1` → `msi-rtx-4060`). */
+export function slugFromHref(href: string): string | null {
+  const path = (href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "");
+  const slug = path.slice(path.lastIndexOf("/") + 1);
+  return isSectionCompareId(slug) ? slug : null;
+}
+
+/** A stored list made safe: valid unique slugs (at most MAX_COMPARE) and a valid group. */
+export function cleanSectionList(value: unknown, section: CompareSection): SectionCompareList {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return EMPTY_LIST;
+  const raw = value as { group?: unknown; ids?: unknown };
+  const ids: string[] = [];
+  if (Array.isArray(raw.ids)) {
+    for (const id of raw.ids) {
+      if (isSectionCompareId(id) && !ids.includes(id)) ids.push(id);
+      if (ids.length === MAX_COMPARE) break;
+    }
+  }
+  if (ids.length === 0) return EMPTY_LIST;
+  if (section === "laptops") return { group: null, ids };
+  // PC parts without a known category can't be checked, so they are dropped.
+  return isPcCompareGroup(raw.group) ? { group: raw.group, ids } : EMPTY_LIST;
+}
+
+export type SectionAddResult = "added" | "exists" | "full" | "other-group" | "invalid";
+
+/**
+ * What adding one item would do, without touching storage. A full list or a list of another
+ * PC category is never replaced silently: the caller shows a message instead.
+ */
+export function planSectionAdd(
+  list: SectionCompareList,
+  section: CompareSection,
+  id: string,
+  group: string | null,
+): { result: SectionAddResult; next: SectionCompareList } {
+  const g = section === "laptops" ? null : group;
+  if (!isSectionCompareId(id) || (section === "pc" && !isPcCompareGroup(g))) {
+    return { result: "invalid", next: list };
+  }
+  if (list.ids.includes(id)) return { result: "exists", next: list };
+  if (list.ids.length > 0 && list.group !== g) return { result: "other-group", next: list };
+  if (list.ids.length >= MAX_COMPARE) return { result: "full", next: list };
+  return { result: "added", next: { group: g, ids: [...list.ids, id] } };
+}
+
+export function readSectionCompare(section: CompareSection): SectionCompareList {
+  if (typeof window === "undefined") return EMPTY_LIST;
+  try {
+    const raw = window.localStorage.getItem(SECTION_COMPARE_KEYS[section]);
+    return cleanSectionList(raw ? JSON.parse(raw) : null, section);
+  } catch {
+    return EMPTY_LIST;
+  }
+}
+
+export function writeSectionCompare(section: CompareSection, list: SectionCompareList) {
+  try {
+    window.localStorage.setItem(
+      SECTION_COMPARE_KEYS[section],
+      JSON.stringify(cleanSectionList(list, section)),
+    );
+  } catch {
+    /* private mode / blocked storage */
+  }
+  window.dispatchEvent(new Event(SECTION_COMPARE_EVENT));
+}
+
+export function addToSectionCompare(
+  section: CompareSection,
+  id: string,
+  group: string | null,
+): SectionAddResult {
+  const { result, next } = planSectionAdd(readSectionCompare(section), section, id, group);
+  if (result === "added") writeSectionCompare(section, next);
+  return result;
+}
+
+export function removeFromSectionCompare(section: CompareSection, id: string) {
+  const list = readSectionCompare(section);
+  if (list.ids.includes(id)) {
+    writeSectionCompare(section, { group: list.group, ids: list.ids.filter((i) => i !== id) });
+  }
+}
+
+/** Add or remove one item. "full" / "other-group" leave the list as it was. */
+export function toggleSectionCompare(
+  section: CompareSection,
+  id: string,
+  group: string | null,
+): "added" | "removed" | "full" | "other-group" | "invalid" {
+  if (readSectionCompare(section).ids.includes(id)) {
+    removeFromSectionCompare(section, id);
+    return "removed";
+  }
+  const result = addToSectionCompare(section, id, group);
+  return result === "exists" ? "added" : result;
+}
+
+/** Start a new list with just this item: only when the buyer asks for it. */
+export function restartSectionCompare(
+  section: CompareSection,
+  id: string,
+  group: string | null,
+): SectionAddResult {
+  const { result, next } = planSectionAdd(EMPTY_LIST, section, id, group);
+  if (result === "added") writeSectionCompare(section, next);
+  return result;
+}
+
+export function clearSectionCompare(section: CompareSection) {
+  writeSectionCompare(section, EMPTY_LIST);
+}
+
+const SECTION_COMPARE_PATH: Record<CompareSection, string> = {
+  laptops: "/store/laptops/compare",
+  pc: "/store/pc/compare",
+};
+
+/** Link to a section's compare page for these slugs. */
+export function sectionCompareHref(section: CompareSection, ids: string[]): string {
+  const clean = cleanSectionList({ group: "gpu", ids }, section).ids;
+  const path = SECTION_COMPARE_PATH[section];
+  return clean.length > 0 ? `${path}?ids=${clean.join(",")}` : path;
+}
+
+/** The section list page to pick more items from. */
+export function sectionListHref(section: CompareSection, group: string | null): string {
+  if (section === "laptops") return "/store/laptops";
+  return isPcCompareGroup(group) && group !== "gpu" ? `/store/pc?cat=${group}` : "/store/pc";
+}
+
+/** Which compare list a store page belongs to (the floating pill follows it). */
+export function compareSectionForPath(pathname: string): CompareSection | "phones" {
+  if (/^\/store\/laptops(\/|$)/.test(pathname)) return "laptops";
+  if (/^\/store\/pc(\/|$)/.test(pathname)) return "pc";
+  return "phones";
+}
+
+/**
+ * Read / write / link functions for one compare list, so the compare view can work the same
+ * way for phones (unchanged) and for a section.
+ */
+export interface CompareStore {
+  read(): string[];
+  write(ids: string[]): void;
+  href(ids: string[]): string;
+}
+
+export const PHONE_COMPARE_STORE: CompareStore = {
+  read: readCompare,
+  write: writeCompare,
+  href: compareHref,
+};
+
+export function compareStoreFor(
+  section: CompareSection | "phones",
+  group: string | null,
+): CompareStore {
+  if (section === "phones") return PHONE_COMPARE_STORE;
+  return {
+    read: () => readSectionCompare(section).ids,
+    write: (ids) => writeSectionCompare(section, { group, ids }),
+    href: (ids) => sectionCompareHref(section, ids),
+  };
+}
+
+/* ----- Differences between columns ----- */
+
+const norm = (v: string) => v.toLowerCase().replace(/\s+/g, "");
+
+/**
+ * Does a spec row differ between the columns? Only listed values count: at least two of them,
+ * and not all the same (ignoring case and spacing). "Not listed" alone is no difference.
+ */
+export function rowDiffers(values: (string | null)[]): boolean {
+  const known = values.filter((v): v is string => v !== null && v.trim() !== "").map(norm);
+  return known.length >= 2 && new Set(known).size > 1;
+}
+
+/** First plain number in a spec ("7,000 MB/s" → 7000, "16 Threads" → 16). */
+export function firstNumber(text: string | undefined): number | null {
+  if (!text) return null;
+  const m = /(\d[\d,]*(?:\.\d+)?)/.exec(text);
+  if (!m) return null;
+  const n = Number(m[1]!.replace(/,/g, ""));
+  return Number.isFinite(n) ? n : null;
+}
+
+/** Spec keys of several items in first-seen order, each once. */
+export function unionSpecKeys(lists: [string, string][][]): string[] {
+  const out: string[] = [];
+  for (const specs of lists) for (const [k] of specs) if (!out.includes(k)) out.push(k);
+  return out;
+}

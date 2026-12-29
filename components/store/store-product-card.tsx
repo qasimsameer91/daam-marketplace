@@ -34,6 +34,7 @@ export function StoreProductCard({
   onAdd,
   onBuy,
   placeholder = "⌁",
+  extra,
 }: {
   item: StoreCardItem;
   /** Position in the grid, for the staggered reveal. */
@@ -44,6 +45,8 @@ export function StoreProductCard({
   onBuy: () => void;
   /** Shown instead of a photo (a section icon); phones keep the quiet glyph. */
   placeholder?: ReactNode;
+  /** Optional extra control under the buttons (the laptop / PC part compare toggle). */
+  extra?: ReactNode;
 }) {
   const t = useTranslations("DaamStore");
   const reveal = storeReveal(index);
@@ -157,6 +160,7 @@ export function StoreProductCard({
             </span>
           )}
         </div>
+        {extra ? <div className="mt-2">{extra}</div> : null}
       </div>
     </article>
   );

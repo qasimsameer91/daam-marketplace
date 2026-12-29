@@ -285,3 +285,58 @@
   white-space: normal;
   text-align: center;
 }
+
+/* Laptops and PC parts: icon instead of a photo, "browse" pill, notice, difference dots. */
+.ap-cmp-ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(29 29 31 / 0.35);
+}
+.ap-cmp-browse {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--ap-plum);
+  padding-inline: 20px;
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ap-cmp-browse:hover,
+.ap-cmp-browse:focus-visible {
+  background: rgb(43 15 28 / 0.88);
+  outline: none;
+}
+.ap-cmp-browse:focus-visible {
+  box-shadow: 0 0 0 2px var(--ap-lime);
+}
+.ap-cmp-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 60ch;
+  border-radius: 18px;
+  background: var(--ap-band);
+  padding: 12px 16px;
+  color: var(--ap-ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ap-cmp-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ap-plum);
+  opacity: 0.55;
+  vertical-align: 2px;
+}
+.ap-cmp-table tbody tr.ap-cmp-diff > td {
+  background: rgb(43 15 28 / 0.025);
+}

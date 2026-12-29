@@ -169,7 +169,7 @@ export function StoreSearchOverlay({ brands }: { brands: { slug: string; name: s
       </div>
       <StoreSearch
         variant="sheet"
-        brands={brands}
+        brands={popularFirst(brands)}
         inputRef={inputRef}
         className="min-h-0 flex-1 px-4 pt-2"
         onSubmit={(q) => go(q ? `/store?q=${encodeURIComponent(q)}` : "/store")}
@@ -179,4 +179,28 @@ export function StoreSearchOverlay({ brands }: { brands: { slug: string; name: s
     </div>,
     document.body,
   );
+}
+
+/** Best-known brands first; drop the catch-all "Other". */
+const POPULAR = [
+  "apple",
+  "samsung",
+  "xiaomi",
+  "redmi",
+  "oppo",
+  "vivo",
+  "infinix",
+  "tecno",
+  "realme",
+  "honor",
+];
+function popularFirst(brands: { slug: string; name: string }[]) {
+  const rank = (slug: string) => {
+    const i = POPULAR.indexOf(slug);
+    return i < 0 ? POPULAR.length : i;
+  };
+  return brands
+    .filter((b) => b.slug !== "other")
+    .sort((a, b) => rank(a.slug) - rank(b.slug))
+    .slice(0, 12);
 }

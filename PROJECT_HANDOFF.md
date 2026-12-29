@@ -1,5 +1,16 @@
 # Daam project handoff
 
+## 2026-12-29 (evening) — Claude (Opus 5.5, took over from the Duet session): photos, newest sort, checkout button, card layout
+
+Branch `fix/handoff-day1`.
+
+- Login fix confirmed without a sign-in: Supabase `/authorize` now carries `redirect_to=https://daam-marketplace.vercel.app/api/auth/callback…` in Google's request (before the fix it fell back to localhost). A real sign-in will still show it in auth_logs.
+- Wired Muse's DAAM-MORE-1/2 (20 in-stock phones, 80 lossless PNGs, reviewed on contact sheets): R2 `phones/new2026/<brand>/<slug>/`, map entries at the end of `lib/mock/daam-store-images.ts`. Muse skipped 6 (Gionee Q27, XMobile X17 Pro Max, Bontel 8800, Club Mobile 15 Pro Metal, Club Mobile Super Hit, Hello Tech M4): no reliable source design.
+- "Newest" sort: spec source has impossible launch years (2030/2031 for S22 Plus, Galaxy M32, Oppo A16s and 7 more); `parseLaunchDate` now ignores years beyond next year, and sold-out phones sort after buyable ones. Tests added.
+- Floating Phone Doctor button hidden on /store/checkout.
+- Store grid: 3 columns from 1024px, 4 from 1280px, so card buttons stay side by side.
+- Checks: lint ✓, typecheck ✓, 765 tests ✓.
+
 ## 2026-12-29 — Claude (Opus 5.5, subagent): store colour + RAM/storage pickers (branch `feat/store-variants`)
 
 - Product page (`/store/[slugId]`) buy box now has a **colour picker** (soft pills with a swatch dot + name) and a **memory picker** ("8GB / 256GB" pills). New client components `components/store/store-purchase.tsx` (price + pickers + buy buttons) and `components/store/store-option-picker.tsx`; CSS `.ap-opt*` in `components/landing/landing.css` (picked = plum fill, white text).

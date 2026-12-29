@@ -51,7 +51,7 @@ priority,slug,name,brand,series,in_stock
 50,lenovo-thinkbook-14-g8-core-ultra-7-225u-8gb-512gb-ssd,Lenovo Thinkbook 14 G8 Core Ultra 7 225U (8GB-512GB SSD),lenovo,ThinkBook,yes
 51,lenovo-thinkpad-e14-gen-7-intel-core-ultra-7-256v-16gb-ram-512gb-ssd,Lenovo ThinkPad E14 Gen 7 Intel Core Ultra 7 256V (16GB RAM - 512GB SSD),lenovo,ThinkPad,yes
 52,lenovo-thinkpad-e16-gen-3-intel-core-ultra-7-256v-16gb-ram-512gb-ssd,Lenovo ThinkPad E16 Gen 3 Intel Core Ultra 7 256V (16GB RAM - 512GB SSD),lenovo,ThinkPad,yes
-53,hp-victus-15-fa2392tx-ci7-13th-gen-13620h-16gb-ram-512gb-ssd-rtx-4050-6-gb,HP VICTUS 15-FA2392TX Ci7 13TH GEN 13620H (16GB RAM - 512GB SSD) RTX 4050 6 GB,lenovo,Victus,yes
+53,hp-victus-15-fa2392tx-ci7-13th-gen-13620h-16gb-ram-512gb-ssd-rtx-4050-6-gb,HP VICTUS 15-FA2392TX Ci7 13TH GEN 13620H (16GB RAM - 512GB SSD) RTX 4050 6 GB,hp,Victus,yes
 54,lenovo-thinkpad-e14-g7-u7-255h-16gb-512gb-ssd,Lenovo ThinkPad E14 G7 U7-255H (16GB-512GB SSD),lenovo,ThinkPad,yes
 55,dell-pro-14-pc14250-core-ultra-7-255u-16gb-512gb-ssd,Dell Pro 14 PC14250 Core Ultra 7 255U (16GB-512GB SSD),dell,,yes
 56,dell-latitude-15-5540-15-6-inches-13th-gen-core-i7-dos-8gb-512gb,Dell Latitude 15 5540 15.6 Inches 13th Gen Core i7 DOS (8GB - 512GB),dell,Latitude,yes

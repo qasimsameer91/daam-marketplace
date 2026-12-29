@@ -29,6 +29,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "4GB GDDR6"
+   ],
+   [
+    "psu",
+    "350 W"
+   ],
+   [
+    "power",
+    "53 W"
    ]
   ]
  },
@@ -48,6 +56,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "6GB GDDR6"
+   ],
+   [
+    "psu",
+    "300 W"
+   ],
+   [
+    "power",
+    "70 W"
    ]
   ]
  },
@@ -75,6 +91,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DP 1.4a, 2x HDMI 2.1"
+   ],
+   [
+    "psu",
+    "300 W"
+   ],
+   [
+    "power",
+    "70 W"
    ]
   ]
  },
@@ -168,6 +192,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "HDMI 2.1b, DisplayPort 2.1b"
+   ],
+   [
+    "psu",
+    "550 W"
+   ],
+   [
+    "power",
+    "130 W"
    ]
   ]
  },
@@ -195,6 +227,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "2x HDMI, 1x DisplayPort 2.1a"
+   ],
+   [
+    "psu",
+    "450 W"
+   ],
+   [
+    "power",
+    "150 W"
    ]
   ]
  },
@@ -249,6 +289,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "8GB GDDR7"
+   ],
+   [
+    "psu",
+    "550 W"
+   ],
+   [
+    "power",
+    "145 W"
    ]
   ]
  },
@@ -299,6 +347,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1a x3, HDMI 2.1b"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -318,6 +374,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "8GB GDDR7"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -337,6 +401,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "8GB GDDR7"
+   ],
+   [
+    "psu",
+    "550 W"
+   ],
+   [
+    "power",
+    "145 W"
    ]
   ]
  },
@@ -364,6 +436,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1b, HDMI 2.1b"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -391,6 +471,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1a, HDMI 2.1b"
+   ],
+   [
+    "psu",
+    "450 W"
+   ],
+   [
+    "power",
+    "160 W"
    ]
   ]
  },
@@ -410,6 +498,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "12GB GDDR6"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "220 W"
    ]
   ]
  },
@@ -437,6 +533,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1a x2, HDMI 2.1b x2"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "220 W"
    ]
   ]
  },
@@ -460,6 +564,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "boost_clock",
     "2700 MHz"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "220 W"
    ]
   ]
  },
@@ -487,6 +599,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1b, HDMI 2.1b"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -514,6 +634,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1b, HDMI 2.1b"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -533,6 +661,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -552,6 +688,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "12GB GDDR7"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "250 W"
    ]
   ]
  },
@@ -571,6 +715,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "12GB GDDR7"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "250 W"
    ]
   ]
  },
@@ -590,6 +742,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "12GB GDDR7"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "250 W"
    ]
   ]
  },
@@ -613,6 +773,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1b, HDMI 2.1b"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "250 W"
    ]
   ]
  },
@@ -698,6 +866,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "HDMI 2.1b, 3x DisplayPort 2.1a"
+   ],
+   [
+    "psu",
+    "750 W"
+   ],
+   [
+    "power",
+    "304 W"
    ]
   ]
  },
@@ -717,6 +893,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "750 W"
+   ],
+   [
+    "power",
+    "300 W"
    ]
   ]
  },
@@ -744,6 +928,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1b x3, HDMI 2.1b x1"
+   ],
+   [
+    "psu",
+    "750 W"
+   ],
+   [
+    "power",
+    "300 W"
    ]
   ]
  },
@@ -767,6 +959,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "boost_clock",
     "2482 MHz"
+   ],
+   [
+    "psu",
+    "750 W"
+   ],
+   [
+    "power",
+    "300 W"
    ]
   ]
  },
@@ -786,6 +986,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "850 W"
+   ],
+   [
+    "power",
+    "360 W"
    ]
   ]
  },
@@ -805,6 +1013,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "850 W"
+   ],
+   [
+    "power",
+    "360 W"
    ]
   ]
  },
@@ -824,6 +1040,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "850 W"
+   ],
+   [
+    "power",
+    "360 W"
    ]
   ]
  },
@@ -843,6 +1067,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "850 W"
+   ],
+   [
+    "power",
+    "360 W"
    ]
   ]
  },
@@ -897,6 +1129,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "2xHDMI2.1b, 3xDisplayPort2.1b"
+   ],
+   [
+    "psu",
+    "850 W"
+   ],
+   [
+    "power",
+    "360 W"
    ]
   ]
  },
@@ -920,6 +1160,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "HDMI, DP 2.1"
+   ],
+   [
+    "psu",
+    "1000 W"
+   ],
+   [
+    "power",
+    "575 W"
    ]
   ]
  },
@@ -939,6 +1187,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "32GB GDDR7"
+   ],
+   [
+    "psu",
+    "1000 W"
+   ],
+   [
+    "power",
+    "575 W"
    ]
   ]
  },
@@ -962,6 +1218,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "boost_clock",
     "2437 MHz"
+   ],
+   [
+    "psu",
+    "1000 W"
+   ],
+   [
+    "power",
+    "575 W"
    ]
   ]
  },
@@ -1214,6 +1478,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort 2.1a, HDMI 2.1b"
+   ],
+   [
+    "psu",
+    "550 W"
+   ],
+   [
+    "power",
+    "130 W"
    ]
   ]
  },
@@ -1233,6 +1505,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "8GB GDDR7"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -1252,6 +1532,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "750 W"
+   ],
+   [
+    "power",
+    "300 W"
    ]
   ]
  },
@@ -1271,6 +1559,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -1317,6 +1613,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "8GB GDDR6"
+   ],
+   [
+    "psu",
+    "550 W"
+   ],
+   [
+    "power",
+    "130 W"
    ]
   ]
  },
@@ -1367,6 +1671,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "600 W"
+   ],
+   [
+    "power",
+    "180 W"
    ]
   ]
  },
@@ -1421,6 +1733,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort, HDMI 2.1 x 1"
+   ],
+   [
+    "psu",
+    "550 W"
+   ],
+   [
+    "power",
+    "170 W"
    ]
   ]
  },
@@ -1448,6 +1768,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "DisplayPort x 3, HDMI x 1, HDMI 2.1"
+   ],
+   [
+    "psu",
+    "550 W"
+   ],
+   [
+    "power",
+    "130 W"
    ]
   ]
  },
@@ -1479,6 +1807,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "outputs",
     "1x HDMI 2.1b, 2x DisplayPort 2.1a"
+   ],
+   [
+    "psu",
+    "450 W"
+   ],
+   [
+    "power",
+    "160 W"
    ]
   ]
  },
@@ -1700,6 +2036,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "boost_clock",
     "1537 MHz"
+   ],
+   [
+    "psu",
+    "300 W"
+   ],
+   [
+    "power",
+    "70 W"
    ]
   ]
  },
@@ -1843,6 +2187,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "16GB GDDR7"
+   ],
+   [
+    "psu",
+    "850 W"
+   ],
+   [
+    "power",
+    "360 W"
    ]
   ]
  },
@@ -1862,6 +2214,14 @@ export const DAAM_PC_PARTS: StorePart[] = [
    [
     "vram",
     "12GB GDDR7"
+   ],
+   [
+    "psu",
+    "650 W"
+   ],
+   [
+    "power",
+    "250 W"
    ]
   ]
  },

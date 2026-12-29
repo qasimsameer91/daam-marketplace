@@ -150,7 +150,7 @@ export function DaamStore({
       {/* BRAND CHIPS (once a brand is picked, to switch or clear) + SORT */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {brand !== "all" ? (
-          <div className="flex animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] flex-wrap gap-2 reduced-motion:animate-none">
+          <div className="ap-brand-chips flex animate-[store-pop_200ms_cubic-bezier(0.2,0,0,1)] flex-wrap gap-2 reduced-motion:animate-none">
             <button
               type="button"
               onClick={() => {
@@ -203,7 +203,7 @@ export function DaamStore({
           <h2 className="mb-3 font-display text-[clamp(18px,2.2vw,26px)] font-extrabold tracking-[-0.6px]">
             🔥 {t("hotDeals")}
           </h2>
-          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pt-1 pb-2 md:mx-0 md:px-0">
+          <div className="ap-hot-row -mx-5 flex snap-x gap-4 overflow-x-auto px-5 pt-1 pb-2 md:mx-0 md:px-0">
             {hot.map((p, i) => (
               <Link
                 key={p.id}
@@ -319,7 +319,7 @@ export function DaamStore({
                         {p.priceLabel}
                       </span>
                     </div>
-                    <div className="mt-auto flex gap-2 pt-[13px]">
+                    <div className="store-card-actions mt-auto flex gap-2 pt-[13px]">
                       {p.available ? (
                         <>
                           <button

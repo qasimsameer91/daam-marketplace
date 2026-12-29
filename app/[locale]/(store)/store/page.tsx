@@ -92,7 +92,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   return (
     <DaamLanding mode="store" {...getLandingProps()}>
       {/* STORE TILES: Muse's scenes, one door each. */}
-      <section className="ap-wrap ap-tiles-sec" aria-labelledby="ap-tiles-title">
+      <section className="ap-wrap ap-tiles-sec ap-store-tiles" aria-labelledby="ap-tiles-title">
         <h2 id="ap-tiles-title" className="ap-h2 ap-rise">
           {t("tilesTitle")}
         </h2>

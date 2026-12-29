@@ -1,1 +1,242 @@
-/* Store polish pass (Dec 29). */
+/* Store polish pass (Dec 29). Store pages only: scoped to the store header (.ap-store-gnav), its
+   bottom bar (.ap-store-tab) and the store layout's content wrapper (#store-content). */
+
+/* 6. Header and product bar: nearly opaque, so the dark scene's beam or a lime element behind
+   never tints them; no saturation boost on what shows through. */
+.ap-gnav.ap-store-gnav,
+#store-content .ap-subnav {
+  background: rgb(251 251 253 / 0.95);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+/* 7. The header's STORE tag shows at once (the brackets still snap in). */
+.ap-store-gnav .daam-mark-tag {
+  animation: none;
+}
+
+/* 5. Bottom bar labels stay on one line. */
+.ap-store-tab > a {
+  min-width: 0;
+  padding-inline: 2px;
+}
+.ap-store-tab-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+[dir="rtl"] .ap-store-tab-label {
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* 1. "Why buy from Daam": tabs on one line, never over the text. */
+#store-content .ap-tab {
+  flex: none;
+  white-space: nowrap;
+}
+#store-content .ap-hl-text {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  #store-content .ap-hl-card {
+    padding-bottom: 0;
+  }
+  #store-content .ap-hl-text {
+    padding-top: 24px;
+  }
+  #store-content .ap-tabs {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    translate: none;
+    justify-self: center;
+    max-width: calc(100% - 32px);
+    margin: 22px 16px 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #store-content .ap-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  #store-content .ap-tab {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
+
+/* 2. "Find yours" tiles on phones: text block on top, the scene below it. */
+@media (max-width: 760px) {
+  #store-content .ap-store-tiles .ap-tile {
+    --tile-img: clamp(220px, 64vw, 340px);
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    padding-bottom: var(--tile-img);
+  }
+  #store-content .ap-store-tiles .ap-tile::before {
+    background: linear-gradient(
+      180deg,
+      var(--ap-band) calc(100% - var(--tile-img)),
+      rgb(245 245 247 / 0) calc(100% - var(--tile-img) + 56px)
+    );
+  }
+  #store-content .ap-store-tiles .ap-tile-copy {
+    position: relative;
+    inset: auto;
+    padding: 26px 24px 18px;
+  }
+  #store-content .ap-store-tiles .ap-tile-img {
+    top: auto !important;
+    height: var(--tile-img) !important;
+  }
+}
+
+/* 3. "Hot right now": scrolls without a visible scrollbar; on phones the first card lines up
+   with the page padding. */
+#store-content .ap-hot-row {
+  scrollbar-width: none;
+}
+#store-content .ap-hot-row::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  #store-content .ap-hot-row {
+    margin-inline: calc(var(--ap-pad, 20px) * -1);
+    padding-inline: var(--ap-pad, 20px);
+    scroll-padding-inline: var(--ap-pad, 20px);
+  }
+}
+
+/* 4. Card buttons fit narrow cards: stacked full width when two side by side would not fit. */
+#store-content .ap-catalog .store-card {
+  container-type: inline-size;
+}
+#store-content .store-card-actions > * {
+  min-width: 0;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+[dir="rtl"] #store-content .store-card-actions > * {
+  line-height: 1.9;
+}
+@container (max-width: 250px) {
+  #store-content .store-card-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+  #store-content .store-card-actions > * {
+    flex: none;
+    width: 100%;
+    min-height: 40px;
+    font-size: 12.5px;
+  }
+}
+@container (max-width: 330px) {
+  [dir="rtl"] #store-content .store-card-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+  [dir="rtl"] #store-content .store-card-actions > * {
+    flex: none;
+    width: 100%;
+    min-height: 42px;
+  }
+}
+
+/* 12. Brand chips (brand picked) on phones: one row that scrolls sideways. */
+@media (max-width: 760px) {
+  #store-content .ap-brand-chips {
+    flex: 0 0 calc(100% + var(--ap-pad, 20px) * 2);
+    flex-wrap: nowrap;
+    min-width: 0;
+    margin-inline: calc(var(--ap-pad, 20px) * -1);
+    padding: 2px var(--ap-pad, 20px);
+    overflow-x: auto;
+    scroll-padding-inline: var(--ap-pad, 20px);
+    scrollbar-width: none;
+  }
+  #store-content .ap-brand-chips::-webkit-scrollbar {
+    display: none;
+  }
+  #store-content .ap-brand-chips > * {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* 8. Product bar links land below the sticky header + bar. */
+#store-content .ap-pdp :is(#overview, #store-specs, #buy) {
+  scroll-margin-top: 140px;
+}
+
+/* 11. "Similar phones": the whole phone shows, in soft rounded cards. */
+#store-content .ap-pdp-more a.border {
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ap-band);
+}
+#store-content .ap-pdp-more a.border > :first-child {
+  border-bottom: 0;
+  background: transparent;
+}
+#store-content .ap-pdp-more .store-photo {
+  object-fit: contain;
+  padding: 8%;
+}
+
+/* 10. Add-to-cart flight: a smaller phone with no box, border or shadow (the page's light ground
+   multiplies away the studio sweep). The script already skips the flight under reduced motion. */
+.daam-flight {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+}
+.daam-flight > img {
+  width: 62%;
+  height: 62%;
+  max-width: 220px;
+  max-height: 220px;
+  border-radius: 18px;
+  object-fit: contain;
+  filter: brightness(1.11) contrast(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .daam-flight {
+    visibility: hidden;
+  }
+}
+
+/* 13. Cart on phones: room for the sticky checkout bar above the bottom bar. */
+@media (max-width: 1023px) {
+  #store-content .ap-cart main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+/* 14. Urdu (Nastaliq) needs taller lines in the store's headings and paragraphs. */
+[dir="rtl"] #store-content :is(.ap-title, .ap-h2, .ap-dark-h, .ap-store-title, .ap-tile-h) {
+  line-height: 1.75;
+}
+[dir="rtl"] #store-content .ap-hl-text h3 {
+  line-height: 1.7;
+}
+[dir="rtl"] #store-content :is(.ap-lead, .ap-hl-text p, .ap-tile-p, .ap-store-count) {
+  line-height: 1.9;
+}
+[dir="rtl"] #store-content .ap-lead {
+  margin-top: 20px;
+}
+[dir="rtl"] #store-content .ap-tab {
+  line-height: 1.8;
+}

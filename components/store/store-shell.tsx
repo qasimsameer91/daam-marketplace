@@ -60,7 +60,7 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
   const headerSearch = path !== "/store";
 
   return (
-    <header className="ap-gnav sticky top-0 z-40 text-foreground">
+    <header className="ap-gnav ap-store-gnav sticky top-0 z-40 text-foreground">
       <a
         href="#store-content"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
@@ -138,7 +138,7 @@ export function StoreMobileNav() {
   return (
     <nav
       aria-label={t("storeNav")}
-      className="ap-gtab fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 pb-[env(safe-area-inset-bottom)] text-muted-foreground md:hidden"
+      className="ap-gtab ap-store-tab fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 pb-[env(safe-area-inset-bottom)] text-muted-foreground md:hidden"
     >
       {items.map(({ href, label, Icon, active }) => (
         <Link
@@ -169,7 +169,7 @@ export function StoreMobileNav() {
               <Icon aria-hidden className="size-[19px]" strokeWidth={1.7} />
             )}
           </span>
-          {label}
+          <span className="ap-store-tab-label">{label}</span>
           {href === "/store/cart" && count > 0 ? (
             <span
               key={`badge-${bump}`}

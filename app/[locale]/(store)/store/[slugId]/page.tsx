@@ -85,7 +85,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
     <div className="ap ap-pdp">
       {/* Brand-site product bar: name on the left, sections and Buy on the right. */}
       <div className="ap-subnav">
-        <div className="ap-wrap ap-subnav-in">
+        <div className="ap-subnav-in mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-10">
           <span className="ap-subnav-name">{phone.modelName}</span>
           <nav aria-label={phone.modelName} className="ap-subnav-links">
             <a href="#overview">{ap("pdpOverview")}</a>
@@ -194,9 +194,12 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
           </h2>
           <dl className="divide-y divide-border">
             {specs.map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-4 py-3 text-[15px]">
+              <div
+                key={k}
+                className="grid grid-cols-[minmax(110px,35%)_1fr] gap-4 py-3 text-[15px]"
+              >
                 <dt className="text-muted-foreground">{k}</dt>
-                <dd className="text-end font-semibold">{v}</dd>
+                <dd className="font-semibold break-words">{v}</dd>
               </div>
             ))}
           </dl>
@@ -234,7 +237,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
         </section>
 
         {more.length > 0 ? (
-          <section aria-labelledby="store-more" className="mt-14">
+          <section aria-labelledby="store-more" className="ap-pdp-more mt-14">
             <h2
               id="store-more"
               className="mb-5 font-display text-2xl font-extrabold tracking-[-0.6px]"

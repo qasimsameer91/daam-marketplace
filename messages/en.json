@@ -2621,5 +2621,73 @@
     "show": "Show {count}",
     "hint": "Pick price, brand and specs. The list updates as you tap.",
     "empty": "Nothing matches these filters. Try removing one."
+  },
+  "LaptopFinder": {
+    "metaTitle": "Which laptop should I buy? Laptop finder",
+    "metaDescription": "Tell us your budget and what you'll use it for. Daam picks 3 to 5 laptops in stock at the Daam Store and tells you why.",
+    "breadcrumb": "Breadcrumb",
+    "crumb": "Laptop finder",
+    "eyebrow": "LAPTOP FINDER",
+    "title": "Which laptop should I buy?",
+    "titleGrey": "Tell us how you'll use it.",
+    "intro": "Pick your budget and what you need it for. We choose 3 to 5 laptops in stock at the Daam Store and tell you why. Free.",
+    "budgetTitle": "Your budget",
+    "budgetUpTo": "Up to {price}",
+    "budgetNoLimit": "No limit",
+    "budgetChipMax": "No limit",
+    "useTitle": "What will you use it for?",
+    "use": {
+      "office": "Office work",
+      "student": "Study",
+      "gaming": "Gaming",
+      "creative": "Video editing and design",
+      "programming": "Programming"
+    },
+    "rule": {
+      "office": "We favour good value: at least 8GB RAM, and light when the weight is listed.",
+      "student": "We favour lower prices and laptops that are easy to carry.",
+      "gaming": "Only laptops with dedicated graphics, like NVIDIA RTX.",
+      "creative": "We look for 16GB RAM or more and a strong processor.",
+      "programming": "We look for 16GB RAM and a Core i7 / Ultra 7 class processor or better."
+    },
+    "screenTitle": "Screen size",
+    "screen": {
+      "17": "17\"+",
+      "any": "Any size",
+      "13-14": "13–14\"",
+      "15-16": "15–16\""
+    },
+    "brandTitle": "Brand",
+    "brandAny": "Any brand",
+    "weightTitle": "Weight",
+    "light": "Light, easy to carry",
+    "lightHint": "Laptops with a listed weight under 1.6 kg come first.",
+    "find": "Find my laptop",
+    "finding": "Finding laptops…",
+    "resultsTitle": "{n, plural, one {# laptop for you} other {# laptops for you}}",
+    "fewNote": "Only {n, plural, one {# laptop fits} other {# laptops fit}} all your choices.",
+    "emptyTitle": "No laptop fits these choices yet",
+    "emptyWiden": "The cheapest one that fits your other choices costs {price}.",
+    "widenCta": "Show laptops up to {price}",
+    "emptyNone": "Nothing in stock matches these choices. Try any brand or any screen size.",
+    "resetCta": "Any brand, any size",
+    "bestPick": "Best pick",
+    "pickN": "Pick {n}",
+    "footnote": "Picks use Daam Store prices and the specs listed on each laptop's page. A spec that isn't listed is never counted. Prices can change.",
+    "reason": {
+      "gpuNamed": "Dedicated {gpu} graphics for games",
+      "gpu": "Dedicated graphics for games",
+      "ramCpuEdit": "{ram}GB RAM and {cpu} for video editing",
+      "ramCpuCode": "{ram}GB RAM and {cpu} for coding",
+      "ramEdit": "{ram}GB RAM for video editing",
+      "ramCode": "{ram}GB RAM for coding",
+      "cpuEdit": "{cpu} for video editing",
+      "cpuCode": "{cpu} for coding",
+      "light": "Only {kg} kg, easy to carry",
+      "compact": "{inches}\" screen, easy to carry",
+      "everyday": "{cpu} and {ram}GB RAM for everyday work",
+      "underBudget": "Saves you {saving} of your budget",
+      "fitsBudget": "Fits your budget"
+    }
   }
 }

@@ -2567,5 +2567,13 @@
     },
     "outOfStock": "Out of stock",
     "outOfStockNote": "Out of stock at our suppliers right now. Prices and stock are checked every day."
+  },
+  "Sections": {
+    "label": "Daam Store sections",
+    "phones": "Phones",
+    "laptops": "Laptops",
+    "pc": "PC parts",
+    "cases": "Custom case",
+    "storeTitle": "Daam Store"
   }
 }

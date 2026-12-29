@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChevronRight, Search } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { VerifiedBadge } from "@/components/daam/verified-badge";
 import { StarRating } from "@/components/listing/star-rating";
@@ -6,6 +7,7 @@ import { listingsByShop } from "@/lib/mock/marketplace";
 import { shops } from "@/lib/mock/people";
 import { Link } from "@/lib/i18n/navigation";
 import { ApShell } from "@/components/landing/ap-shell";
+import { stripArrow } from "@/components/marketplace/strip-arrow";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Shops");
@@ -34,9 +36,10 @@ export default async function ShopsDirectoryPage() {
         {/* SEARCH */}
         <form className="ap-search">
           <div className="ap-search-field">
-            <span className="text-[17px] opacity-60">⌕</span>
+            <Search aria-hidden className="size-[18px] shrink-0 text-[#86868b]" strokeWidth={2} />
             <input
               placeholder={t("searchPlaceholder")}
+              aria-label={t("searchPlaceholder")}
               className="w-full border-none bg-transparent py-[14px] text-[17px] text-ink outline-none"
             />
           </div>
@@ -88,7 +91,8 @@ export default async function ShopsDirectoryPage() {
                     href={`/shop/${shop.slug}`}
                     className="ap-btn ap-btn-sm ap-btn-lime mt-[10px] self-start"
                   >
-                    {t("viewShop")}
+                    {stripArrow(t("viewShop"))}
+                    <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
                   </Link>
                 </div>
               </div>

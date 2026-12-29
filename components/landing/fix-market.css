@@ -1,1 +1,441 @@
-/* Marketplace polish pass (Dec 29). */
+/* Marketplace polish pass (Dec 29).
+ * Loaded after landing.css and outside any @layer, so these rules beat Tailwind utilities and
+ * landing.css rules of equal specificity. Marketplace only: the store has fix-store.css. */
+
+/* ===== 1, 8. Listing cards (home, /phones, brand pages, shop pages, similar phones) =====
+ * Soft and borderless: rounded card, rounded photo top, pill chips, plain price. */
+.mk-card {
+  border: 0 !important;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  font-family: var(--font-ap, inherit);
+}
+/* On white pages the card is grey so it still reads as a card without an outline. */
+:is(.ap-browse, .ap-listing, .ap-boxpacked) .mk-card {
+  background: #f5f5f7;
+}
+.mk-card:has(:focus-visible) {
+  outline: 2px solid var(--color-plum, #2b0f1c);
+  outline-offset: 3px;
+}
+.mk-card .mk-ph {
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: #fbfbfd;
+}
+/* "Seller's photo" placeholder: a soft rounded mark, no outline. */
+.mk-card .mk-ph-mark {
+  border: 0;
+  background: #f0f0f3;
+  color: #86868b;
+}
+.mk-card .mk-pill {
+  border: 0 !important;
+  border-radius: 980px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.mk-card .mk-tag {
+  background: rgb(255 255 255 / 0.86);
+  color: #1d1d1f;
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+.mk-card .mk-chip {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+:is(.ap-browse, .ap-listing, .ap-boxpacked, .ap-mcards-soft) .mk-card .mk-chip {
+  background: #fff;
+}
+.mk-card .mk-save {
+  border: 0 !important;
+  border-radius: 980px;
+  background: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  color: #1d1d1f;
+}
+.mk-card .mk-save[aria-pressed="true"] {
+  padding: 0;
+  background: var(--color-lime, #d8f500);
+  color: var(--color-plum, #2b0f1c);
+  font-size: 16px;
+}
+.mk-card .mk-price {
+  display: inline-block;
+  padding: 0;
+  background: none;
+  color: #1d1d1f;
+  font-family: var(--font-ap, inherit);
+  letter-spacing: -0.01em;
+}
+.mk-card .mk-meta {
+  border-top: 1px solid rgb(0 0 0 / 0.06);
+  color: #6e6e73;
+}
+
+/* ===== 2. "From Daam" carousel ===== */
+/* The track moves a whole slide plus a gap, so no edge of the neighbouring slide shows. */
+.mk-car-track {
+  --mk-car-gap: 16px;
+  gap: var(--mk-car-gap);
+  transform: translateX(calc(var(--slide) * (-100% - var(--mk-car-gap))));
+}
+[dir="rtl"] .mk-car-track {
+  transform: translateX(calc(var(--slide) * (100% + var(--mk-car-gap))));
+}
+.mk-carousel {
+  clip-path: inset(0);
+  touch-action: pan-y;
+}
+.mk-car-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  translate: 0 -50%;
+  border: 0;
+  border-radius: 980px;
+  background: rgb(255 255 255 / 0.62);
+  color: #1d1d1f;
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+  opacity: 0.78;
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+.mk-carousel:hover .mk-car-arrow,
+.mk-car-arrow:focus-visible {
+  opacity: 1;
+}
+.mk-car-arrow:hover {
+  background: rgb(255 255 255 / 0.88);
+}
+.mk-car-arrow:focus-visible {
+  outline: 2px solid var(--color-plum, #2b0f1c);
+  outline-offset: 2px;
+}
+.mk-car-prev {
+  inset-inline-start: 12px;
+}
+.mk-car-next {
+  inset-inline-end: 12px;
+}
+.mk-car-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  translate: -50% 0;
+  border-radius: 980px;
+  background: rgb(0 0 0 / 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.mk-car-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 980px;
+  background: rgb(255 255 255 / 0.55);
+  transition:
+    width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s;
+}
+/* A bigger tap target than the visible dot. */
+.mk-car-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px -5px;
+}
+.mk-car-dot[aria-current="true"] {
+  width: 22px;
+  background: #fff;
+}
+.mk-car-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  /* Phone width: swipe or the dots; no arrows over the slide text. */
+  .mk-car-arrow {
+    display: none;
+  }
+  .mk-car-dots {
+    bottom: 10px;
+    padding: 6px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-car-dot,
+  .mk-car-arrow {
+    transition: none;
+  }
+}
+
+/* ===== 3. Home scene tiles: readable copy over the photo ===== */
+.ap-market .ap-tiles-2 .ap-tile::before {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.97) 0%,
+    rgb(255 255 255 / 0.9) 36%,
+    rgb(255 255 255 / 0.6) 56%,
+    transparent 76%
+  );
+}
+.ap-market .ap-tiles-2 .ap-tile-h {
+  color: #1d1d1f;
+}
+.ap-market .ap-tiles-2 .ap-tile-p {
+  color: #424245;
+}
+
+/* ===== 4. Floating Phone Doctor button ===== */
+/* Steps aside while a section with its own Phone Doctor call is on screen (data-tucked). */
+.floating-doctor {
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    opacity 0.25s ease,
+    translate 0.25s ease;
+}
+.floating-doctor[data-tucked="true"] {
+  opacity: 0;
+  translate: 0 24px;
+  pointer-events: none;
+  animation: none;
+}
+@media (max-width: 639px) {
+  /* Phone: a round 48px icon button above the tab bar (its label shows from 640px). */
+  .floating-doctor {
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+/* Room at the page end for the floating button, so it never covers the footer's last line.
+ * Phone: tab bar (64px) + 12px + button (48px) + 20px. Desktop: 24px + button (48px) + 24px. */
+.ap-gfoot.mk-foot {
+  padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .ap-gfoot.mk-foot {
+    padding-bottom: 6rem;
+  }
+}
+
+/* ===== 6. Home door icons: one scroll row with a fade at the far edge on narrow screens ===== */
+@media (max-width: 900px) {
+  .ap-market .ap-models {
+    margin-inline: calc(var(--ap-pad) * -1);
+    padding-inline: var(--ap-pad);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--ap-pad);
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent);
+  }
+  [dir="rtl"] .ap-market .ap-models {
+    -webkit-mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - 56px), transparent);
+  }
+  .ap-market .ap-models > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  /* The last door can scroll clear of the fade. */
+  .ap-market .ap-models::after {
+    content: "";
+    flex: none;
+    width: 40px;
+  }
+  .ap-market .ap-models::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ===== 7. Footer logo: normal size, full ink ===== */
+.ap-gfoot a.mk-foot-logo {
+  color: #1d1d1f;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.ap-gfoot a.mk-foot-logo:hover {
+  text-decoration: none;
+}
+
+/* ===== 8, 9. Browse pages (/phones, /phones/<brand>, search) ===== */
+.ap-browse .mk-filters {
+  border: 0;
+  border-radius: 22px;
+  background: #f5f5f7;
+}
+.ap-browse .mk-filters h2 {
+  border-color: rgb(0 0 0 / 0.08);
+}
+.ap-browse .mk-filters :is(select, input:not([type="checkbox"])) {
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 12px;
+  background-color: #fff;
+}
+.ap-browse .mk-browse-q {
+  height: 48px;
+  border: 0;
+  border-radius: 980px;
+  background: #f5f5f7;
+  padding-inline: 20px;
+  font-size: 16px;
+  box-shadow: none;
+}
+.ap-browse .mk-browse-q:focus-visible {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--color-plum, #2b0f1c);
+}
+.ap-browse .mk-browse-bar :is(.mk-sort, button) {
+  height: 48px;
+  border: 0;
+  border-radius: 980px;
+  background-color: #f5f5f7;
+}
+.ap-browse .mk-sort {
+  padding-inline: 16px 12px;
+}
+.ap-browse .mk-chip-btn {
+  border: 0;
+  border-radius: 980px;
+  background: #f5f5f7;
+}
+.ap-browse .mk-chip-btn:hover {
+  background: #e8e8ed;
+}
+@media (min-width: 1024px) {
+  /* Search and sort side by side on laptop width (the Filters button is hidden there). */
+  .ap-browse .mk-browse-bar {
+    flex-wrap: nowrap;
+  }
+  .ap-browse .mk-browse-q {
+    flex-basis: 0;
+  }
+}
+@media (max-width: 767px) {
+  /* Phone: search on its own full-width row, Filters and sort below it. */
+  .ap-browse .mk-browse-q {
+    flex-basis: 100%;
+  }
+  /* Phone: model chips in one swipeable row, so the first phone stays near the top. */
+  .ap-browse .mk-model-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    padding-bottom: 2px;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .ap-browse .mk-model-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .ap-browse .mk-model-chips > * {
+    flex: none;
+    scroll-snap-align: start;
+    padding-block: 10px;
+  }
+}
+
+/* ===== 10. Phone Doctor "worth" hero: the estimate note is a compact pill under the text ===== */
+.ap-dark-hero .mk-dark-pill {
+  display: inline-flex;
+  width: fit-content;
+  max-width: min(100%, 40ch);
+  margin-top: 22px;
+}
+
+/* ===== 11. Phone Doctor finder form ===== */
+.ap-inner .ap-finder form {
+  border: 0;
+  border-radius: 28px;
+  background: #f5f5f7;
+}
+/* Budget chips and "What matters most?" options: one pill style, plum when selected. */
+.ap-inner .ap-finder form button[aria-pressed] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 980px;
+  background: #fff;
+  color: #1d1d1f;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.ap-inner .ap-finder form button[aria-pressed]:hover {
+  border-color: rgb(0 0 0 / 0.22);
+}
+.ap-inner .ap-finder form button[aria-pressed="true"] {
+  border-color: var(--color-plum, #2b0f1c);
+  background: var(--color-plum, #2b0f1c);
+  color: #fff;
+}
+.ap-inner .ap-finder form button[aria-pressed]:focus-visible {
+  outline: 2px solid var(--color-plum, #2b0f1c);
+  outline-offset: 2px;
+}
+.ap-inner .ap-finder form select {
+  height: 48px;
+  padding-inline: 16px 12px;
+  border: 1px solid rgb(0 0 0 / 0.14);
+  border-radius: 14px;
+  background-color: #fff;
+}
+.ap-inner .ap-finder form select:focus-visible {
+  outline: 2px solid var(--color-plum, #2b0f1c);
+  outline-offset: 1px;
+}
+.ap-inner .ap-finder form button[type="submit"] {
+  border: 0;
+  border-radius: 980px;
+  padding-inline: 26px;
+}
+
+/* ===== 12. Sign-in: text links line up with the form's left edge ===== */
+/* The link variant's px-0 loses to the default size's px-4 in the Button; drop that inset. */
+.ap-login [data-slot="button"][data-variant="link"] {
+  height: auto;
+  min-height: 32px;
+  padding-inline: 0;
+}
+
+/* ===== 15. Urdu (Nastaliq) needs taller lines on the marketplace's Apple-scale type ===== */
+:is([dir="rtl"], :lang(ur))
+  .ap:not(.ap-store, .ap-pdp, .ap-cart)
+  :is(.ap-title, .ap-h2, .ap-dark-h, .ap-store-title, .ap-sub-h, .ap-tile-h, .ap-static-h2) {
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+:is([dir="rtl"], :lang(ur))
+  .ap:not(.ap-store, .ap-pdp, .ap-cart)
+  :is(.ap-lead, .ap-tile-p, .ap-dark-sub, .ap-store-count, .ap-static-intro) {
+  line-height: 1.9;
+}

@@ -14,6 +14,7 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { MarketListingCard, type MarketCard } from "@/components/daam/market-listing-card";
 import { ApShell } from "@/components/landing/ap-shell";
 import { HeroCarousel } from "@/components/marketplace/hero-carousel";
+import { stripArrow } from "@/components/marketplace/strip-arrow";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { getLandingProps, RENDER_BASE } from "@/lib/landing/data";
@@ -82,7 +83,7 @@ export default async function HomePage() {
       image: `${RENDER_BASE}market/sell.png`,
       title: t("mSellTitle"),
       sub: t("sellerBody"),
-      cta: t("startSelling"),
+      cta: stripArrow(t("startSelling")),
     },
   ];
 
@@ -146,7 +147,7 @@ export default async function HomePage() {
                 {t("fresh")}
               </h2>
               <Link href="/phones" prefetch={false} className="ap-link">
-                {t("viewAll")}
+                {stripArrow(t("viewAll"))}
                 <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
               </Link>
             </div>
@@ -159,7 +160,8 @@ export default async function HomePage() {
         </section>
 
         {/* DARK PHONE DOCTOR SCENE */}
-        <section className="ap-dark" aria-labelledby="ap-m-dark">
+        {/* data-doctor-scene: the floating Phone Doctor button steps aside while this is on screen. */}
+        <section className="ap-dark" aria-labelledby="ap-m-dark" data-doctor-scene>
           <canvas className="ap-beam" aria-hidden />
           <div className="ap-beam-css" aria-hidden />
           <div className="ap-dark-phone" aria-hidden>
@@ -285,7 +287,8 @@ export default async function HomePage() {
               {t("findPhones")}
             </Link>
             <Link href="/sell" prefetch={false} className="ap-btn ap-btn-ghost">
-              {t("startSelling")}
+              {stripArrow(t("startSelling"))}
+              <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
             </Link>
           </div>
         </section>

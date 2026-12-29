@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, MapPin } from "lucide-react";
+import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -104,14 +104,16 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shop/[sl
             </a>
 
             <div className="mt-5 border-t pt-[18px]">
-              <div className="text-xl font-semibold">☎ {t("contactShop")}</div>
+              <div className="flex items-center gap-2 text-xl font-semibold">
+                <Phone aria-hidden className="size-5" /> {t("contactShop")}
+              </div>
               <p className="mt-1.5 text-[13.5px] text-[#6e6e73]">{t("contactIntro")}</p>
               <Link
                 href="/messages"
                 prefetch={false}
                 className="ap-btn ap-btn-lime mt-3 w-full justify-center gap-2.5"
               >
-                💬 {t("chatShop")}
+                <MessageCircle aria-hidden className="size-4" /> {t("chatShop")}
               </Link>
             </div>
 

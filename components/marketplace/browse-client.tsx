@@ -285,7 +285,7 @@ export function BrowseClient({
   );
   return (
     <div className="grid gap-8 lg:grid-cols-[224px_minmax(0,1fr)]">
-      <aside className="hidden self-start rounded-card border border-border bg-surface p-5 lg:block">
+      <aside className="mk-filters hidden self-start rounded-card border border-border bg-surface p-5 lg:block">
         <h2 className="mb-5 border-b border-border pb-5 font-semibold">{t("filters")}</h2>
         <FilterControls filters={filters} update={update} scope={scope} catalog={catalog} />
       </aside>
@@ -293,7 +293,7 @@ export function BrowseClient({
         <div
           style={browseStagger(2)}
           className={cn(
-            "browse-in flex flex-wrap items-center gap-3",
+            "mk-browse-bar browse-in flex flex-wrap items-center gap-3",
             centerSearch && "mx-auto max-w-2xl justify-center",
           )}
         >
@@ -303,7 +303,10 @@ export function BrowseClient({
             placeholder={t("searchPlaceholder")}
             value={query.q}
             onChange={(e) => update({ q: e.target.value })}
-            className={cn("min-w-0 flex-1 basis-40", centerSearch && "h-12 basis-full text-base")}
+            className={cn(
+              "mk-browse-q min-w-0 flex-1 basis-40",
+              centerSearch && "h-12 basis-full text-base",
+            )}
           />
           <Drawer>
             <DrawerTrigger asChild>
@@ -331,7 +334,7 @@ export function BrowseClient({
               aria-label={t("sort")}
               value={filters.sort}
               onChange={(e) => update({ sort: e.target.value })}
-              className="h-11 max-w-44 rounded-lg border border-input bg-background px-3"
+              className="mk-sort h-11 max-w-44 rounded-lg border border-input bg-background px-3"
             >
               {(["relevant", "newest", "low", "high", "deals"] as const).map((value) => (
                 <option key={value} value={value}>
@@ -359,7 +362,7 @@ export function BrowseClient({
                       : "",
                 })
               }
-              className="browse-press browse-chip-in inline-flex min-h-11 items-center gap-2 rounded-chip border border-border px-3 text-xs"
+              className="mk-chip-btn browse-press browse-chip-in inline-flex min-h-11 items-center gap-2 rounded-chip border border-border px-3 text-xs"
             >
               {t(key)}
               {typeof query[key] !== "boolean" ? `: ${query[key]}` : ""}
@@ -373,14 +376,14 @@ export function BrowseClient({
           )}
         </div>
         {scope.brand && !scope.model && (
-          <div className="mb-6 flex flex-wrap gap-2">
+          <div className="mk-model-chips mb-6 flex flex-wrap gap-2">
             {models
               .filter((m) => m.brand === scope.brand)
               .map((m) => (
                 <Link
                   key={m.slug}
                   href={`/phones/${m.brand}/${m.slug}`}
-                  className="browse-press rounded-chip border border-border px-4 py-3 text-sm"
+                  className="mk-chip-btn browse-press rounded-chip border border-border px-4 py-3 text-sm whitespace-nowrap"
                 >
                   {m.name}
                 </Link>

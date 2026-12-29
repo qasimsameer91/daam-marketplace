@@ -54,8 +54,8 @@ interface ListingCardProps {
 }
 
 /**
- * Listing card — hard-edge editorial spec (Daam Market / Browse .dc.html):
- * placeholder ("Seller's photo") → name → storage → lime price chip →
+ * Listing card, soft landing look (fix-market.css, .mk-card): no outlines, rounded corners,
+ * pill chips. placeholder ("Seller's photo") → name → storage → plain price →
  * PTA badge + battery → ◉ city · condition. The whole card is one link.
  */
 export function ListingCard({
@@ -81,14 +81,14 @@ export function ListingCard({
       data-slot="listing-card"
       style={style}
       className={cn(
-        "group relative flex flex-col border border-border bg-white",
+        "mk-card group relative flex flex-col bg-white",
         // Lift + slow photo zoom on mouse/trackpad hover: "Daam browse motion" in globals.css.
         "browse-lift hover:shadow-lift reduced-motion:hover:shadow-none",
         listing.unavailable && "opacity-70",
         className,
       )}
     >
-      <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] overflow-hidden border-b border-border bg-sand">
+      <div className="mk-ph relative flex aspect-[4/3] flex-col items-center justify-center gap-[7px] overflow-hidden bg-sand">
         {listing.imageUrl ? (
           <CatalogImage
             src={listing.imageUrl}
@@ -100,7 +100,7 @@ export function ListingCard({
           />
         ) : (
           <>
-            <span className="flex size-11 items-center justify-center rounded-full border border-border text-[20px] text-ink/50">
+            <span className="mk-ph-mark flex size-11 items-center justify-center rounded-full text-[20px] text-ink/50">
               ⌁
             </span>
             <span className="text-xs font-semibold text-ink/50">{t("sellerPhoto")}</span>
@@ -109,10 +109,10 @@ export function ListingCard({
         <SaveStar
           initialSaved={listing.isFavorited}
           onToggle={onFavoriteToggle}
-          className="absolute end-[10px] top-[10px]"
+          className="mk-save absolute end-[10px] top-[10px] rounded-full"
         />
         {listing.unavailable ? (
-          <span className="absolute start-[10px] top-[10px] border-[1.5px] border-border bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
+          <span className="mk-pill absolute start-[10px] top-[10px] rounded-full bg-danger px-2.5 py-[3px] text-[11px] font-semibold text-danger-ink">
             {t("notAvailable")}
           </span>
         ) : null}
@@ -128,28 +128,31 @@ export function ListingCard({
             {listing.modelName}
           </Link>
         </Heading>
-        <div className="mt-0.5 text-[13px] font-semibold text-slate">{listing.variantLabel}</div>
+        <div className="mt-0.5 text-[13px] font-semibold text-slate">
+          {/* Keeps "256GB" / "8/256GB" in order inside Urdu (RTL) text. */}
+          <bdi dir="ltr">{listing.variantLabel}</bdi>
+        </div>
         <div className="mt-[11px]">
-          <span className="bg-lime [box-decoration-break:clone] px-[7px] py-[3px] font-display text-[17px] font-bold">
+          <bdi dir="ltr" className="mk-price text-[17px] font-semibold">
             {formatPKR(listing.pricePkr)}
-          </span>
+          </bdi>
         </div>
         <div className="mt-[10px] flex flex-wrap gap-[6px]">
           <span
             className={cn(
-              "border-[1.5px] border-border px-2 py-[3px] text-[11px] font-bold",
+              "mk-pill rounded-full px-2.5 py-[3px] text-[11px] font-semibold",
               approved ? "bg-success" : "bg-danger",
             )}
           >
             {pta(`status.${listing.ptaStatus}`)}
           </span>
           {listing.batteryHealth !== null ? (
-            <span className="border-[1.5px] border-border bg-white px-2 py-[3px] text-[11px] font-bold">
-              🔋 {listing.batteryHealth}%
+            <span className="mk-pill mk-chip rounded-full bg-sand px-2.5 py-[3px] text-[11px] font-semibold">
+              🔋 <bdi dir="ltr">{listing.batteryHealth}%</bdi>
             </span>
           ) : null}
         </div>
-        <div className="mt-auto flex items-center gap-[7px] border-t border-border pt-[11px] text-[12.5px] font-semibold text-slate">
+        <div className="mk-meta mt-auto flex items-center gap-[7px] pt-[11px] text-[12.5px] font-semibold text-slate">
           <span className="min-w-0 truncate">◉ {listing.city}</span>
           <span className="opacity-40">|</span>
           <span className="shrink-0">{condition(listing.condition)}</span>

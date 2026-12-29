@@ -1,0 +1,42 @@
+name: PC parts price watch
+
+# Every morning: read Pakistani shop prices for each PC part, re-price with Daam's margin
+# (data/pc-parts/config.json) and push the new prices to main, which deploys them.
+# Price jumps over max_jump_percent are not applied; they are listed in data/pc-parts/last-report.md.
+on:
+  schedule:
+    - cron: "17 1 * * *" # 06:17 Pakistan time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pc-price-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check shop prices
+        run: python3 scripts/price-watch/price_watch.py
+      - name: Push new prices
+        run: |
+          if git diff --quiet -- lib/mock/daam-pc-parts.ts data/pc-parts/catalogue.json; then
+            echo "No price or stock changes."
+            exit 0
+          fi
+          git config user.name "daam-price-watch"
+          git config user.email "price-watch@users.noreply.github.com"
+          git add lib/mock/daam-pc-parts.ts data/pc-parts/catalogue.json data/pc-parts/last-report.md
+          git commit -m "chore(prices): PC parts price watch $(date -u +%F)"
+          git push
+      - name: Report
+        if: always()
+        run: cat data/pc-parts/last-report.md >> "$GITHUB_STEP_SUMMARY" || true

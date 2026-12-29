@@ -33,8 +33,10 @@ export function listParts(category: PartCategory, brand: string, sort: PartSort)
   const list = DAAM_PC_PARTS.filter(
     (p) => p.category === category && (brand === "all" || brandKey(p.brand) === brand),
   );
-  if (sort === "default") return list;
-  return [...list].sort((a, b) => (sort === "low" ? a.price - b.price : b.price - a.price));
+  const byPrice = (a: StorePart, b: StorePart) =>
+    sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : 0;
+  // In-stock first; the price watch marks items out of stock when no shop has them.
+  return [...list].sort((a, b) => Number(b.available) - Number(a.available) || byPrice(a, b));
 }
 
 /** Brands in a category, most items first. */

@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils";
 import "../globals.css";
 import { SiteRise } from "@/components/motion/site-rise";
 import "@/components/landing/landing.css";
+import "@/components/landing/fix-store.css";
+import "@/components/landing/fix-market.css";
 import { Suspense } from "react";
 
 const inter = Inter({

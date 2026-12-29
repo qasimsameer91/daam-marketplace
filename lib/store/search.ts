@@ -111,3 +111,12 @@ export function writeRecent(list: string[]) {
     /* private mode / blocked storage */
   }
 }
+
+/** Forget every recent search on this browser. */
+export function clearRecent() {
+  try {
+    window.localStorage.removeItem(RECENT_KEY);
+  } catch {
+    /* private mode / blocked storage */
+  }
+}

@@ -11,6 +11,7 @@ import { cartCount } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 import { StoreLogo } from "./store-logo";
 import { StoreSearch } from "./store-search";
+import { StoreSearchOverlay, onSearchLinkClick } from "./store-search-overlay";
 
 function CartLink({ className }: { className?: string }) {
   const t = useTranslations("DaamStore");
@@ -90,6 +91,8 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
             <Link
               href="/store?focus=search"
               prefetch={false}
+              onClick={onSearchLinkClick}
+              aria-haspopup="dialog"
               aria-label={t("navSearch")}
               className="store-press grid size-11 place-items-center border border-border bg-surface text-foreground hover:bg-lime hover:text-ink md:hidden"
             >
@@ -107,6 +110,8 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
           <CartLink />
         </div>
       </div>
+      {/* Phone search sheet (portalled to <body>); the header icon and bottom bar open it. */}
+      <StoreSearchOverlay brands={brands} />
     </header>
   );
 }
@@ -146,6 +151,9 @@ export function StoreMobileNav() {
           href={href}
           prefetch={false}
           aria-current={active ? "page" : undefined}
+          {...(href === "/store?focus=search"
+            ? { onClick: onSearchLinkClick, "aria-haspopup": "dialog" as const }
+            : {})}
           className={cn(
             "relative flex min-h-16 flex-col items-center justify-center gap-1 text-[11px]",
             active && "font-semibold text-foreground",

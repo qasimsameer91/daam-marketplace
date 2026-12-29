@@ -1862,6 +1862,7 @@
     "recentSearches": "Recent searches",
     "clearRecent": "Clear",
     "popularBrands": "Popular brands",
+    "closeSearch": "Close search",
     "seeAllResults": "See all results for “{query}”",
     "suggestionsLabel": "Store phones",
     "suggestionCount": "{count, plural, =0 {No store phones found} one {# store phone found} other {# store phones found}}",

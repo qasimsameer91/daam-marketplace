@@ -1862,6 +1862,7 @@
     "recentSearches": "حالیہ تلاش",
     "clearRecent": "صاف کریں",
     "popularBrands": "مقبول برانڈز",
+    "closeSearch": "تلاش بند کریں",
     "seeAllResults": "“{query}” کے تمام نتائج دیکھیں",
     "suggestionsLabel": "اسٹور کے فون",
     "suggestionCount": "{count, plural, =0 {اسٹور میں کوئی فون نہیں ملا} one {اسٹور میں # فون ملا} other {اسٹور میں # فون ملے}}",

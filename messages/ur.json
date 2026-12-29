@@ -2446,6 +2446,45 @@
     },
     "entry": "لیپ ٹاپس"
   },
+  "LaptopsHome": {
+    "modelsLabel": "دام سٹور کے لیپ ٹاپ",
+    "allLaptops": "سب لیپ ٹاپ",
+    "finder": "اپنا ڈھونڈیں",
+    "heroA": "صحیح لیپ ٹاپ۔",
+    "heroB": "صحیح دام۔",
+    "heroSub": "HP، Lenovo، Dell، Acer اور دیگر برانڈز کے نئے لیپ ٹاپ، دام سے خریدیں۔",
+    "ctaShop": "سب لیپ ٹاپ دیکھیں",
+    "ctaFind": "میرا لیپ ٹاپ ڈھونڈیں",
+    "factsLabel": "لیپ ٹاپ ایک نظر میں",
+    "factInStock": "{count, plural, one {# اسٹاک میں} other {# اسٹاک میں}}",
+    "factBrands": "{count, plural, one {# برانڈ} other {# برانڈز}}",
+    "factFrom": "{price} سے شروع",
+    "brandsTitle": "برانڈ کے حساب سے دیکھیں۔",
+    "brandCount": "{count, plural, one {# اسٹاک میں} other {# اسٹاک میں}}",
+    "findTitle": "اپنا لیپ ٹاپ ڈھونڈیں۔",
+    "doorCount": "{count, plural, one {# لیپ ٹاپ} other {# لیپ ٹاپ}}",
+    "shop": "دیکھیں",
+    "doors": {
+      "top": {
+        "title": "بہترین انتخاب",
+        "sub": "16GB یا اس سے زیادہ ریم، {price} سے کم۔"
+      },
+      "low": {
+        "title": "سب سے کم دام",
+        "sub": "کم قیمت والے پہلے۔"
+      },
+      "gaming": {
+        "title": "گیمنگ",
+        "sub": "الگ گرافکس کارڈ کے ساتھ۔"
+      },
+      "office": {
+        "title": "دفتر اور پڑھائی",
+        "sub": "Core i5، Core Ultra 5 یا Ryzen 5، کام اور کلاسز کے لیے۔"
+      }
+    },
+    "allTitle": "اسٹور کا ہر لیپ ٹاپ۔",
+    "empty": "ابھی کوئی لیپ ٹاپ اسٹاک میں نہیں۔"
+  },
   "CaseStudio": {
     "title": "اپنی مرضی کا موبائل کور",
     "intro": "اپنا فون چنیں، اپنی تصویر، رنگ یا نام لگائیں، اور ساتھ ساتھ اپنے فون کے کور پر دیکھیں۔",

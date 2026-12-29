@@ -144,9 +144,10 @@ export async function LaptopsHome({
                 {fromPrice ? (
                   <li>
                     {t.rich("factFrom", {
-                      price: () => (
+                      price: fromPrice,
+                      mono: (chunks) => (
                         <bdi dir="ltr" className="lh-mono">
-                          {fromPrice}
+                          {chunks}
                         </bdi>
                       ),
                     })}
@@ -202,7 +203,8 @@ export async function LaptopsHome({
                     <span className="lh-door-p">
                       {d.id === "top"
                         ? t.rich("doors.top.sub", {
-                            price: () => <bdi dir="ltr">{topPicksMax}</bdi>,
+                            price: topPicksMax,
+                            mono: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
                           })
                         : t(`doors.${d.id}.sub`)}
                     </span>

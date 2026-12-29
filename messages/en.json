@@ -2458,7 +2458,7 @@
     "factsLabel": "Laptops at a glance",
     "factInStock": "{count, plural, one {# in stock} other {# in stock}}",
     "factBrands": "{count, plural, one {# brand} other {# brands}}",
-    "factFrom": "From {price}",
+    "factFrom": "From <mono>{price}</mono>",
     "brandsTitle": "Shop by brand.",
     "brandCount": "{count, plural, one {# in stock} other {# in stock}}",
     "findTitle": "Find yours.",
@@ -2467,7 +2467,7 @@
     "doors": {
       "top": {
         "title": "Top picks",
-        "sub": "16GB RAM or more, under {price}."
+        "sub": "16GB RAM or more, under <mono>{price}</mono>."
       },
       "low": {
         "title": "Best prices",

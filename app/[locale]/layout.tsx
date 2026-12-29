@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { NextIntlClientProvider } from "next-intl";
@@ -29,12 +30,50 @@ const bricolage = Bricolage_Grotesque({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-// Urdu only: not preloaded, and its variable is attached only on /ur, so English pages never download it.
-const notoNastaliq = Noto_Nastaliq_Urdu({
-  variable: "--font-noto-nastaliq",
-  subsets: ["arabic"],
+// Urdu only: not preloaded, and their variables are attached only on /ur, so English pages never
+// download them. These are Google Fonts' own "arabic" subset files (OFL, see app/fonts/README.md),
+// self-hosted through next/font/local because next/font/google also registers each family's Latin
+// subset: Latin words and digits on Urdu pages would then draw in Noto's Latin instead of the site's
+// Latin face. With the Arabic-script unicode-range below, they fall through to the Latin stack.
+// No metric fallback: its local Times New Roman would claim those Latin characters too.
+
+// Body and UI text: Naskh, compact and easy to read at small sizes (variable font, 400–700).
+const notoNaskh = localFont({
+  src: [
+    { path: "../fonts/noto-naskh-arabic-arabic-var.woff2", weight: "400 700", style: "normal" },
+  ],
+  variable: "--font-noto-naskh",
   preload: false,
   display: "swap",
+  adjustFontFallback: false,
+  // Arabic-script letters, Urdu digits and joiners only (Google's "arabic" subset range).
+  // next/font needs literal options, so this range is repeated in both calls.
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
+    },
+  ],
+});
+// Headings (h1–h3) and big display titles only: Nastaliq, tall and calligraphic.
+const notoNastaliq = localFont({
+  src: [
+    { path: "../fonts/noto-nastaliq-urdu-arabic-var.woff2", weight: "400 700", style: "normal" },
+  ],
+  variable: "--font-noto-nastaliq",
+  preload: false,
+  display: "swap",
+  adjustFontFallback: false,
+  // Arabic-script letters, Urdu digits and joiners only (Google's "arabic" subset range).
+  // next/font needs literal options, so this range is repeated in both calls.
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
+    },
+  ],
 });
 
 export function generateStaticParams() {
@@ -70,6 +109,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       className={cn(
         inter.variable,
         bricolage.variable,
+        locale === "ur" && notoNaskh.variable,
         locale === "ur" && notoNastaliq.variable,
         "h-full antialiased",
       )}

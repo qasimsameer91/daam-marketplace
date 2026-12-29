@@ -741,10 +741,52 @@
   }
 }
 
-/* Urdu keeps its Nastaliq face */
+/* Urdu: body and UI text in Naskh, headings and display titles in Nastaliq. Both faces load only
+   the Arabic-script range, so Latin words and digits keep the landing's Latin stack. */
 [dir="rtl"] .ap {
-  font-family: var(--font-noto-nastaliq), var(--font-ap);
+  --font-ap:
+    var(--font-noto-naskh), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    var(--font-lp-inter, var(--font-inter)), "Helvetica Neue", Arial, sans-serif;
+  --font-ap-heading:
+    var(--font-noto-nastaliq), var(--font-noto-naskh), -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", var(--font-lp-inter, var(--font-inter)), "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-ap);
   letter-spacing: 0;
+}
+[dir="rtl"]
+  .ap
+  :is(
+    h1,
+    h2,
+    h3,
+    .ap-title,
+    .ap-h2,
+    .ap-dark-h,
+    .ap-store-title,
+    .ap-tile-h,
+    .ap-sub-h,
+    .ap-static-h2
+  ) {
+  font-family: var(--font-ap-heading);
+  letter-spacing: 0;
+}
+/* Nastaliq's tall letters need room: a floor for headings whose Latin line height is tight.
+   Low specificity, so the tuned values below and in fix-store/fix-market still win. */
+[dir="rtl"]
+  .ap
+  :where(
+    h1,
+    h2,
+    h3,
+    .ap-title,
+    .ap-h2,
+    .ap-dark-h,
+    .ap-store-title,
+    .ap-tile-h,
+    .ap-sub-h,
+    .ap-static-h2
+  ) {
+  line-height: 1.75;
 }
 [dir="rtl"] .ap-title,
 [dir="rtl"] .ap-h2,
@@ -952,6 +994,10 @@
     -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial,
     sans-serif;
   letter-spacing: -0.01em;
+}
+[dir="rtl"] .ap-gnav {
+  font-family: var(--font-urdu);
+  letter-spacing: 0;
 }
 .ap-gnav :is(a, button) {
   font-size: 13px;

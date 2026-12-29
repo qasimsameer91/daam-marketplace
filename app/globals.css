@@ -72,7 +72,14 @@
   --font-mono:
     -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial,
     sans-serif;
-  --font-urdu: var(--font-noto-nastaliq), "Noto Naskh Arabic", var(--font-inter), serif;
+  /* Urdu: Naskh for body/UI, Nastaliq for headings. Both load only the Arabic-script range, so
+     Latin words and digits on Urdu pages fall through to the same Latin faces as English pages. */
+  --font-urdu:
+    var(--font-noto-naskh), -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter),
+    "Helvetica Neue", Arial, sans-serif;
+  --font-urdu-heading:
+    var(--font-noto-nastaliq), var(--font-noto-naskh), -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
 
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
@@ -311,10 +318,19 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Urdu: Nastaliq needs generous line height (§4.4). Mono numbers keep Geist Mono. */
+  /* Urdu body/UI text is Naskh (compact, readable at UI sizes); only headings use Nastaliq.
+     The font-* utilities (font-sans/display/mono) put Naskh first too, so Urdu words in buttons,
+     labels, prices and spec rows stay Naskh while their Latin words and digits keep the Latin face. */
+  :root:lang(ur) {
+    --font-sans: var(--font-urdu);
+    --font-display:
+      var(--font-noto-naskh), -apple-system, BlinkMacSystemFont, "SF Pro Display",
+      var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+    --font-mono: var(--font-display);
+  }
   :lang(ur) body {
     font-family: var(--font-urdu);
-    line-height: 2;
+    line-height: 1.6;
   }
   :lang(ur) :where(.font-mono, input, textarea) {
     line-height: 1.5;
@@ -325,8 +341,14 @@
     letter-spacing: -0.015em;
   }
 
-  /* Urdu headings keep the Nastaliq face, not the Latin display font. */
-  :lang(ur) :where(h1, h2, h3, h4) {
+  /* Urdu headings (h1–h3) keep the Nastaliq face and its tall line height (§4.4).
+     h4 and smaller are UI-sized, so they stay Naskh. */
+  :lang(ur) :where(h1, h2, h3) {
+    font-family: var(--font-urdu-heading);
+    line-height: 2;
+    letter-spacing: normal;
+  }
+  :lang(ur) :where(h4) {
     font-family: var(--font-urdu);
     letter-spacing: normal;
   }
@@ -348,7 +370,7 @@
   color: var(--color-slate);
 }
 :lang(ur) .editorial-serif {
-  font-family: var(--font-urdu);
+  font-family: var(--font-urdu-heading);
   font-style: normal;
   letter-spacing: normal;
 }
@@ -416,6 +438,7 @@
   margin-top: 6px;
 }
 :lang(ur) .editorial-headline {
+  font-family: var(--font-urdu-heading);
   font-size: clamp(2rem, 4vw, 3.8rem);
   line-height: 1.9;
   letter-spacing: normal;

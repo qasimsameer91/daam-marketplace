@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { PcHome } from "@/components/store/pc-home";
+import { PcHomeSwitcher } from "@/components/store/pc-home-switcher";
 import { StoreCardSkeleton } from "@/components/store/store-card-skeleton";
 import { PartIcon } from "@/components/store/part-icon";
 import { SectionGrid, type SectionGridItem } from "@/components/store/section-grid";
 import { formatPKR } from "@/lib/domain/pricing";
-import { Link } from "@/lib/i18n/navigation";
-import type { PartCategory } from "@/lib/mock/daam-pc-parts";
+import { DAAM_PC_PARTS, type PartCategory } from "@/lib/mock/daam-pc-parts";
 import {
-  isPartCategory,
-  listParts,
-  PART_CATEGORIES,
-  partCounts,
-  partHref,
-} from "@/lib/store/pc-parts";
+  featuredParts,
+  FIND_TILES,
+  findTileCount,
+  findTileHref,
+  inStockCounts,
+} from "@/lib/store/pc-home";
+import { isPartCategory, listParts, partHref } from "@/lib/store/pc-parts";
 import {
   PART_FACET_KEYS,
   PART_FACET_ORDER,
@@ -22,7 +24,7 @@ import {
   partOptionLabels,
 } from "@/lib/store/section-facets";
 import { buildFacetGroups } from "@/lib/store/section-filters";
-import { cn } from "@/lib/utils";
+import { partImage } from "@/lib/store/section-images";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("StorePc");
@@ -31,9 +33,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PcPartsPage({ searchParams }: PageProps<"/[locale]/store/pc">) {
   const sp = await searchParams;
-  const t = await getTranslations("StorePc");
+  const [t, tHome] = await Promise.all([getTranslations("StorePc"), getTranslations("PcHome")]);
   const cat: PartCategory = isPartCategory(sp.cat) ? sp.cat : "gpu";
-  const counts = partCounts();
+  const counts = inStockCounts(DAAM_PC_PARTS);
+  const totalInStock = Object.values(counts).reduce((a, b) => a + b, 0);
   const list = listParts(cat, "all", "default");
   const items: SectionGridItem[] = list.map((p) => ({
     id: `pc-${p.slug}`,
@@ -43,7 +46,7 @@ export default async function PcPartsPage({ searchParams }: PageProps<"/[locale]
     priceLabel: formatPKR(p.price),
     available: p.available,
     comingSoon: false,
-    image: null,
+    image: partImage(p.slug),
     specs: partCardSpecs(p),
     facets: partFacets(p),
   }));
@@ -53,54 +56,47 @@ export default async function PcPartsPage({ searchParams }: PageProps<"/[locale]
     partOptionLabels(list),
     PART_FACET_ORDER,
   );
-  const q = (c: PartCategory) => (c === "gpu" ? "/store/pc" : `/store/pc?cat=${c}`);
-  const chip = (active: boolean) =>
-    cn(
-      "inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-[13px] font-semibold",
-      active ? "bg-ink text-paper" : "bg-white hover:bg-lime hover:text-ink",
-    );
+  const finds = FIND_TILES.map((tile) => ({
+    ...tile,
+    href: findTileHref(tile),
+    count: findTileCount(DAAM_PC_PARTS, tile),
+  })).filter((f) => f.count > 0);
 
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 py-8 md:px-8 lg:px-10">
-      <h1 className="font-display text-[clamp(28px,3.6vw,46px)] font-extrabold tracking-[-1px]">
-        {t("title")}
-      </h1>
-      <p className="mt-2 max-w-[640px] text-[15px] text-muted-foreground">{t("intro")}</p>
-
-      <nav aria-label={t("categories")} className="mt-6 flex flex-wrap gap-2">
-        {PART_CATEGORIES.map((c) => (
-          <Link
-            key={c}
-            href={q(c)}
-            prefetch={false}
-            aria-current={c === cat ? "page" : undefined}
-            className={chip(c === cat)}
-          >
-            <PartIcon category={c} className="size-4" />
-            {t(`cats.${c}`)}
-            <span className="font-mono text-[11px] opacity-70">{counts[c]}</span>
-          </Link>
-        ))}
-      </nav>
-      <Suspense
-        fallback={
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
-            {Array.from({ length: 8 }, (_, i) => (
-              <StoreCardSkeleton key={i} />
-            ))}
+    <PcHome featured={featuredParts(DAAM_PC_PARTS)} counts={counts} finds={finds}>
+      {/* EVERY PART: category switcher, filters, grid and cart */}
+      <section id="all-parts" className="ap-band ap-catalog-sec" aria-labelledby="pc-all-title">
+        <div className="ap-wrap">
+          <div className="ap-row-head">
+            <h2 id="pc-all-title" className="ap-h2">
+              {tHome("allTitle")}
+            </h2>
+            <p className="ap-store-count">{tHome("inStock", { count: totalInStock })}</p>
           </div>
-        }
-      >
-        <SectionGrid
-          key={cat}
-          kind="pc"
-          items={items}
-          groups={groups}
-          title={t(`cats.${cat}`)}
-          placeholder={<PartIcon category={cat} className="size-14" />}
-        />
-      </Suspense>
-      <p className="mt-6 text-[12px] text-muted-foreground">{t("photoSoon")}</p>
-    </main>
+          <PcHomeSwitcher active={cat} counts={counts} />
+          <div className="ap-catalog">
+            <Suspense
+              fallback={
+                <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
+                  {Array.from({ length: 8 }, (_, i) => (
+                    <StoreCardSkeleton key={i} />
+                  ))}
+                </div>
+              }
+            >
+              <SectionGrid
+                key={cat}
+                kind="pc"
+                items={items}
+                groups={groups}
+                title={t(`cats.${cat}`)}
+                placeholder={<PartIcon category={cat} className="size-14" />}
+              />
+            </Suspense>
+          </div>
+          <p className="mt-6 text-[12px] text-muted-foreground">{t("photoSoon")}</p>
+        </div>
+      </section>
+    </PcHome>
   );
 }

@@ -1,0 +1,216 @@
+/* PC parts home (/store/pc). Builds on the phone store home's .ap classes (landing.css); only
+   what PC parts need on top: a short hero without a photo, icon tiles, "find yours" cards and the
+   compact category switcher above the grid. Colours come from the .ap variables. */
+
+/* hero: one sentence and two buttons, part icons in the corner instead of a photo */
+.pc-home .ap-hero.pc-hero {
+  min-height: 0;
+  grid-template-rows: auto auto;
+}
+.pc-home .pc-hero .ap-hero-copy {
+  padding-bottom: clamp(8px, 2vw, 20px);
+}
+.pc-hero-art {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(10px, 2vw, 18px);
+  padding: 0 clamp(24px, 4vw, 56px) clamp(28px, 4vw, 48px);
+}
+.pc-hero-chip {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 9vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 22px;
+  background: var(--ap-bg);
+  color: var(--ap-plum);
+}
+.pc-hero-chip svg {
+  width: 48%;
+  height: 48%;
+}
+
+/* shop by part: the brand tiles, with an icon and an in-stock count */
+.pc-cat-icon {
+  display: grid;
+  place-items: center;
+  max-width: 96px;
+  border-radius: 20px;
+  background: var(--ap-band);
+  color: var(--ap-plum);
+}
+.pc-cat-icon svg {
+  width: 44%;
+  height: 44%;
+}
+.pc-cats .ap-brand-tile {
+  background: var(--ap-bg);
+  min-height: 44px;
+}
+.pc-cat-count {
+  margin-top: -6px;
+  color: var(--ap-sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* find yours: plain cards, icon at the start, copy beside it */
+.pc-find-sec {
+  padding-top: clamp(64px, 8vw, 110px);
+}
+.pc-find {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.pc-find-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--ap-band);
+  transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+.pc-find-card:hover {
+  transform: translateY(-3px);
+}
+.pc-find-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--ap-bg);
+  color: var(--ap-plum);
+}
+.pc-find-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.pc-find-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.pc-find-h {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pc-find-p {
+  color: var(--ap-sub);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.pc-find-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pc-find-meta .pc-cat-count {
+  margin-top: 0;
+}
+.pc-find-meta .ap-link {
+  font-size: 15px;
+}
+
+/* compact category switcher above the grid: one row, scrolls sideways on phones */
+.pc-switch {
+  margin-top: 24px;
+  margin-inline: calc(var(--ap-pad) * -1);
+}
+.pc-switch ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px var(--ap-pad) 6px;
+  scroll-padding-inline: var(--ap-pad);
+}
+.pc-switch ul::-webkit-scrollbar {
+  display: none;
+}
+.pc-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 980px;
+  background: var(--ap-bg);
+  color: var(--ap-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+.pc-switch-pill:active {
+  transform: scale(0.97);
+}
+.pc-switch-pill[aria-current="page"] {
+  background: var(--ap-plum);
+  color: var(--ap-bg) !important;
+}
+.pc-switch-count {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  opacity: 0.7;
+}
+@media (min-width: 1024px) {
+  .pc-switch {
+    margin-inline: 0;
+  }
+  .pc-switch ul {
+    flex-wrap: wrap;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .pc-hero-art {
+    justify-content: center;
+  }
+  .pc-find {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+  .pc-find-card {
+    padding: 18px;
+  }
+  .pc-find-h {
+    font-size: 17px;
+  }
+  .pc-cat-count {
+    font-size: 12px;
+  }
+}
+
+[dir="rtl"] .pc-find-h,
+[dir="rtl"] .pc-find-p {
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-find-card,
+  .pc-switch-pill {
+    transition: none;
+  }
+  .pc-find-card:hover,
+  .pc-switch-pill:active {
+    transform: none;
+  }
+}
+:root[data-reduced-motion="true"] :is(.pc-find-card, .pc-switch-pill) {
+  transition: none;
+  transform: none;
+}

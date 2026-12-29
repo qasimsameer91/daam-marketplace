@@ -9,6 +9,8 @@ import { Link } from "@/lib/i18n/navigation";
 import { formatPKR } from "@/lib/domain/pricing";
 import { brands, daamListings } from "@/lib/mock/marketplace";
 import { getTrendingSlugs } from "@/lib/store/trending";
+import { storeFacets } from "@/lib/store/facets";
+import { activeFilterCount, parseFilters, parseSort } from "@/lib/store/filters";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DaamStore");
@@ -20,7 +22,8 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
   const brandParam = typeof sp.brand === "string" ? sp.brand : "all";
   const brand = brands.some((b) => b.slug === brandParam) ? brandParam : "all";
-  const sort = sp.sort === "low" || sp.sort === "high" ? sp.sort : "default";
+  const sort = parseSort(sp);
+  const filtering = activeFilterCount(parseFilters(sp)) > 0;
   const [t, trending] = await Promise.all([getTranslations("DaamStore"), getTrendingSlugs()]);
 
   const phones: StorePhone[] = daamListings.map((l) => ({
@@ -35,6 +38,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
     comingSoon: l.comingSoon === true,
     image: l.imageUrl,
     image2: l.gallery?.[1] ?? null,
+    facets: storeFacets(l.modelName),
   }));
   const inStock = phones.filter((p) => p.available).length;
 
@@ -70,14 +74,12 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
       brands={brands}
       trending={trending}
       initialQuery={q}
-      initialBrand={brand}
-      initialSort={sort}
       focusSearch={sp.focus === "search"}
     />
   );
 
-  // Searching, a brand or a sort: straight to the phones, in the same Apple-style frame.
-  if (q !== "" || brand !== "all" || sort !== "default") {
+  // Searching, a brand, a filter or a sort: straight to the phones, in the same Apple-style frame.
+  if (q !== "" || brand !== "all" || sort !== "default" || filtering) {
     return (
       <div className="ap ap-store">
         <main className="ap-wrap ap-store-list">

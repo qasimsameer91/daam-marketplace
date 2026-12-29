@@ -1,0 +1,171 @@
+/* Daam Store home filters, in the landing "ap" look: soft grey pills, plum when picked.
+   Lime is kept for the sheet's main button only. Logical properties, so RTL just flips. */
+.sf {
+  margin-top: 18px;
+}
+.sf-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding-inline: 15px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.055);
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.sf-pill:hover {
+  background: rgb(0 0 0 / 0.09);
+}
+.sf-pill[aria-pressed="true"] {
+  background: #2b0f1c;
+  color: #fff;
+}
+.sf-pill:focus-visible,
+.sf-show:focus-visible {
+  outline: 2px solid #2b0f1c;
+  outline-offset: 2px;
+}
+.sf-reset {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+.sf-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: #d8f500;
+  color: #2b0f1c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Groups (laptop row and sheet body) */
+.sf-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sf-label {
+  margin-inline-end: 4px;
+  color: #6e6e73;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.sf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Laptop */
+.sf-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+.sf-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  margin-top: 12px;
+}
+.sf-count {
+  color: #6e6e73;
+  font-size: 14px;
+}
+.sf-mob {
+  display: none;
+}
+
+/* Phones: one row that scrolls sideways, edge to edge */
+@media (max-width: 760px) {
+  .sf-desk {
+    display: none;
+  }
+  .sf-mob {
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(var(--ap-pad, 20px) * -1);
+    padding: 2px var(--ap-pad, 20px);
+    overflow-x: auto;
+    scroll-padding-inline: var(--ap-pad, 20px);
+    scrollbar-width: none;
+  }
+  .sf-mob::-webkit-scrollbar {
+    display: none;
+  }
+  .sf-pill {
+    min-height: 42px;
+  }
+}
+
+/* Bottom sheet (portalled outside .ap, so colours are written out) */
+.sf-sheet {
+  background: #fff;
+  color: #1d1d1f;
+}
+.sf-sheet-head {
+  padding-bottom: 4px;
+}
+.sf-sheet-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.sf-sheet-body {
+  display: grid;
+  gap: 20px;
+  padding: 8px 20px 12px;
+  overflow-y: auto;
+}
+.sf-sheet-body .sf-group {
+  display: block;
+}
+.sf-sheet-body .sf-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.sf-sheet-foot {
+  flex-direction: row;
+  align-items: center;
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.sf-reset-lg {
+  min-height: 50px;
+}
+.sf-show {
+  flex: 1;
+  min-height: 50px;
+  border: 0;
+  border-radius: 999px;
+  background: #d8f500;
+  color: #2b0f1c;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-pill {
+    transition: none;
+  }
+}

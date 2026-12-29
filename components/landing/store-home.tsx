@@ -1,4 +1,4 @@
-import { Grid2x2, Laptop, Palette, Stethoscope } from "lucide-react";
+import { Cpu, Grid2x2, Laptop, Palette, Stethoscope } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { CatalogImage } from "@/components/daam/catalog-image";
@@ -27,6 +27,7 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
   const t = await getTranslations("Landing");
   const tLaptops = await getTranslations("StoreLaptops");
   const tCase = await getTranslations("CaseStudio");
+  const tPc = await getTranslations("StorePc");
   const shopHref = "/store#all-phones";
   const heroPhone = phones.find((p) => p.renders?.front) ?? phones[0];
   const heroImage = heroPhone ? pic(heroPhone) : "";
@@ -95,6 +96,14 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
                   <Laptop aria-hidden />
                 </span>
                 <span>{tLaptops("entry")}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/store/pc" prefetch={false} className="ap-model">
+                <span className="ap-model-img ap-model-icon">
+                  <Cpu aria-hidden />
+                </span>
+                <span>{tPc("entry")}</span>
               </Link>
             </li>
             <li>

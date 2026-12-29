@@ -11,7 +11,6 @@ import {
   type CartTargetCandidate,
 } from "@/lib/signature/flight";
 import { holdCartBump, releaseCartBump } from "@/lib/store/cart-land";
-import { playTick } from "./tick-sound";
 
 /**
  * Markup contract (data attributes, so cards need no refs):
@@ -104,15 +103,10 @@ function makeClone(photo: Element | null, start: Box): HTMLElement {
  * function that writes the cart. The cart is written first and always; the motion is decoration:
  *  1. the phone photo is copied, turns slightly and flies along a curve into the visible cart icon
  *  2. on landing the cart badge bounces (useCartBump) and a shine sweeps across the price tag
- *  3. a soft tick plays at the landing, if sound is on
- * Reduced motion: no flight, shine or sound; the photo and price dip in opacity and the badge
- * blinks (CSS).
+ * Reduced motion: no flight or shine; the photo and price dip in opacity and the badge blinks
+ * (CSS).
  */
-export function playAddToCartSignature(
-  trigger: HTMLElement,
-  add: () => void,
-  { sound = true }: { sound?: boolean } = {},
-) {
+export function playAddToCartSignature(trigger: HTMLElement, add: () => void) {
   const reduced = prefersReducedMotion(trigger);
   const card = trigger.closest(CARD);
   const imageHost = card?.querySelector(IMAGE) ?? null;
@@ -120,7 +114,6 @@ export function playAddToCartSignature(
 
   if (reduced || typeof window === "undefined") {
     add();
-    if (sound && !reduced) playTick();
     fade(imageHost);
     fade(price);
     return;
@@ -151,14 +144,12 @@ export function playAddToCartSignature(
 
   if (!target || !start || !animatable) {
     add();
-    if (sound) playTick();
     shinePrice(price, rtl);
     return;
   }
 
   holdCartBump();
   add();
-  if (sound) playTick({ delayMs: SIGNATURE_TIMING.flight });
 
   const clone = makeClone(photo, start);
   document.body.appendChild(clone);

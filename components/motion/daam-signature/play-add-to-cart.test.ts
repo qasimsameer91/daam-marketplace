@@ -29,7 +29,7 @@ describe("playAddToCartSignature", () => {
   it("always writes the cart, even when nothing can animate (jsdom has no layout)", () => {
     mockReducedMotion(false);
     const add = vi.fn();
-    playAddToCartSignature(card(), add, { sound: false });
+    playAddToCartSignature(card(), add);
     expect(add).toHaveBeenCalledTimes(1);
     // No visible cart icon / no WAAPI: nothing is left holding the badge bump.
     expect(isCartBumpHeld()).toBe(false);

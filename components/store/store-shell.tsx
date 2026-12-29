@@ -2,11 +2,9 @@
 
 import { ArrowLeftRight, Home, LayoutGrid, Search, ShoppingCart, Store } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 import { useCartBump } from "@/hooks/use-cart-bump";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
-import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
 import { cartCount } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 import { StoreLogo } from "./store-logo";
@@ -96,7 +94,6 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
               <Search aria-hidden className="size-[18px]" />
             </Link>
           ) : null}
-          <SignatureSoundToggle className="hidden sm:grid" />
           <Link
             href={path}
             locale={locale === "en" ? "ur" : "en"}
@@ -233,37 +230,5 @@ export function StoreFooter() {
         </ul>
       </div>
     </footer>
-  );
-}
-
-/**
- * Brief Daam Store logo on entering the store (once per visit; none with reduced motion): the
- * Daam signature — brackets snap in, lime shine, STORE tag — then the cover fades away.
- */
-export function StoreIntro() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    try {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (window.sessionStorage.getItem("daam-store-intro")) return;
-      window.sessionStorage.setItem("daam-store-intro", "1");
-    } catch {
-      return;
-    }
-    const raf = window.requestAnimationFrame(() => setShow(true));
-    const id = window.setTimeout(() => setShow(false), 1100);
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.clearTimeout(id);
-    };
-  }, []);
-  if (!show) return null;
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-[60] grid animate-[store-intro-out_1100ms_cubic-bezier(0.2,0,0,1)_forwards] place-items-center bg-background text-foreground"
-    >
-      <StoreLogo large signature />
-    </div>
   );
 }

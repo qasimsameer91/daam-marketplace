@@ -3,17 +3,15 @@ import { cn } from "@/lib/utils";
 
 /**
  * Daam Store wordmark: the Daam bracket mark with a lime STORE tag.
- * `signature`: the brackets snap in with the lime shine (page open / intro) and the STORE tag
+ * `signature`: the brackets snap in with the lime shine (page open) and the STORE tag
  * slides in after them. CSS only; static under reduced motion.
  */
 export function StoreLogo({
   className,
-  large = false,
   signature = false,
   label,
 }: {
   className?: string;
-  large?: boolean;
   signature?: boolean;
   /** Accessible name when the logo is not inside a labelled link (e.g. the footer). */
   label?: string;
@@ -22,8 +20,7 @@ export function StoreLogo({
     <span
       dir="ltr"
       className={cn(
-        "inline-flex items-center gap-2 font-display leading-none font-extrabold",
-        large ? "text-[2.6rem]" : "text-[1.5rem]",
+        "inline-flex items-center gap-2 font-display text-[1.5rem] leading-none font-extrabold",
         className,
       )}
     >
@@ -32,8 +29,7 @@ export function StoreLogo({
       <span
         aria-hidden
         className={cn(
-          "bg-lime tracking-[0.14em] text-ink",
-          large ? "px-3 py-[6px] text-[0.42em]" : "px-[7px] py-[4px] text-[0.46em]",
+          "bg-lime px-[7px] py-[4px] text-[0.46em] tracking-[0.14em] text-ink",
           signature && "daam-mark-tag",
         )}
       >

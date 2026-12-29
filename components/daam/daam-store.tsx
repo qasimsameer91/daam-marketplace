@@ -11,7 +11,6 @@ import { addToCart as addItem } from "@/lib/store/cart";
 import { storeReveal, storeStagger } from "@/lib/store/motion";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
-import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
 import { StoreSearch } from "@/components/store/store-search";
 import { pickHotPhones } from "@/lib/store/hot";
 import { matchesSearch, rankPhones } from "@/lib/store/search";
@@ -182,8 +181,7 @@ export function DaamStore({
             ))}
           </div>
         ) : null}
-        <SignatureSoundToggle className="ms-auto border border-border bg-white text-ink sm:hidden" />
-        <label className="flex items-center gap-2 text-[13px] font-semibold sm:ms-auto">
+        <label className="ms-auto flex items-center gap-2 text-[13px] font-semibold">
           {t("sortLabel")}:
           <select
             value={sort}

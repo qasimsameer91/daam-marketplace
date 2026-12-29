@@ -5,7 +5,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
-import { SignatureSoundToggle } from "@/components/motion/daam-signature/sound-toggle";
 import { StorePurchase } from "@/components/store/store-purchase";
 import { StoreViewBeacon } from "@/components/store/store-view-beacon";
 import { formatPKR } from "@/lib/domain/pricing";
@@ -174,9 +173,6 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
               priceUnknown={priceUnknown}
               colors={colors}
               variants={variants}
-              soundToggle={
-                <SignatureSoundToggle className="border border-border text-ink sm:hidden" />
-              }
             />
 
             <ul className="flex flex-col gap-3 border-t border-border pt-5">

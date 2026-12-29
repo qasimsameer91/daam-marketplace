@@ -405,7 +405,7 @@ export const DAAM_LAPTOPS: StoreLaptop[] = [
   {
     slug: "infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd",
     name: "Infinix XBOOK 14 Neo Intel Core 3 304 (8GB RAM-256GB SSD)",
-    brand: "acer",
+    brand: "infinix",
     series: null,
     price: 172945,
     available: false,

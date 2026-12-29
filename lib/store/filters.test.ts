@@ -212,3 +212,27 @@ describe("phoneFacets", () => {
     }
   });
 });
+
+describe("launch dates and newest sort", () => {
+  it("ignores impossible future launch years from the spec source", () => {
+    expect(parseLaunchDate("2031-12-20")).toBeNull();
+    expect(parseLaunchDate("2022-02-09")).toBe(20220209);
+  });
+  it("puts phones you can buy before sold-out ones when sorting by newest", () => {
+    const list = [
+      {
+        id: "old-sold",
+        price: 1,
+        available: false,
+        facets: { ram: [], storage: [], fiveG: false, launch: 20260101 },
+      },
+      {
+        id: "new-ok",
+        price: 1,
+        available: true,
+        facets: { ram: [], storage: [], fiveG: false, launch: 20250101 },
+      },
+    ];
+    expect(sortPhones(list, "new").map((p) => p.id)).toEqual(["new-ok", "old-sold"]);
+  });
+});

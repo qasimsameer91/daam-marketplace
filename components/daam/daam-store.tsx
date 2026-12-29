@@ -310,7 +310,7 @@ export function DaamStore({
         </>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" {...cardMotion}>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4" {...cardMotion}>
             {filtered.slice(0, shown).map((p, i) => {
               const reveal = storeReveal(i);
               return (

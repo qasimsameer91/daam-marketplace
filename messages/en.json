@@ -3051,5 +3051,123 @@
     "popularSub": "Tap one to start designing.",
     "studioTitle": "Design your case",
     "empty": "No phones to design for right now. Please check back soon."
+  },
+  "LeatherCases": {
+    "title": "Leather cases",
+    "metaDesc": "Leather cases for iPhone, Samsung, Infinix, Tecno, Redmi, Oppo, Vivo and more. Pick your phone and colour. From Rs 2,500.",
+    "heroA": "Leather cases.",
+    "heroB": "Made for your phone.",
+    "heroSub": "Flip wallets, slim back cases and magnetic cases for more than 300 phones. Pick your phone and colour; we deliver across Pakistan.",
+    "ctaShop": "Shop all cases",
+    "ctaPhone": "Find your phone",
+    "factsLabel": "Leather cases in short",
+    "factCases": "{count, plural, one {# case style} other {# case styles}}",
+    "factModels": "{count, plural, one {Fits # phone} other {Fits # phones}}",
+    "factFrom": "From <mono>{price}</mono>",
+    "brandsTitle": "Shop by phone.",
+    "brandCount": "{count, plural, one {# model} other {# models}}",
+    "stylesTitle": "Shop by style.",
+    "doors": {
+      "flip": {
+        "title": "Flip wallet",
+        "sub": "A book-style cover with card slots that folds into a stand."
+      },
+      "back": {
+        "title": "Back case",
+        "sub": "Slim leather back with raised edges around the camera."
+      },
+      "magsafe": {
+        "title": "Magnetic case",
+        "sub": "A built-in magnetic ring for car mounts and wireless chargers."
+      }
+    },
+    "doorCount": "{count, plural, one {# style} other {# styles}}",
+    "shop": "Shop",
+    "allTitle": "Every leather case",
+    "emptyAll": "No leather cases right now. Please check again soon.",
+    "photoSoon": "Photos of our leather cases are being made.",
+    "fromPrice": "From {price}",
+    "fitsCount": "{count, plural, one {Fits # phone} other {Fits # phones}}",
+    "modelLabel": "Your phone",
+    "modelAll": "All phones",
+    "sortDefault": "Recommended",
+    "results": "{count, plural, one {# case} other {# cases}}",
+    "show": "Show {count}",
+    "hint": "Pick your phone first, then narrow by style, colour or price.",
+    "empty": "No leather case matches these filters. Try another colour or style.",
+    "pickToBuy": "Choose your phone and colour to buy.",
+    "crumbCases": "Cases",
+    "groups": {
+      "model": "Phone model",
+      "brand": "Phone brand",
+      "style": "Style",
+      "colour": "Colour",
+      "leather": "Material",
+      "tier": "Price"
+    },
+    "opt": {
+      "style": {
+        "flip": "Flip wallet",
+        "back": "Back case",
+        "magsafe": "Magnetic case"
+      },
+      "leather": {
+        "pu": "PU leather",
+        "leather-coated": "Leather-coated",
+        "genuine": "Genuine leather",
+        "unstated": "Leather finish"
+      },
+      "colour": {
+        "black": "Black",
+        "brown": "Brown",
+        "dark-brown": "Dark brown",
+        "light-brown": "Light brown",
+        "maroon": "Maroon",
+        "red": "Red",
+        "red-black": "Red and black",
+        "blue": "Blue",
+        "green": "Green",
+        "sea-green": "Sea green",
+        "grey": "Grey",
+        "white": "White",
+        "purple": "Purple",
+        "rose-gold": "Rose gold",
+        "pink": "Pink",
+        "gold": "Gold",
+        "orange": "Orange",
+        "cream": "Cream"
+      }
+    },
+    "spec": {
+      "maker": "Maker",
+      "material": "Material",
+      "style": "Style",
+      "colours": "Colours",
+      "brands": "Phone brands",
+      "fits": "Phones"
+    },
+    "specNote": "Material and features as the maker states them. Colours in stock can differ by phone model.",
+    "trust": {
+      "material": {
+        "pu": "PU leather, as the maker states",
+        "leather-coated": "Leather-coated shell, as the maker states",
+        "genuine": "Genuine leather, as the maker states",
+        "unstated": "Leather finish (the maker doesn't state the material)"
+      },
+      "fit": "Cut for your exact phone model",
+      "delivery": "Delivered across Pakistan by Daam Store"
+    },
+    "product": {
+      "metaDesc": "{name} leather case at Daam Store, from {price}. {count, plural, one {Fits # phone} other {Fits # phones}}: pick yours and your colour.",
+      "badge": "Brand new",
+      "pickModel": "Your phone",
+      "pickModelPlaceholder": "Choose your phone",
+      "pickColour": "Colour",
+      "pickFirst": "Choose your phone to see its price and colours.",
+      "pickColourFirst": "Choose a colour to add it to your cart.",
+      "seePhone": "See the {model} in Daam Store",
+      "unbranded": "Unbranded",
+      "similar": "More leather cases"
+    }
   }
 }

@@ -2494,9 +2494,35 @@
       "soft": "Soft touch"
     },
     "order": "Order this case",
-    "orderSoon": "Custom case orders aren't open yet. You can design and download your preview now.",
+    "orderSoon": "Ordering opens once we set the price for custom cases. Until then you can design your case and download the preview.",
     "entry": "Custom case",
-    "entryLink": "Design a custom case for this phone"
+    "entryLink": "Design a custom case for this phone",
+    "changePhoto": "Change photo",
+    "templateNote": "Shown on a picture of this phone's own case.",
+    "downloadFailed": "The preview couldn't be saved. Please try again.",
+    "tabsLabel": "Design your case",
+    "tabs": {
+      "phone": "Phone",
+      "photo": "Photo",
+      "colour": "Colour",
+      "text": "Text",
+      "finish": "Finish"
+    },
+    "sections": {
+      "phone": "Your phone",
+      "photo": "Your photo",
+      "colour": "Case colour",
+      "text": "Name or text",
+      "finish": "Finish"
+    },
+    "textColours": {
+      "white": "White",
+      "black": "Black",
+      "lime": "Lime",
+      "plum": "Plum"
+    },
+    "priceLabel": "Price",
+    "priceSoon": "Price soon"
   },
   "StorePc": {
     "title": "PC parts",
@@ -3006,5 +3032,24 @@
     },
     "allTitle": "Every part in the store.",
     "switcherLabel": "Part categories"
+  },
+  "CaseHome": {
+    "heroAlt": "A phone in a custom floral case with a name printed on it",
+    "heroA": "Your photo. Your name.",
+    "heroB": "Made for your exact phone.",
+    "lead": "Design a case in a minute and see it on your own phone model as you go.",
+    "start": "Start designing",
+    "stepsLabel": "How it works",
+    "stepNumber": "Step {n}",
+    "step1Title": "Pick your phone",
+    "step1Body": "Choose your model so the case is shaped for it.",
+    "step2Title": "Add your photo or name",
+    "step2Body": "Upload a picture, pick a colour, write a name.",
+    "step3Title": "Preview and order",
+    "step3Body": "See it on your case. Ordering opens once the price is set.",
+    "popularTitle": "Popular phones",
+    "popularSub": "Tap one to start designing.",
+    "studioTitle": "Design your case",
+    "empty": "No phones to design for right now. Please check back soon."
   }
 }

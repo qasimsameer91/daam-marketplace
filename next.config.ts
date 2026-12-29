@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
       new URL("https://daam-photos.qzm-daam.workers.dev/phones/new2026/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/laptops/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/pc/**"),
+      new URL("https://daam-photos.qzm-daam.workers.dev/cases/**"),
     ],
     formats: ["image/avif", "image/webp"],
   },

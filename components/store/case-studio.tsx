@@ -1,8 +1,18 @@
 "use client";
 
-import { Download, ImagePlus, RotateCw, Search, Trash2 } from "lucide-react";
+import {
+  Download,
+  ImagePlus,
+  Palette,
+  RotateCw,
+  Search,
+  Smartphone,
+  Sparkles,
+  Trash2,
+  Type,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   CASE_COLOURS,
   CASE_FONTS,
@@ -10,59 +20,88 @@ import {
   type CaseShape,
 } from "@/lib/store/case-shape";
 import { cn } from "@/lib/utils";
+import { alphaBounds } from "@/lib/store/case-images";
+import { CasePreview, type CaseFinish, type CaseFont, type CaseTemplate } from "./case-preview";
 
 export interface CaseModel {
   slug: string;
   name: string;
   brand: string;
   shape: CaseShape;
+  /** Realistic blank-case picture (lib/store/case-images.ts), or null to draw the case. */
+  template: string | null;
 }
 
-type Finish = "soft" | "glossy" | "matte";
-type Font = keyof typeof CASE_FONTS;
+/** Fired by the "Popular phones" row to pick a model without reloading the page. */
+export const CASE_MODEL_EVENT = "daam:case-model";
 
-const PREVIEW_W = 280;
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
+const TABS = ["phone", "photo", "colour", "text", "finish"] as const;
+type Tab = (typeof TABS)[number];
+const TAB_ICONS: Record<Tab, typeof Smartphone> = {
+  phone: Smartphone,
+  photo: ImagePlus,
+  colour: Palette,
+  text: Type,
+  finish: Sparkles,
+};
 
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
+const chip = "min-h-11 rounded-full border border-border px-4 text-[13px] font-semibold";
+const softBtn =
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper px-4 text-[14px] font-semibold";
+
+/** Where the case sits inside its picture (the PNGs have empty margins), or null if unreadable. */
+function templateBox(img: HTMLImageElement) {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  if (!w || !h) return null;
+  // Read a small copy: enough to find the edges, cheap on phones.
+  const scale = Math.min(1, 400 / Math.max(w, h));
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w * scale));
+  c.height = Math.max(1, Math.round(h * scale));
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  try {
+    const box = alphaBounds(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+    if (!box) return null;
+    return { x: box.x / scale, y: box.y / scale, w: box.w / scale, h: box.h / scale };
+  } catch {
+    // Picture without CORS: the canvas couldn't be downloaded either, so keep the drawn case.
+    return null;
+  }
 }
 
 /** Custom case designer: pick the phone, add a photo / colour / name, see it on that phone's case. */
 export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initialSlug?: string }) {
   const t = useTranslations("CaseStudio");
-  const [model, setModel] = useState<CaseModel>(
-    () => models.find((m) => m.slug === initialSlug) ?? models[0]!,
-  );
+  const initial = models.find((m) => m.slug === initialSlug);
+  const [model, setModel] = useState<CaseModel>(() => initial ?? models[0]!);
+  const [tab, setTab] = useState<Tab>(initial ? "photo" : "phone");
   const [query, setQuery] = useState("");
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [downloadError, setDownloadError] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [offX, setOffX] = useState(0);
   const [offY, setOffY] = useState(0);
   const [turns, setTurns] = useState(0);
   const [colour, setColour] = useState<string>(CASE_COLOURS[1].value);
   const [text, setText] = useState("");
-  const [textColour, setTextColour] = useState<string>(CASE_TEXT_COLOURS[0]);
-  const [font, setFont] = useState<Font>("sans");
+  const [textColour, setTextColour] = useState<string>(CASE_TEXT_COLOURS[0].value);
+  const [font, setFont] = useState<CaseFont>("sans");
   const [textY, setTextY] = useState(0.78);
-  const [finish, setFinish] = useState<Finish>("glossy");
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [finish, setFinish] = useState<CaseFinish>("glossy");
+  const [loadedTemplate, setLoadedTemplate] = useState<(CaseTemplate & { url: string }) | null>(
+    null,
+  );
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const photoUrl = useRef<string | null>(null);
 
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return models.filter((m) => m.name.toLowerCase().includes(q)).slice(0, 8);
-  }, [models, query]);
+  const q = query.trim().toLowerCase();
+  const matches = q ? models.filter((m) => m.name.toLowerCase().includes(q)).slice(0, 8) : [];
+  const template = loadedTemplate && loadedTemplate.url === model.template ? loadedTemplate : null;
 
   useEffect(
     () => () => {
@@ -71,93 +110,46 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
     [],
   );
 
-  // Draw the case whenever anything changes.
+  // A real blank-case picture, when this model has one. If it fails to load, the drawn case stays.
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const W = PREVIEW_W;
-    const H = Math.round((PREVIEW_W * model.shape.height) / model.shape.width);
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    canvas.style.width = `${W}px`;
-    canvas.style.height = `${H}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    const r = W * 0.14;
+    const url = model.template;
+    if (!url) return;
+    let live = true;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (!live) return;
+      const box = templateBox(img);
+      if (box) setLoadedTemplate({ url, img, box });
+    };
+    img.src = url;
+    return () => {
+      live = false;
+    };
+  }, [model.template]);
 
-    ctx.save();
-    roundRect(ctx, 1, 1, W - 2, H - 2, r);
-    ctx.clip();
-    ctx.fillStyle = colour;
-    ctx.fillRect(0, 0, W, H);
-    if (photo) {
-      ctx.save();
-      ctx.translate(W / 2 + offX * W, H / 2 + offY * H);
-      ctx.rotate((turns * Math.PI) / 2);
-      const sideways = turns % 2 === 1;
-      const iw = sideways ? photo.naturalHeight : photo.naturalWidth;
-      const ih = sideways ? photo.naturalWidth : photo.naturalHeight;
-      const cover = Math.max(W / iw, H / ih) * zoom;
-      ctx.drawImage(
-        photo,
-        (-photo.naturalWidth * cover) / 2,
-        (-photo.naturalHeight * cover) / 2,
-        photo.naturalWidth * cover,
-        photo.naturalHeight * cover,
-      );
-      ctx.restore();
+  function pickModel(m: CaseModel) {
+    setModel(m);
+    setQuery("");
+    setDownloadError(false);
+    const url = new URL(window.location.href);
+    url.searchParams.set("model", m.slug);
+    url.hash = "";
+    window.history.replaceState(null, "", url);
+  }
+
+  // "Popular phones" above the studio: pick the model here, keep the photo and text.
+  useEffect(() => {
+    function onPick(e: Event) {
+      const slug = (e as CustomEvent<string>).detail;
+      const m = models.find((x) => x.slug === slug);
+      if (!m) return;
+      pickModel(m);
+      setTab("photo");
     }
-    if (text.trim()) {
-      const size = Math.min(W * 0.12, (W * 1.5) / Math.max(text.length, 1));
-      ctx.font = CASE_FONTS[font].replace("1em", `${size}px`);
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(0,0,0,0.25)";
-      ctx.shadowBlur = 6;
-      ctx.fillStyle = textColour;
-      ctx.fillText(text.trim(), W / 2, H * textY, W * 0.86);
-      ctx.shadowBlur = 0;
-    }
-    // Camera area (rough position; the print is fitted to the exact model).
-    const c = model.shape.camera;
-    const cx = c.x * W;
-    const cy = c.y * H;
-    const cw = c.w * W;
-    const ch = c.h * H;
-    roundRect(ctx, cx, cy, cw, ch, Math.min(cw, ch) * 0.28);
-    ctx.fillStyle = "rgba(18,18,18,0.92)";
-    ctx.fill();
-    const cols = cw > ch ? Math.min(c.lenses, 2) : 1;
-    const rows = Math.ceil(c.lenses / cols);
-    const lens = Math.min(cw / cols, ch / rows) * 0.36;
-    for (let i = 0; i < c.lenses; i++) {
-      const lx = cx + (cw / cols) * ((i % cols) + 0.5);
-      const ly = cy + (ch / rows) * (Math.floor(i / cols) + 0.5);
-      ctx.beginPath();
-      ctx.arc(lx, ly, lens, 0, Math.PI * 2);
-      ctx.fillStyle = "#2c2c30";
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(lx, ly, lens * 0.55, 0, Math.PI * 2);
-      ctx.fillStyle = "#08080a";
-      ctx.fill();
-    }
-    if (finish !== "matte") {
-      const g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, `rgba(255,255,255,${finish === "glossy" ? 0.22 : 0.1})`);
-      g.addColorStop(0.45, "rgba(255,255,255,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-    }
-    ctx.restore();
-    roundRect(ctx, 1, 1, W - 2, H - 2, r);
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(0,0,0,0.28)";
-    ctx.stroke();
-  }, [model, photo, zoom, offX, offY, turns, colour, text, textColour, font, textY, finish]);
+    window.addEventListener(CASE_MODEL_EVENT, onPick);
+    return () => window.removeEventListener(CASE_MODEL_EVENT, onPick);
+  });
 
   function onPhoto(file: File | undefined) {
     setPhotoError(null);
@@ -180,14 +172,34 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
   }
 
   function download() {
-    canvasRef.current?.toBlob((blob) => {
-      if (!blob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `daam-case-${model.slug}.png`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }, "image/png");
+    setDownloadError(false);
+    try {
+      canvasRef.current?.toBlob((blob) => {
+        if (!blob) return setDownloadError(true);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `daam-case-${model.slug}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }, "image/png");
+    } catch {
+      setDownloadError(true);
+    }
+  }
+
+  function onTabKey(e: KeyboardEvent<HTMLDivElement>) {
+    const rtl = document.documentElement.dir === "rtl";
+    const step =
+      e.key === (rtl ? "ArrowLeft" : "ArrowRight")
+        ? 1
+        : e.key === (rtl ? "ArrowRight" : "ArrowLeft")
+          ? -1
+          : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = TABS[(TABS.indexOf(tab) + step + TABS.length) % TABS.length]!;
+    setTab(next);
+    document.getElementById(`cs-tab-${next}`)?.focus();
   }
 
   const range = (
@@ -198,6 +210,7 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
     min: number,
     max: number,
     step: number,
+    ltr = false,
   ) => (
     <label htmlFor={id} className="flex flex-col gap-1 text-[13px] font-semibold">
       {label}
@@ -208,130 +221,217 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
         max={max}
         step={step}
         value={value}
+        // Left / right moves the photo the way the finger moves, in Urdu too.
+        dir={ltr ? "ltr" : undefined}
         onChange={(e) => set(Number(e.target.value))}
-        className="h-11 accent-[var(--color-ink)]"
+        className="h-11 w-full accent-[var(--color-plum)]"
       />
     </label>
   );
 
+  const panel = (id: Tab, children: ReactNode) => (
+    <section
+      id={`cs-panel-${id}`}
+      role="tabpanel"
+      aria-labelledby={`cs-h-${id}`}
+      className={cn(
+        "flex-col gap-3 rounded-[28px] bg-paper p-5 lg:flex lg:p-7",
+        tab === id ? "flex" : "hidden",
+      )}
+    >
+      <h3 id={`cs-h-${id}`} className="text-[19px] font-semibold tracking-[-0.01em]">
+        {t(`sections.${id}`)}
+      </h3>
+      {children}
+    </section>
+  );
+
+  const shapeNote = template
+    ? t("templateNote")
+    : `${model.shape.fromSpecs ? t("sizeFromSpecs") : t("sizeTypical")} ${t("cameraNote")}`;
+
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      {/* PREVIEW */}
-      <div className="flex flex-col items-center gap-4 self-start rounded-[14px] border border-border bg-sand p-6 lg:sticky lg:top-24">
-        <canvas ref={canvasRef} role="img" aria-label={t("previewAlt", { model: model.name })} />
-        <p className="text-center text-[12px] text-muted-foreground">
-          {model.shape.fromSpecs ? t("sizeFromSpecs") : t("sizeTypical")} {t("cameraNote")}
-        </p>
-        <button
-          type="button"
-          onClick={download}
-          className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-white px-4 text-[14px] font-bold"
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+      {/* PREVIEW: pinned under the header on phones so it stays in view while editing. */}
+      <div className="sticky top-16 z-20 self-start rounded-[28px] bg-paper p-3 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.35)] lg:top-24 lg:p-8 lg:shadow-none">
+        <div className="flex items-center gap-4 lg:flex-col lg:gap-5">
+          <div className="shrink-0">
+            <CasePreview
+              canvasRef={canvasRef}
+              shape={model.shape}
+              template={template}
+              design={{
+                colour,
+                photo,
+                zoom,
+                offX,
+                offY,
+                turns,
+                text,
+                textColour,
+                font,
+                textY,
+                finish,
+              }}
+              label={t("previewAlt", { model: model.name })}
+            />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-2 lg:items-center lg:text-center">
+            <p className="text-[12px] text-muted-foreground">{t("modelLabel")}</p>
+            <p className="font-mono text-[15px] font-bold break-words" aria-live="polite">
+              {model.name}
+            </p>
+            <p className="hidden max-w-[34ch] text-[12px] text-muted-foreground lg:block">
+              {shapeNote}
+            </p>
+            <button type="button" onClick={download} className={softBtn}>
+              <Download aria-hidden className="size-4" />
+              {t("download")}
+            </button>
+            {downloadError ? (
+              <p role="alert" className="text-[12px] font-semibold text-danger-ink">
+                {t("downloadFailed")}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Phones: one part of the design at a time, right under the preview. */}
+        <div
+          role="tablist"
+          aria-label={t("tabsLabel")}
+          onKeyDown={onTabKey}
+          className="mt-3 grid grid-cols-5 gap-1 rounded-full bg-sand p-1 lg:hidden"
         >
-          <Download aria-hidden className="size-4" />
-          {t("download")}
-        </button>
+          {TABS.map((id) => {
+            const Icon = TAB_ICONS[id];
+            const on = tab === id;
+            return (
+              <button
+                key={id}
+                id={`cs-tab-${id}`}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-controls={`cs-panel-${id}`}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setTab(id)}
+                className={cn(
+                  "flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] leading-tight font-semibold",
+                  on ? "bg-plum text-paper" : "text-ink",
+                )}
+              >
+                <Icon aria-hidden className="size-4" />
+                <span className="max-w-full truncate">{t(`tabs.${id}`)}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* CONTROLS */}
-      <div className="flex flex-col gap-6">
-        <section aria-labelledby="cs-model" className="flex flex-col gap-2">
-          <h2 id="cs-model" className="font-display text-[18px] font-extrabold">
-            {t("modelLabel")}: <span className="font-mono">{model.name}</span>
-          </h2>
-          <div className="relative">
-            <Search
-              aria-hidden
-              className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 opacity-60"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("modelSearch")}
-              aria-label={t("modelSearch")}
-              className="min-h-11 w-full rounded-[10px] border border-border bg-white ps-9 pe-3 text-[14px]"
-            />
-          </div>
-          {query.trim() ? (
-            matches.length > 0 ? (
-              <ul className="flex flex-wrap gap-2">
-                {matches.map((m) => (
-                  <li key={m.slug}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setModel(m);
-                        setQuery("");
-                      }}
-                      className="min-h-11 rounded-full border border-border bg-white px-4 text-[13px] font-semibold hover:bg-lime hover:text-ink"
-                    >
-                      {m.name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-[13px] text-muted-foreground">{t("noMatch")}</p>
-            )
-          ) : null}
-        </section>
-
-        <section aria-labelledby="cs-photo" className="flex flex-col gap-3">
-          <h2 id="cs-photo" className="font-display text-[18px] font-extrabold">
-            {t("photo")}
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-border bg-lime px-4 text-[14px] font-bold text-ink">
-              <ImagePlus aria-hidden className="size-4" />
-              {t("uploadPhoto")}
-              <input
-                type="file"
-                accept="image/*"
-                className="sr-only"
-                onChange={(e) => onPhoto(e.target.files?.[0])}
-              />
-            </label>
-            {photo ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setTurns((n) => (n + 1) % 4)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-white px-4 text-[14px] font-semibold"
-                >
-                  <RotateCw aria-hidden className="size-4" />
-                  {t("rotate")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPhoto(null)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-white px-4 text-[14px] font-semibold text-danger"
-                >
-                  <Trash2 aria-hidden className="size-4" />
-                  {t("removePhoto")}
-                </button>
-              </>
-            ) : null}
-          </div>
-          {photoError ? (
-            <p role="alert" className="text-[13px] font-semibold text-danger">
-              {photoError}
+      <div className="flex flex-col gap-4">
+        {panel(
+          "phone",
+          <>
+            <p className="text-[14px]">
+              <span className="text-muted-foreground">{t("modelLabel")}: </span>
+              <span className="font-mono font-bold">{model.name}</span>
             </p>
-          ) : null}
-          <p className="text-[12px] text-muted-foreground">{t("photoPrivate")}</p>
-          {photo ? (
-            <div className="grid gap-3 sm:grid-cols-3">
-              {range("cs-zoom", t("zoom"), zoom, setZoom, 1, 3, 0.01)}
-              {range("cs-x", t("moveX"), offX, setOffX, -0.5, 0.5, 0.005)}
-              {range("cs-y", t("moveY"), offY, setOffY, -0.5, 0.5, 0.005)}
+            <div className="relative">
+              <Search
+                aria-hidden
+                className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 opacity-60"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("modelSearch")}
+                aria-label={t("modelSearch")}
+                className="min-h-11 w-full rounded-full border border-border bg-paper ps-10 pe-4 text-[16px] lg:text-[14px]"
+              />
             </div>
-          ) : null}
-        </section>
+            {q ? (
+              matches.length > 0 ? (
+                <ul className="flex flex-wrap gap-2">
+                  {matches.map((m) => (
+                    <li key={m.slug}>
+                      <button
+                        type="button"
+                        onClick={() => pickModel(m)}
+                        className={cn(chip, "bg-paper hover:bg-sand")}
+                      >
+                        {m.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-[13px] text-muted-foreground">{t("noMatch")}</p>
+              )
+            ) : null}
+            <p className="text-[12px] text-muted-foreground lg:hidden">{shapeNote}</p>
+          </>,
+        )}
 
-        <section aria-labelledby="cs-colour" className="flex flex-col gap-3">
-          <h2 id="cs-colour" className="font-display text-[18px] font-extrabold">
-            {t("colour")}
-          </h2>
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("colour")}>
+        {panel(
+          "photo",
+          <>
+            <div className="flex flex-wrap gap-2">
+              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-lime px-5 text-[14px] font-semibold text-ink focus-within:ring-2 focus-within:ring-ink focus-within:ring-offset-2">
+                <ImagePlus aria-hidden className="size-4" />
+                {photo ? t("changePhoto") : t("uploadPhoto")}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  onChange={(e) => {
+                    onPhoto(e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+              {photo ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setTurns((n) => (n + 1) % 4)}
+                    className={softBtn}
+                  >
+                    <RotateCw aria-hidden className="size-4" />
+                    {t("rotate")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPhoto(null)}
+                    className={cn(softBtn, "text-danger-ink")}
+                  >
+                    <Trash2 aria-hidden className="size-4" />
+                    {t("removePhoto")}
+                  </button>
+                </>
+              ) : null}
+            </div>
+            {photoError ? (
+              <p role="alert" className="text-[13px] font-semibold text-danger-ink">
+                {photoError}
+              </p>
+            ) : null}
+            <p className="text-[12px] text-muted-foreground">{t("photoPrivate")}</p>
+            {photo ? (
+              <div className="grid gap-x-4 gap-y-1 sm:grid-cols-3">
+                {range("cs-zoom", t("zoom"), zoom, setZoom, 1, 3, 0.01)}
+                {range("cs-x", t("moveX"), offX, setOffX, -0.5, 0.5, 0.005, true)}
+                {range("cs-y", t("moveY"), offY, setOffY, -0.5, 0.5, 0.005)}
+              </div>
+            ) : null}
+          </>,
+        )}
+
+        {panel(
+          "colour",
+          <div className="flex flex-wrap gap-3" role="radiogroup" aria-label={t("colour")}>
             {CASE_COLOURS.map((c) => (
               <button
                 key={c.id}
@@ -348,87 +448,95 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
                 )}
               />
             ))}
-          </div>
-        </section>
+          </div>,
+        )}
 
-        <section aria-labelledby="cs-text" className="flex flex-col gap-3">
-          <h2 id="cs-text" className="font-display text-[18px] font-extrabold">
-            {t("text")}
-          </h2>
-          <input
-            value={text}
-            maxLength={24}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={t("textPlaceholder")}
-            aria-label={t("text")}
-            className="min-h-11 rounded-[10px] border border-border bg-white px-3 text-[14px]"
-          />
-          <div className="flex flex-wrap items-center gap-2">
-            {(Object.keys(CASE_FONTS) as Font[]).map((f) => (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={font === f}
-                onClick={() => setFont(f)}
-                className={cn(
-                  "min-h-11 rounded-full border border-border px-4 text-[13px] font-semibold",
-                  font === f ? "bg-ink text-paper" : "bg-white",
-                )}
-              >
-                {t(`fonts.${f}`)}
-              </button>
-            ))}
-            {CASE_TEXT_COLOURS.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-label={t("textColour")}
-                aria-pressed={textColour === c}
-                onClick={() => setTextColour(c)}
-                style={{ background: c }}
-                className={cn(
-                  "size-11 rounded-full border border-border",
-                  textColour === c && "ring-2 ring-ink ring-offset-2",
-                )}
-              />
-            ))}
-          </div>
-          {text.trim()
-            ? range("cs-ty", t("textPosition"), textY, setTextY, 0.25, 0.95, 0.005)
-            : null}
-        </section>
+        {panel(
+          "text",
+          <>
+            <input
+              value={text}
+              maxLength={24}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={t("textPlaceholder")}
+              aria-label={t("text")}
+              className="min-h-11 rounded-full border border-border bg-paper px-4 text-[16px] lg:text-[14px]"
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              {(Object.keys(CASE_FONTS) as CaseFont[]).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  aria-pressed={font === f}
+                  onClick={() => setFont(f)}
+                  className={cn(chip, font === f ? "border-plum bg-plum text-paper" : "bg-paper")}
+                >
+                  {t(`fonts.${f}`)}
+                </button>
+              ))}
+            </div>
+            <div
+              className="flex flex-wrap items-center gap-3"
+              role="radiogroup"
+              aria-label={t("textColour")}
+            >
+              {CASE_TEXT_COLOURS.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={textColour === c.value}
+                  aria-label={t(`textColours.${c.id}`)}
+                  title={t(`textColours.${c.id}`)}
+                  onClick={() => setTextColour(c.value)}
+                  style={{ background: c.value }}
+                  className={cn(
+                    "size-11 rounded-full border border-border",
+                    textColour === c.value && "ring-2 ring-ink ring-offset-2",
+                  )}
+                />
+              ))}
+            </div>
+            {text.trim()
+              ? range("cs-ty", t("textPosition"), textY, setTextY, 0.25, 0.95, 0.005)
+              : null}
+          </>,
+        )}
 
-        <section aria-labelledby="cs-finish" className="flex flex-col gap-3">
-          <h2 id="cs-finish" className="font-display text-[18px] font-extrabold">
-            {t("finish")}
-          </h2>
+        {panel(
+          "finish",
           <div className="flex flex-wrap gap-2">
-            {(["glossy", "matte", "soft"] as Finish[]).map((f) => (
+            {(["glossy", "matte", "soft"] as CaseFinish[]).map((f) => (
               <button
                 key={f}
                 type="button"
                 aria-pressed={finish === f}
                 onClick={() => setFinish(f)}
-                className={cn(
-                  "min-h-11 rounded-full border border-border px-4 text-[13px] font-semibold",
-                  finish === f ? "bg-ink text-paper" : "bg-white",
-                )}
+                className={cn(chip, finish === f ? "border-plum bg-plum text-paper" : "bg-paper")}
               >
                 {t(`finishes.${f}`)}
               </button>
             ))}
-          </div>
-        </section>
+          </div>,
+        )}
 
-        <div className="rounded-[14px] border border-border bg-white p-4">
+        {/* ORDER: off until the owner sets a price for custom cases. */}
+        <div className="rounded-[28px] bg-paper p-5 lg:p-7">
+          <p className="flex items-baseline justify-between gap-3 text-[14px]">
+            <span className="text-muted-foreground">{t("priceLabel")}</span>
+            <span className="font-mono font-bold">{t("priceSoon")}</span>
+          </p>
           <button
             type="button"
             disabled
-            className="min-h-12 w-full rounded-[10px] bg-lime text-[15px] font-bold text-ink disabled:opacity-60"
+            aria-describedby="cs-order-note"
+            className="mt-3 min-h-12 w-full cursor-not-allowed rounded-full bg-lime text-[15px] font-semibold text-ink opacity-60"
           >
             {t("order")}
           </button>
-          <p className="mt-2 text-[13px] text-muted-foreground">{t("orderSoon")}</p>
+          <p id="cs-order-note" className="mt-2 text-[13px] text-muted-foreground">
+            {t("orderSoon")}
+          </p>
         </div>
       </div>
     </div>

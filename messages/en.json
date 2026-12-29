@@ -287,7 +287,9 @@
       "privacy": "Privacy",
       "policies": "Listing policy",
       "for-shops": "For shops",
-      "report-stolen": "Report a stolen phone"
+      "report-stolen": "Report a stolen phone",
+      "refund-policy": "Refunds and returns",
+      "delivery-policy": "Delivery"
     },
     "login": "Log in",
     "skipToContent": "Skip to content",
@@ -1012,7 +1014,17 @@
       "send": "Check message preview",
       "sent": "Preview complete. No message was sent.",
       "required": "Please fill in this field",
-      "reportNote": "To report a scam or a stolen phone, use the report button on the listing or the stolen-phone form."
+      "reportNote": "To report a scam or a stolen phone, use the report button on the listing or the stolen-phone form.",
+      "business": {
+        "title": "Business details",
+        "name": "Business name",
+        "address": "Address",
+        "phone": "Phone",
+        "email": "Email",
+        "hours": "Support hours",
+        "toBeAdded": "To be added",
+        "policies": "Store policies"
+      }
     },
     "help": {
       "title": "Help centre",
@@ -1109,6 +1121,36 @@
       "privacyNote": "In this preview, the IMEI stays in the browser and is cleared on completion. It is not sent to a server or saved.",
       "submit": "Check stolen-report preview",
       "sent": "Preview complete. No stolen-phone report was submitted."
+    },
+    "refund": {
+      "title": "Refunds and returns",
+      "s1": "What this covers",
+      "s1Body": "This policy covers phones, laptops and PC parts bought from the Daam Store and paid for by card. Phones listed by other sellers on the Daam marketplace are sold by those sellers, and any return is agreed between the buyer and that seller.",
+      "s2": "Check your order on delivery",
+      "s2Body": "Open the parcel when it arrives and check the item, its box and accessories. If anything is damaged, faulty or not what you ordered, tell us within 48 hours of delivery through the contact page, with your order number and photos.",
+      "s3": "Returns",
+      "s3Body": "You can return an item within 7 days of delivery if it arrived damaged, does not work, or is different from its product page. It must come back with its box, accessories and invoice. We do not accept change-of-mind returns on opened items.",
+      "s4": "Refunds",
+      "s4Body": "Once we receive and check a returned item, we refund the full amount to the same card you paid with. Refunds are processed through our bank and usually reach your card within 7 to 14 working days. We do not refund in cash.",
+      "s5": "Cancelling an order",
+      "s5Body": "You can cancel an order for a full refund to your card at any time before it is handed to the courier. After it ships, the return rules above apply.",
+      "s6": "Warranty",
+      "s6Body": "Warranty is as shown on each product page and is provided by the brand or its official distributor. If you need to make a warranty claim, contact us and we will help you with it."
+    },
+    "delivery": {
+      "title": "Delivery",
+      "s1": "Where we deliver",
+      "s1Body": "The Daam Store delivers across Pakistan through courier partners.",
+      "s2": "How long it takes",
+      "s2Body": "Orders are usually handed to the courier within 1 to 2 working days. Delivery then takes about 2 to 4 working days in major cities and 3 to 7 working days in other areas.",
+      "s3": "Delivery charges",
+      "s3Body": "Any delivery charge is shown at checkout before you pay. You are never charged anything extra at the door.",
+      "s4": "Tracking your order",
+      "s4Body": "When your order ships, we send you its tracking number by SMS or email so you can follow it with the courier.",
+      "s5": "Payment",
+      "s5Body": "Daam Store orders are paid in advance by debit or credit card. We do not offer cash on delivery.",
+      "s6": "If a delivery goes wrong",
+      "s6Body": "If the parcel looks opened or damaged, you can refuse it at the door and contact us. If the courier cannot reach you after two tries, the parcel comes back to us and we will contact you to arrange delivery again or refund you."
     }
   },
   "Login": {
@@ -1973,7 +2015,11 @@
           "invalid": "Keep notes under 300 letters."
         }
       }
-    }
+    },
+    "footerRefund": "Refunds and returns",
+    "footerDelivery": "Delivery",
+    "footerTerms": "Terms",
+    "footerPrivacy": "Privacy"
   },
   "Brands": {
     "taglines": {

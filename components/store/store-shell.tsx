@@ -222,6 +222,38 @@ export function StoreFooter() {
           </li>
           <li>
             <Link
+              href="/refund-policy"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            >
+              {t("footerRefund")}
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/delivery-policy"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            >
+              {t("footerDelivery")}
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/terms"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            >
+              {t("footerTerms")}
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            >
+              {t("footerPrivacy")}
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/"
               className="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:underline"
             >

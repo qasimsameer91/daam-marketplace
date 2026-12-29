@@ -317,6 +317,8 @@ export function SiteFooter() {
                   "help",
                   "terms",
                   "privacy",
+                  "refund-policy",
+                  "delivery-policy",
                   "policies",
                   "for-shops",
                   "report-stolen",

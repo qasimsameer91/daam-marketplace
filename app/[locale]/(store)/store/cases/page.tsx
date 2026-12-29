@@ -8,6 +8,7 @@ import { getLandingProps } from "@/lib/landing/data";
 import { daamListings } from "@/lib/mock/marketplace";
 import { DAAM_STORE_SPECS } from "@/lib/mock/daam-store-specs";
 import { CASE_HERO_IMAGES, caseTemplateFor } from "@/lib/store/case-images";
+import { parseMaterial } from "@/lib/store/case-materials";
 import { caseShape } from "@/lib/store/case-shape";
 import { pickHotPhones } from "@/lib/store/hot";
 import { getTrendingSlugs } from "@/lib/store/trending";
@@ -38,6 +39,7 @@ export default async function CustomCasesPage({
     }));
   const hero = CASE_HERO_IMAGES[0];
   const initial = typeof sp.model === "string" ? sp.model : undefined;
+  const initialMaterial = parseMaterial(sp.material);
 
   // Popular phones: most viewed in-stock phones with a photo, then the store's featured picks.
   const featured = getLandingProps().phones.map((p) => p.id);
@@ -118,7 +120,7 @@ export default async function CustomCasesPage({
               {t("studioTitle")}
             </h2>
             {models.length > 0 ? (
-              <CaseStudio models={models} initialSlug={initial} />
+              <CaseStudio models={models} initialSlug={initial} initialMaterial={initialMaterial} />
             ) : (
               <p role="status" className="rounded-[28px] bg-paper p-8 text-[15px]">
                 {t("empty")}

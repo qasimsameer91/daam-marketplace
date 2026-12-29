@@ -40,12 +40,12 @@ export function MarketListingCard({
       prefetch={false}
       style={style}
       className={cn(
-        "browse-lift group flex flex-col border border-border bg-white hover:shadow-lift reduced-motion:hover:shadow-none",
+        "mk-card browse-lift group flex flex-col bg-white hover:shadow-lift reduced-motion:hover:shadow-none",
         className,
       )}
     >
-      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden border-b border-border bg-sand">
-        <span className="browse-photo flex size-12 items-center justify-center rounded-full border border-border text-[22px] text-ink/50">
+      <div className="mk-ph relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden bg-sand">
+        <span className="mk-ph-mark browse-photo flex size-12 items-center justify-center rounded-full text-[22px] text-ink/50">
           ⌁
         </span>
         <span className="text-xs font-semibold tracking-wide text-ink/50">{t("sellerPhoto")}</span>
@@ -59,7 +59,7 @@ export function MarketListingCard({
           aria-pressed={saved}
           aria-label={card.name}
           className={cn(
-            "browse-press absolute end-[10px] top-[10px] flex size-[34px] items-center justify-center border-[1.5px] border-border text-base text-ink",
+            "mk-save browse-press absolute end-[10px] top-[10px] flex size-[34px] items-center justify-center rounded-full text-base text-ink",
             saved ? "bg-lime" : "bg-paper/90",
           )}
         >
@@ -67,32 +67,35 @@ export function MarketListingCard({
             {saved ? "★" : "☆"}
           </span>
         </button>
-        <span className="absolute start-[10px] top-[10px] border-[1.5px] border-border bg-paper px-2 py-[3px] text-[11px] font-bold">
+        <span className="mk-pill mk-tag absolute start-[10px] top-[10px] rounded-full bg-paper px-2.5 py-[3px] text-[11px] font-semibold">
           {card.badge}
         </span>
       </div>
       <div className="px-[15px] pt-[14px] pb-4">
         <div className="font-display text-[19px] font-bold tracking-[-0.4px]">{card.name}</div>
-        <div className="mt-0.5 text-[13px] font-semibold text-slate">{card.storage}</div>
+        <div className="mt-0.5 text-[13px] font-semibold text-slate">
+          {/* Keeps "256 GB" in order inside Urdu (RTL) text. */}
+          <bdi dir="ltr">{card.storage}</bdi>
+        </div>
         <div className="mt-3">
-          <span className="bg-lime [box-decoration-break:clone] px-[7px] py-[3px] font-display text-[17px] font-bold">
+          <bdi dir="ltr" className="mk-price text-[17px] font-semibold">
             {card.price}
-          </span>
+          </bdi>
         </div>
         <div className="mt-[10px] flex flex-wrap gap-[6px]">
           <span
             className={cn(
-              "border-[1.5px] border-border px-2 py-[3px] text-[11px] font-bold",
+              "mk-pill rounded-full px-2.5 py-[3px] text-[11px] font-semibold",
               card.ptaApproved ? "bg-success" : "bg-danger",
             )}
           >
             {card.pta}
           </span>
-          <span className="border-[1.5px] border-border bg-white px-2 py-[3px] text-[11px] font-bold">
-            🔋 {card.battery}
+          <span className="mk-pill mk-chip rounded-full bg-sand px-2.5 py-[3px] text-[11px] font-semibold">
+            🔋 <bdi dir="ltr">{card.battery}</bdi>
           </span>
         </div>
-        <div className="mt-[11px] flex items-center gap-[7px] border-t border-border pt-[11px] text-[12.5px] font-semibold text-slate">
+        <div className="mk-meta mt-[11px] flex items-center gap-[7px] pt-[11px] text-[12.5px] font-semibold text-slate">
           <span>◉ {card.city}</span>
           <span className="opacity-40">|</span>
           <span>{card.condition}</span>

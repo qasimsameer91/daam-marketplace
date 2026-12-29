@@ -255,14 +255,14 @@ export function SiteFooter() {
   const r = useTranslations("Redesign");
   const shops = useTranslations("Shops");
   return (
-    <footer className="ap-gfoot pt-12 pb-24 md:pt-16 md:pb-8">
+    <footer className="ap-gfoot mk-foot pt-12 pb-24 md:pt-16 md:pb-8">
       <div className="mx-auto max-w-[1380px] px-5 md:px-8 lg:px-10">
         <div className="grid gap-10 pb-12 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <Link
               href="/"
               dir="ltr"
-              className="inline-flex items-center gap-[2px] font-display text-3xl font-extrabold tracking-[-0.04em]"
+              className="mk-foot-logo inline-flex items-center gap-[2px] font-display font-extrabold tracking-[-0.04em]"
             >
               <span>[</span>
               <span className="px-[2px] text-[0.5em] tracking-[0.12em]">DAAM</span>
@@ -319,8 +319,8 @@ export function SiteFooter() {
                   href={key === "policies" ? "/policies/listings" : `/${key}`}
                   className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
                 >
+                  {/* Internal pages: no "opens elsewhere" arrow. */}
                   {t(`pages.${key}`)}
-                  <ArrowUpRight aria-hidden className="size-3 shrink-0" />
                 </Link>
               ))}
             </div>

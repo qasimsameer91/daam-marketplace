@@ -49,7 +49,7 @@ export default async function PhoneDoctorPage({ searchParams }: PageProps) {
         sub={t("intro")}
         image={`${RENDER_BASE}iphone-17-pro-max/back-3q-v2.png`}
       >
-        <p className="ap-dark-pill flex items-center gap-2 self-start px-3 py-1.5 text-sm font-semibold text-ink">
+        <p className="ap-dark-pill mk-dark-pill inline-flex w-fit max-w-full items-center gap-2 px-3 py-1.5 text-sm font-semibold text-ink">
           <Info aria-hidden className="size-4 shrink-0" />
           {t("estimateBadge")}
         </p>
@@ -114,7 +114,9 @@ async function FinderView() {
       />
       <main className="ap-wrap ap-inner-main">
         <DoctorTabs active="find" />
-        <PhoneFinder brands={brands} />
+        <div className="ap-finder">
+          <PhoneFinder brands={brands} />
+        </div>
       </main>
     </ApShell>
   );

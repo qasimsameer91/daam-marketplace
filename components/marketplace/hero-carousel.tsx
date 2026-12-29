@@ -1,9 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type TouchEvent,
+} from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/lib/utils";
 
 type Slide = { src: string; alt: string };
 
@@ -14,6 +21,8 @@ const SLIDES: Slide[] = [
 ];
 
 const INTERVAL = 5000;
+/** A horizontal swipe longer than this (px) changes the slide; shorter ones are taps. */
+const SWIPE = 40;
 
 export function HeroCarousel() {
   const t = useTranslations("DaamHome");
@@ -46,19 +55,39 @@ export function HeroCarousel() {
     [count, start],
   );
 
+  // Swipe on touch screens (the arrows are hidden at phone width, fix-market.css).
+  const touchX = useRef<number | null>(null);
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchX.current = e.touches[0]?.clientX ?? null;
+    stop();
+  };
+  const onTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const from = touchX.current;
+    touchX.current = null;
+    const to = e.changedTouches[0]?.clientX;
+    if (from === null || to === undefined) return start();
+    const dx = to - from;
+    if (Math.abs(dx) < SWIPE) return start();
+    // A left swipe shows the next slide; in RTL the slides run the other way.
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    go(slide + (dx < 0 !== rtl ? 1 : -1));
+  };
+
   return (
     <div
-      className="relative overflow-hidden bg-[#e9e4f2]"
+      className="mk-carousel relative overflow-hidden bg-[#e9e4f2]"
       // Pause auto-advance while the pointer or keyboard focus is on the carousel.
       onPointerEnter={stop}
       onPointerLeave={start}
       onFocus={stop}
       onBlur={start}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
-      {/* The track slides by whole slides; in RTL the slides run right to left, so it moves
-          the other way (rtl: variant) instead of sliding off into empty space. */}
+      {/* The track slides by whole slides plus a gap (fix-market.css, .mk-car-track), so no
+          edge of the neighbouring slide shows; in RTL it moves the other way. */}
       <div
-        className="flex [transform:translateX(calc(var(--slide)*-100%))] transition-transform duration-[550ms] ease-[cubic-bezier(.4,0,.1,1)] rtl:[transform:translateX(calc(var(--slide)*100%))] reduced-motion:transition-none"
+        className="mk-car-track flex transition-transform duration-[550ms] ease-[cubic-bezier(.4,0,.1,1)] reduced-motion:transition-none"
         style={{ "--slide": slide } as CSSProperties}
       >
         {SLIDES.map((s, i) => (
@@ -84,19 +113,19 @@ export function HeroCarousel() {
         type="button"
         onClick={() => go(slide - 1)}
         aria-label={t("carouselPrev")}
-        className="browse-press absolute start-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border border-border bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
+        className="mk-car-arrow mk-car-prev browse-press"
       >
-        ‹
+        <ChevronLeft aria-hidden className="size-5 rtl:rotate-180" strokeWidth={2} />
       </button>
       <button
         type="button"
         onClick={() => go(slide + 1)}
         aria-label={t("carouselNext")}
-        className="browse-press absolute end-4 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center border border-border bg-paper/90 text-xl font-bold text-ink rtl:rotate-180"
+        className="mk-car-arrow mk-car-next browse-press"
       >
-        ›
+        <ChevronRight aria-hidden className="size-5 rtl:rotate-180" strokeWidth={2} />
       </button>
-      <div className="absolute bottom-[18px] left-1/2 flex -translate-x-1/2 gap-[9px]">
+      <div className="mk-car-dots">
         {SLIDES.map((s, i) => (
           <button
             key={s.src}
@@ -104,10 +133,7 @@ export function HeroCarousel() {
             onClick={() => go(i)}
             aria-label={`${t("goToSlide")} ${i + 1}`}
             aria-current={slide === i ? "true" : undefined}
-            className={cn(
-              "h-3 border border-border transition-[width] duration-300",
-              slide === i ? "w-7 bg-lime" : "w-3 bg-paper/70",
-            )}
+            className="mk-car-dot"
           />
         ))}
       </div>

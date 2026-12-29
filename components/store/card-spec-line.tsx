@@ -14,15 +14,26 @@ const FIELDS = [
  */
 export function CardSpecLine({
   specs,
+  values,
   omitStorage = false,
   className,
 }: {
   specs?: CardSpecs;
+  /** Ready-made values (laptops, PC parts): shown in order, joined with dots. */
+  values?: string[];
   /** The storage is already shown (e.g. in the name's variant). */
   omitStorage?: boolean;
   className?: string;
 }) {
   const t = useTranslations("DaamStore.specLabels");
+  if (values) {
+    if (values.length === 0) return null;
+    return (
+      <span className={cn("block truncate text-[12px] leading-snug text-[#86868b]", className)}>
+        <bdi dir="ltr">{values.join(" · ")}</bdi>
+      </span>
+    );
+  }
   const parts = FIELDS.filter(([key]) => specs?.[key] && !(omitStorage && key === "storage"));
   if (!specs || parts.length === 0) return null;
   return (

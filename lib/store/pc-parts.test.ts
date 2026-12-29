@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DAAM_PC_PARTS } from "@/lib/mock/daam-pc-parts";
-import { findPart, isPartCategory, listParts, PART_CATEGORIES, partBrands } from "./pc-parts";
+import { brandKey, findPart, isPartCategory, listParts, PART_CATEGORIES } from "./pc-parts";
 
 describe("pc parts", () => {
   it("has unique slugs, integer prices and a known category for every item", () => {
@@ -17,8 +17,8 @@ describe("pc parts", () => {
     expect(gpus.every((p) => p.category === "gpu")).toBe(true);
     for (let i = 1; i < gpus.length; i++)
       expect(gpus[i]!.price).toBeGreaterThanOrEqual(gpus[i - 1]!.price);
-    const top = partBrands("gpu")[0]!;
-    expect(listParts("gpu", top.key, "default")).toHaveLength(top.count);
+    const brand = brandKey(gpus[0]!.brand);
+    expect(listParts("gpu", brand, "default").every((p) => brandKey(p.brand) === brand)).toBe(true);
   });
   it("finds parts and rejects unknown categories", () => {
     expect(findPart(DAAM_PC_PARTS[0]!.slug)).toBe(DAAM_PC_PARTS[0]);

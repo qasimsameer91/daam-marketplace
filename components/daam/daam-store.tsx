@@ -3,17 +3,18 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { useCardMotion } from "@/hooks/use-card-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ShoppingCart, Check, Clock, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { addToCart as addItem } from "@/lib/store/cart";
-import { storeReveal, storeStagger } from "@/lib/store/motion";
+import { storeStagger } from "@/lib/store/motion";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
 import { StoreSearch } from "@/components/store/store-search";
 import { CardSpecLine } from "@/components/store/card-spec-line";
+import { StoreProductCard } from "@/components/store/store-product-card";
 import type { CardSpecs } from "@/lib/store/card-specs";
 import { pickHotPhones } from "@/lib/store/hot";
 import { matchesSearch, rankPhones } from "@/lib/store/search";
@@ -311,123 +312,17 @@ export function DaamStore({
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4" {...cardMotion}>
-            {filtered.slice(0, shown).map((p, i) => {
-              const reveal = storeReveal(i);
-              return (
-                <article
-                  key={p.id}
-                  data-signature-card
-                  style={reveal.style}
-                  className={cn(
-                    "store-lift store-card flex flex-col border border-border bg-white text-ink",
-                    reveal.className,
-                    !p.available && !p.comingSoon && "opacity-70",
-                  )}
-                >
-                  <Link
-                    href={p.href}
-                    prefetch={false}
-                    data-signature-image
-                    className="store-wipe relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {p.image ? (
-                      <CatalogImage
-                        src={p.image}
-                        alt={p.name}
-                        fill
-                        loading="lazy"
-                        sizes="(min-width: 1024px) 25vw, 50vw"
-                        className="store-photo object-cover"
-                      />
-                    ) : (
-                      "⌁"
-                    )}
-                    {p.image && p.image2 ? (
-                      <CatalogImage
-                        src={p.image2}
-                        alt=""
-                        aria-hidden
-                        fill
-                        loading="lazy"
-                        sizes="(min-width: 1024px) 25vw, 50vw"
-                        className="store-photo-alt object-cover"
-                      />
-                    ) : null}
-                    {p.comingSoon ? (
-                      <span className="absolute start-[10px] top-[10px] inline-flex items-center gap-1 border-[1.5px] border-border bg-lime px-2 py-[3px] text-[11px] font-bold text-ink">
-                        <Clock aria-hidden className="size-3" />
-                        {t("comingSoon")}
-                      </span>
-                    ) : !p.available ? (
-                      <span className="absolute start-[10px] top-[10px] border-[1.5px] border-border bg-danger px-2 py-[3px] text-[11px] font-bold text-danger-ink">
-                        {t("notAvailable")}
-                      </span>
-                    ) : null}
-                  </Link>
-                  <div className="flex flex-1 flex-col px-[13px] pt-[12px] pb-[13px]">
-                    <Link
-                      href={p.href}
-                      prefetch={false}
-                      className="font-display text-[16px] leading-tight font-bold tracking-[-0.3px] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {p.name}
-                    </Link>
-                    <CardSpecLine specs={p.specs} className="mt-1" />
-                    <div className="mt-[9px]">
-                      <span
-                        data-signature-price
-                        className="daam-shine-host inline-block bg-lime px-[7px] py-[3px] font-display text-[16px] font-bold"
-                      >
-                        {p.priceLabel}
-                      </span>
-                    </div>
-                    <div className="store-card-actions mt-auto flex gap-2 pt-[13px]">
-                      {p.available ? (
-                        <>
-                          <button
-                            type="button"
-                            onClick={(e) => addWithSignature(p, e.currentTarget)}
-                            disabled={inCart(p.id)}
-                            className={cn(
-                              "store-press inline-flex min-h-11 flex-1 items-center justify-center gap-1 border border-border text-[12px] font-bold disabled:opacity-60",
-                              inCart(p.id) ? "bg-success" : "bg-white",
-                            )}
-                          >
-                            {inCart(p.id) ? (
-                              <>
-                                <Check aria-hidden className="size-[14px]" />
-                                {t("inCart")}
-                              </>
-                            ) : (
-                              <>
-                                <ShoppingCart aria-hidden className="size-[14px]" />
-                                {t("addToCart")}
-                              </>
-                            )}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => buyNow(p)}
-                            className="store-press inline-flex min-h-11 flex-1 items-center justify-center border border-border bg-lime text-[12px] font-bold text-ink"
-                          >
-                            {t("buyNow")}
-                          </button>
-                        </>
-                      ) : p.comingSoon ? (
-                        <span className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 border border-dashed border-border bg-sand px-2 text-center text-[12px] font-bold text-ink">
-                          <Clock aria-hidden className="size-[14px] shrink-0" />
-                          {t("availableSoon")}
-                        </span>
-                      ) : (
-                        <span className="inline-flex min-h-11 flex-1 items-center justify-center border border-border text-[12px] font-bold text-ink/40">
-                          {t("notAvailable")}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+            {filtered.slice(0, shown).map((p, i) => (
+              <StoreProductCard
+                key={p.id}
+                item={p}
+                index={i}
+                specLine={<CardSpecLine specs={p.specs} className="mt-1" />}
+                inCart={inCart(p.id)}
+                onAdd={(button) => addWithSignature(p, button)}
+                onBuy={() => buyNow(p)}
+              />
+            ))}
           </div>
 
           {shown < filtered.length ? (

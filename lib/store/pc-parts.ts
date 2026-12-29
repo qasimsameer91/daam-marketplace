@@ -39,31 +39,8 @@ export function listParts(category: PartCategory, brand: string, sort: PartSort)
   return [...list].sort((a, b) => Number(b.available) - Number(a.available) || byPrice(a, b));
 }
 
-/** Brands in a category, most items first. */
-export function partBrands(category: PartCategory): { key: string; name: string; count: number }[] {
-  const counts = new Map<string, { name: string; count: number }>();
-  for (const p of DAAM_PC_PARTS) {
-    if (p.category !== category) continue;
-    const k = brandKey(p.brand);
-    const cur = counts.get(k) ?? { name: p.brand, count: 0 };
-    counts.set(k, { name: cur.name, count: cur.count + 1 });
-  }
-  return [...counts]
-    .map(([key, v]) => ({ key, ...v }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-}
-
 export function partCounts(): Record<PartCategory, number> {
   const c = Object.fromEntries(PART_CATEGORIES.map((k) => [k, 0])) as Record<PartCategory, number>;
   for (const p of DAAM_PC_PARTS) c[p.category] += 1;
   return c;
-}
-
-/** First few spec values for the card: "NVIDIA RTX 5070 · 12GB GDDR7". */
-export function partSpecLine(p: StorePart): string {
-  return p.specs
-    .filter(([k]) => k !== "feature" && k !== "packaging")
-    .slice(0, 3)
-    .map(([, v]) => v)
-    .join(" · ");
 }

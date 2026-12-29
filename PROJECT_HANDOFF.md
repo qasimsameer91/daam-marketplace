@@ -1,5 +1,15 @@
 # Daam project handoff
 
+## 2026-12-30 — Claude (Opus 5.5, subagent "leather"): leather cases section (branch `feat/agent-leather`)
+
+- **Owner asked (voice):** sell top-quality leather cases for iPhone and every phone; cases costing ~Rs 1,500–2,000 sell at Rs 2,500 / 3,000 / 3,500. Correction: take them from **one** Pakistani store website and list them here.
+- **Supplier picked: Clair (clair.pk)**, compared with Casemart and Dynamite Accessories (research in `/home/claude/r2/leather/summary.md` + `catalogue.json`, not in the repo). All 803 Clair leather case listings are Rs 1,249–2,499; public stock per model/colour (Shopify feed). Cases are PU / leather-coated / unstated material; none genuine. Nobody was contacted, nothing bought, no photos copied.
+- **Data:** `lib/mock/daam-leather-cases.ts` (generated: 13 styles, 815 phone-model fits, 352 models; public, no supplier name/price/link) and `lib/mock/daam-leather-sources.ts` (`server-only`: Clair URL + price per `slug|model`; imported only by the test). Generator: `/home/claude/r2/leather/build_catalogue.py --ts <repo>` then prettier.
+- **Price rule** (owner's, exact): `leatherDaamPrice` in `lib/store/leather-cases.ts` (≤1,500→2,500; ≤2,000→3,000; ≤2,500→3,500; above→left out). Test checks every fit's price against its source price.
+- **Pages:** `/store/cases/leather` (hero, Shop by phone, Shop by style, grid with a "Your phone" picker + brand/style/colour/material/price pills; picking a phone shows that phone's price) and `/store/cases/leather/[slug]` (shared `SectionProductPage`; new optional props `buy`, `trust`, `badgeLabel`; phone + colour pickers; cart id `leather-<slug>|m:<model>|c:<colour>`; link to the Daam phone page when the store sells that phone). Icon tiles until Muse photos (`lib/mock/daam-leather-images.ts`, empty; `/cases/**` is already in remotePatterns). Strings: `LeatherCases` (en + ur).
+- **Checks (my runs):** lint ✓, typecheck ✓, tests ✓ (see PR for counts). Not checked: real-browser look (no dev server here); Vercel preview only.
+- **Open:** lead to link `/store/cases/leather` from `/store/cases` (owned by another agent); Alfalah branch must price `leather-` cart ids before card payments; order one sample per style before going live; Clair stock/prices are a 30 Dec snapshot (no daily watch yet).
+
 ## 2026-12-30 (00:20) — Claude (Opus 5.5, lead) + 10 agents: laptops, PC parts, custom case brought to phone level
 
 Owner sent a Claude Doc prompt ("laptops, PC parts and custom builds on Daam") and asked for 10 agents. Each agent worked in its own git worktree (/home/claude/wt/<name>, branch feat/agent-<name>); the lead reviewed and merged.

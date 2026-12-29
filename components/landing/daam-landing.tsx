@@ -2,9 +2,10 @@
 
 import { ArrowRight, ChevronRight, Grid2x2, Stethoscope } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { Link } from "@/lib/i18n/navigation";
+import { pic } from "./landing-pic";
 import { useApMotion } from "./use-ap-motion";
 
 export interface LandingPhone {
@@ -27,35 +28,16 @@ interface Props {
   brands: { slug: string; name: string; image?: string }[];
   /** Muse's full-bleed scenes for the four "why Daam" tabs, in tab order. */
   highlightImages?: string[];
-  /** "store": the same page inside the Daam Store, whose own header and footer frame it. */
-  mode?: "landing" | "store";
-  /** Extra sections placed after the brands (the store's catalog). */
-  children?: ReactNode;
-}
-
-/** Best cut-out picture of a phone: Muse's render, or its studio photo. */
-function pic(
-  p: LandingPhone,
-  view: "front" | "back" | "side" | "lineup" | "pair" = "front",
-): string {
-  return p.renders?.[view] ?? p.photos[view === "back" ? 1 : 0] ?? p.photos[0] ?? "";
 }
 
 /**
  * Daam landing page in Apple's flow: a quiet nav and ribbon, a big title with the row of models,
  * a hero card with floating 3D phones, the lineup cards, a dark flagship scene lit by a Three.js
  * beam, the "why Daam" highlights, brands and a closing call. Buttons stay in Daam's own colours.
+ * The Daam Store home has its own lighter page (store-home.tsx) without the scenes.
  */
-export function DaamLanding({
-  phones,
-  stats,
-  brands,
-  highlightImages,
-  mode = "landing",
-  children,
-}: Props) {
-  const store = mode === "store";
-  const shopHref = store ? "/store#all-phones" : "/store";
+export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
+  const shopHref = "/store";
   const t = useTranslations("Landing");
   const root = useRef<HTMLDivElement>(null);
   const beam = useRef<HTMLCanvasElement>(null);
@@ -96,41 +78,37 @@ export function DaamLanding({
 
   return (
     <div ref={root} className="ap">
-      {store ? null : (
-        <>
-          {/* NAV */}
-          <nav className="ap-nav" aria-label={t("navLabel")}>
-            <div className="ap-wrap ap-nav-in">
-              <Link href="/" prefetch={false} className="ap-logo">
-                [ DAAM ]
-              </Link>
-              <div className="ap-nav-links">
-                <Link href="/store" prefetch={false}>
-                  {t("navStore")}
-                </Link>
-                <Link href="/phone-doctor" prefetch={false}>
-                  {t("navDoctor")}
-                </Link>
-                <Link href="/sell" prefetch={false}>
-                  {t("navSell")}
-                </Link>
-                <Link href="/" prefetch={false}>
-                  {t("navMarket")}
-                </Link>
-              </div>
-            </div>
-          </nav>
-
-          {/* RIBBON */}
-          <p className="ap-ribbon">
-            {t("ribbon")}{" "}
+      {/* NAV */}
+      <nav className="ap-nav" aria-label={t("navLabel")}>
+        <div className="ap-wrap ap-nav-in">
+          <Link href="/" prefetch={false} className="ap-logo">
+            [ DAAM ]
+          </Link>
+          <div className="ap-nav-links">
             <Link href="/store" prefetch={false}>
-              {t("ribbonLink")}
-              <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
+              {t("navStore")}
             </Link>
-          </p>
-        </>
-      )}
+            <Link href="/phone-doctor" prefetch={false}>
+              {t("navDoctor")}
+            </Link>
+            <Link href="/sell" prefetch={false}>
+              {t("navSell")}
+            </Link>
+            <Link href="/" prefetch={false}>
+              {t("navMarket")}
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* RIBBON */}
+      <p className="ap-ribbon">
+        {t("ribbon")}{" "}
+        <Link href="/store" prefetch={false}>
+          {t("ribbonLink")}
+          <ChevronRight aria-hidden className="ap-chev rtl:rotate-180" />
+        </Link>
+      </p>
 
       <main>
         {/* TITLE + MODEL ROW */}
@@ -374,34 +352,26 @@ export function DaamLanding({
           </div>
         </section>
 
-        {children}
-
-        {store ? null : (
-          <>
-            {/* CLOSING */}
-            <section className="ap-wrap ap-final" aria-labelledby="ap-final-title">
-              <h2 id="ap-final-title" className="ap-h2 ap-rise">
-                {t("fA")} <span className="ap-grey">{t("fB")}</span>
-              </h2>
-              <Link href="/store" prefetch={false} className="ap-btn">
-                {t("ctaShop")}
-                <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
-              </Link>
-            </section>
-          </>
-        )}
+        {/* CLOSING */}
+        <section className="ap-wrap ap-final" aria-labelledby="ap-final-title">
+          <h2 id="ap-final-title" className="ap-h2 ap-rise">
+            {t("fA")} <span className="ap-grey">{t("fB")}</span>
+          </h2>
+          <Link href="/store" prefetch={false} className="ap-btn">
+            {t("ctaShop")}
+            <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
+          </Link>
+        </section>
       </main>
 
-      {store ? null : (
-        <footer className="ap-foot">
-          <div className="ap-wrap ap-foot-in">
-            <span>[ DAAM ] · {t("footer")}</span>
-            <Link href="/" prefetch={false}>
-              {t("footerLink")}
-            </Link>
-          </div>
-        </footer>
-      )}
+      <footer className="ap-foot">
+        <div className="ap-wrap ap-foot-in">
+          <span>[ DAAM ] · {t("footer")}</span>
+          <Link href="/" prefetch={false}>
+            {t("footerLink")}
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }

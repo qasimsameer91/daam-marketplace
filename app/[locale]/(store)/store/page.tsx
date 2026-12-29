@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
-import { DaamLanding } from "@/components/landing/daam-landing";
+import { StoreHome } from "@/components/landing/store-home";
 import { getLandingProps } from "@/lib/landing/data";
 import { Link } from "@/lib/i18n/navigation";
 import { formatPKR } from "@/lib/domain/pricing";
@@ -89,8 +89,10 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
     );
   }
 
+  // Store home: hero, brands, tiles and the catalogue first; picture sections load under it.
+  const { phones: featured, brands: brandTiles, highlightImages } = getLandingProps();
   return (
-    <DaamLanding mode="store" {...getLandingProps()}>
+    <StoreHome phones={featured} brands={brandTiles} highlightImages={highlightImages}>
       {/* STORE TILES: Muse's scenes, one door each. */}
       <section className="ap-wrap ap-tiles-sec ap-store-tiles" aria-labelledby="ap-tiles-title">
         <h2 id="ap-tiles-title" className="ap-h2 ap-rise">
@@ -133,6 +135,6 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
           <div className="ap-catalog">{catalog}</div>
         </div>
       </section>
-    </DaamLanding>
+    </StoreHome>
   );
 }

@@ -29,15 +29,12 @@ export function CardSpecLine({
   if (values) {
     if (values.length === 0) return null;
     return (
-      // dir="ltr" on the box itself so the ellipsis falls at the end in Urdu too.
-      <span
-        dir="ltr"
-        className={cn(
-          "block truncate text-[12px] leading-snug text-[#86868b] rtl:text-right",
-          className,
-        )}
-      >
-        {values.join(" · ")}
+      // The values are Latin (sizes, codes): an LTR box so the ellipsis falls at their end,
+      // inside a block that still lines up with the name in Urdu.
+      <span className={cn("block text-[12px] leading-snug text-[#86868b]", className)}>
+        <span dir="ltr" className="inline-block max-w-full truncate align-top">
+          {values.join(" · ")}
+        </span>
       </span>
     );
   }

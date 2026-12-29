@@ -28,7 +28,6 @@ export function StorePurchase({
   priceUnknown,
   colors,
   variants,
-  soundToggle,
 }: {
   item: Omit<CartItem, "qty" | "color" | "colorHex" | "variant">;
   available: boolean;
@@ -36,7 +35,6 @@ export function StorePurchase({
   priceUnknown: boolean;
   colors: StoreColor[];
   variants: VariantOption[];
-  soundToggle?: ReactNode;
 }) {
   const t = useTranslations("DaamStore");
   const pricedVariant = variants.find((v) => v.priced) ?? null;
@@ -70,7 +68,6 @@ export function StorePurchase({
           >
             {priceLabel}
           </span>
-          {soundToggle}
         </div>
         {variants.length > 1 && pricedVariant && hasPrice && !priceUnknown ? (
           <p className="text-[13px] text-muted-foreground">

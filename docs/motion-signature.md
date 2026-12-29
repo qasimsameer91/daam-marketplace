@@ -2,13 +2,12 @@
 
 One short, recognisable motion used everywhere (the way Netflix uses its "N"): **the `[ DAAM ]`
 brackets snap in and a lime shine sweeps across.** On add-to-cart the same idea plays on the
-product: the phone photo turns slightly, flies into the cart icon, and the price tag shines with
-a soft "tick".
+product: the phone photo turns slightly, flies into the cart icon, and the price tag shines.
 
 | Where | What plays | Code |
 | --- | --- | --- |
-| Add to cart (store grid cards, product page) | photo flight → badge bounce → price shine → tick | `hooks/use-add-to-cart-signature.ts`, `components/motion/daam-signature/play-add-to-cart.ts` |
-| Page open (store header logo, store intro cover) | mark snap + shine, then the STORE tag | `components/store/store-logo.tsx` (`signature`), `StoreIntro` |
+| Add to cart (store grid cards, product page) | photo flight → badge bounce → price shine | `hooks/use-add-to-cart-signature.ts`, `components/motion/daam-signature/play-add-to-cart.ts` |
+| Page open (store header logo) | mark snap + shine, then the STORE tag | `components/store/store-logo.tsx` (`signature`) |
 | Loading (store + product loading screens) | mark on a 1.6 s loop | `DaamSignatureLoader` / `DaamSignatureMark play="loop"` |
 | End of reels | 1080×1920 end-card, 2 s loop | `public/brand/daam-signature-endcard.html`, poster `public/brand/daam-signature-poster.svg` |
 
@@ -32,12 +31,12 @@ the shine sweeps at 24–56%.
 | --- | --- |
 | 0 | cart is written (always, before any motion); a copy of the visible phone photo appears on top |
 | 0–760 | copy flies along a quadratic arc (lifted 40–200px above the higher end) into the visible cart icon; turns up to ~20° on Y towards the cart, leans ~7° on Z, shrinks to the icon's size, fades in the last 20% |
-| 760 | copy removed; cart icon rings and the badge bounces (`useCartBump`, held until now); tick plays |
+| 760 | copy removed; cart icon rings and the badge bounces (`useCartBump`, held until now) |
 | 760–1220 | light streak sweeps across the price tag in reading direction |
 
 Total ≈ 1.2 s. If the photo is off-screen (e.g. scrolled past the gallery on a phone), the flight
 starts from a 96px box on the tapped button. If no cart icon is visible, or the browser has no
-Web Animations API, the cart is still written and only the shine + tick play.
+Web Animations API, the cart is still written and only the shine plays.
 
 ## Easing
 
@@ -56,19 +55,15 @@ Web Animations API, the cart is still written and only the shine + tick play.
 
 Lime only ever sits **behind** ink text, never as text on a light ground.
 
-## RTL, reduced motion, sound
+## RTL, reduced motion
 
 - **RTL (Urdu):** the mark is the logo and stays LTR. The flight follows the real geometry (the
   header cart is on the left in Urdu) and the turn always leans towards the cart; the price shine
   sweeps right → left.
 - **Reduced motion:** no flight, no shine, no bracket snap. Add to cart = photo and price dip in
   opacity for 240ms and the badge blinks. The loader becomes a gentle opacity pulse.
-- **Sound:** a ~70ms two-partial chirp (triangle 1900→1250 Hz + sine 3800→3000 Hz) made with
-  Web Audio — no audio file. Plays **only** on the user's add-to-cart tap (scheduled to land with
-  the photo), never on page load. Quiet: peak gain 0.042 (35% of a 0.12 cap). Toggle with the
-  speaker button in the store header (phones: next to Sort on the store home and next to the
-  price on product pages); remembered in `localStorage["daam-sound-v1"]`. Default on, except
-  default off for people whose device asks for reduced motion.
+- **Sound:** none. The store has no add-to-cart sound and no first-visit logo cover; pages
+  render straight away.
 
 ## Reel end-card
 

@@ -2689,5 +2689,105 @@
       "underBudget": "Saves you {saving} of your budget",
       "fitsBudget": "Fits your budget"
     }
+  },
+  "PcBuild": {
+    "metaTitle": "PC builder",
+    "metaDescription": "Build a PC from parts in stock at Daam. Choose a budget and a use, or pick each part. We check that the parts fit together.",
+    "back": "All PC parts",
+    "titleA": "Build your PC.",
+    "titleB": "We check every part fits.",
+    "intro": "Give us a budget and what the PC is for, or pick each part yourself. Only parts in stock today.",
+    "modesLabel": "How do you want to build?",
+    "tabAuto": "Build for me",
+    "tabPick": "Pick my own",
+    "budgetTitle": "Your budget",
+    "budgetUpTo": "Up to {price}",
+    "useTitle": "What is it for?",
+    "use": {
+      "gaming1080": "Gaming at 1080p",
+      "gaming1440": "Gaming at 1440p or 4K",
+      "editing": "Video editing",
+      "office": "Office and study"
+    },
+    "useHint": {
+      "gaming1080": "Most of the money goes to the graphics card.",
+      "gaming1440": "A bigger graphics card, with at least 12GB of video memory.",
+      "editing": "A strong processor, more memory and a 1TB or bigger SSD.",
+      "office": "No graphics card: the processor's own graphics run the screen."
+    },
+    "monitorToggle": "Add a monitor",
+    "monitorHint": "The monitor comes out of the same budget.",
+    "build": "Build my PC",
+    "building": "Building…",
+    "emptyTitle": "Your build will show here",
+    "emptyBody": "Choose a budget and a use, then tap Build my PC.",
+    "resultTitle": "Your suggested build",
+    "resultFor": "{use} · up to {budget}",
+    "overBudget": "This is the cheapest build that works for this use, and it costs {extra} more than your budget.",
+    "noBuild": "We can't put a working build together from the parts in stock right now. Try another use, or pick parts yourself.",
+    "autoNote": "Suggested builds only use parts in stock whose fit we can confirm from their specs. Pick my own shows every part in stock.",
+    "editParts": "Change parts",
+    "slot": {
+      "cpu": "Processor (CPU)",
+      "motherboard": "Motherboard",
+      "ram": "Memory (RAM)",
+      "ssd": "Storage (SSD)",
+      "gpu": "Graphics card",
+      "psu": "Power supply",
+      "monitor": "Monitor"
+    },
+    "optional": "Optional",
+    "choose": "Choose…",
+    "noneGpu": "None: use the processor's graphics",
+    "noneMonitor": "No monitor",
+    "noFit": "doesn't fit",
+    "noOptions": "None in stock right now.",
+    "viewPart": "View part",
+    "updating": "Updating…",
+    "pickStart": "Start from a suggested build",
+    "pickEmpty": "Choose parts to see the total and the fit checks.",
+    "total": "Total",
+    "partsCount": "{n, plural, one {# part} other {# parts}}",
+    "left": "{amount} left in your budget",
+    "addAll": "Add whole build to cart",
+    "added": "Build added to your cart",
+    "goCart": "Go to cart",
+    "notIncluded": "Case and CPU cooler not included yet: the Daam Store doesn't sell them yet.",
+    "notChecked": "We check the socket, memory and power. Case size, cooler and SSD slots aren't checked: ask Daam before you order.",
+    "powerRule": "Power estimate: the graphics card maker's recommended power supply when listed; otherwise card power + processor + 100W spare.",
+    "checksTitle": "Does it fit?",
+    "summary": {
+      "ok": "Socket, memory and power all check out.",
+      "problem": "Something in this build doesn't fit.",
+      "unknown": "We can't confirm every fit from the specs."
+    },
+    "status": {
+      "ok": "Fits",
+      "problem": "Doesn't fit",
+      "unknown": "Can't confirm",
+      "pending": "Waiting"
+    },
+    "checkName": {
+      "socket": "Socket",
+      "memory": "Memory",
+      "power": "Power",
+      "graphics": "Screen output"
+    },
+    "check": {
+      "socketOk": "Processor and motherboard both use {socket}.",
+      "socketProblem": "The processor uses {cpu} but the motherboard is {board}.",
+      "memoryOk": "{type} memory, which the motherboard takes.",
+      "memoryType": "The motherboard takes {board}, but this memory is {ram}.",
+      "memoryLaptop": "This is laptop memory (SO-DIMM). It doesn't fit a desktop motherboard.",
+      "powerOk": "{psu}W power supply; this build needs about {need}W.",
+      "powerProblem": "This build needs about {need}W, but the power supply is {psu}W.",
+      "graphicsOk": "No graphics card: the screen runs on the processor's built-in graphics.",
+      "graphicsProblem": "This processor has no built-in graphics. Add a graphics card, or the screen stays blank.",
+      "unknown": "Can't confirm from the specs: check with Daam.",
+      "pendingSocket": "Choose a processor and a motherboard.",
+      "pendingMemory": "Choose memory and a motherboard.",
+      "pendingPower": "Choose a power supply and a processor or graphics card.",
+      "pendingGraphics": "Choose a processor."
+    }
   }
 }

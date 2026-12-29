@@ -108,12 +108,6 @@ export function StoreTopBar({ brands }: { brands: { slug: string; name: string }
   );
 }
 
-/** Honest status line under the store header. */
-export function StoreNotice() {
-  const t = useTranslations("DaamStore");
-  return <div className="ap-gribbon">{t("orderingNotice")}</div>;
-}
-
 /** Store's own bottom bar on phones: store home, search, cart, back to the marketplace. */
 export function StoreMobileNav() {
   const t = useTranslations("DaamStore");

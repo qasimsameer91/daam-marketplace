@@ -26,7 +26,10 @@ export function parseDimensions(raw: string | undefined): { width: number; heigh
 /** How many camera lenses the spec lists ("50 MP + 12 MP + 10 MP" → 3), 1–4. */
 export function lensCount(mainCamera: string | undefined): number {
   if (!mainCamera) return 2;
-  const n = (mainCamera.match(/\d+(?:\.\d+)?\s*MP/gi) ?? []).length;
+  const word = mainCamera.match(/\b(dual|triple|quad)\b/i)?.[1]?.toLowerCase();
+  if (word) return { dual: 2, triple: 3, quad: 4 }[word as "dual" | "triple" | "quad"];
+  // "48 + 48 + 48 MP" and "50 MP + 12 MP" both list one number per lens, joined by "+".
+  const n = mainCamera.split("+").filter((part) => /\d/.test(part)).length;
   return Math.min(4, Math.max(1, n || 1));
 }
 

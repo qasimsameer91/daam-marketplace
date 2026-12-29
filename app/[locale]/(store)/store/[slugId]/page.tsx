@@ -6,6 +6,7 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CardSpecLine } from "@/components/store/card-spec-line";
+import { StoreOverview } from "@/components/store/store-overview";
 import { StorePurchase } from "@/components/store/store-purchase";
 import { StoreViewBeacon } from "@/components/store/store-view-beacon";
 import { formatPKR } from "@/lib/domain/pricing";
@@ -188,9 +189,11 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
           </div>
         </div>
 
+        <StoreOverview name={phone.modelName} specs={full} locale={appLocale} />
+
         <section
           aria-labelledby="store-specs"
-          className="store-scroll-in mt-12 max-w-4xl border border-border bg-white p-6"
+          className="mt-12 max-w-4xl border border-border bg-white p-6"
         >
           <h2 id="store-specs" className="mb-4 font-display text-xl font-extrabold">
             {t("specsTitle")}

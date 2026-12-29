@@ -41,7 +41,7 @@ describe("StoreCartView", () => {
     );
   });
 
-  it("shows line subtotals and a summary, keeps checkout off, and undoes a remove", async () => {
+  it("shows line subtotals and a summary, links to checkout, and undoes a remove", async () => {
     writeCart([
       {
         id: "a",
@@ -60,7 +60,8 @@ describe("StoreCartView", () => {
     expect(screen.getByText("Rs 200,000 each")).toBeInTheDocument();
     expect(screen.getAllByText("Rs 550,000").length).toBeGreaterThan(0);
     expect(screen.getByText("Calculated at checkout")).toBeInTheDocument();
-    for (const b of screen.getAllByRole("button", { name: /Checkout/ })) expect(b).toBeDisabled();
+    for (const a of screen.getAllByRole("link", { name: /Checkout/ }))
+      expect(a).toHaveAttribute("href", expect.stringContaining("/store/checkout"));
 
     fireEvent.click(screen.getByRole("button", { name: "Remove Pixel 9 from cart" }));
     expect(readCart().map((i) => i.id)).toEqual(["a"]);

@@ -34,8 +34,8 @@ import { splitVariant } from "@/lib/store/search";
 
 /**
  * Cart: photo, name/variant, quantity stepper and line subtotal per phone; an order summary
- * (sticky on desktop) and a sticky checkout bar on phones. Checkout stays off until online
- * payment exists, and nothing here sends an order.
+ * (sticky on desktop) and a sticky checkout bar on phones. Checkout opens the card-only
+ * checkout page; nothing here sends an order.
  */
 export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
   const t = useTranslations("DaamStore");
@@ -123,7 +123,7 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
             </div>
           </dl>
           <CheckoutButton />
-          <p className="text-[13px] text-slate">{t("checkoutSoon")}</p>
+          <p className="text-[13px] text-slate">{t("checkoutCardOnly")}</p>
           <ul className="flex flex-col gap-2 border-t border-border pt-4 text-[13px] font-semibold">
             {[
               { Icon: PackageCheck, label: t("hlSealed") },
@@ -160,32 +160,17 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
 function CheckoutButton({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("DaamStore");
   return (
-    <button
-      type="button"
-      disabled
-      title={t("checkoutSoonShort")}
+    <Link
+      href="/store/checkout"
       className={
         compact
-          ? "inline-flex min-h-12 shrink-0 flex-col items-center justify-center border border-border bg-lime px-4 leading-tight font-bold text-ink disabled:cursor-not-allowed disabled:opacity-70"
-          : "inline-flex min-h-12 items-center justify-center gap-2 border border-border bg-lime font-bold text-ink disabled:cursor-not-allowed disabled:opacity-60"
+          ? "inline-flex min-h-12 shrink-0 items-center justify-center gap-1.5 border border-border bg-lime px-5 text-[15px] font-bold text-ink"
+          : "inline-flex min-h-12 items-center justify-center gap-2 border border-border bg-lime font-bold text-ink"
       }
     >
-      {compact ? (
-        <>
-          <span className="inline-flex items-center gap-1.5 text-[14px]">
-            <Lock aria-hidden className="size-3.5" />
-            {t("checkout")}
-          </span>
-          <span className="text-[10px] font-semibold">{t("checkoutSoonShort")}</span>
-        </>
-      ) : (
-        <>
-          <Lock aria-hidden className="size-4" />
-          {t("checkout")}
-          <span className="sr-only">· {t("checkoutSoonShort")}</span>
-        </>
-      )}
-    </button>
+      <Lock aria-hidden className="size-4" />
+      {t("checkout")}
+    </Link>
   );
 }
 

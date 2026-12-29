@@ -10,7 +10,7 @@ import { addToCart, type CartItem } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 
 /**
- * Buy / Add-to-cart for one Daam Store phone. Buy now adds it and opens the cart (no flight:
+ * Buy / Add-to-cart for one Daam Store phone. Buy now adds it and opens checkout (no flight:
  * the page changes straight away). Add to cart plays the Daam signature; the product page wraps
  * the gallery and this box in `data-signature-card`.
  */
@@ -98,7 +98,7 @@ export function StoreBuyBox({
         type="button"
         onClick={() => {
           addToCart(item);
-          router.push("/store/cart");
+          router.push("/store/checkout");
         }}
         className="store-press inline-flex min-h-12 flex-1 items-center justify-center border border-border bg-lime text-[15px] font-bold text-ink"
       >

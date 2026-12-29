@@ -1832,7 +1832,6 @@
     "itemsCount": "{count, plural, one {# item} other {# items}}",
     "cartTotal": "Total",
     "checkout": "Checkout",
-    "checkoutSoon": "Checkout opens once online payment is connected. Your cart stays saved on this device.",
     "specGroups": {
       "performance": "Performance",
       "display": "Display",
@@ -1893,7 +1892,6 @@
     "deliveryAtCheckout": "Calculated at checkout",
     "totalBeforeDelivery": "Total before delivery",
     "checkoutBar": "Cart total and checkout",
-    "checkoutSoonShort": "Opens soon",
     "removedFromCart": "{name} removed from your cart",
     "undo": "Undo",
     "lineSubtotal": "Subtotal for this phone",
@@ -1901,7 +1899,76 @@
     "qtyFor": "Quantity of {name}",
     "qtyLabel": "Quantity",
     "maxQty": "Up to {max} per phone",
-    "removeItem": "Remove {name} from cart"
+    "removeItem": "Remove {name} from cart",
+    "checkoutCardOnly": "Card payment only. Your details and card go on the next steps.",
+    "overview": {
+      "eyebrow": "Overview",
+      "title": "{name} at a glance.",
+      "intro": "Launched {date}. The numbers that matter most; the full list is below.",
+      "introNoDate": "The numbers that matter most; the full list is below.",
+      "display": "Display",
+      "camera": "Main camera",
+      "battery": "Battery",
+      "performance": "Performance",
+      "front": "{mp} front camera",
+      "charging": "{w} charging"
+    },
+    "checkoutPage": {
+      "title": "Checkout",
+      "backToCart": "Back to cart",
+      "empty": "Your cart is empty. Add a phone to check out.",
+      "browse": "Browse phones",
+      "payTitle": "Payment",
+      "cardOnly": "Debit or credit card",
+      "cardHow": "Visa and Mastercard. You type your card on the bank's secure payment page, not on Daam.",
+      "cardSafe": "Daam never sees or stores your card number.",
+      "detailsTitle": "Your details and delivery address",
+      "fullName": "Full name",
+      "phone": "Mobile number",
+      "phoneHint": "For delivery calls, e.g. 0300 1234567",
+      "email": "Email",
+      "emailHint": "Your order confirmation goes here.",
+      "city": "City",
+      "address": "Full address",
+      "addressHint": "House, street, area and a landmark.",
+      "notes": "Delivery notes",
+      "optional": "optional",
+      "summary": "Your order",
+      "subtotal": "Subtotal ({count, plural, one {# item} other {# items}})",
+      "delivery": "Delivery",
+      "deliveryNote": "Shown before you pay",
+      "total": "Total",
+      "pay": "Pay {amount} by card",
+      "notOpen": "Card payment opens soon. Nothing was sent or charged, and your cart is still saved.",
+      "redirecting": "Taking you to the secure card page…",
+      "noCod": "No cash on delivery. Orders are paid by card only.",
+      "err": {
+        "fullName": {
+          "required": "Enter your full name.",
+          "invalid": "Enter your full name (3 to 80 letters)."
+        },
+        "phone": {
+          "required": "Enter your mobile number.",
+          "invalid": "Enter a Pakistani mobile number, e.g. 0300 1234567."
+        },
+        "email": {
+          "required": "Enter your email.",
+          "invalid": "Enter a valid email, e.g. name@example.com."
+        },
+        "city": {
+          "required": "Enter your city.",
+          "invalid": "City name is too long."
+        },
+        "address": {
+          "required": "Enter your full address.",
+          "invalid": "Add house, street and area (at least 10 letters)."
+        },
+        "notes": {
+          "required": "",
+          "invalid": "Keep notes under 300 letters."
+        }
+      }
+    }
   },
   "Brands": {
     "taglines": {

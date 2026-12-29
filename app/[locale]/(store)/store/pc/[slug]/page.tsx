@@ -10,6 +10,7 @@ import { productOfferJsonLd } from "@/lib/seo/json-ld";
 import { findPart, partHref } from "@/lib/store/pc-parts";
 import { partCardSpecs } from "@/lib/store/section-facets";
 import { partOverviewTiles } from "@/lib/store/section-overview";
+import { partGallery, partImage } from "@/lib/store/section-images";
 import { similarItems } from "@/lib/store/similar-items";
 import { absoluteUrl } from "@/lib/site";
 
@@ -86,6 +87,7 @@ export default async function PartPage({ params }: PageProps<"/[locale]/store/pc
   const tp = await getTranslations("SectionProduct");
   const store = await getTranslations("DaamStore");
   const href = partHref(p);
+  const photos = partGallery(p.slug);
 
   const specRows: [string, string][] = [
     [store("specBrand"), p.brand],
@@ -103,6 +105,7 @@ export default async function PartPage({ params }: PageProps<"/[locale]/store/pc
     name: s.name,
     price: s.price,
     specs: partCardSpecs(s),
+    image: partImage(s.slug),
   }));
 
   return (
@@ -113,6 +116,7 @@ export default async function PartPage({ params }: PageProps<"/[locale]/store/pc
       available={p.available}
       cartId={`pc-${p.slug}`}
       href={href}
+      images={photos}
       renderIcon={(className) => <PartIcon category={p.category} className={className} />}
       crumbs={[
         { label: t("title"), href: "/store/pc" },
@@ -130,7 +134,7 @@ export default async function PartPage({ params }: PageProps<"/[locale]/store/pc
         name: p.name,
         brand: p.brand,
         url: absoluteUrl(appLocale, href),
-        image: null,
+        image: photos[0] ?? null,
         pricePkr: p.price,
         condition: "brand_new",
         sold: !p.available,

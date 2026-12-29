@@ -10,6 +10,7 @@ import { productOfferJsonLd } from "@/lib/seo/json-ld";
 import { BRAND_NAMES, findLaptop, laptopHref } from "@/lib/store/laptops";
 import { laptopCardSpecs } from "@/lib/store/section-facets";
 import { laptopOverviewTiles } from "@/lib/store/section-overview";
+import { laptopGallery, laptopImage } from "@/lib/store/section-images";
 import { similarItems } from "@/lib/store/similar-items";
 import { absoluteUrl } from "@/lib/site";
 
@@ -47,6 +48,7 @@ export default async function LaptopPage({ params }: PageProps<"/[locale]/store/
   const store = await getTranslations("DaamStore");
   const brand = BRAND_NAMES[l.brand] ?? l.brand;
   const href = laptopHref(l);
+  const photos = laptopGallery(l.slug);
 
   const specRows: [string, string][] = [
     [store("specBrand"), brand],
@@ -62,6 +64,7 @@ export default async function LaptopPage({ params }: PageProps<"/[locale]/store/
     name: s.name,
     price: s.price,
     specs: laptopCardSpecs(s),
+    image: laptopImage(s.slug),
   }));
 
   return (
@@ -72,6 +75,7 @@ export default async function LaptopPage({ params }: PageProps<"/[locale]/store/
       available={l.available}
       cartId={`laptop-${l.slug}`}
       href={href}
+      images={photos}
       renderIcon={(className) => <Laptop aria-hidden className={className} strokeWidth={1.1} />}
       crumbs={[
         { label: t("title"), href: "/store/laptops" },
@@ -86,7 +90,7 @@ export default async function LaptopPage({ params }: PageProps<"/[locale]/store/
         name: l.name,
         brand,
         url: absoluteUrl(appLocale, href),
-        image: null,
+        image: photos[0] ?? null,
         pricePkr: l.price,
         condition: "brand_new",
         sold: !l.available,

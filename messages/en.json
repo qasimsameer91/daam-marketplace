@@ -2696,6 +2696,7 @@
       "monitor": "Similar monitors at this price"
     },
     "metaDesc": "{name}, brand new in a sealed box, for {price} at the Daam Store. Sold and backed by Daam.",
-    "metaDescOut": "{name} at the Daam Store. Out of stock right now; stock is checked every day."
+    "metaDescOut": "{name} at the Daam Store. Out of stock right now; stock is checked every day.",
+    "photoAlt": "{name}, photo {n} of {total}"
   }
 }

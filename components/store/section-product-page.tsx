@@ -25,6 +25,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { CatalogImage } from "@/components/daam/catalog-image";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CardSpecLine } from "@/components/store/card-spec-line";
@@ -87,6 +88,8 @@ export interface SectionSimilarItem {
   name: string;
   price: number;
   specs: string[];
+  /** Hero photo, or null for the icon tile. */
+  image: string | null;
 }
 
 /**
@@ -101,7 +104,7 @@ export async function SectionProductPage({
   available,
   cartId,
   href,
-  image = null,
+  images = [],
   renderIcon,
   crumbs,
   tiles,
@@ -118,8 +121,8 @@ export async function SectionProductPage({
   /** Cart line id: `laptop-<slug>` or `pc-<slug>`. */
   cartId: string;
   href: string;
-  /** Product photo, when one exists. Without it the page shows a sand tile with the section icon. */
-  image?: string | null;
+  /** Studio photos, hero first. Without any the page shows a sand tile with the section icon. */
+  images?: readonly string[];
   /** Draws the section icon (Laptop icon or PartIcon) at the given size class. */
   renderIcon: (className: string) => ReactNode;
   /** Breadcrumb after "Daam Store": section, then brand or category. */
@@ -189,8 +192,17 @@ export async function SectionProductPage({
           className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12"
         >
           <div data-signature-image className="min-w-0">
-            {image ? (
-              <ListingGallery images={[{ src: image, alt: name }]} title={name} />
+            {images.length > 0 ? (
+              <ListingGallery
+                images={images.map((src, i) => ({
+                  src,
+                  alt:
+                    images.length > 1
+                      ? t("photoAlt", { name, n: i + 1, total: images.length })
+                      : name,
+                }))}
+                title={name}
+              />
             ) : (
               <div className="grid aspect-[4/3] place-items-center bg-sand text-ink/40">
                 <div className="flex flex-col items-center gap-3 px-6 text-center">
@@ -240,7 +252,7 @@ export async function SectionProductPage({
               ) : null}
             </div>
             <StoreBuyBox
-              item={{ id: cartId, name, price, image, href }}
+              item={{ id: cartId, name, price, image: images[0] ?? null, href }}
               available={available}
               comingSoon={false}
             />
@@ -314,7 +326,18 @@ export async function SectionProductPage({
                   className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="relative grid aspect-[4/3] place-items-center overflow-hidden border-b border-border bg-sand text-ink/40">
-                    {renderIcon("size-12")}
+                    {p.image ? (
+                      <CatalogImage
+                        src={p.image}
+                        alt={p.name}
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                        className="store-photo object-cover"
+                      />
+                    ) : (
+                      renderIcon("size-12")
+                    )}
                   </div>
                   <div className="p-3">
                     <div className="truncate font-display text-[15px] font-bold">{p.name}</div>

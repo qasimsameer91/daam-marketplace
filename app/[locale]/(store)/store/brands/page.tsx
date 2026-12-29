@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { Link } from "@/lib/i18n/navigation";
+import { brandTileImage } from "@/lib/landing/data";
 import { brands, daamListings } from "@/lib/mock/marketplace";
 import { storeReveal } from "@/lib/store/motion";
 
@@ -10,7 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${t("brandsTitle")} | ${t("storeName")}` };
 }
 
-/** Store "Brands" tab: every brand with stock, its phone count and a hero photo. */
+/**
+ * Store "Brands" tab: every brand with stock and its phone count, on Muse's brand tiles (the
+ * same tiles as the marketplace's brands page). Brands without a tile fall back to a stock photo.
+ */
 export default async function StoreBrandsPage() {
   const t = await getTranslations("DaamStore");
   const tiles = brands
@@ -23,47 +27,48 @@ export default async function StoreBrandsPage() {
     .sort((a, b) => b.count - a.count);
 
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 py-8 md:px-8 lg:px-10">
-      <h1 className="mb-6 font-display text-[clamp(28px,3.6vw,44px)] font-extrabold tracking-[-1px]">
-        {t("brandsTitle")}
-      </h1>
-      {tiles.length === 0 ? (
-        <p className="border border-border bg-white p-6 text-sm">{t("noResults")}</p>
-      ) : (
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {tiles.map((b, i) => {
-            const reveal = storeReveal(i);
-            return (
-              <li key={b.slug} style={reveal.style} className={reveal.className}>
-                <Link
-                  href={`/store?brand=${b.slug}`}
-                  prefetch={false}
-                  className="store-lift group flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className="relative aspect-square overflow-hidden border-b border-border bg-sand">
-                    {b.cover ? (
-                      <CatalogImage
-                        src={b.cover}
-                        alt=""
-                        fill
-                        loading="lazy"
-                        sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
-                        className="store-photo object-cover"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="flex items-center justify-between gap-2 p-3">
-                    <span className="font-display text-[16px] font-extrabold">{b.name}</span>
-                    <span className="font-mono text-[12px] font-bold">
-                      {t("brandCount", { count: b.count })}
+    <div className="ap ap-store ap-store-brands">
+      <main className="ap-wrap ap-store-list">
+        <h1 className="ap-store-title">{t("brandsTitle")}</h1>
+        {tiles.length === 0 ? (
+          <p className="ap-store-count">{t("noResults")}</p>
+        ) : (
+          <ul className="ap-brand-list ap-brand-page">
+            {tiles.map((b, i) => {
+              const reveal = storeReveal(i);
+              const image = brandTileImage(b.slug) ?? b.cover;
+              return (
+                <li key={b.slug} style={reveal.style} className={reveal.className}>
+                  <Link
+                    href={`/store?brand=${b.slug}`}
+                    prefetch={false}
+                    className="ap-brand ap-brand-tile outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="ap-brand-img">
+                      {image ? (
+                        <CatalogImage
+                          src={image}
+                          alt=""
+                          fill
+                          loading="lazy"
+                          sizes="120px"
+                          className="object-contain"
+                        />
+                      ) : (
+                        <span className="ap-brand-mark" aria-hidden>
+                          {b.name.charAt(0)}
+                        </span>
+                      )}
                     </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </main>
+                    <span>{b.name}</span>
+                    <span className="ap-brand-meta">{t("brandCount", { count: b.count })}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </main>
+    </div>
   );
 }

@@ -5,9 +5,17 @@ import { ListingCard } from "@/components/daam/listing-card";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/i18n/navigation";
 import { cities, mockNow, type MockListing } from "@/lib/mock/marketplace";
+import { cn } from "@/lib/utils";
 
 /** Grid of listing cards with localized city names and an empty state. */
-export function ListingGrid({ listings }: { listings: MockListing[] }) {
+export function ListingGrid({
+  listings,
+  className,
+}: {
+  listings: MockListing[];
+  /** Extra classes for the grid (e.g. the landing's soft cards, `ap-mcards`). */
+  className?: string;
+}) {
   const market = useTranslations("Market");
   const t = useTranslations("Profile");
 
@@ -27,7 +35,7 @@ export function ListingGrid({ listings }: { listings: MockListing[] }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+    <div className={cn("grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4", className)}>
       {listings.map((l) => {
         const known = cities.find((c) => c === l.citySlug);
         return (

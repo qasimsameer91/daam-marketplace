@@ -1542,7 +1542,12 @@
 .ap.ap-static,
 .ap.ap-browse,
 .ap.ap-login,
-.ap.ap-listing {
+.ap.ap-listing,
+.ap.ap-shops,
+.ap.ap-shop,
+.ap.ap-profile,
+.ap.ap-boxpacked,
+.ap.ap-404 {
   min-height: auto;
 }
 .ap-static-body a:not([class]) {
@@ -1616,4 +1621,167 @@
   box-shadow:
     0 0 0 1px var(--ap-line),
     0 10px 30px -18px rgb(0 0 0 / 0.3);
+}
+
+/* ===== Shops, a shop's page, seller profiles, box-packed, store brands, 404 and admin sign-in ===== */
+.ap-sub-h {
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+/* search pill (shops directory) */
+.ap-search {
+  display: flex;
+  gap: 10px;
+  max-width: 760px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.ap-search-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px;
+  border-radius: 980px;
+  background: var(--ap-band);
+}
+.ap-search .ap-btn {
+  justify-content: center;
+}
+/* shop cards: soft grey, no outline */
+.ap-shop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+@media (min-width: 1024px) {
+  .ap-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ap-shop-card {
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--ap-band);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ap-shop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.3);
+}
+.ap-shop-tile {
+  border-radius: 18px;
+  overflow: hidden;
+}
+.ap-shop-stats {
+  border-radius: 22px;
+  background: var(--ap-band);
+}
+.ap-shop-stats > div,
+.ap-shop-side .border-t {
+  border-color: var(--ap-line);
+}
+.ap-shop-side {
+  border-radius: 28px;
+  background: var(--ap-band);
+}
+.ap-shop-band {
+  border-radius: 28px;
+  background: var(--ap-band);
+  padding: clamp(22px, 3.4vw, 44px);
+}
+/* seller profile header */
+.ap-profile-head {
+  border-radius: 28px;
+  background: var(--ap-band);
+  padding: clamp(24px, 3.6vw, 44px);
+}
+/* listing cards on a white page: grey instead of white */
+.ap-mcards.ap-mcards-soft > * {
+  background: var(--ap-band);
+}
+.ap-mcards.ap-mcards-soft :is(span, div).border {
+  background: #fff;
+}
+@media (max-width: 359px) {
+  .ap-mcards {
+    grid-template-columns: 1fr;
+  }
+}
+/* reviews and the seller-dashboard note: soft cards */
+:is(.ap-shop, .ap-profile) .rounded-card.border {
+  border-color: transparent;
+  border-radius: 22px;
+  background: var(--ap-band);
+}
+.ap-shop .ap-shop-band .rounded-card.border {
+  background: #fff;
+}
+/* Daam / sellers switch (box-packed) */
+.ap-seg {
+  display: flex;
+  gap: 4px;
+  max-width: 560px;
+  padding: 4px;
+  border-radius: 980px;
+  background: var(--ap-band);
+}
+/* store brands tab: count line sits under the tiles' names */
+.ap-store-brands .ap-brand-list {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+/* 404 */
+.ap.ap-404 {
+  display: flex;
+}
+.ap-404-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: clamp(64px, 10vw, 140px);
+  padding-bottom: clamp(64px, 10vw, 140px);
+  text-align: center;
+}
+.ap-404-code {
+  color: var(--ap-grey);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ap-404-inner .ap-store-title {
+  margin-top: 10px;
+  max-width: 16ch;
+}
+.ap-404-sub {
+  max-width: 44ch;
+}
+.ap-404-ctas {
+  justify-content: center;
+}
+/* admin sign-in: notices and the one-time sign-up box read as soft tiles */
+.ap-admin-auth :is([role="status"], [role="alert"]).border,
+.ap-admin-auth .bg-lime.border {
+  border-color: transparent;
+  border-radius: 18px;
+}
+.ap-admin-auth [role="status"].border.bg-surface {
+  background: var(--ap-band);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-shop-card,
+  .ap-shop-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+[data-reduced-motion="true"] .ap-shop-card:hover {
+  transform: none;
 }

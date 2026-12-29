@@ -7,6 +7,7 @@ import { formatPKR } from "@/lib/domain/pricing";
 import { Link, redirect } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { getTrendingSlugs } from "@/lib/store/trending";
+import { ApShell } from "@/components/landing/ap-shell";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DaamStore");
@@ -53,52 +54,51 @@ export default async function BoxPackedPage({
   ];
 
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 py-8 md:px-8 lg:px-10">
-      {/* TABS: Daam store vs seller listings */}
-      <div className="mb-6 flex border border-border">
-        {tabs.map((tab, i) => (
-          <Link
-            key={tab.key}
-            href={tab.href}
-            aria-current={active === tab.key ? "page" : undefined}
-            className={cn(
-              "flex-1 py-[13px] text-center font-display text-[14px] font-bold md:text-[15px]",
-              i > 0 && "border-s border-border",
-              active === tab.key ? "bg-lime text-ink" : "bg-white text-ink",
-            )}
-          >
-            {tab.label}
-          </Link>
-        ))}
-      </div>
+    <ApShell className="ap-boxpacked">
+      <main className="ap-wrap ap-store-list">
+        {/* TABS: Daam store vs seller listings */}
+        <div className="ap-seg mb-10">
+          {tabs.map((tab) => (
+            <Link
+              key={tab.key}
+              href={tab.href}
+              aria-current={active === tab.key ? "page" : undefined}
+              className={cn(
+                "flex-1 rounded-[980px] px-4 py-[11px] text-center text-[14px] font-medium md:text-[15px]",
+                active === tab.key ? "bg-lime text-ink" : "text-ink",
+              )}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </div>
 
-      {active === "daam" ? (
-        <DaamStore phones={storePhones} brands={brands} trending={trending} />
-      ) : (
-        <section>
-          <h1 className="font-display text-[clamp(30px,4vw,48px)] leading-[0.95] font-extrabold tracking-[-1.5px] rtl:leading-[1.25]">
-            {t("fromSellers")}
-          </h1>
-          <p className="mt-3 mb-5 max-w-[640px] border-s-4 border-lime bg-sand/60 py-2 ps-3 text-[15px] font-medium text-body">
-            💬 {t("sellersNote")}
-          </p>
-          {fromSellers.length === 0 ? (
-            <p className="border border-border bg-white p-6 text-sm text-muted-foreground">
-              {t("empty")}
+        {active === "daam" ? (
+          <DaamStore phones={storePhones} brands={brands} trending={trending} />
+        ) : (
+          <section>
+            <h1 className="ap-store-title ap-rise rtl:leading-[1.3]">{t("fromSellers")}</h1>
+            <p className="ap-acc-note ap-rise mt-5 mb-2 max-w-[640px] text-[15px]!">
+              💬 {t("sellersNote")}
             </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 lg:grid-cols-4">
-              {fromSellers.map((l) => (
-                <ListingCard
-                  key={l.id}
-                  listing={{ ...l, city: cityLabel(l.citySlug) }}
-                  now={mockNow}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-    </main>
+            {fromSellers.length === 0 ? (
+              <p className="mt-8 rounded-[22px] bg-[#f5f5f7] p-6 text-sm text-[#6e6e73]">
+                {t("empty")}
+              </p>
+            ) : (
+              <div className="ap-mcards ap-mcards-soft grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 lg:grid-cols-4">
+                {fromSellers.map((l) => (
+                  <ListingCard
+                    key={l.id}
+                    listing={{ ...l, city: cityLabel(l.citySlug) }}
+                    now={mockNow}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+      </main>
+    </ApShell>
   );
 }

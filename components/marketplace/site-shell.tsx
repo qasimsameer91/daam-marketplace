@@ -42,12 +42,19 @@ export function SiteHeader() {
       router.refresh();
     });
   };
+  const sec = useTranslations("Sections");
   const links = [
     ["/phones", t("allPhones")],
     ["/store", t("newMobiles")],
     ["/sell", t("sell")],
     ["/brands", t("allBrands")],
     ["/pta-guide", t("pages.pta-guide")],
+  ] as const;
+  // Store sections; the desktop strip under the header shows them, the mobile menu lists them.
+  const sectionLinks = [
+    ["/store/laptops", sec("laptops")],
+    ["/store/pc", sec("pc")],
+    ["/store/cases", sec("cases")],
   ] as const;
   return (
     <>
@@ -136,6 +143,7 @@ export function SiteHeader() {
                 <nav className="flex flex-col gap-2 p-5">
                   {[
                     ...links,
+                    ...sectionLinks,
                     ["/messages", t("messages")],
                     ["/notifications", r("notifications")],
                     ["/dashboard", t("account")],

@@ -13,6 +13,8 @@ const HIDDEN = [
   /^\/store\/cart/,
   // Checkout: keep the card form and Pay button clear.
   /^\/store\/checkout/,
+  // Case studio: its controls fill the bottom of the screen.
+  /^\/store\/cases/,
   // Store product pages: the buy box and its sticky bar sit where the button would.
   /^\/store\/[^/]+-box-[a-z0-9]+$/,
 ];

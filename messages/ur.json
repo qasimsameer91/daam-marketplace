@@ -2575,5 +2575,51 @@
     "pc": "پی سی پارٹس",
     "cases": "کسٹم کیس",
     "storeTitle": "دام اسٹور"
+  },
+  "SectionFilters": {
+    "groups": {
+      "price": "قیمت",
+      "brand": "برانڈ",
+      "cpu": "پروسیسر",
+      "ram": "ریم",
+      "storage": "اسٹوریج",
+      "screen": "اسکرین",
+      "gpu": "گرافکس",
+      "maker": "چپ کمپنی",
+      "series": "سیریز",
+      "vram": "ویڈیو میموری",
+      "socket": "ساکٹ",
+      "type": "قسم",
+      "capacity": "گنجائش",
+      "form": "سائز",
+      "interface": "انٹرفیس",
+      "memory": "میموری",
+      "wattage": "پاور",
+      "efficiency": "ایفیشنسی",
+      "size": "اسکرین سائز",
+      "resolution": "ریزولوشن",
+      "refresh": "ریفریش ریٹ"
+    },
+    "opt": {
+      "gpu": {
+        "integrated": "بلٹ اِن",
+        "dedicated": "الگ کارڈ (گیمنگ)"
+      },
+      "cpu": {
+        "entry": "بنیادی"
+      },
+      "form": {
+        "desktop": "ڈیسک ٹاپ",
+        "laptop": "لیپ ٹاپ"
+      }
+    },
+    "priceUnder": "{max} سے کم",
+    "priceOver": "{min} سے زیادہ",
+    "priceRange": "{min} – {max}",
+    "sortDefault": "پہلے اسٹاک والے",
+    "results": "{count, plural, one {# چیز} other {# چیزیں}}",
+    "show": "{count} دکھائیں",
+    "hint": "قیمت، برانڈ اور اسپیکس چنیں۔ فہرست فوراً بدل جاتی ہے۔",
+    "empty": "ان فلٹرز سے کچھ نہیں ملا۔ کوئی ایک فلٹر ہٹا کر دیکھیں۔"
   }
 }

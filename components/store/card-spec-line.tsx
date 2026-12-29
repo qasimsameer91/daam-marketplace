@@ -14,15 +14,30 @@ const FIELDS = [
  */
 export function CardSpecLine({
   specs,
+  values,
   omitStorage = false,
   className,
 }: {
   specs?: CardSpecs;
+  /** Ready-made values (laptops, PC parts): shown in order, joined with dots. */
+  values?: string[];
   /** The storage is already shown (e.g. in the name's variant). */
   omitStorage?: boolean;
   className?: string;
 }) {
   const t = useTranslations("DaamStore.specLabels");
+  if (values) {
+    if (values.length === 0) return null;
+    return (
+      // The values are Latin (sizes, codes): an LTR box so the ellipsis falls at their end,
+      // inside a block that still lines up with the name in Urdu.
+      <span className={cn("block text-[12px] leading-snug text-[#86868b]", className)}>
+        <span dir="ltr" className="inline-block max-w-full truncate align-top">
+          {values.join(" · ")}
+        </span>
+      </span>
+    );
+  }
   const parts = FIELDS.filter(([key]) => specs?.[key] && !(omitStorage && key === "storage"));
   if (!specs || parts.length === 0) return null;
   return (

@@ -2575,5 +2575,51 @@
     "pc": "PC parts",
     "cases": "Custom case",
     "storeTitle": "Daam Store"
+  },
+  "SectionFilters": {
+    "groups": {
+      "price": "Price",
+      "brand": "Brand",
+      "cpu": "Processor",
+      "ram": "RAM",
+      "storage": "Storage",
+      "screen": "Screen",
+      "gpu": "Graphics",
+      "maker": "Chip maker",
+      "series": "Series",
+      "vram": "Video memory",
+      "socket": "Socket",
+      "type": "Type",
+      "capacity": "Capacity",
+      "form": "Size",
+      "interface": "Interface",
+      "memory": "Memory",
+      "wattage": "Power",
+      "efficiency": "Efficiency",
+      "size": "Screen size",
+      "resolution": "Resolution",
+      "refresh": "Refresh rate"
+    },
+    "opt": {
+      "gpu": {
+        "integrated": "Built-in",
+        "dedicated": "Dedicated (gaming)"
+      },
+      "cpu": {
+        "entry": "Entry level"
+      },
+      "form": {
+        "desktop": "Desktop",
+        "laptop": "Laptop"
+      }
+    },
+    "priceUnder": "Under {max}",
+    "priceOver": "{min}+",
+    "priceRange": "{min} – {max}",
+    "sortDefault": "In stock first",
+    "results": "{count, plural, one {# item} other {# items}}",
+    "show": "Show {count}",
+    "hint": "Pick price, brand and specs. The list updates as you tap.",
+    "empty": "Nothing matches these filters. Try removing one."
   }
 }

@@ -5,7 +5,6 @@ import {
   StoreFooter,
   StoreIntro,
   StoreMobileNav,
-  StoreNotice,
   StoreTopBar,
 } from "@/components/store/store-shell";
 import { brands, daamListings } from "@/lib/mock/marketplace";
@@ -27,7 +26,6 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
       <Suspense>
         <StoreTopBar brands={storeBrands} />
       </Suspense>
-      <StoreNotice />
       <div
         id="store-content"
         tabIndex={-1}

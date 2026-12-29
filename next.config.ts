@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       new URL("https://daam-photos.qzm-daam.workers.dev/landing-3d/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/phones/new2026/**"),
+      new URL("https://daam-photos.qzm-daam.workers.dev/laptops/**"),
+      new URL("https://daam-photos.qzm-daam.workers.dev/pc/**"),
     ],
     formats: ["image/avif", "image/webp"],
   },

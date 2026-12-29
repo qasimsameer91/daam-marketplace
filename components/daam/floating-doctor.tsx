@@ -6,7 +6,14 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 
 /** Pages that already have their own bottom bar or are Phone Doctor itself. */
-const HIDDEN = [/^\/phone-doctor/, /^\/sell/, /^\/listing\//, /^\/store\/cart/];
+const HIDDEN = [
+  /^\/phone-doctor/,
+  /^\/sell/,
+  /^\/listing\//,
+  /^\/store\/cart/,
+  // Store product pages: the buy box and its sticky bar sit where the button would.
+  /^\/store\/[^/]+-box-[a-z0-9]+$/,
+];
 
 /**
  * True while any element marked `data-doctor-scene` (a section with its own Phone Doctor call,

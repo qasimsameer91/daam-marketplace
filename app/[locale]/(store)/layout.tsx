@@ -2,11 +2,7 @@ import { FloatingDoctor } from "@/components/daam/floating-doctor";
 import { Suspense, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { StoreComparePill } from "@/components/store/store-compare-pill";
-import {
-  StoreFooter,
-  StoreMobileNav,
-  StoreTopBar,
-} from "@/components/store/store-shell";
+import { StoreFooter, StoreMobileNav, StoreTopBar } from "@/components/store/store-shell";
 import { brands, daamListings } from "@/lib/mock/marketplace";
 
 /** Daam Store: its own header, menu and bottom bar — none of the marketplace chrome. */

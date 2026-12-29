@@ -1,5 +1,32 @@
 # Daam project handoff
 
+## 2026-12-29 (late night) — Claude (Opus 5.5): sections on every page, PC parts price watch
+
+- **Sections strip** (#15, live): `components/daam/section-strip.tsx` — Phones · Laptops · PC parts · Custom case under the header on every store and marketplace page (4 tiles, no sideways scroll at 360px); also in the marketplace mobile menu. Owner reported these sections were hidden on mobile.
+- **PC parts price watch** (#16, live): `scripts/price-watch/price_watch.py` (stdlib only) reads each shop link in `data/pc-parts/catalogue.json` (schema.org JSON-LD on Czone, eezepc, RB Tech), takes the lowest in-stock price, adds the margin from `data/pc-parts/config.json` (`margin_percent: null` = owner tiers), regenerates `lib/mock/daam-pc-parts.ts`, marks out-of-stock items, and holds jumps over 30% in `data/pc-parts/last-report.md`. GitHub Action `pc-price-watch.yml` runs daily 06:17 PKT and pushes to main. First manual run succeeded (2 price changes; 47 shop pages failed from GitHub's servers and kept their last price).
+- **Owner asked (voice):** PC parts margin about 20–40% (gave "1 lakh → about 1.5 lakh" as an example). Exact percent not confirmed yet, so config still uses the tiers. When he picks, set `margin_percent` and run the script.
+- **Owner decisions recorded:** no earbuds/chargers/accessories in the store. Phone cases: only Daam Store sells them. PC parts: individuals and shops may list them on the marketplace with condition rules (next task, not built yet).
+- Checks (my runs): lint ✓, typecheck ✓, 774 tests ✓; previews opened at 360px (en + ur), live pages return 200.
+
+## 2026-12-29 (night) — Claude (Opus 5.5): custom cases, laptops, PC parts
+
+- **Custom case studio** (#12, live): `/store/cases`, `lib/store/case-shape.ts`, `components/store/case-studio.tsx`. Case size comes from each phone's real dimensions; lens count is read from specs like "48 + 48 + 48 MP". Customer photo stays in the browser (object URL, nothing uploaded). Download preview works; **ordering is off** until the owner sets a price and a printing partner. Phone Doctor button hidden on this page.
+- **Laptops** (#13, live): `/store/laptops`, 235 laptops (129 in stock) from PriceOye with the owner's margin tiers. Icon placeholders until Muse sends photos (board topic `daam-laptop-photos`).
+- **PC parts** (branch `feat/store-pc-parts`): `/store/pc`, 315 new, in-stock items: 72 GPUs, 32 CPUs, 38 RAM, 36 SSDs, 46 motherboards, 41 PSUs, 50 monitors. Prices from Czone, eezepc and RB Tech (lowest in-stock shop price) plus the owner's tiers; the generator (`/home/claude/scripts/gen_pc_parts.py`, not in repo) checks every price against the tiers. Used, refurbished, "pulled" and unbranded listings are left out.
+- Not done: the Alfalah branch prices the cart from the phone catalogue only, so `laptop-*` and `pc-*` cart ids must be added there before card payments go live. RAM prices in Pakistan are very high right now (32GB DDR5 ~Rs 150k+); re-check before quoting.
+- Checks (my runs): lint ✓, typecheck ✓, 774 tests ✓; previews opened with Playwright for cases and laptops (200, screenshots reviewed).
+
+## 2026-12-29 (evening) — Claude (Opus 5.5, took over from the Duet session): photos, newest sort, checkout button, card layout
+
+Branch `fix/handoff-day1`.
+
+- Login fix confirmed without a sign-in: Supabase `/authorize` now carries `redirect_to=https://daam-marketplace.vercel.app/api/auth/callback…` in Google's request (before the fix it fell back to localhost). A real sign-in will still show it in auth_logs.
+- Wired Muse's DAAM-MORE-1/2 (20 in-stock phones, 80 lossless PNGs, reviewed on contact sheets): R2 `phones/new2026/<brand>/<slug>/`, map entries at the end of `lib/mock/daam-store-images.ts`. Muse skipped 6 (Gionee Q27, XMobile X17 Pro Max, Bontel 8800, Club Mobile 15 Pro Metal, Club Mobile Super Hit, Hello Tech M4): no reliable source design.
+- "Newest" sort: spec source has impossible launch years (2030/2031 for S22 Plus, Galaxy M32, Oppo A16s and 7 more); `parseLaunchDate` now ignores years beyond next year, and sold-out phones sort after buyable ones. Tests added.
+- Floating Phone Doctor button hidden on /store/checkout.
+- Store grid: 3 columns from 1024px, 4 from 1280px, so card buttons stay side by side.
+- Checks: lint ✓, typecheck ✓, 765 tests ✓.
+
 ## 2026-12-29 — Claude (Opus 5.5, subagent): store colour + RAM/storage pickers (branch `feat/store-variants`)
 
 - Product page (`/store/[slugId]`) buy box now has a **colour picker** (soft pills with a swatch dot + name) and a **memory picker** ("8GB / 256GB" pills). New client components `components/store/store-purchase.tsx` (price + pickers + buy buttons) and `components/store/store-option-picker.tsx`; CSS `.ap-opt*` in `components/landing/landing.css` (picked = plum fill, white text).

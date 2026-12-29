@@ -98,15 +98,20 @@ export function toggle<T>(list: readonly T[], value: T, order: readonly T[]): T[
  * not announced goes last); "new" by launch, newest first, unknown launch last. Stable: ties keep
  * the ranking they came in with.
  */
-export function sortPhones<T extends { price: number; facets?: PhoneFacets | null }>(
-  list: T[],
-  sort: StoreSort,
-): T[] {
+export function sortPhones<
+  T extends { price: number; available?: boolean; facets?: PhoneFacets | null },
+>(list: T[], sort: StoreSort): T[] {
   if (sort === "default") return list;
   const out = [...list];
   if (sort === "low") out.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
   if (sort === "high") out.sort((a, b) => b.price - a.price);
-  if (sort === "new") out.sort((a, b) => (b.facets?.launch ?? -1) - (a.facets?.launch ?? -1));
+  if (sort === "new")
+    // Newest first among phones you can buy; sold-out phones follow, also newest first.
+    out.sort(
+      (a, b) =>
+        Number(b.available !== false) - Number(a.available !== false) ||
+        (b.facets?.launch ?? -1) - (a.facets?.launch ?? -1),
+    );
   return out;
 }
 
@@ -180,7 +185,15 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
  * "2023, April 15", "2023, August. Released 2023, September" (the announcement counts),
  * "Feburary, 2021". "Not announced yet" → null.
  */
+/** Latest launch year a spec page can sensibly state; later years are source typos (e.g. "2031"). */
+export const MAX_LAUNCH_YEAR = new Date().getUTCFullYear() + 1;
+
 export function parseLaunchDate(raw: string | undefined): number | null {
+  const n = parseLaunchDateRaw(raw);
+  return n !== null && Math.floor(n / 10_000) > MAX_LAUNCH_YEAR ? null : n;
+}
+
+function parseLaunchDateRaw(raw: string | undefined): number | null {
   if (!raw) return null;
   const s = raw
     .toLowerCase()

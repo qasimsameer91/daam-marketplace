@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { StoreBuyBox } from "@/components/store/store-buy-box";
+import { StoreCompareToggle } from "@/components/store/store-compare-toggle";
 import { StoreOptionPicker } from "@/components/store/store-option-picker";
 import { formatPKR } from "@/lib/domain/pricing";
 import type { CartItem } from "@/lib/store/cart";
@@ -128,6 +129,7 @@ export function StorePurchase({
         comingSoon={comingSoon}
         variantPriceSoon={!hasPrice}
       />
+      <StoreCompareToggle href={item.href} name={item.name} />
     </>
   );
 }

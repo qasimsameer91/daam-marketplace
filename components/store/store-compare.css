@@ -1,0 +1,287 @@
+/* Daam Store compare page, in the landing's "ap" look: soft grey panels (radius 28), pills,
+   plum for picked/best, lime only for the main (Add to cart) button. */
+.ap.ap-compare {
+  min-height: auto;
+}
+.ap-compare main {
+  padding-top: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(80px, 9vw, 130px);
+}
+.ap-cmp {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ap-cmp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--ap-sub) !important;
+  font-size: 14px;
+}
+.ap-cmp-back:hover {
+  color: var(--ap-plum) !important;
+}
+.ap-cmp-h1 {
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.ap-cmp-intro {
+  max-width: 46ch;
+  color: var(--ap-sub);
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.35;
+}
+:is([dir="rtl"], :lang(ur)) .ap-cmp-h1 {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+:is([dir="rtl"], :lang(ur)) .ap-cmp-intro {
+  line-height: 1.9;
+}
+
+.ap-cmp-panel {
+  border-radius: 28px;
+  background: var(--ap-band);
+  padding: clamp(20px, 3vw, 32px);
+}
+.ap-cmp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-block: clamp(40px, 6vw, 72px);
+  text-align: center;
+}
+.ap-cmp-add {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .ap-cmp-add {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  }
+}
+/* The store search keeps its own look, rounded to fit the panel. */
+.ap-cmp-panel form[role="search"] > div:first-child {
+  border-radius: 999px;
+  padding-inline-start: 16px;
+}
+.ap-cmp-panel form[role="search"] > div:last-child {
+  border-radius: 22px;
+}
+.ap-cmp-note,
+.ap-cmp-swipe {
+  color: var(--ap-sub);
+  font-size: 14px;
+}
+
+/* Table: scrolls sideways on phones, the spec-name column stays put. */
+.ap-cmp-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 28px;
+  background: var(--ap-band);
+  outline: none;
+  transition: opacity 0.2s;
+}
+.ap-cmp-scroll:focus-visible {
+  box-shadow: 0 0 0 2px var(--ap-plum);
+}
+.ap-cmp-table {
+  --cmp-label: 118px;
+  --cmp-col: 168px;
+  width: 100%;
+  min-width: calc(var(--cmp-label) + var(--cmp-cols, 3) * var(--cmp-col));
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+@media (min-width: 768px) {
+  .ap-cmp-table {
+    --cmp-label: 190px;
+    --cmp-col: 230px;
+    font-size: 15px;
+  }
+}
+.ap-cmp-table :is(th, td) {
+  padding: 12px 14px;
+  vertical-align: top;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.ap-cmp-table tbody tr > * {
+  border-top: 1px solid var(--ap-line);
+}
+.ap-cmp-table tbody tr.ap-cmp-group > *,
+.ap-cmp-table tbody tr.ap-cmp-group + tr > * {
+  border-top: 0;
+}
+.ap-cmp-sticky {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  width: var(--cmp-label);
+  background: var(--ap-band);
+  box-shadow: inset -1px 0 0 var(--ap-line);
+  color: var(--ap-sub);
+  font-weight: 500;
+}
+[dir="rtl"] .ap-cmp-sticky {
+  box-shadow: inset 1px 0 0 var(--ap-line);
+}
+.ap-cmp-corner {
+  vertical-align: bottom !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ap-cmp-group > * {
+  padding-top: 26px !important;
+  padding-bottom: 6px !important;
+}
+.ap-cmp-group th {
+  color: var(--ap-plum);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:is([dir="rtl"], :lang(ur)) .ap-cmp-group th,
+:is([dir="rtl"], :lang(ur)) .ap-cmp-corner {
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.ap-cmp-table td {
+  color: var(--ap-ink);
+  line-height: 1.45;
+}
+
+/* Phone heads */
+.ap-cmp-phone {
+  padding-top: 16px !important;
+  font-weight: 400;
+}
+.ap-cmp-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+}
+.ap-cmp-x {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--ap-ink);
+  box-shadow: 0 0 0 1px var(--ap-line);
+  transition: background 0.2s;
+}
+.ap-cmp-x:hover,
+.ap-cmp-x:focus-visible {
+  background: var(--ap-plum);
+  color: #fff;
+  outline: none;
+}
+.ap-cmp-name {
+  display: block;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.ap-cmp-name:hover {
+  color: var(--ap-plum) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+.ap-cmp-slot {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px dashed rgb(43 15 28 / 0.25);
+  border-radius: 22px;
+  color: var(--ap-plum);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.ap-cmp-slot:hover,
+.ap-cmp-slot:focus-visible {
+  background: rgb(43 15 28 / 0.05);
+  outline: none;
+}
+
+/* Price, best marks, cart buttons */
+.ap-cmp-price {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ap-cmp-best {
+  color: var(--ap-plum) !important;
+  font-weight: 600;
+}
+.ap-cmp-tag {
+  display: inline-flex;
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgb(43 15 28 / 0.08);
+  color: var(--ap-plum);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.ap-cmp-buy,
+.ap-cmp-incart,
+.ap-cmp-off {
+  display: inline-flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ap-cmp-buy {
+  background: var(--ap-lime);
+  color: var(--ap-plum);
+}
+.ap-cmp-buy:hover {
+  background: #e4ff33;
+}
+.ap-cmp-incart {
+  background: var(--ap-plum);
+  color: #fff !important;
+}
+.ap-cmp-off {
+  border: 1px dashed rgb(43 15 28 / 0.2);
+  color: var(--ap-sub);
+  font-weight: 500;
+  white-space: normal;
+  text-align: center;
+}

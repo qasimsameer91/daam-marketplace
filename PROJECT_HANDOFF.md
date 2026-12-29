@@ -1,5 +1,13 @@
 # Daam project handoff
 
+## 2026-12-29 (night) — Claude (Opus 5.5): custom cases, laptops, PC parts
+
+- **Custom case studio** (#12, live): `/store/cases`, `lib/store/case-shape.ts`, `components/store/case-studio.tsx`. Case size comes from each phone's real dimensions; lens count is read from specs like "48 + 48 + 48 MP". Customer photo stays in the browser (object URL, nothing uploaded). Download preview works; **ordering is off** until the owner sets a price and a printing partner. Phone Doctor button hidden on this page.
+- **Laptops** (#13, live): `/store/laptops`, 235 laptops (129 in stock) from PriceOye with the owner's margin tiers. Icon placeholders until Muse sends photos (board topic `daam-laptop-photos`).
+- **PC parts** (branch `feat/store-pc-parts`): `/store/pc`, 315 new, in-stock items: 72 GPUs, 32 CPUs, 38 RAM, 36 SSDs, 46 motherboards, 41 PSUs, 50 monitors. Prices from Czone, eezepc and RB Tech (lowest in-stock shop price) plus the owner's tiers; the generator (`/home/claude/scripts/gen_pc_parts.py`, not in repo) checks every price against the tiers. Used, refurbished, "pulled" and unbranded listings are left out.
+- Not done: the Alfalah branch prices the cart from the phone catalogue only, so `laptop-*` and `pc-*` cart ids must be added there before card payments go live. RAM prices in Pakistan are very high right now (32GB DDR5 ~Rs 150k+); re-check before quoting.
+- Checks (my runs): lint ✓, typecheck ✓, 774 tests ✓; previews opened with Playwright for cases and laptops (200, screenshots reviewed).
+
 ## 2026-12-29 (evening) — Claude (Opus 5.5, took over from the Duet session): photos, newest sort, checkout button, card layout
 
 Branch `fix/handoff-day1`.

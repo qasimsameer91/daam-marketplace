@@ -1,0 +1,236 @@
+priority,slug,name,brand,series,in_stock
+1,lenovo-legion-pro-7-ultra-9-275hx-64gb-2tb-ssd-rtx-5080-16gb-240hz,Lenovo Legion Pro 7 Ultra 9 275HX (64GB-2TB SSD) RTX 5080 16GB 240Hz,lenovo,Legion,yes
+2,acer-predator-helios-18-ai-core-ultra-9-275hx-64gb-1tb-ssd-rtx-5080-16gb,ACER PREDATOR HELIOS 18 AI Core Ultra 9 275HX (64GB-1TB SSD) RTX 5080 16GB,acer,Predator Helios,yes
+3,lenovo-legion-pro-7-ultra-9-275hx-32gb-2tb-ssd-rtx-5070ti-12gb-240hz,Lenovo Legion Pro 7 Ultra 9-275HX (32GB-2TB SSD) RTX 5070Ti 12GB 240Hz,lenovo,Legion,yes
+4,lenovo-legion-pro-5-ultra-9-275hx-32gb-1tb-ssd-rtx-5070-8gb,Lenovo Legion Pro 5 Ultra 9-275HX (32GB-1TB SSD) RTX 5070 8GB,lenovo,Legion,yes
+5,lenovo-legion-pro-5-ultra-7-255hx-32gb-1tb-ssd-rtx-5060-8gb,Lenovo Legion Pro 5 Ultra 7-255HX (32GB-1TB SSD) RTX 5060 8GB,lenovo,Legion,yes
+6,acer-predator-helios-18-ai-ph18-73-96y0-1tb-32gb-ram,"Acer Predator Helios 18 AI, PH18-73-96Y0 1TB (32gb Ram)",acer,Predator Helios,yes
+7,dell-alienware-16x-aurora-ac16251-ultra-9-275hx-16gb-1tb-ssd-rtx-5070-8gb,Dell Alienware 16X Aurora AC16251 Ultra 9-275HX (16GB-1TB SSD) RTX 5070 8GB,dell,Alienware,yes
+8,acer-predator-helios-16-ai-core-ultra-9-275hx-32gb-1tb-ssd-rtx-5070ti-12gb,ACER PREDATOR HELIOS 16 AI Core Ultra 9 275HX (32GB-1TB SSD) RTX 5070Ti 12GB,acer,Predator Helios,yes
+9,lenovo-thinkpad-x9-14-gen-ultra-7-258v-32gb-ram-1tb-ssd,LENOVO THINKPAD X9 14 GEN ULTRA 7 258V (32GB RAM - 1TB SSD),lenovo,ThinkPad,yes
+10,lenovo-legion-pro-5-ci9-14900hx-32gb-1tb-ssd-rtx-4070-8gb,LENOVO LEGION PRO 5 Ci9-14900HX (32GB-1TB SSD) RTX 4070 8GB,lenovo,Legion,yes
+11,lenovo-thinkpad-x1-carbon-g13-ultra-7-256v-32gb-512gb-ssd,Lenovo ThinkPad X1 Carbon G13 Ultra 7 256V (32GB-512GB SSD),lenovo,ThinkPad,yes
+12,hp-omnibook-ultra-flip-14-fh0033dx-ultra-9-288v-32gb-2tb-ssd,HP OMNIBOOK ULTRA FLIP 14-FH0033DX ULTRA 9-288V (32GB-2TB SSD),hp,OmniBook,yes
+13,acer-predator-helios-neo-16s-ai-phn16s-71-956n-1tb-2-years-warranty,Acer Predator Helios Neo 16S AI PHN16S-71-956N 1TB (2 Years Warranty),acer,Predator Helios,yes
+14,acer-predator-helios-neo-16-ultra-9-275hx-16gb-1tb-ssd-rtx-5060-8gb,Acer Predator Helios Neo 16 Ultra 9 275HX (16GB-1TB SSD) RTX 5060 8GB,acer,Predator Helios,yes
+15,dell-pro-14-pc14250-intel-core-ultra-7-265u-32gb-ram-1tb-ssd,DELL Pro 14 PC14250 Intel Core Ultra 7 265U (32GB RAM - 1TB SSD),dell,,yes
+16,dell-pro-16-pc16250-intel-core-ultra-7-265u-32gb-ram-1tb-ssd,DELL Pro 16 PC16250 Intel Core Ultra 7 265U (32GB RAM - 1TB SSD),dell,,yes
+17,hp-spectre-14-eu0000-ultra-7-32gb-2tb-ssd-oled-plus-hp-pen,"HP Spectre 14-EU0000 Ultra 7 (32GB, 2TB SSD) OLED Plus HP PEN",hp,Spectre,yes
+18,hp-omen-slim-16-an0008tx-ultra-9-285h-16gb-ram-1tb-ssd-rtx-5060-8gb,Hp OMEN Slim 16-an0008TX ULTRA 9 285H (16GB RAM - 1TB SSD) RTX 5060 8GB,hp,OMEN,yes
+19,hp-omen-16-am2013dx-core-ultra-7-356h-16gb-1tb-ssd-rtx-5060-8gb-gaming-laptop,HP OMEN 16-AM2013DX Core Ultra 7 356H (16GB-1TB SSD) RTX 5060 8GB Gaming Laptop,hp,OMEN,yes
+20,lenovo-loq-15-ci7-14650hx,LENOVO LOQ 15 CI7-14650HX,lenovo,LOQ,yes
+21,acer-predator-helios-neo-16-ai-phn16-73-97sp-gaming-notebook-16gb-1tb-ssd,Acer Predator Helios Neo 16 AI PHN16-73-97SP Gaming Notebook (16GB-1TB SSD),acer,Predator Helios,yes
+22,asus-tuf-gaming-a14-fa-401wu-ryzen-ai-9-hx370-32gb-1tb-ssd-rtx-4050-6gb,ASUS TUF GAMING A14 FA-401WU RYZEN AI 9 HX370 (32GB-1TB SSD) RTX 4050 6GB,asus,TUF Gaming,yes
+23,lenovo-legion-pro-5-ci7-14650hx-16gb-1tb-rtx-4060-8gb,LENOVO LEGION PRO 5 Ci7-14650HX (16GB-1TB) RTX-4060-8GB,lenovo,Legion,yes
+24,lenovo-thinkpad-t14-g6-ultra-7-225u-16gb-512gb-ssd,Lenovo ThinkPad T14 G6 Ultra 7 225U (16GB-512GB SSD),lenovo,ThinkPad,yes
+25,hp-omen-16-ap0167ax-r9-8940hx-16gb-512gb-rtx-5060-8gb,HP OMEN 16-AP0167AX R9-8940HX (16GB - 512GB) RTX-5060-8GB,hp,OMEN,yes
+26,dell-alienware-aurora-16-core-7-240h-16gb-512gb-ssd-rtx-5050-8gb,Dell Alienware Aurora 16 Core 7 240H (16GB-512GB SSD) RTX 5050 8GB,dell,Alienware,yes
+27,acer-predator-helios-neo-16s-ai-phn16s-71-79xd-2-year-warranty,Acer Predator Helios Neo 16S AI PHN16S-71-79XD (2 Year Warranty),acer,Predator Helios,yes
+28,hp-omnibook-ultra-flip-14-fh0030ca-core-ultra-7-256v-16gb-1tb-ssd,HP OmniBook Ultra Flip 14-FH0030CA Core Ultra 7 256V (16GB 1TB SSD),hp,OmniBook,yes
+29,dell-xps-13-9345-snapdragon-x-elite-x1e-80-100-16gb-ram-512gb-ssd,DELL XPS 13 9345 Snapdragon X Elite X1E-80-100 (16GB RAM - 512GB SSD),dell,XPS,yes
+30,hp-omen-16-am0073dx-core-ultra-7-255h-rtx-5060-8-gb-16gb-1tb,HP OMEN 16 am0073dx Core Ultra 7 255H RTX 5060 8 GB (16GB - 1TB),hp,OMEN,yes
+31,lenovo-yoga-7-2-in-1-intel-core-ultra-7-256v-16gb-ram-1tb-ssd,LENOVO Yoga 7 2-in-1 Intel Core Ultra 7 256V (16GB RAM - 1TB SSD),lenovo,Yoga,yes
+32,hp-omen-16-ae0073cl-ci7-14650hx-32gb-1tb-rtx-4060-8gb,HP OMEN 16-AE0073CL Ci7-14650HX (32GB - 1TB) RTX-4060-8GB,hp,OMEN,yes
+33,infinix-gtbook-13th-generation-core-i9-13900h-1tb-32gb,Infinix GTBOOK 13th Generation Core i9 13900H 1TB-32GB,infinix,,yes
+34,lenovo-loq-15-13th-core-i7-13650hx-24gb-512gb-dos,Lenovo loq 15 13th Core i7 13650hx (24GB-512GB) DOS,lenovo,LOQ,yes
+35,apple-macbook-air-mxcv3-m3-8-core-chip,Apple MacBook Air MXCV3 M3 8-Core Chip,apple,MacBook Air,yes
+36,hp-envy-16-h1010tx-gen-13th-core-i7,HP Envy 16 H1010TX Gen 13th Core i7,hp,Envy,yes
+37,hp-victus-15-fa2787nr-core-i7-13620h-gaming-laptop-16gb-512gb-ssd-rtx-5060-8gb,HP Victus 15-FA2787NR Core i7-13620H Gaming Laptop (16GB-512GB SSD) RTX 5060 8GB,hp,Victus,yes
+38,dell-pro-14-pc14250-intel-core-ultra-5-235v-14-inches-16gb-ram-512-gb-ssd,DELL Pro 14 PC14250 Intel Core Ultra 5 235V 14 Inches (16GB RAM - 512 GB SSD),dell,,yes
+39,lenovo-thinkpad-e16-gen-3-intel-core-ultra-7-258v-32gb-ram-512gb-ssd,Lenovo ThinkPad E16 Gen 3 Intel Core Ultra 7 258V (32GB RAM - 512GB SSD),lenovo,ThinkPad,yes
+40,dell-pro-16-pc16250-core-ultra-7-255u-16-gb-512-gb-ssd,Dell Pro 16 PC16250 Core Ultra 7 255U (16 GB-512 GB SSD),dell,,yes
+41,hp-victus-15-fa2391tx-core-i7-13620h-16gb-ram-512-gb-ssd-rtx-5050-8-gb,HP Victus 15-fa2391TX Core i7 13620H (16GB RAM - 512 GB SSD) RTX 5050 8 GB,hp,Victus,yes
+42,lenovo-thinkpad-t14-13th-gen-core-i7-dos,Lenovo Thinkpad T14 13th Gen Core I7 DOS,lenovo,ThinkPad,yes
+43,acer-nitro-v15-13th-gen-core-i9-13900h-16gb-512gb-ssd-rtx-4060-8gb-graphics,Acer Nitro V15 13th Gen Core i9 13900H (16GB-512GB SSD) RTX 4060 8GB Graphics,acer,Nitro,yes
+44,acer-nitro-v15-ci7-13620h-16gb-512gb-ssd-rtx-5050-8gb,Acer Nitro V15 Ci7-13620H (16GB-512GB SSD) RTX 5050 8GB,acer,Nitro,yes
+45,lenovo-thinkpad-e16-g3-ultra-7-255h-16gb-512gb-ssd,Lenovo ThinkPad E16 G3 Ultra 7 255H (16GB-512GB SSD),lenovo,ThinkPad,yes
+46,dell-latitude-5450-14th-gen-core-ultra-7-8gb-512gb-ssd,Dell Latitude 5450 14th Gen Core Ultra 7 (8GB-512GB SSD),dell,Latitude,yes
+47,dell-lattitude-5550-14th-gen-core-ultra-7-155u-8gb-512gb-ssd,DELL LATTITUDE 5550 14TH GEN Core Ultra 7 155U (8GB-512GB SSD),dell,,yes
+48,apple-macbook-air-13-6-inches-m5-chip-16gb-512gb-ssd,Apple MacBook Air 13.6 inches M5 Chip (16GB-512GB SSD),apple,MacBook Air,yes
+49,dell-latitude-5440-13th-gen-core-i7-1355u-8gb-512gb-ssd,Dell Latitude 5440 13TH GEN CORE i7 1355U (8GB-512GB SSD),dell,Latitude,yes
+50,lenovo-thinkbook-14-g8-core-ultra-7-225u-8gb-512gb-ssd,Lenovo Thinkbook 14 G8 Core Ultra 7 225U (8GB-512GB SSD),lenovo,ThinkBook,yes
+51,lenovo-thinkpad-e14-gen-7-intel-core-ultra-7-256v-16gb-ram-512gb-ssd,Lenovo ThinkPad E14 Gen 7 Intel Core Ultra 7 256V (16GB RAM - 512GB SSD),lenovo,ThinkPad,yes
+52,lenovo-thinkpad-e16-gen-3-intel-core-ultra-7-256v-16gb-ram-512gb-ssd,Lenovo ThinkPad E16 Gen 3 Intel Core Ultra 7 256V (16GB RAM - 512GB SSD),lenovo,ThinkPad,yes
+53,hp-victus-15-fa2392tx-ci7-13th-gen-13620h-16gb-ram-512gb-ssd-rtx-4050-6-gb,HP VICTUS 15-FA2392TX Ci7 13TH GEN 13620H (16GB RAM - 512GB SSD) RTX 4050 6 GB,lenovo,Victus,yes
+54,lenovo-thinkpad-e14-g7-u7-255h-16gb-512gb-ssd,Lenovo ThinkPad E14 G7 U7-255H (16GB-512GB SSD),lenovo,ThinkPad,yes
+55,dell-pro-14-pc14250-core-ultra-7-255u-16gb-512gb-ssd,Dell Pro 14 PC14250 Core Ultra 7 255U (16GB-512GB SSD),dell,,yes
+56,dell-latitude-15-5540-15-6-inches-13th-gen-core-i7-dos-8gb-512gb,Dell Latitude 15 5540 15.6 Inches 13th Gen Core i7 DOS (8GB - 512GB),dell,Latitude,yes
+57,lenovo-thinkpad-e16-gen-3-intel-core-ultra-5-228v-32gb-ram-512gb-ssd,Lenovo ThinkPad E16 Gen 3 Intel Core Ultra 5 228V (32GB RAM - 512GB SSD),lenovo,ThinkPad,yes
+58,hp-elitebook-640-g11-14-ultra-7-155u-8gb-512gb,HP EliteBook 640 G11 14 Ultra 7 155U (8GB-512GB),hp,EliteBook,yes
+59,hp-omnibook-x-flip-14-fm0097tu-intel-core-ultra-5-226v-16gb-ram-512gb-ssd,HP OmniBook X Flip 14-fm0097TU Intel Core Ultra 5 226V (16GB RAM - 512GB SSD),hp,OmniBook,yes
+60,hp-victus-15-fa2104tx-ci7-13th-gen-13620h-16gb-512gb-ssd-rtx-4050-6gb,HP VICTUS 15-FA2104TX Ci7 13TH GEN 13620H (16GB - 512GB SSD) RTX 4050 6GB,hp,Victus,yes
+61,hp-elitebook-640-g11-intel-core-ultra-5-125h-14-inches-8gb-ram-512gb-ssd,HP EliteBook 640 G11 Intel Core Ultra 5 125H 14 Inches (8GB RAM - 512GB SSD),hp,EliteBook,yes
+62,hp-elitebook-660-g11-ultra-5-125u,HP Elitebook 660 G11 Ultra 5 125U,hp,EliteBook,yes
+63,hp-probook-4-g1ir-16-ultra-5-225h-16gb-ram-512gb-ssd,HP PROBOOK 4 G1iR 16 ULTRA 5 225H (16GB RAM - 512GB SSD),hp,ProBook,yes
+64,lenovo-thinkpad-e14-g6-14th-intel-core-ultra-7-155h-16gb-512gb-ssd,LENOVO THINKPAD E14 G6 14TH Intel Core Ultra 7 155H (16GB-512GB SSD),lenovo,ThinkPad,yes
+65,hp-victus-15-fb3093dx-r7-7445hs-16gb-512gb-rtx-4050-6gb,HP VICTUS 15-FB3093DX R7-7445HS (16GB 512GB) RTX-4050-6GB,hp,Victus,yes
+66,lenovo-thinkbook-14-g8-ial-core-ultra-7-255h-16gb-ram-512gb-ssd,Lenovo ThinkBook 14 G8 IAL Core Ultra 7 255H (16GB Ram - 512GB SSD),lenovo,ThinkBook,yes
+67,dell-lattitude-5550-14th-gen-core-ultra-5-125u-8gb-512gb-ssd,DELL LATTITUDE 5550 14TH GEN Core Ultra 5 125U (8GB-512GB SSD),dell,,yes
+68,acer-swift-go-14-ai-sfg14-75-70xb-copilot-pc,Acer Swift Go 14 AI (SFG14-75-70XB) Copilot + PC,acer,Swift,yes
+69,acer-nitro-v15-13th-gen-core-i9-13900h-16gb-512gb-ssd,Acer Nitro V15 13th Gen Core i9 13900H (16GB-512GB SSD),acer,Nitro,yes
+70,hp-probook-460-g11-ultra-7-155u,HP ProBook 460 G11 Ultra 7 155U,hp,ProBook,yes
+71,lenovo-thinkpad-e16-gen-3-intel-core-ultra-5-226v-16gb-ram-512gb-ssd,Lenovo ThinkPad E16 Gen 3 Intel Core Ultra 5 226V (16GB RAM - 512GB SSD),lenovo,ThinkPad,yes
+72,hp-probook-440-g10-13th-gen-core-i5-1335u,HP Probook 440 G10 13th Gen Core i5-1335U,hp,ProBook,yes
+73,acer-swift-go-14-ai-sfg14-75-514u-copilot-pc,Acer Swift Go 14 AI (SFG14-75-514U) Copilot + PC,acer,Swift,yes
+74,hp-victus-15-fa2394tx-ci7-13th-gen-13620h-16gb-ram-512gb-ssd-rtx-3050-6gb,HP VICTUS 15-FA2394TX Ci7 13TH GEN 13620H (16GB RAM - 512GB SSD) RTX 3050 6GB,hp,Victus,yes
+75,dell-pro-16-pc16250-core-ultra-5-225u-8gb-512-gb-ssd,Dell Pro 16 PC16250 Core Ultra 5 225U (8GB-512 GB SSD),dell,,yes
+76,lenovo-thinkbook-16-g8-ultra-7-255h,Lenovo ThinkBook 16 G8 Ultra 7 255H,lenovo,ThinkBook,yes
+77,hp-laptop-ai-15-fd2098tu-intel-core-ultra-7-255u-16gb-ddr5-512gb-ssd,HP LAPTOP AI 15 fd2098TU Intel Core Ultra 7 255U (16GB DDR5 - 512GB SSD),hp,HP Laptop,yes
+78,hp-probook-4-g1ir-14-c69d9at-core-7-150u-8gb-ram-512gb-ssd,HP PROBOOK 4 G1iR 14 (C69D9AT) CORE 7 150U (8GB RAM - 512GB SSD),hp,ProBook,yes
+79,hp-probook-4-g1ir-16-c69dbat-core-7-150u-8gb-ram-512gb-ssd,HP PROBOOK 4 G1iR 16 (C69DBAT) CORE 7 150U (8GB RAM - 512GB SSD),hp,ProBook,yes
+80,hp-omnibook-x-flip-16-as0023dx-core-ultra-7-256v-16gb-1tb-ssd,HP OMNIBOOK X Flip 16-AS0023DX Core Ultra 7 256V (16GB 1TB SSD),hp,OmniBook,yes
+81,hp-probook-440-g11-ultra-7-155u,HP Probook 440 G11 Ultra 7 155u,hp,ProBook,yes
+82,hp-probook-460-g11-notebook-pc-intel-core-ultra-7-processor-155u-8gb-512gb,HP ProBook 460 G11 Notebook PC Intel Core Ultra 7 Processor 155U (8GB-512GB),hp,ProBook,yes
+83,hp-omnibook-5-16-af1072tu-intel-core-ultra-7-255u-processor-16gb-ram-512gb-ssd,HP OmniBook 5 16 AF1072TU Intel Core Ultra 7 255U Processor (16GB RAM - 512GB SSD),hp,OmniBook,yes
+84,lenovo-thinkpad-e14-g4-13th-gen-intel-core-i7-1355u-8gb-512gb-ssd,LENOVO THINKPAD E14 G4 13TH GEN Intel Core I7 1355U (8GB-512GB SSD),lenovo,ThinkPad,yes
+85,lenovo-thinkpad-e14-g5-13th-gen-core-i7-1355u-8gb-512gb,Lenovo ThinkPad E14 G5 13th Gen Core i7 1355U (8GB-512GB),lenovo,ThinkPad,yes
+86,lenovo-thinkbook-14-g8-ial-core-ultra-5-225u-16gb-ram-512gb-ssd,Lenovo ThinkBook 14 G8 IAL Core Ultra 5 225U (16GB Ram - 512GB SSD),lenovo,ThinkBook,yes
+87,lenovo-thinkpad-e16-g3-ultra-5-225u-8gb-512gb-ssd,Lenovo ThinkPad E16 G3 Ultra 5 225U (8GB-512GB SSD),lenovo,ThinkPad,yes
+88,lenovo-thinkpad-e14-gen-7-core-ultra-5-225u-8gb-ram-512gb-ssd,Lenovo ThinkPad E14 Gen 7 Core Ultra 5 225U (8GB RAM - 512GB SSD),lenovo,ThinkPad,yes
+89,hp-elitebook-640-g11-ultra-5-125u-8gb-ram-512-ssd,HP Elitebook 640 G11 Ultra 5 125U (8GB RAM - 512 SSD),hp,EliteBook,yes
+90,hp-probook-440-g10-13th-gen-core-i7-16-gb-ram-512-gb-ssd,HP Probook 440 G10 13th Gen Core i7 (16 GB RAM - 512 GB SSD),hp,ProBook,yes
+91,dell-pro-15-essential-pv15250-core-i7-1355u-16gb-512gb-m-2-pcie-nvme-ssd,Dell Pro 15 Essential PV15250 Core i7-1355U (16GB-512GB M.2 PCIe NVMe SSD),dell,,yes
+92,lenovo-thinkbook-16-g8-intel-core-ultra-5-225u,Lenovo ThinkBook 16 G8 Intel Core Ultra 5 225U,lenovo,ThinkBook,yes
+93,hp-omnibook-14-fm0013dx-core-ultra-5-226v-16gb-512gb-ssd,HP OmniBook 14 FM0013DX Core Ultra 5 226V (16GB-512GB SSD),hp,OmniBook,yes
+94,hp-15-fd1377tu-ultra-7-155h-16gb-ram-512gb-ssd,HP 15 FD1377TU ULTRA 7 155H (16GB RAM-512GB SSD),hp,,yes
+95,hp-probook-4-g1ir-16-core-5-120u-8gb-ram-512gb-ssd,HP PROBOOK 4 G1iR 16 CORE 5 120U (8GB RAM-512GB SSD),hp,ProBook,yes
+96,lenovo-thinkpad-e16-gen-2-intel-core-ultra-5-8gb-512gb,Lenovo ThinkPad E16 Gen 2 - Intel Core Ultra 5 (8GB-512GB),lenovo,ThinkPad,yes
+97,hp-probook-440-g11-ultra-5-125u-14-inches-8gb-ram-512-ssd,HP PROBOOK 440 G11 Ultra 5 125u 14 Inches (8GB RAM - 512 SSD),hp,ProBook,yes
+98,hp-probook-460-g11-intel-core-ultra-5-125u-8gb-512gb,HP ProBook 460 G11 Intel Core Ultra 5 125U (8GB-512GB),hp,ProBook,yes
+99,dell-latitude-15-3540-15-6-inches-13th-gen-core-i7-dos-8gb-512gb,Dell Latitude 15 3540 15.6 Inches 13th Gen Core i7 DOS (8GB - 512GB),dell,Latitude,yes
+100,dell-latitude-3550-raptor-lake-13th-gen-core-i7-1355u-8gb-512gb-ssd,Dell Latitude 3550 Raptor Lake 13th Gen Core i7 1355U (8GB-512GB SSD),dell,Latitude,yes
+101,lenovo-thinkpad-e14-intel-core-ultra-5-8gb-512gb,Lenovo ThinkPad E14 Intel Core Ultra 5 (8GB-512GB),lenovo,ThinkPad,yes
+102,hp-victus-15-fa2013dx-ci5-13420h-8gb-512gb-ssd-rtx-3050-6gb,HP VICTUS 15-FA2013DX Ci5-13420H (8GB 512GB SSD) RTX 3050 6GB,hp,Victus,yes
+103,hp-15-fd2100tu-ai-laptop-intel-core-ultra-5-225u-processor-16gb-ram-512gb-ssd,HP 15 FD2100TU AI Laptop Intel Core Ultra 5 225U Processor (16GB RAM - 512GB SSD),hp,,yes
+104,lenovo-thinkbook-16-g7-ryzen-5-7533hs-16gb-512gb-ssd,Lenovo ThinkBook 16 G7 Ryzen 5-7533HS (16GB-512GB SSD),lenovo,ThinkBook,yes
+105,lenovo-thinkpad-e14-g8-u5-225h-8gb-512gb-ssd,Lenovo ThinkPad E14 G8 U5-225H (8GB-512GB SSD),lenovo,ThinkPad,yes
+106,acer-aspire-spin-14-asp-14-52mtn-52y0-ultra-5-1-year-warranty,Acer Aspire Spin 14 ASP 14-52MTN-52Y0 Ultra 5 (1 Year Warranty),acer,Aspire,yes
+107,hp-omnibook-5-16-af1073tu-arrow-lake-core-ultra-5-225u-16gb-512gb-ssd,HP OmniBook 5 16 AF1073TU Arrow Lake Core Ultra 5 225U (16GB - 512GB SSD),hp,OmniBook,yes
+108,lenovo-thinkbook-16-g8-intel-core-7-240h,Lenovo ThinkBook 16 G8 Intel Core 7 240H,lenovo,ThinkBook,yes
+109,lenovo-thinkpad-e14-g5-13th-gen-core-i5-1335u-8gb-512gb,Lenovo ThinkPad E14 G5 13th Gen Core i5 1335u (8GB-512GB),lenovo,ThinkPad,yes
+110,hp-elitebook-650-g10-13th-gen-core-i5-1335u,HP Elitebook 650 G10 13th Gen Core I5 1335U,hp,EliteBook,yes
+111,acer-travel-mate-p2-15-tmp215-55-g2-73ah-ultra-7-1-year-warranty,"Acer Travel Mate P2 15, TMP215-55-G2-73AH Ultra 7 (1 Year Warranty)",acer,,yes
+112,lenovo-thinkbook-14-g7-14th-gen-core-ultra-5-125u-8gb-ddr5-512gb-ssd,Lenovo Thinkbook 14 G7 14th Gen Core Ultra 5 125U (8GB DDR5 512GB SSD),lenovo,ThinkBook,yes
+113,apple-macbook-neo-13-inch,Apple MacBook Neo 13-inch,apple,,yes
+114,dell-pro-15-essential-pv15250-core-i5-13th-gen-1334u-8gb-ram-512gb-ssd,Dell Pro 15 Essential PV15250 Core i5 13th Gen 1334U (8GB RAM - 512GB SSD),dell,,yes
+115,lenovo-v15-g5-15-6-inches-13th-gen-core-i5-8gb-512-gb,Lenovo V15 G5 15.6 Inches 13th Gen Core i5 (8GB-512 GB),lenovo,,yes
+116,acer-aspire-lite-15-al15-54p-56lu,Acer Aspire Lite 15 (AL15-54P-56LU),acer,Aspire Lite,yes
+117,acer-aspire-go-15-ag15-72p-71ma-intel-core-7-150u-1-year-warranty,Acer Aspire GO 15 AG15-72P-71MA Intel Core 7-150U (1 Year Warranty),acer,Aspire Go,yes
+118,acer-travel-mate-p2-15-tmp215-55-g2-540j-ultra-5-1-year-warranty,Acer Travel Mate P2 15 TMP215-55-G2-540J Ultra 5 (1 Year Warranty),acer,,yes
+119,acer-extensa-15-ex215-57-720y-i7-13620h-13th-generation-1-year-warranty,Acer Extensa 15 EX215-57-720Y i7-13620H 13th Generation (1 Year Warranty),acer,Extensa,yes
+120,acer-gadget-mt-book-e10-core-i7-13th-gen-15-6-inches-16gb-ram-512gb-ssd,Acer Gadget MT Book E10 Core i7 13th Gen 15.6 inches (16GB RAM - 512GB SSD),acer,,yes
+121,lenovo-thinkbook-15g2-11th-gen-core-i7-d0s,Lenovo Thinkbook 15G2 11th Gen Core I7 D0S,lenovo,ThinkBook,yes
+122,hp-notebook-15-fc0843au-15-6-inches-amd-ryzen-5-7530u-8gb-512gb-ssd,HP Notebook 15 FC0843au 15.6 Inches AMD Ryzen 5 7530U (8GB - 512GB SSD),hp,HP Notebook,yes
+123,dell-15-dc15250-ci5-1334u-8gb-512gb-ssd,Dell 15 DC15250 Ci5-1334U (8GB-512GB SSD),dell,,yes
+124,acer-aspire-go-15-ag15-72p-531e-intel-core-5-120u,Acer Aspire GO 15 AG15-72P-531E Intel Core 5-120U,acer,Aspire Go,yes
+125,acer-gadget-mt-book-e10-core-i5-13th-gen-15-6-inches-16gb-ram-512gb-ssd,Acer Gadget MT Book E10 Core i5 13th Gen 15.6 inches (16GB RAM - 512GB SSD),acer,,yes
+126,acer-extensa-15-ex215-57-57kq-i5-13420h-13th-generation-1-year-warranty,Acer Extensa 15 EX215-57-57KQ i5-13420H 13th Generation (1 Year Warranty),acer,Extensa,yes
+127,acer-gadget-mt-book-e10-core-i5-12th-gen-15-6-inches-16gb-ram-512gb-ssd,Acer Gadget MT Book E10 Core i5 12th Gen 15.6 inches (16GB RAM - 512GB SSD),acer,,yes
+128,dell-15-dc15250-core-3-100u-8gb-512gb-ssd,Dell 15 DC15250 Core 3-100U (8GB-512GB SSD),dell,,yes
+129,acer-gadget-mt-book-e10-core-i3-13th-gen-14-inches-8gb-ram-256gb-ssd,Acer Gadget MT Book E10 Core i3 13th Gen 14 inches (8GB RAM - 256GB SSD),acer,,yes
+130,acer-predator-helios-neo-ph16-72-97t1-intel-core-i9-14900hx-32gb-1tb-ssd,Acer Predator Helios Neo PH16-72-97T1 Intel Core i9-14900HX (32GB-1TB SSD),acer,Predator Helios,no
+131,apple-macbook-pro-16-inches-m1-chip-mk193,Apple MacBook Pro 16 inches M1 Chip (MK193),apple,MacBook Pro,no
+132,apple-macbook-pro-13-inches-m2-chip-mnej3,Apple MacBook Pro 13 Inches M2 Chip (MNEJ3),apple,MacBook Pro,no
+133,apple-macbook-air-13-inch-m5-chip-mdhg4-24gb-1tb-ssd,Apple MacBook Air 13 inch M5 Chip MDHG4 (24GB-1TB SSD),apple,MacBook Air,no
+134,apple-macbook-pro-mrx33-m3-pro-14-18gb-512gb-black,Apple Macbook Pro MRX33 M3 Pro 14 (18GB-512GB) Black,apple,MacBook Pro,no
+135,apple-macbook-pro-16-0-inches-m1-chip-mk183-japanese-version-eng-keyboard,Apple MacBook Pro 16.0 Inches M1 Chip (MK183) Japanese Version (ENG Keyboard),apple,MacBook Pro,no
+136,acer-nitro-v15-13th-gen-core-i9-13900h-16gb-512gb-ssd-rtx-5060-8gb-graphics,Acer Nitro V15 13th Gen Core i9-13900H (16GB-512GB SSD) RTX 5060 8GB Graphics,acer,Nitro,no
+137,asus-tuf-f16-fx608lm-ultra-9-275hx-32gb-1tb-ssd-rtx-5060-8gb,ASUS TUF F16 FX608LM Ultra 9-275HX (32GB-1TB SSD) RTX 5060 8GB,asus,TUF,no
+138,apple-macbook-pro-mrx33-m3-pro-14-2-18gb-512gb,Apple Macbook Pro MRX33 M3 Pro 14.2 (18GB-512GB),apple,MacBook Pro,no
+139,asus-rog-strix-g16-g615jmr-ci7-14650hx-16gb-1tb-ssd-rtx-5060-8gb,ASUS ROG STRIX G16 G615JMR Ci7 14650HX (16GB-1TB SSD) RTX 5060 8GB,asus,ROG Strix,no
+140,asus-rog-zephyrus-g14-ga403um-ryzen-9-270-16gb-1tb-ssd-rtx-5060-8gb,ASUS ROG Zephyrus G14 GA403UM Ryzen 9-270 (16GB-1TB SSD) RTX 5060 8GB,asus,ROG Zephyrus,no
+141,apple-macbook-pro-14-2-mtl83-8gb-1tb,Apple MacBook Pro 14.2” MTL83 (8GB-1TB),apple,MacBook Pro,no
+142,apple-macbook-pro-m3-a2918-8gb-512gb-ssd,Apple Macbook Pro M3 A2918 (8GB-512GB SSD),apple,MacBook Pro,no
+143,apple-macbook-air-15-mc7c4-m4-chip,Apple Macbook Air 15 MC7C4 M4 Chip,apple,MacBook Air,no
+144,acer-predator-helios-neo-ph16-72-903u-intel-core-i9-14900hx-32gb-1tb-ssd,Acer Predator Helios Neo PH16-72-903U Intel Core i9-14900HX (32GB-1TB SSD),acer,Predator Helios,no
+145,asus-tuf-f16-fx608jmr-ci7-14650hx-32gb-1tb-ssd-rtx-5060-8gb,ASUS TUF F16 FX608JMR Ci7 14650HX (32GB-1TB SSD) RTX 5060 8GB,asus,TUF,no
+146,apple-macbook-pro-14-mtl73-8gb-512gb,Apple Macbook Pro 14 MTL73 (8GB-512GB),apple,MacBook Pro,no
+147,apple-macbook-air-15-mw1k3-m4-chip,Apple MacBook Air 15 MW1K3 M4 Chip,apple,MacBook Air,no
+148,apple-macbook-pro-14-inches-m1-chip-mkgp3,Apple Macbook Pro 14 inches M1 Chip (MKGP3),apple,MacBook Pro,no
+149,infinix-gt-book-core-i9-13900h-32gb-1tb,Infinix GT BOOK Core i9 13900H (32GB - 1TB),infinix,,no
+150,acer-predator-helios-neo-ph16-72-99pa-intel-core-i9-14900hx-32gb-1tb-ssd,Acer Predator Helios Neo PH16-72-99PA Intel Core i9-14900HX (32GB-1TB SSD),acer,Predator Helios,no
+151,acer-predator-helios-neo-phn14-51-97x1-intel-core-ultra-9-185h-32gb-1tb-ssd,Acer Predator Helios Neo PHN14-51-97X1 Intel Core Ultra 9-185H (32GB-1TB SSD),acer,Predator Helios,no
+152,asus-zenbook-14-ux3405c-intel-core-ultra-9-285h-32gb-1tb-ssd,ASUS Zenbook 14 UX3405C Intel Core Ultra 9 285H (32GB-1TB SSD),asus,Zenbook,no
+153,apple-macbook-air-15-3-m2-mqkx3-8gb-512gb,Apple MacBook Air 15.3 M2 MQKX3 (8GB-512GB),apple,MacBook Air,no
+154,asus-rog-strix-g614j-13th-ci7-13650hx-32gb-1tb-ssd,ASUS ROG STRIX G614J 13TH CI7 13650HX (32GB-1TB SSD),asus,ROG Strix,no
+155,apple-macbook-air-15-inches-with-m3-chip-mryv3,Apple MacBook Air 15 Inches With M3 Chip (MRYV3),apple,MacBook Air,no
+156,asus-rog-zephyrus-g15-ga503qr-15-6-inches-ryzen-9-5900hs-octa-core-16gb-ram-1tb-ssd,Asus ROG Zephyrus G15 GA503QR 15.6 Inches Ryzen 9 5900HS Octa-Core (16GB RAM - 1TB SSD),asus,ROG Zephyrus,no
+157,apple-macbook-air-15-inches-with-m3-chip-mxd43,Apple MacBook Air 15 Inches With M3 Chip (MXD43),apple,MacBook Air,no
+158,asus-tuf-gaming-f15-fx507vv-ci7-13620h-16gb-512gb-ssd-rtx-4060-8gb,ASUS TUF GAMING F15-FX507VV Ci7-13620H (16GB-512GB SSD) RTX 4060 8GB,asus,TUF Gaming,no
+159,asus-tuf-fx507vv-ci7-13620h-16gb-512gb-rtx-4060-8gb,ASUS TUF FX507VV-Ci7-13620H (16GB-512GB) RTX 4060 8GB,asus,TUF,no
+160,apple-macbook-air-13-6-m2-chip-mly43-8-512gb,Apple MACBOOK AIR 13.6” M2 CHIP MLY43 8-512GB,apple,MacBook Air,no
+161,apple-macbook-air-mrxw3-m3-chip,Apple MacBook Air MRXW3 M3 Chip,apple,MacBook Air,no
+162,acer-nitro-v16-14th-gen-core-i7-14650hx-16gb-512gb-ssd,Acer Nitro V16 14th Gen Core i7 14650HX (16GB-512GB SSD),acer,Nitro,no
+163,asus-tuf-fx507zv4-lp349-12th-gen-core-i7-16gb-512gb,ASUS TUF FX507ZV4-LP349 12th Gen Core i7 (16GB-512GB),asus,TUF,no
+164,apple-macbook-air-13-3-inches-m1-chip-8gb-ram-256gb-ssd-mgnd3,Apple MacBook Air 13.3 Inches M1 Chip 8GB RAM - 256GB SSD (MGND3),apple,MacBook Air,no
+165,acer-nitro-v16-amd-ryzen-7-8845hs-16gb-512gb-ssd,Acer Nitro V16 AMD RYZEN 7 8845HS (16GB-512GB SSD),acer,Nitro,no
+166,asus-tuf-gaming-f17-fx707vu-ci7-13620h-16gb-512gb-ssd-rtx-4050-6gb,ASUS TUF GAMING F17 FX707VU Ci7-13620H (16GB-512GB SSD) RTX 4050 6GB,asus,TUF Gaming,no
+167,apple-macbook-air-13-mw123-m4-chip,Apple Macbook Air 13 MW123 M4 Chip,apple,MacBook Air,no
+168,asus-tuf-gaming-f15-fx507vu-ci7-13620h-16gb-512gb-ssd-rtx-4050-6gb,ASUS TUF GAMING F15-FX507VU Ci7-13620H (16GB-512GB SSD) RTX 4050 6GB,asus,TUF Gaming,no
+169,asus-zenbook-14-ux3405ca-intel-core-ultra-7-255h-16gb-512gb-ssd,ASUS Zenbook 14 UX3405CA Intel Core Ultra 7 255H (16GB-512GB SSD),asus,Zenbook,no
+170,apple-macbook-air-mc6t4-m4-chip,Apple MacBook Air MC6T4 M4 Chip,apple,MacBook Air,no
+171,asus-tuf-fx507zc4-hn153-12th-gen-core-i7-16gb-512gb,ASUS TUF FX507ZC4-HN153 12th Gen Core i7 (16GB-512GB),asus,TUF,no
+172,acer-nitro-v15-ci5-13420h-16gb-512gb-ssd-rtx-5050-8gb,Acer Nitro V15 Ci5-13420H (16GB-512GB SSD) RTX 5050 8GB,acer,Nitro,no
+173,acer-nitro-v15-13th-gen-core-i7-13620h-16gb-512gb-ssd-rtx-4060-8gb-graphics,Acer Nitro V15 13th Gen Core i7-13620H (16GB-512GB SSD) RTX 4060 8GB Graphics,acer,Nitro,no
+174,apple-macbook-air-13-mw0w3-m4,Apple Macbook Air 13 MW0W3 M4,apple,MacBook Air,no
+175,apple-macbook-air-13-mw0y3-m4,Apple Macbook Air 13 MW0Y3 M4,apple,MacBook Air,no
+176,apple-macbook-air-13-6-inches-m2-chip-mlxy3,Apple MacBook Air 13.6 inches M2 Chip (MLXY3),apple,MacBook Air,no
+177,apple-macbook-air-13-m3-chip-mrxv3-8-256,Apple MACBOOK AIR 13” M3 CHIP MRXV3 8-256,apple,MacBook Air,no
+178,apple-macbook-air-mrxn3-m3-8-core-chip,Apple MacBook Air MRXN3 M3 8-Core Chip,apple,MacBook Air,no
+179,msi-stealth-15-6-inches-core-i7-16gb-ram-512gb-ssd,MSI Stealth 15.6 Inches Core i7 (16GB RAM - 512GB SSD),msi,,no
+180,dell-latitude-e5430-14-inches-12th-gen-core-i7-win-11-16gb-512gb,Dell Latitude E5430 14 Inches 12th Gen Core i7 Win 11 (16GB - 512GB),dell,Latitude,no
+181,asus-zenbook-14-q425ma-core-ultra-7-155h,Asus Zenbook 14 Q425MA Core Ultra 7 155H,asus,Zenbook,no
+182,acer-nitro-v15-13th-gen-core-i7-13620h-16gb-512gb-ssd,Acer Nitro V15 13th Gen Core i7-13620H (16GB-512GB SSD),acer,Nitro,no
+183,asus-tuf-fx507zc4-hn096-12th-gen-core-i5-16gb-512gb,ASUS TUF FX507ZC4-HN096 12th Gen Core i5 (16GB-512GB),asus,TUF,no
+184,dell-inspiron-16-5640-intel-core-7-150u-16gb-1tb-ssd,Dell Inspiron 16 5640 Intel Core 7-150U (16GB-1TB SSD),dell,Inspiron,no
+185,asus-tuf-fx507zc4-hn129-12th-gen-core-i5-8gb-512gb,ASUS TUF FX507ZC4-HN129 12th Gen Core i5 (8GB-512GB),asus,TUF,no
+186,dell-latitude-3550-core-ultra-5-125u-8gb-512gb-ssd,Dell Latitude 3550 Core Ultra 5-125U (8GB-512GB SSD),dell,Latitude,no
+187,acer-nitro-v15-ci5-13420h-16gb-512gb-rtx-4050-6gb,Acer Nitro V15 - Ci5-13420H (16GB-512GB) RTX 4050 6GB,acer,Nitro,no
+188,msi-gf65-15-6-inches-core-i7-16gb-ram-512gb-ssd,MSI GF65 15.6 Inches Core i7 (16GB RAM - 512GB SSD),msi,,no
+189,apple-macbook-pro-a2289-13-inches-core-i5-8gb-512gb,Apple MacBook Pro A2289 13 Inches Core i5 (8GB-512GB),apple,MacBook Pro,no
+190,apple-macbook-pro-13-3-inches-m1-chip-8gb-ram-256gb-ssd-myd82,Apple MacBook Pro 13.3 Inches M1 Chip 8GB RAM - 256GB SSD (MYD82),apple,MacBook Pro,no
+191,dell-vostro-3520-15-6-12th-gen-core-i7-dos-8gb-512gb,Dell Vostro 3520 15.6 12th Gen Core i7 DOS (8GB - 512GB),dell,Vostro,no
+192,asus-expertbook-b3402fb-12th-gen-core-i7-16gb-512gb,ASUS Expertbook B3402FB 12th gen Core i7 (16GB-512GB),asus,ExpertBook,no
+193,asus-expertbook-b1403cva-ci7-1355u-16gb-512gb-ssd,ASUS EXPERTBOOK B1403CVA Ci7-1355U (16GB -512GB SSD),asus,ExpertBook,no
+194,infinix-zerobook-zl-12-core-i7-16gb-ram-512gb-ssd,Infinix Zerobook ZL 12 Core i7 (16GB RAM - 512GB SSD),infinix,,no
+195,asus-expertbook-b3402fva-ci7-1355u-16gb-512gb-ssd,Asus ExpertBook B3402FVA Ci7 1355U (16GB-512GB SSD),asus,ExpertBook,no
+196,msi-sword-15-6-inches-core-i7-08gb-ram-512gb-ssd,MSI Sword 15.6 Inches Core i7 (08GB RAM - 512GB SSD),msi,Sword,no
+197,asus-expertbook-b1500cba-12th-gen-core-i7-16gb-512gb,ASUS Expertbook B1500CBA 12th Gen Core i7 (16GB-512GB),asus,ExpertBook,no
+198,asus-expertbook-b1503cva-ci7-1355u-16gb-512gb-ssd,ASUS EXPERTBOOK B1503CVA Ci7 1355U (16GB-512GB SSD),asus,ExpertBook,no
+199,apple-macbook-air-13-m1-mgn63-8gb-256gb,Apple MacBook Air 13 M1 MGN63 (8GB-256GB),apple,MacBook Air,no
+200,asus-expertbook-b1403cva-ci7-13620h-16gb-1tb-ssd,Asus Expertbook B1403CVA Ci7 13620H (16GB-1TB SSD),asus,ExpertBook,no
+201,dell-vostro-15-3530-laptop-core-i7-1355u-8gb-512gb,Dell Vostro 15 3530 Laptop Core i7-1355U (8GB-512GB),dell,Vostro,no
+202,dell-laptop-inspiron-5515-15-6-inches-amd-ryzen-7-8gb-ram-512gb-ssd,Dell Laptop Inspiron 5515 15.6 inches AMD Ryzen 7 (8GB RAM - 512GB SSD),dell,Inspiron,no
+203,asus-zenbook-14-q415ma-core-ultra-5-125h,ASUS ZenBook 14 Q415MA Core Ultra 5 125H,asus,Zenbook,no
+204,asus-vivobook-k513eq-15-6-inches-11th-gen-core-i5-8gb-ram-512gb-ssd,ASUS VivoBook K513EQ 15.6 Inches 11th Gen Core i5 (8GB RAM - 512GB SSD),asus,Vivobook,no
+205,asus-expertbook-b3402fba-ci5-1235u-8gb-512gb-ssd,ASUS EXPERTBOOK B3402FBA Ci5 1235U (8GB-512GB SSD),asus,ExpertBook,no
+206,dell-inspiron-5510-15-6-inches-11th-gen-core-i5-11300h-8gb-256gb,Dell Inspiron 5510 15.6 Inches 11th Gen Core i5 11300H (8GB - 256GB),dell,Inspiron,no
+207,dell-latitude-3540-ci5-1335u-8gb-256gb-ssd-15-6-fhd,Dell Latitude 3540 Ci5-1335U (8GB-256GB SSD) 15.6 FHD,dell,Latitude,no
+208,infinix-xbook-14-neo-intel-core-3-304-8gb-ram-256gb-ssd,Infinix XBOOK 14 Neo Intel Core 3 304 (8GB RAM-256GB SSD),acer,,no
+209,infinix-inbook-y3h-plus-yl513h-core-i5-12450h-16gb-512gb,Infinix INBOOK Y3H Plus (YL513H) Core i5 12450H (16GB - 512GB),infinix,Inbook,no
+210,asus-expertbook-b1402cva-13th-gen-core-i7-16gb-512gb,ASUS Expertbook B1402CVA 13th Gen Core i7 (16GB-512GB),asus,ExpertBook,no
+211,apple-macbook-air-13-3-inches-core-i3-8gb-ram-256gb-ssd-mwtk2,Apple MacBook Air 13.3 Inches Core i3 8GB RAM - 256GB SSD (MWTK2 ),apple,MacBook Air,no
+212,asus-expertbook-b1402cba-12th-gen-core-i5-8gb-512gb,ASUS Expertbook B1402CBA 12th Gen Core i5 (8GB-512GB),asus,ExpertBook,no
+213,dell-inspiron-3501-15-6-inches-11th-gen-core-i5-dos-8gb-1tb,Dell Inspiron 3501 15.6 Inches 11th Gen Core i5 DOS (8GB - 1TB),dell,Inspiron,no
+214,asus-expertbook-b1403cva-ci5-1334u-16gb-512gb-ssd,ASUS EXPERTBOOK B1403CVA Ci5 1334U (16GB-512GB SSD),asus,ExpertBook,no
+215,asus-expertbook-b1503cva-ci5-1334u-16gb-512gb-ssd,ASUS EXPERTBOOK B1503CVA Ci5-1334U (16GB -512GB SSD),asus,ExpertBook,no
+216,msi-gf63-thin-15-6-inches-core-i5-08gb-ram-256gb-ssd,MSI GF63 Thin 15.6 Inches Core i5 (08GB RAM - 256GB SSD),msi,Thin,no
+217,dell-vostro-3510-11th-gen-15-6-inches-core-i5-dos-8gb-512gb,Dell Vostro 3510 11th Gen 15.6 Inches Core i5 DOS (8GB - 512GB),dell,Vostro,no
+218,asus-expertbook-b1502cv-13th-gen-core-i5-1355u-8gb-512gb-ssd,ASUS ExpertBook B1502CV 13th Gen Core i5 1355U (8GB-512GB SSD),asus,ExpertBook,no
+219,asus-vivobook-15-x1504va-ci5-1335u-8gb-512gb-ssd,Asus VivoBook 15 x1504VA Ci5 1335U (8GB-512GB SSD),asus,Vivobook,no
+220,asus-expertbook-b1-502cb-12th-ci5-235u,ASUS ExpertBook B1 502CB 12th Ci5 235U,asus,ExpertBook,no
+221,infinix-inbook-x1-pro-14-inches-core-i7-16gb-ram-512gb-ssd,Infinix INBook X1 Pro 14 Inches Core i7 (16GB RAM - 512GB SSD),infinix,Inbook,no
+222,dell-vostro-15-3520-laptop-12th-gen-core-i5,DELL Vostro 15 3520 Laptop 12th Gen Core i5,dell,Vostro,no
+223,dell-vostro-3510-11th-gen-15-6-inches-core-i5-dos-4gb-256gb,Dell Vostro 3510 11th Gen 15.6 Inches Core i5 DOS (4GB - 256GB),dell,Vostro,no
+224,dell-inspiron-3515-15-6-inches-amd-ryzen-5-3450u-8gb-256gb,Dell Inspiron 3515 15.6 inches AMD Ryzen 5 3450U (8GB - 256GB),dell,Inspiron,no
+225,dell-vostro-3530-ci3-1305u-8gb-512gb-ssd,Dell Vostro 3530 Ci3-1305U (8GB-512GB SSD),dell,Vostro,no
+226,infinix-inbook-air-xl442-core-i3-1215u-8gb-256gb,Infinix INBOOK Air (XL442) Core i3 1215U (8GB - 256GB),infinix,Inbook,no
+227,infinix-inbook-x2-1065g7-14-inches-core-i7-8gb-ram-512gb-ssd,Infinix INBook X2 1065G7 14 Inches Core i7 (8GB RAM - 512GB SSD),infinix,Inbook,no
+228,asus-x415-14-inches-11th-gen-core-i3-4gb-ram-128gb-ssd,ASUS X415 14 Inches 11th Gen Core i3 (4GB RAM - 128GB SSD),asus,,no
+229,infinix-inbook-x2-1035g1-14-inches-core-i5-8gb-ram-512gb-ssd,Infinix INBook X2 1035G1 14 Inches Core i5 (8GB RAM - 512GB SSD),infinix,Inbook,no
+230,dell-vostro-3510-11th-gen-15-6-inches-core-i3-dos-4gb-256gb,Dell Vostro 3510 11th Gen 15.6 Inches Core i3 DOS (4GB - 256GB),dell,Vostro,no
+231,dell-vostro-15-3520-laptop-12th-gen-core-i3,DELL Vostro 15 3520 Laptop 12th Gen Core i3,dell,Vostro,no
+232,infinix-inbook-x1-14-inches-core-i5-8gb-ram-512gb-ssd,Infinix INBook X1 14 Inches Core i5 (8GB RAM - 512GB SSD),infinix,Inbook,no
+233,infinix-inbook-y1-plus-laptop-core-i3-8gb-256gb-ssd-international,Infinix INBook Y1 Plus Laptop Core i3 (8GB-256GB SSD) International,infinix,Inbook,no
+234,infinix-inbook-x1-14-inches-core-i3-8gb-ram-256gb-ssd,Infinix INBook X1 14 Inches Core i3 (8GB RAM - 256GB SSD),infinix,Inbook,no
+235,asus-e410m-14-inches-celeron-n4020-4gb-ram-256gb-ssd,ASUS E410M 14 Inches Celeron N4020 (4GB RAM - 256GB SSD),asus,,no

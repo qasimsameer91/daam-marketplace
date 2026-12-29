@@ -1,0 +1,138 @@
+/* Laptops store home (/store/laptops). Built on the phone store's .ap-* classes
+   (components/landing/landing.css); only what those don't cover lives here. */
+
+/* Model row: the names are longer than phone names, so the tiles are a little wider. */
+.ap-laptops-home .lh-model {
+  min-width: 88px;
+  max-width: 108px;
+  min-height: 44px;
+  line-height: 1.25;
+}
+
+/* Hero: no picture yet, so the panel is as tall as its copy. */
+.ap-laptops-home .ap-hero.lh-hero {
+  min-height: 0;
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+.ap-laptops-home .lh-btn {
+  min-height: 44px;
+}
+.lh-facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.lh-facts li {
+  padding: 8px 14px;
+  border-radius: 980px;
+  background: var(--ap-bg);
+  color: var(--ap-sub);
+  font-size: 14px;
+}
+.lh-mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: var(--ap-ink);
+}
+
+/* Brand tiles: name + how many are in stock, white on the grey band. */
+.ap-laptops-home .lh-brand {
+  justify-content: center;
+  gap: 4px;
+  min-height: 84px;
+}
+.lh-brand-name {
+  font-size: 19px;
+  font-weight: 600;
+}
+.lh-brand-count {
+  color: var(--ap-sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* "Find yours" doors. */
+.lh-doors {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 36px;
+}
+.lh-door {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--ap-band);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lh-door:hover {
+  transform: translateY(-4px);
+}
+.ap-laptops-home .lh-door-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  background: var(--ap-bg);
+}
+.lh-door-h {
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.lh-door-p {
+  color: var(--ap-sub);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.lh-door-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.lh-door-count {
+  color: var(--ap-sub);
+  font-size: 14px;
+}
+.lh-door-foot .ap-link {
+  font-size: 15px;
+}
+@media (min-width: 600px) {
+  .lh-doors {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .lh-doors {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+/* The grid anchor clears the sticky store header. */
+.lh-all {
+  scroll-margin-top: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-door {
+    transition: none;
+  }
+  .lh-door:hover {
+    transform: none;
+  }
+}
+:root[data-reduced-motion="true"] .lh-door {
+  transition: none;
+}
+:root[data-reduced-motion="true"] .lh-door:hover {
+  transform: none;
+}

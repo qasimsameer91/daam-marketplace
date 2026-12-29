@@ -2926,5 +2926,44 @@
     "metaDesc": "{name}, brand new in a sealed box, for {price} at the Daam Store. Sold and backed by Daam.",
     "metaDescOut": "{name} at the Daam Store. Out of stock right now; stock is checked every day.",
     "photoAlt": "{name}, photo {n} of {total}"
+  },
+  "LaptopsHome": {
+    "modelsLabel": "Laptops in the Daam Store",
+    "allLaptops": "All laptops",
+    "finder": "Find yours",
+    "heroA": "The right laptop.",
+    "heroB": "The right price.",
+    "heroSub": "New laptops from HP, Lenovo, Dell, Acer and more, sold by Daam.",
+    "ctaShop": "Shop all laptops",
+    "ctaFind": "Find my laptop",
+    "factsLabel": "Laptops at a glance",
+    "factInStock": "{count, plural, one {# in stock} other {# in stock}}",
+    "factBrands": "{count, plural, one {# brand} other {# brands}}",
+    "factFrom": "From {price}",
+    "brandsTitle": "Shop by brand.",
+    "brandCount": "{count, plural, one {# in stock} other {# in stock}}",
+    "findTitle": "Find yours.",
+    "doorCount": "{count, plural, one {# laptop} other {# laptops}}",
+    "shop": "Shop",
+    "doors": {
+      "top": {
+        "title": "Top picks",
+        "sub": "16GB RAM or more, under {price}."
+      },
+      "low": {
+        "title": "Best prices",
+        "sub": "Lowest price first."
+      },
+      "gaming": {
+        "title": "Gaming",
+        "sub": "With a dedicated graphics card."
+      },
+      "office": {
+        "title": "Office & study",
+        "sub": "Core i5, Core Ultra 5 or Ryzen 5 for work and classes."
+      }
+    },
+    "allTitle": "Every laptop in the store.",
+    "empty": "No laptops in stock right now."
   }
 }

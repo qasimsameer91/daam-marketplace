@@ -1,8 +1,15 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import type { CaseBox } from "@/lib/store/case-images";
 import { CASE_FONTS, type CaseShape } from "@/lib/store/case-shape";
 import { cn } from "@/lib/utils";
+
+/** A loaded blank-case picture and the box around the case inside it. */
+export interface CaseTemplate {
+  img: HTMLImageElement;
+  box: CaseBox;
+}
 
 export type CaseFinish = "soft" | "glossy" | "matte";
 export type CaseFont = keyof typeof CASE_FONTS;
@@ -136,18 +143,20 @@ function drawOnTemplate(
   ctx: CanvasRenderingContext2D,
   W: number,
   H: number,
-  template: HTMLImageElement,
+  template: CaseTemplate,
   d: CaseDesign,
 ) {
+  const { img, box } = template;
+  const paint = () => ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, W, H);
   ctx.save();
   drawDesign(ctx, W, H, d);
   ctx.globalCompositeOperation = "destination-in";
-  ctx.drawImage(template, 0, 0, W, H);
+  paint();
   ctx.globalCompositeOperation = "multiply";
-  ctx.drawImage(template, 0, 0, W, H);
+  paint();
   // Multiply can't add alpha outside the case, but trim once more so edges stay clean.
   ctx.globalCompositeOperation = "destination-in";
-  ctx.drawImage(template, 0, 0, W, H);
+  paint();
   ctx.restore();
 }
 
@@ -162,7 +171,7 @@ export function CasePreview({
 }: {
   shape: CaseShape;
   /** Loaded blank-case picture for this model, or null to draw the case. */
-  template: HTMLImageElement | null;
+  template: CaseTemplate | null;
   design: CaseDesign;
   label: string;
   canvasRef: RefObject<HTMLCanvasElement | null>;
@@ -177,7 +186,7 @@ export function CasePreview({
     if (!ctx) return;
     const W = DRAW_W;
     const H = template
-      ? Math.round((W * template.naturalHeight) / Math.max(template.naturalWidth, 1))
+      ? Math.round((W * template.box.h) / Math.max(template.box.w, 1))
       : Math.round((W * shape.height) / shape.width);
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     canvas.width = Math.round(W * dpr);

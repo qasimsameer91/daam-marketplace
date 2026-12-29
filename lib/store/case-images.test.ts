@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { CASE_TEMPLATES, caseTemplateFor, isTemplateUrl } from "./case-images";
+import {
+  CASE_HERO_IMAGES,
+  CASE_TEMPLATES,
+  alphaBounds,
+  caseTemplateFor,
+  isTemplateUrl,
+} from "./case-images";
 
 describe("case templates", () => {
   const map = {
@@ -30,10 +36,36 @@ describe("case templates", () => {
     expect(isTemplateUrl("not a url")).toBe(false);
   });
 
-  it("ships with only valid template links", () => {
+  it("ships with only valid template and hero links", () => {
+    expect(Object.keys(CASE_TEMPLATES).length).toBeGreaterThan(0);
+    for (const url of CASE_HERO_IMAGES) expect(isTemplateUrl(url), url).toBe(true);
     for (const [slug, url] of Object.entries(CASE_TEMPLATES)) {
       expect(caseTemplateFor(slug), slug).toBe(url.trim());
     }
     expect(caseTemplateFor("iphone-17-pro-max")).toBe(CASE_TEMPLATES["iphone-17-pro-max"] ?? null);
+  });
+});
+
+describe("alphaBounds", () => {
+  function img(w: number, h: number, opaque: [number, number][]) {
+    const data = new Uint8ClampedArray(w * h * 4);
+    for (const [x, y] of opaque) data[(y * w + x) * 4 + 3] = 255;
+    return data;
+  }
+
+  it("finds the box around the visible pixels", () => {
+    const data = img(6, 5, [
+      [1, 1],
+      [4, 1],
+      [2, 3],
+    ]);
+    expect(alphaBounds(data, 6, 5)).toEqual({ x: 1, y: 1, w: 4, h: 3 });
+  });
+
+  it("ignores almost-transparent pixels and returns null for an empty image", () => {
+    const data = img(4, 4, []);
+    data[3] = 5;
+    expect(alphaBounds(data, 4, 4)).toBeNull();
+    expect(alphaBounds(img(4, 4, [[3, 3]]), 4, 4)).toEqual({ x: 3, y: 3, w: 1, h: 1 });
   });
 });

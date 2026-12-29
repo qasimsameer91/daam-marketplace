@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { CasePopular } from "@/components/store/case-popular";
 import { CaseSteps } from "@/components/store/case-steps";
@@ -6,7 +7,7 @@ import { CaseStudio, type CaseModel } from "@/components/store/case-studio";
 import { getLandingProps } from "@/lib/landing/data";
 import { daamListings } from "@/lib/mock/marketplace";
 import { DAAM_STORE_SPECS } from "@/lib/mock/daam-store-specs";
-import { caseTemplateFor } from "@/lib/store/case-images";
+import { CASE_HERO_IMAGES, caseTemplateFor } from "@/lib/store/case-images";
 import { caseShape } from "@/lib/store/case-shape";
 import { pickHotPhones } from "@/lib/store/hot";
 import { getTrendingSlugs } from "@/lib/store/trending";
@@ -35,6 +36,7 @@ export default async function CustomCasesPage({
       shape: caseShape(l.brand, DAAM_STORE_SPECS[l.modelName]),
       template: caseTemplateFor(l.slug),
     }));
+  const hero = CASE_HERO_IMAGES[0];
   const initial = typeof sp.model === "string" ? sp.model : undefined;
 
   // Popular phones: most viewed in-stock phones with a photo, then the store's featured picks.
@@ -60,14 +62,30 @@ export default async function CustomCasesPage({
         <header className="ap-wrap pt-[clamp(40px,6vw,80px)]">
           <h1 className="ap-store-title">{tStudio("title")}</h1>
           <div className="mt-[clamp(24px,3vw,40px)] rounded-[28px] bg-sand p-[clamp(24px,4vw,56px)]">
-            <h2 className="ap-h2">
-              {t("heroA")} <span className="ap-grey">{t("heroB")}</span>
-            </h2>
-            <p className="ap-lead max-w-[46ch]">{t("lead")}</p>
-            <div className="ap-ctas">
-              <a href="#case-studio" className="ap-btn min-h-11">
-                {t("start")}
-              </a>
+            <div className="grid items-center gap-[clamp(24px,4vw,56px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+              <div>
+                <h2 className="ap-h2">
+                  {t("heroA")} <span className="ap-grey">{t("heroB")}</span>
+                </h2>
+                <p className="ap-lead max-w-[46ch]">{t("lead")}</p>
+                <div className="ap-ctas">
+                  <a href="#case-studio" className="ap-btn min-h-11">
+                    {t("start")}
+                  </a>
+                </div>
+              </div>
+              {hero ? (
+                <div className="relative aspect-[3/2] overflow-hidden rounded-[22px] bg-paper">
+                  <Image
+                    src={hero}
+                    alt={t("heroAlt")}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 640px, 92vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
             </div>
             <CaseSteps />
           </div>

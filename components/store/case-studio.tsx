@@ -20,7 +20,8 @@ import {
   type CaseShape,
 } from "@/lib/store/case-shape";
 import { cn } from "@/lib/utils";
-import { CasePreview, type CaseFinish, type CaseFont } from "./case-preview";
+import { alphaBounds } from "@/lib/store/case-images";
+import { CasePreview, type CaseFinish, type CaseFont, type CaseTemplate } from "./case-preview";
 
 export interface CaseModel {
   slug: string;
@@ -49,6 +50,29 @@ const chip = "min-h-11 rounded-full border border-border px-4 text-[13px] font-s
 const softBtn =
   "inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-paper px-4 text-[14px] font-semibold";
 
+/** Where the case sits inside its picture (the PNGs have empty margins), or null if unreadable. */
+function templateBox(img: HTMLImageElement) {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  if (!w || !h) return null;
+  // Read a small copy: enough to find the edges, cheap on phones.
+  const scale = Math.min(1, 400 / Math.max(w, h));
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w * scale));
+  c.height = Math.max(1, Math.round(h * scale));
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  try {
+    const box = alphaBounds(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+    if (!box) return null;
+    return { x: box.x / scale, y: box.y / scale, w: box.w / scale, h: box.h / scale };
+  } catch {
+    // Picture without CORS: the canvas couldn't be downloaded either, so keep the drawn case.
+    return null;
+  }
+}
+
 /** Custom case designer: pick the phone, add a photo / colour / name, see it on that phone's case. */
 export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initialSlug?: string }) {
   const t = useTranslations("CaseStudio");
@@ -69,17 +93,15 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
   const [font, setFont] = useState<CaseFont>("sans");
   const [textY, setTextY] = useState(0.78);
   const [finish, setFinish] = useState<CaseFinish>("glossy");
-  const [loadedTemplate, setLoadedTemplate] = useState<{
-    url: string;
-    img: HTMLImageElement;
-  } | null>(null);
+  const [loadedTemplate, setLoadedTemplate] = useState<(CaseTemplate & { url: string }) | null>(
+    null,
+  );
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const photoUrl = useRef<string | null>(null);
 
   const q = query.trim().toLowerCase();
   const matches = q ? models.filter((m) => m.name.toLowerCase().includes(q)).slice(0, 8) : [];
-  const template =
-    loadedTemplate && loadedTemplate.url === model.template ? loadedTemplate.img : null;
+  const template = loadedTemplate && loadedTemplate.url === model.template ? loadedTemplate : null;
 
   useEffect(
     () => () => {
@@ -96,7 +118,9 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
-      if (live) setLoadedTemplate({ url, img });
+      if (!live) return;
+      const box = templateBox(img);
+      if (box) setLoadedTemplate({ url, img, box });
     };
     img.src = url;
     return () => {

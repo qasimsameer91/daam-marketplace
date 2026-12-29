@@ -66,6 +66,30 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
         <header className="ap-wrap ap-head">
           <h1 className="ap-title">{t("title")}</h1>
           <ul className="ap-models" aria-label={t("modelsLabel")}>
+            <li>
+              <Link href="/store/laptops" prefetch={false} className="ap-model">
+                <span className="ap-model-img ap-model-icon">
+                  <Laptop aria-hidden />
+                </span>
+                <span>{tLaptops("entry")}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/store/pc" prefetch={false} className="ap-model">
+                <span className="ap-model-img ap-model-icon">
+                  <Cpu aria-hidden />
+                </span>
+                <span>{tPc("entry")}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/store/cases" prefetch={false} className="ap-model">
+                <span className="ap-model-img ap-model-icon">
+                  <Palette aria-hidden />
+                </span>
+                <span>{tCase("entry")}</span>
+              </Link>
+            </li>
             {phones.map((p) => (
               <li key={p.id}>
                 <Link href={p.href} prefetch={false} className="ap-model">
@@ -91,35 +115,11 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
               </Link>
             </li>
             <li>
-              <Link href="/store/laptops" prefetch={false} className="ap-model">
-                <span className="ap-model-img ap-model-icon">
-                  <Laptop aria-hidden />
-                </span>
-                <span>{tLaptops("entry")}</span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/store/pc" prefetch={false} className="ap-model">
-                <span className="ap-model-img ap-model-icon">
-                  <Cpu aria-hidden />
-                </span>
-                <span>{tPc("entry")}</span>
-              </Link>
-            </li>
-            <li>
               <Link href="/phone-doctor" prefetch={false} className="ap-model">
                 <span className="ap-model-img ap-model-icon">
                   <Stethoscope aria-hidden />
                 </span>
                 <span>{t("finder")}</span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/store/cases" prefetch={false} className="ap-model">
-                <span className="ap-model-img ap-model-icon">
-                  <Palette aria-hidden />
-                </span>
-                <span>{tCase("entry")}</span>
               </Link>
             </li>
           </ul>

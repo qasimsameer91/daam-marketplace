@@ -1,0 +1,316 @@
+priority,slug,name,brand,category,in_stock
+1,msi-geforce-rtx-5090-32g-ventus-3x-oc,MSI GeForce RTX 5090 32G VENTUS 3X OC,MSI,gpu,yes
+2,zotac-gaming-geforce-rtx-5090-amp-extreme-infinity,ZOTAC GAMING GeForce RTX 5090 AMP Extreme INFINITY,Zotac,gpu,yes
+3,asus-rog-astral-geforce-rtx-5090-32gb-white-oc-edition,Asus ROG Astral GeForce RTX 5090 32GB White OC Edition,ASUS,gpu,yes
+4,asus-rog-astral-geforce-rtx-5090-oc-edition-gaming,Asus ROG ASTRAL GeForce RTX 5090 OC Edition Gaming,ASUS,gpu,yes
+5,asus-rog-astral-geforce-rtx-5080-16gb-gddr7,ASUS ROG Astral GeForce RTX 5080 16GB GDDR7,ASUS,gpu,yes
+6,asus-rog-astral-geforce-rtx-5080-16gb-white-oc-edition,Asus ROG Astral GeForce RTX 5080 16GB White OC Edition,ASUS,gpu,yes
+7,msi-geforce-rtx-5080-shadow-3x-16g-oc,MSI GeForce RTX 5080 SHADOW 3X 16G OC,MSI,gpu,yes
+8,asus-prime-geforce-rtx-5080-oc-edition-gaming,ASUS Prime GeForce RTX 5080 OC Edition Gaming,ASUS,gpu,yes
+9,zotac-gaming-geforce-rtx-5080-amp-extreme-infinity-ultra-16gb-gddr7,ZOTAC GAMING GeForce RTX 5080 AMP Extreme INFINITY ULTRA 16GB GDDR7,Zotac,gpu,yes
+10,zotac-gaming-geforce-rtx-5080-solid-core-16gb-gddr7-zt-b50800d2-10p,Zotac Gaming GeForce RTX 5080 Solid Core 16GB GDDR7 ZT-B50800D2-10P,Zotac,gpu,yes
+11,zotac-gaming-geforce-rtx-5080-solid-core-16gb-oc,Zotac Gaming GeForce RTX 5080 Solid Core 16GB OC,Zotac,gpu,yes
+12,manli-nebula-rtx-5080,Manli NEBULA RTX 5080,Manli,gpu,yes
+13,zotac-gaming-geforce-rtx-5080-solid-oc,ZOTAC GAMING GeForce RTX 5080 SOLID OC,Zotac,gpu,yes
+14,asus-tuf-gaming-geforce-rtx-5070-ti-16gb-gddr7-oc-gaming,ASUS TUF Gaming GeForce RTX 5070 Ti 16GB GDDR7 OC Gaming,ASUS,gpu,yes
+15,msi-geforce-rtx-5070-ti-16g-shadow-3x-oc,MSI GeForce RTX 5070 Ti 16G SHADOW 3X OC,MSI,gpu,yes
+16,msi-geforce-rtx-5070-ti-ventus-3x-oc-16gb,MSI GeForce RTX 5070 Ti Ventus 3X OC 16GB,MSI,gpu,yes
+17,asus-rog-swift-oled-pg32ucdmr-32-4k-3840-2160-uhd-240hz-0-03ms-qd-oled-gaming-mo,"Asus ROG Swift OLED PG32UCDMR, 32″ 4K (3840×2160) UHD 240Hz 0.03ms, QD-OLED Gaming Monitor",ASUS,monitor,yes
+18,asus-rog-swift-oled-pg32ucdp-32-dual-mode-4k-240hz-fhd-480hz-0-03ms-woled-gaming,"ASUS ROG Swift OLED PG32UCDP, 32″ Dual Mode, 4K 240Hz, FHD 480Hz, 0.03ms, WOLED Gaming Monitor",ASUS,monitor,yes
+19,zotac-gaming-geforce-rtx-5070-ti-solid-sff-oc-16gb-gddr7-256-bit-zt-b50710j3-10p,ZOTAC GAMING GeForce RTX 5070 Ti SOLID SFF OC 16GB GDDR7 256-bit ZT-B50710J3-10P,Zotac,gpu,yes
+20,asus-rog-swift-oled-pg34wcdn-gaming-monitor-34-wqhd-tandem-rgb-qd-oled-1800r-360,"ASUS ROG Swift OLED PG34WCDN Gaming Monitor, 34"" WQHD Tandem RGB QD-OLED 1800R, 360Hz, 0.03ms GTG, G-SYNC Compatible, VESA DisplayHDR 500 True Black, DP 2.1a, HDMI 2.1, USB-C 90W PD",ASUS,monitor,yes
+21,asus-rog-swift-oled-pg49wcd-49-1440p-5120-1440-dqhd-144hz-0-03ms-qd-oled-gaming-,"ASUS ROG Swift OLED PG49WCD, 49″ 1440p (5120×1440) DQHD 144Hz 0.03ms, QD-OLED Gaming Monitor",ASUS,monitor,yes
+22,asus-proart-display-6k-pa32qcv-professional-monitor-31-5-ips-6k-6016-x-3384-98-d,"ASUS ProArt Display 6K PA32QCV Professional Monitor, 31.5"" IPS 6K 6016 x 3384, 98% DCI-P3 and 100% sRGB, Delta E < 2 Calman Verified, Thunderbolt 4 PD 96W, VESA DisplayHDR 600",ASUS,monitor,yes
+23,xpg-lancer-blade-rgb-64gb-ddr5-6000mhz-cl30-2x32gb-desktop-memory-black,XPG Lancer Blade RGB 64GB DDR5 6000MHz CL30 (2x32GB) Desktop Memory - Black,XPG,ram,yes
+24,asus-rog-swift-oled-pg27aqwp-g-edition-20-27-dual-mode-2k-540hz-hd-720hz-0-02ms-,"Asus ROG Swift OLED PG27AQWP-G Edition 20, 27″ Dual Mode, 2K 540Hz, HD 720Hz 0.02ms, Tandem WOLED Gaming Monitor",ASUS,monitor,yes
+25,asus-rog-swift-oled-pg27ucdm-27-4k-3840-2160-uhd-240hz-0-03ms-qd-oled-gaming-mon,"Asus ROG Swift OLED PG27UCDM, 27″ 4K (3840×2160) UHD 240Hz 0.03ms, QD-OLED Gaming Monitor",ASUS,monitor,yes
+26,asus-rog-swift-oled-pg27ucwm-27-dual-mode-4k-240hz-fhd-480hz-0-03ms-tandem-rgb-w,"Asus ROG Swift OLED PG27UCWM, 27″ Dual Mode, 4K 240Hz, FHD 480Hz 0.03ms, Tandem RGB WOLED Gaming Monitor",ASUS,monitor,yes
+27,samsung-qm65c-65-uhd-4k-commercial-monitor-500-nits-4000-1-contrast-3x-hdmi-2-0-,"Samsung QM65C 65"" UHD 4K Commercial Monitor, 500 Nits, 4000:1 Contrast, 3x HDMI 2.0 and DisplayPort 1.2, Wi-Fi and Bluetooth",Samsung,monitor,yes
+28,msi-mpg-491cqpx-qd-oled-49-2k-5120-1440-dqhd-240hz-0-03ms-qd-oled-curved-gaming-,"MSI MPG 491CQPX QD-OLED, 49″ 2K (5120×1440) DQHD 240Hz 0.03ms, QD-OLED Curved Gaming Monitor",MSI,monitor,yes
+29,asus-rog-swift-oled-pg34wcdm-34-ultrawide-800r-curved-gaming-monitor-21-9-3440-x,"Asus ROG Swift OLED PG34WCDM 34"" Ultrawide 800R Curved Gaming Monitor - 21:9 (3440 x 1440), 240Hz, 0.03ms, G-SYNC Compatible, Custom Heatsink, Uniform Brightness, Smart KVM, USB-C 90W PD, 1300nits",ASUS,monitor,yes
+30,asus-rog-strix-xg32ucds-gaming-monitor-31-5-inch-4k-uhd-qd-oled-165hz-0-03ms-gtg,"Asus ROG Strix XG32UCDS Gaming Monitor, 31.5 Inch 4K UHD QD-OLED 165Hz, 0.03ms GTG, G-SYNC Compatible, VESA DisplayHDR 400 True Black, 99% DCI-P3, Black",ASUS,monitor,yes
+31,samsung-odyssey-oled-g9-g93sd-49-5120-1440-dqhd-240hz-0-03ms-oled-curved-gaming-,"Samsung Odyssey OLED G9 (G93SD), 49″ (5120×1440) DQHD 240Hz 0.03ms, OLED Curved Gaming Monitor",Samsung,monitor,yes
+32,asus-tuf-gaming-geforce-rtx-5070-12gb-oc,Asus TUF Gaming GeForce RTX 5070 12GB OC,ASUS,gpu,yes
+33,msi-mag-272up-qd-oled-x24-gaming-monitor-26-5-inch-uhd-qd-oled-4k-240hz-0-03ms-g,"MSI MAG 272UP QD-OLED X24 Gaming Monitor, 26.5 Inch UHD QD-OLED, 4K 240Hz, 0.03ms GTG, DisplayHDR True Black 400, Adaptive-Sync, HDMI 2.1",MSI,monitor,yes
+34,asus-prime-radeon-rx-9070-xt-oc-edition,ASUS Prime Radeon RX 9070 XT OC Edition,ASUS,gpu,yes
+35,asus-proart-display-oled-pa279cdv-professional-monitor-26-5-4k-uhd-120hz-qd-oled,"ASUS ProArt Display OLED PA279CDV Professional Monitor, 26.5"" 4K UHD 120Hz QD-OLED, HDR10 DisplayHDR True Black 400 1000 Nits, 99% DCI-P3 Delta E < 1.5 Calman Verified, USB-C 96W",ASUS,monitor,yes
+36,asus-prime-geforce-rtx-5070-12gb-gddr7-oc-edition,ASUS PRIME GeForce RTX 5070 12GB GDDR7 OC Edition,ASUS,gpu,yes
+37,crucial-pro-oc-64gb-2x32gb-6000mt-s-cl40-ddr5-desktop-memory-black-white,Crucial Pro OC 64GB (2x32GB) 6000MT/s CL40 DDR5 Desktop Memory - Black/White,Crucial,ram,yes
+38,crucial-pro-oc-64gb-2x32gb-6400mt-s-cl40-ddr5-desktop-memory-black-white,Crucial Pro OC 64GB (2x32GB) 6400MT/s CL40 DDR5 Desktop Memory - Black/White,Crucial,ram,yes
+39,asus-rog-strix-oled-xg32uqdms-32-4k-3840-2160-uhd-240hz-0-03ms-qd-oled-gaming-mo,"Asus ROG Strix OLED XG32UQDMS, 32″ 4K (3840×2160) UHD 240hz 0.03ms, QD-OLED Gaming Monitor",ASUS,monitor,yes
+40,asus-rog-strix-oled-xg27aqdpg-27-2k-2560-1440-qhd-500hz-0-03ms-qd-oled-gaming-mo,"Asus Rog Strix Oled XG27AQDPG, 27″ 2K (2560×1440) QHD 500Hz 0.03ms, QD-OLED Gaming Monitor",ASUS,monitor,yes
+41,asus-dual-geforce-rtx-5060-ti-16gb-gddr7-oc-edition,ASUS Dual GeForce RTX 5060 Ti 16GB GDDR7 OC Edition,ASUS,gpu,yes
+42,gigabyte-radeon-rx-9070-xt-gaming-oc-16g,GIGABYTE Radeon RX 9070 XT Gaming OC 16G,Gigabyte,gpu,yes
+43,gigabyte-geforce-rtx-5070-windforce-oc-sff-12g,GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF 12G,Gigabyte,gpu,yes
+44,zotac-gaming-geforce-rtx-5070-amp-white-edition,ZOTAC GAMING GeForce RTX 5070 AMP White Edition,Zotac,gpu,yes
+45,zotac-gaming-geforce-rtx-5070-solid-oc-12gb,Zotac Gaming GeForce RTX 5070 Solid OC 12GB,Zotac,gpu,yes
+46,msi-geforce-rtx-5060-ti-shadow-2x-16g-oc-plus,MSI GeForce RTX 5060 Ti SHADOW 2X 16G OC PLUS,MSI,gpu,yes
+47,asus-dual-geforce-rtx-5070-12gb-oc,Asus Dual GeForce RTX 5070 12GB OC,ASUS,gpu,yes
+48,asus-proart-display-pa27ucge-professional-monitor-27-inch-4k-ips-160hz-98-dci-p3,"ASUS ProArt Display PA27UCGE Professional Monitor, 27-inch 4K, IPS, 160Hz, 98% DCI-P3, Delta E<1, USB-C PD 96W",ASUS,monitor,yes
+49,asus-rog-crosshair-x870e-dark-hero-atx-am5-ddr5-gaming-motherboard,Asus ROG Crosshair X870E Dark Hero ATX AM5 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+50,asus-proart-display-5k-pa27jcv-professional-monitor-27-inch-5k-5120-x-2880-ips-9,"ASUS ProArt Display 5K PA27JCV Professional Monitor, 27-inch 5K 5120 x 2880, IPS, 99% DCI-P3, 100% sRGB, Calman Verified, USB-C PD 96W, VESA DisplayHDR 500",ASUS,monitor,yes
+51,asus-rog-strix-oled-xg27uqdms-27-4k-3840-2160-uhd-240hz-0-03ms-tandem-qd-oled-ga,"Asus ROG Strix OLED XG27UQDMS, 27″ 4K (3840×2160) UHD 240Hz 0.03ms, Tandem QD-OLED Gaming Monitor",ASUS,monitor,yes
+52,zotac-gaming-geforce-rtx-5070-twin-edge-oc-12gb,Zotac Gaming GeForce RTX 5070 Twin Edge OC 12GB,Zotac,gpu,yes
+53,zotac-gaming-geforce-rtx-5070-twin-edge-12gb-gddr7-zt-b50700e-10p,ZOTAC GAMING GeForce RTX 5070 Twin Edge 12GB GDDR7 ZT-B50700E-10P,Zotac,gpu,yes
+54,asus-prime-geforce-rtx-5060-ti-16gb-gddr7-oc-edition,ASUS PRIME GeForce RTX 5060 Ti 16GB GDDR7 OC Edition,ASUS,gpu,yes
+55,asus-rog-strix-oled-xg27aqdng-gaming-monitor-27-inch-qhd-qd-oled-360hz-0-03ms-gt,"ASUS ROG Strix OLED XG27AQDNG Gaming Monitor, 27 Inch QHD QD-OLED 360Hz, 0.03ms GTG, HDR10, 99% DCI-P3, G-SYNC Compatible",ASUS,monitor,yes
+56,pny-nvidia-geforce-rtx-5060-ti-epic-x-rgb-oc-triple-fan,PNY NVIDIA GeForce RTX 5060 Ti EPIC-X RGB OC Triple Fan,PNY,gpu,yes
+57,asus-geforce-rtx-5060-ti-dual-white-oc-16gb,ASUS GeForce RTX 5060 Ti Dual White OC 16GB,ASUS,gpu,yes
+58,zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc,Zotac Gaming GeForce RTX 5060 Ti 16GB Twin Edge OC,Zotac,gpu,yes
+59,zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition,Zotac Gaming GeForce RTX 5060 Ti 16GB Twin Edge OC – White Edition,Zotac,gpu,yes
+60,sapphire-pure-amd-radeon-rx-9070-oc,Sapphire PURE AMD Radeon RX 9070 OC,Sapphire,gpu,yes
+61,gigabyte-radeon-rx-9070-gaming-oc-16gb-gddr6-256bit,Gigabyte Radeon RX 9070 GAMING OC 16GB GDDR6 256bit,Gigabyte,gpu,yes
+62,asus-proart-display-pa329crv-professional-monitor-32-ips-4k-uhd-vesa-displayhdr-,"ASUS ProArt Display PA329CRV Professional Monitor | 32"" IPS 4K UHD | VESA DisplayHDR 400",ASUS,monitor,yes
+63,msi-mpg-242r-x60n-gaming-monitor-24-1-1920x1080-fhd-600hz-0-1ms-rapid-tn-type-c-,"MSI MPG 242R X60N Gaming Monitor, 24.1"", 1920x1080 FHD, 600Hz, 0.1ms, Rapid TN, Type-C 98W PD",MSI,monitor,yes
+64,asus-proart-display-pa329cv-professional-monitor-32-ips-4k-uhd-100-srgb-usb-c-hd,"ASUS ProArt Display PA329CV Professional Monitor - 32"" IPS 4K UHD, 100% sRGB, USB-C, HDR-400, Adaptive-Sync",ASUS,monitor,yes
+65,asus-rog-strix-oled-xg27aqwmg-27-2k-2560-1440-qhd-280hz-0-03ms-tandem-woled-gami,"Asus ROG Strix OLED XG27AQWMG, 27″ 2K (2560×1440) QHD 280Hz 0.03ms, Tandem WOLED Gaming Monitor",ASUS,monitor,yes
+66,asus-rog-strix-oled-xg27acdms-27-2k-2560-1440-qhd-280hz-0-03ms-qd-oled-gaming-mo,"Asus Rog Strix Oled XG27ACDMS, 27″ 2K (2560×1440) QHD 280Hz 0.03ms, QD-OLED Gaming Monitor",ASUS,monitor,yes
+67,gigabyte-radeon-rx-9070-gre-gaming-oc-12g,GIGABYTE Radeon RX 9070 GRE GAMING OC 12G,Gigabyte,gpu,yes
+68,gigabyte-gaming-radeon-rx-9070-gre,GIGABYTE Gaming Radeon RX 9070 GRE,Gigabyte,gpu,yes
+69,asus-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-gaming,ASUS Dual GeForce RTX 5060 Ti 8GB GDDR7 OC Gaming,ASUS,gpu,yes
+70,asus-dual-radeon-rx-9060-xt-16gb-gddr6-pcie-5-0-dual-axial-tech-fans,"ASUS Dual Radeon RX 9060 XT 16GB GDDR6, PCIe 5.0, Dual Axial-tech Fans",ASUS,gpu,yes
+71,msi-geforce-rtx-5060-ti-ventus-2x-8g-oc-plus-white,MSI GeForce RTX 5060 Ti VENTUS 2X 8G OC PLUS WHITE,MSI,gpu,yes
+72,asus-dual-radeon-rx-9060-xt-16gb-white-edition,Asus Dual Radeon RX 9060 XT 16GB – White Edition,ASUS,gpu,yes
+73,gigabyte-radeon-rx-9060-xt-gaming-oc-ice-16g,Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G,Gigabyte,gpu,yes
+74,powercolor-hellhound-spectral-white-radeon-rx-9060-xt-16gb-oc,PowerColor Hellhound Spectral White Radeon RX 9060 XT 16GB OC,PowerColor,gpu,yes
+75,sapphire-pure-radeon-rx-9060-xt-16gb-gaming-oc,SAPPHIRE PURE Radeon RX 9060 XT 16GB Gaming OC,Sapphire,gpu,yes
+76,msi-geforce-rtx-5060-ti-shadow-2x-8g-oc-plus,MSI GeForce RTX 5060 Ti SHADOW 2X 8G OC PLUS,MSI,gpu,yes
+77,patriot-viper-venom-rgb-32gb-2x16gb-6000mt-s-cl30-ddr5-ram,Patriot Viper Venom RGB 32GB (2x16GB) 6000MT/s CL30 DDR5 Ram,Patriot,ram,yes
+78,asrock-amd-radeon-rx-9060-xt-challenger-16gb-oc,ASRock AMD Radeon RX 9060 XT Challenger 16GB OC,ASRock,gpu,yes
+79,asus-proart-display-pa279crv-professional-monitor-27-4k-uhd-3840x2160-ips-60hz-h,"Asus ProArt Display PA279CRV Professional Monitor, 27"" 4K UHD 3840x2160 IPS 60Hz HDR, 99% DCI-P3 And 99% Adobe RGB, Calman Verified, USB-C DisplayPort 96W",ASUS,monitor,yes
+80,powercolor-reaper-radeon-rx-9060-xt-16gb-16gb-gddr6-pcie-5-0-dual-fan,"PowerColor Reaper Radeon RX 9060 XT 16GB, 16GB GDDR6, PCIe 5.0, Dual Fan",PowerColor,gpu,yes
+81,msi-geforce-rtx-5060-ventus-2x-8g-oc-white,MSI GeForce RTX 5060 VENTUS 2X 8G OC WHITE,MSI,gpu,yes
+82,gigabyte-geforce-rtx-5060-ti-eagle-ice-oc-8gb,Gigabyte GeForce RTX 5060 Ti EAGLE ICE OC 8GB,Gigabyte,gpu,yes
+83,zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge,Zotac Gaming GeForce RTX 5060 Ti 8GB Twin Edge,Zotac,gpu,yes
+84,asus-prime-geforce-rtx-5060,ASUS Prime GeForce RTX 5060,ASUS,gpu,yes
+85,xpg-lancer-blade-rgb-32gb-ddr5-6000mhz-cl36-2x16gb-desktop-memory,XPG Lancer Blade RGB 32GB DDR5 6000MHz CL36 (2x16GB) Desktop Memory,XPG,ram,yes
+86,asus-dual-geforce-rtx-5060-ti,ASUS Dual GeForce RTX 5060 Ti,ASUS,gpu,yes
+87,asus-rog-strix-oled-xg27aqdmes-27-2k-2560-1440-qhd-240hz-0-03ms-qd-oled-gaming-m,"Asus ROG Strix OLED XG27AQDMES, 27″ 2K (2560×1440) QHD 240Hz 0.03ms, QD-OLED Gaming Monitor",ASUS,monitor,yes
+88,g-skill-trident-z5-rgb-32gb-2x16gb-6000mhz-cl36-ddr5-ram-black,G.Skill Trident Z5 RGB 32GB (2x16GB) 6000MHz CL36 DDR5 Ram - Black,G.Skill,ram,yes
+89,gigabyte-geforce-rtx-5060-windforce-max-oc-v2-8g,GIGABYTE GeForce RTX 5060 WINDFORCE MAX OC V2 8G,Gigabyte,gpu,yes
+90,msi-geforce-rtx-3060-ventus-2x-12g-oc-12gb-gddr6-192-bit,MSI GeForce RTX 3060 VENTUS 2X 12G OC 12GB GDDR6 192-bit,MSI,gpu,yes
+91,crucial-pro-oc-32gb-2x16gb-6400mt-s-cl32-ddr5-desktop-memory-black-white,Crucial Pro OC 32GB (2x16GB) 6400MT/s CL32 DDR5 Desktop Memory - Black/White,Crucial,ram,yes
+92,msi-gaming-rtx-5060-ti-8g-ventus-2x-oc-plus,MSI Gaming RTX 5060 Ti 8G Ventus 2X OC Plus,MSI,gpu,yes
+93,asus-dual-geforce-rtx-5060-oc-edition,ASUS Dual GeForce RTX 5060 OC Edition,ASUS,gpu,yes
+94,palit-geforce-rtx-5060-infinity-2-oc-8gb-gddr7-pcie-5-0-dlss-4-dual-fan,"Palit GeForce RTX 5060 Infinity 2 OC, 8GB GDDR7, PCIe 5.0, DLSS 4, Dual Fan",Palit,gpu,yes
+95,zotac-gaming-geforce-rtx-5060-twin-edge-oc-white-edition,ZOTAC GAMING GeForce RTX 5060 Twin Edge OC White Edition,Zotac,gpu,yes
+96,crucial-pro-oc-32gb-2x16gb-6400mt-s-cl38-ddr5-desktop-memory-black-white,Crucial Pro OC 32GB (2x16GB) 6400MT/s CL38 DDR5 Desktop Memory - Black/White,Crucial,ram,yes
+97,wd-sn8000s-nvme-m-2-gen-4-ssd-4tb-oem,WD SN8000S NVMe M.2 Gen 4 SSD - 4TB (OEM),WD,ssd,yes
+98,amd-ryzen-9-9950x3d-desktop-processor-tray,AMD Ryzen 9 9950X3D Desktop Processor - Tray,AMD,cpu,yes
+99,gigabyte-x870-aorus-infinity-e-atx-am5-ddr5-gaming-motherboard,Gigabyte X870 Aorus Infinity E-ATX AM5 DDR5 Gaming Motherboard,Gigabyte,motherboard,yes
+100,msi-mpg-ai1600ts-pcie5-1600w-fully-modular-atx-power-supply-80-plus-titanium-atx,"MSI MPG Ai1600TS PCIE5 1600W Fully Modular ATX Power Supply, 80 PLUS Titanium, ATX 3.1 Ready And PCIe 5.1 Ready, 2x Native 12V-2x6 Connectors",MSI,psu,yes
+101,gigabyte-radeon-rx-9060-xt-gaming-oc-8g,Gigabyte Radeon RX 9060 XT GAMING OC 8G,Gigabyte,gpu,yes
+102,msi-mag-272qp-qd-oled-x24-27-2k-2560-1440-qhd-240hz-0-03ms-qd-oled-gaming-monito,"MSI MAG 272QP QD-OLED X24, 27″ 2K (2560×1440) QHD 240Hz 0.03ms, QD-OLED Gaming Monitor",MSI,monitor,yes
+103,apacer-nox-rgb-ddr5-gaming-memory-module-32gb-6400mt-s-silver-ah5u32g64c652nwaa-,"APACER NOX RGB DDR5 Gaming Memory Module, 32GB, 6400MT/s, Silver, AH5U32G64C652NWAA-1",Apacer,ram,yes
+104,apacer-nox-rgb-ddr5-gaming-memory-module-32gbx1-ddr5-6400mt-s-cl36-48-48-104-int,"Apacer Nox RGB DDR5 Gaming Memory Module, 32GBx1 DDR5 6400MT/s CL36-48-48-104, Intel XMP 3.0 And AMD EXPO Single-Click Overclocking, Black, AH5U32G64C652NBAA-1",Apacer,ram,yes
+105,asus-dual-geforce-rtx-5050-8gb-gddr6-oc-gaming,ASUS Dual GeForce RTX 5050 8GB GDDR6 OC Gaming,ASUS,gpu,yes
+106,sapphire-pulse-amd-radeon-rx-9060-xt-oc,Sapphire PULSE AMD Radeon RX 9060 XT OC,Sapphire,gpu,yes
+107,apacer-nox-rgb-32gb-2x16gb-6000mhz-cl38-ddr5-ram-black-white,Apacer NOX RGB 32GB (2x16GB) 6000Mhz CL38 DDR5 Ram - Black/White,Apacer,ram,yes
+108,apacer-nox-ddr5-32gb-16gbx2-6000mt-s-cl38-48-48-96-udimm-desktop-memory-white,"Apacer NOX DDR5 32GB (16GBx2) 6000MT/s CL38-48-48-96 UDIMM Desktop Memory, White",Apacer,ram,yes
+109,kingston-fury-beast-32gb-ddr5-desktop-memory-6000mhz-cl36-amd-expo-and-intel-xmp,"Kingston FURY Beast 32GB DDR5 Desktop Memory, 6000MHz CL36, AMD EXPO and Intel XMP 3.0, Low-Profile Heat Spreader, KF560C36BBE-32",Kingston,ram,yes
+110,asus-rog-strix-xg32wcms-32-1440p-usb-c-curved-hdr400-gaming-monitor-qhd-2560x144,"ASUS ROG Strix XG32WCMS 32” 1440P USB-C Curved HDR400 Gaming Monitor - QHD (2560x1440), 280Hz, 1ms, Fast VA, Extreme Low Motion Blur Sync, DisplayWidget, Tripod Socket, AI Gaming, VESA DisplayHDR 400, FreeSync Premium",ASUS,monitor,yes
+111,lexar-thor-ddr5-32gb-kit-2x16gb-6000mhz-cl40-udimm-desktop-memory-intel-xmp-3-0-,"Lexar THOR DDR5 32GB Kit 2x16GB 6000MHz CL40 UDIMM Desktop Memory, Intel XMP 3.0 and AMD EXPO Ready, Black, LD5U16G60C400V-RGD",Lexar,ram,yes
+112,msi-geforce-rtx-5050-ventus-2x-8g-oc,MSI GeForce RTX 5050 VENTUS 2X 8G OC,MSI,gpu,yes
+113,msi-mpg-x870e-carbon-wifi-atx-am5-ddr5-gaming-motherboard,MSI MPG X870E CARBON WIFI ATX AM5 DDR5 Gaming Motherboard,MSI,motherboard,yes
+114,msi-mpg-x870e-edge-ti-wifi-motherboard-ddr5-8400-mt-s-pcie-5-0-usb4-5g-lan-wi-fi,"MSI MPG X870E EDGE TI WIFI Motherboard, DDR5 8400+MT/s, PCIe 5.0, USB4, 5G LAN, Wi-Fi 7",MSI,motherboard,yes
+115,intel-core-ultra-9-285k-desktop-processor,Intel Core Ultra 9 285K Desktop Processor,Intel,cpu,yes
+116,asus-rog-strix-xg27ucg-gen2-xg27ucgr-27-dual-mode-4k-162hz-fhd-485hz-0-3ms-fast-,"Asus ROG Strix XG27UCG Gen2 (XG27UCGR), 27″ Dual Mode, 4K 162Hz, FHD 485Hz, 0.3ms, Fast IPS Gaming Monitor",ASUS,monitor,yes
+117,amd-ryzen-9-9950x-desktop-processor-tray,AMD Ryzen 9 9950X Desktop Processor - Tray,AMD,cpu,yes
+118,western-digital-wd-blue-sn5000-nvme-internal-solid-state-drive-ssd-4tb-pcie-gen-,"Western Digital WD Blue SN5000 NVMe Internal Solid State Drive SSD 4TB PCIe Gen 4.0 M.2 2280 Up To 5,500MB/s WDS400T4B0E",WD,ssd,yes
+119,apacer-panther-ddr5-rgb-32gb-2x16gb-ddr5-5600-desktop-memory-module-cl40-intel-x,"Apacer Panther DDR5 RGB 32GB (2x16GB) DDR5 5600 Desktop Memory Module, CL40, Intel XMP 3.0 and AMD EXPO Certified, Black and Gray, AH5U32G56C5229BAA-2",Apacer,ram,yes
+120,lexar-sodimm-32gb-ddr5-ram-5600mhz-262-pin-laptop-memory-1-1v-cl46-45-45-90-ld5s,"Lexar SODIMM 32GB DDR5 RAM 5600MHz, 262-Pin Laptop Memory, 1.1V, CL46-45-45-90, LD5S32G56C46ST-BGS",Lexar,ram,yes
+121,asus-dual-geforce-rtx-5050,ASUS Dual GeForce RTX 5050,ASUS,gpu,yes
+122,kingston-valueram-32gb-ddr5-5600mhz-sodimm-laptop-memory-module-kvr56s46bd8-32,"Kingston ValueRAM 32GB DDR5 5600MHz SODIMM Laptop Memory Module, KVR56S46BD8-32",Kingston,ram,yes
+123,silverstone-zues-1650r-1650w-80-plus-titanium-fully-modular-power-supply,SilverStone Zues 1650R 1650W 80 Plus Titanium Fully Modular Power Supply,SilverStone,psu,yes
+124,amd-ryzen-9-9900x3d-desktop-processor,AMD Ryzen 9 9900X3D Desktop Processor,AMD,cpu,yes
+125,msi-geforce-rtx-5050-8g-shadow-2x-oc-8gb-gddr6-pcie-5-0-dlss-4-dual-fan,"MSI GeForce RTX 5050 8G SHADOW 2X OC, 8GB GDDR6, PCIe 5.0, DLSS 4, Dual Fan",MSI,gpu,yes
+126,intel-core-i9-14900k-24-cores-8-p-cores-16-e-cores,Intel Core i9 14900K 24 cores (8 P-cores + 16 E-cores),Intel,cpu,yes
+127,gigabyte-x870e-aorus-pro-x3d-ice-motherboard-amd-socket-am5-ddr5-up-to-9000mt-s-,"Gigabyte X870E AORUS PRO X3D ICE Motherboard, AMD Socket AM5, DDR5 up to 9000MT/s OC, 4xM.2 Including PCIe 5.0 x4, Wi-Fi 7 and 5GbE LAN, HDMI and Dual USB4 Type-C, PCIe 5.0 x16, ICE",Gigabyte,motherboard,yes
+128,asus-rog-strix-xg27ucs-gen2-xg27ucsr-27-dual-mode-4k-160hz-fhd-324hz-0-3ms-fast-,"Asus ROG Strix XG27UCS Gen2 (XG27UCSR), 27″ Dual Mode, 4K 160Hz, FHD 324Hz, 0.3ms, Fast IPS Gaming Monitor",ASUS,monitor,yes
+129,samsung-9100-pro-2tb-ssd-nvme-m-2-mz-vap2t0b-speed-up-to-14-800-mb-s-pcie-5-0-x4,"Samsung 9100 PRO 2TB SSD NVMe M.2 MZ-VAP2T0B | Speed up to 14,800 MB/s | PCIe 5.0 x4",Samsung,ssd,yes
+130,zotac-gaming-geforce-rtx-5050-twin-edge-8gb,Zotac Gaming GeForce RTX 5050 Twin Edge 8GB,Zotac,gpu,yes
+131,asus-rog-strix-x870-a-gaming-wifi-amd-am5-motherboard-wifi-7-usb-4-ddr5-ai-overc,Asus ROG STRIX X870-A GAMING WIFI AMD AM5 Motherboard WiFi 7 USB 4 DDR5 AI Overclocking Aura Sync RGB,ASUS,motherboard,yes
+132,msi-mag-z890-tomahawk-wifi-ii-atx-motherboard-intel-z890-lga1851-ddr5-9200-mt-s-,"MSI MAG Z890 TOMAHAWK WIFI II ATX Motherboard, Intel Z890, LGA1851, DDR5 9200+MT/s OC, PCIe 5.0 x16, 4x M.2, Thunderbolt 4, Wi-Fi 7, Intel Killer 5G LAN",MSI,motherboard,yes
+133,asus-tuf-gaming-vg34wqml5a-34-2k-3440-1440-wqhd-250hz-0-5ms-fast-va-curved-gamin,"Asus TUF Gaming VG34WQML5A, 34″ 2K (3440×1440) WQHD 250Hz 0.5ms, Fast VA Curved Gaming Monitor",ASUS,monitor,yes
+134,asus-rog-strix-xg259qns-esports-gaming-monitor-25-24-5-viewable-fhd-380hz-fast-i,"Asus ROG Strix XG259QNS eSports Gaming Monitor 25"" (24.5"" Viewable) FHD 380Hz Fast IPS 0.3ms, AMD FreeSync Premium, VESA DisplayHDR 400",ASUS,monitor,yes
+135,amd-ryzen-7-9800x3d-desktop-processor-tray,AMD Ryzen 7 9800X3D Desktop Processor - Tray,AMD,cpu,yes
+136,samsung-990-pro-pcie-4-0-nvme-ssd-2tb-mz-v9p2t0-m-2-2280,Samsung 990 PRO PCIe 4.0 NVMe SSD 2TB MZ-V9P2T0 M.2 2280,Samsung,ssd,yes
+137,gigabyte-radeon-rx-9050-gaming-oc-8g,Gigabyte Radeon RX 9050 GAMING OC 8G,Gigabyte,gpu,yes
+138,msi-mag-x870e-gaming-plus-max-wifi-atx-am5-ddr5-gaming-motherboard,MSI MAG X870E Gaming Plus Max WiFi ATX AM5 DDR5 Gaming Motherboard,MSI,motherboard,yes
+139,amd-ryzen-9-9900x-processor-desktop-boxed-processor-granite-ridge-am5-zen-5-12c,AMD Ryzen 9 9900X Processor | Desktop Boxed Processor - Granite Ridge AM5 Zen 5 12C,AMD,cpu,yes
+140,asus-tuf-gaming-x870e-plus-wifi7-atx-am5-ddr5-gaming-motherboard,Asus TUF Gaming X870E-Plus WiFi7 ATX AM5 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+141,intel-core-i7-14700k-20-cores-8-p-cores-12-e-cores-tray,Intel Core i7 14700K 20 cores (8 P-cores + 12 E-cores) - TRAY,Intel,cpu,yes
+142,amd-ryzen-9-9900x-desktop-processor-tray,AMD Ryzen 9 9900X Desktop Processor - TRAY,AMD,cpu,yes
+143,gigabyte-x870e-aorus-elite-x3d-atx-motherboard-socket-am5-ddr5-pcie5-0-wifi7-5gb,Gigabyte X870E Aorus Elite X3D ATX Motherboard Socket AM5 DDR5 PCIe5.0 WiFi7 5GbE,Gigabyte,motherboard,yes
+144,msi-mag-342cqrf-e20-34-2k-3440-1440-uwqhd-200hz-0-5ms-rapid-va-curved-gaming-mon,"MSI MAG 342CQRF E20, 34″ 2K (3440×1440) UWQHD 200Hz 0.5ms, Rapid VA Curved Gaming Monitor",MSI,monitor,yes
+145,intel-core-i7-14700kf-20-cores-8-p-cores-12-e-cores-tray,Intel Core i7 14700KF 20 cores (8 P-cores + 12 E-cores) - TRAY,Intel,cpu,yes
+146,amd-ryzen-9-7950x-4-5ghz-16-core-am5-processor-tray,AMD Ryzen 9 7950X 4.5GHz 16-Core AM5 Processor - TRAY,AMD,cpu,yes
+147,gigabyte-x870-aorus-elite-x3d-ice-atx-am5-ddr5-gaming-motherboard,Gigabyte X870 Aorus Elite X3D Ice ATX AM5 DDR5 Gaming Motherboard,Gigabyte,motherboard,yes
+148,samsung-990-evo-plus-nvme-m-2-gen-4-ssd-1tb-2tb-4tb,Samsung 990 EVO Plus NVMe M.2 Gen 4 SSD - 1TB/2TB/4TB,Samsung,ssd,yes
+149,crucial-p310-nvme-2280-m-2-pcie-gen-4-ssd-500gb-1tb-2tb-4tb-non-heatsink-heatsin,Crucial P310 NVMe 2280 M.2 PCIe Gen 4 SSD - 500GB/1TB/2TB/4TB (Non-Heatsink/Heatsink),Crucial,ssd,yes
+150,asus-rog-strix-xg279cns-gaming-monitor-27-fast-ips-fhd-1920-1080-up-to-380-hz-oc,"ASUS ROG Strix XG279CNS Gaming Monitor, 27"" Fast IPS FHD 1920×1080, Up to 380 Hz OC, 0.3 ms GTG, ELMB Sync & Adaptive-Sync (G-SYNC/FreeSync Premium), DisplayHDR 400, USB-C",ASUS,monitor,yes
+151,gigabyte-x870e-eagle-x3d-wifi7-motherboard-amd-x870e-chipset-amd-socket-am5-atx-,"Gigabyte X870E EAGLE X3D WIFI7 Motherboard, AMD X870E Chipset, AMD Socket AM5, ATX Form Factor, DDR5 up to 9000MT/s OC, 4xM.2 Including PCIe 5.0 x4, 5GbE LAN and Wi-Fi 7",Gigabyte,motherboard,yes
+152,asus-x870-max-gaming-wifi7-w-atx-am5-ddr5-gaming-motherboard,Asus X870 Max Gaming WiFi7 W ATX AM5 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+153,msi-mag-z790-tomahawk-wifi-ddr5-gaming-motherboard,MSI MAG Z790 Tomahawk WiFi DDR5 Gaming Motherboard,MSI,motherboard,yes
+154,msi-x870e-gaming-plus-wifi-motherboard-amd-x870e-socket-am5,"MSI X870E Gaming Plus WIFI Motherboard, AMD X870E, Socket AM5",MSI,motherboard,yes
+155,asus-x870-max-gaming-wifi7-am5-ddr5-gaming-motherboard,Asus X870 Max Gaming WiFi7 AM5 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+156,asus-rog-strix-xg32wcs-32-2k-2560x1440-wqhd-180hz-1ms-va-curved-gaming-monitor,"ASUS ROG Strix XG32WCS, 32″ 2K (2560X1440) WQHD 180Hz 1ms, VA Curved Gaming Monitor",ASUS,monitor,yes
+157,lexar-nm990-2tb-m-2-2280-pcie-gen5x4-nvme-ssd-up-to-14-000mb-s-read,"Lexar NM990 2TB M.2 2280 PCIe Gen5x4 NVMe SSD, Up To 14,000MB/s Read",Lexar,ssd,yes
+158,msi-geforce-rtx-3050-ventus-2x-e-6g-oc,MSI GeForce RTX 3050 VENTUS 2X E 6G OC,MSI,gpu,yes
+159,asus-prime-x870-p-wifi-csm-atx-motherboard-socket-am5-amd-x870-chipset-ddr5-up-t,"ASUS PRIME X870-P WIFI-CSM ATX Motherboard, Socket AM5, AMD X870 Chipset, DDR5 Up To 256GB 8000+MT/s(OC), Wi-Fi 7, PCIe 5.0, USB4 40Gbps Type-C",ASUS,motherboard,yes
+160,msi-pro-x870e-s-evo-wifi-motherboard-am5-atx-ddr5-8200-mt-s-wi-fi-7-5g-lan-usb4-,"MSI Pro X870E-S EVO WIFI Motherboard AM5 ATX, DDR5 8200+MT/s, Wi-Fi 7, 5G LAN, USB4, Silver",MSI,motherboard,yes
+161,thermalright-at-1650-power-supply-1650w-80-plus-titanium-fully-modular-atx-3-1,Thermalright AT-1650 Power Supply 1650W 80 PLUS Titanium Fully Modular ATX 3.1,Thermalright,psu,yes
+162,thermalright-tp-1650-w-1650w-80-plus-platinum-fully-modular-power-supply-intel-a,"Thermalright TP-1650-W 1650W 80 PLUS Platinum Fully Modular Power Supply, Intel ATX 3.0 Certified, DC-DC Circuit Design, White",Thermalright,psu,yes
+163,intel-core-ultra-7-265k-desktop-processor-20-cores-30mb-cache-up-to-5-5ghz-socke,"Intel Core Ultra 7 265K Desktop Processor, 20 Cores, 30MB Cache, Up To 5.5GHz, Socket FCLGA1851, Unlocked, Tray",Intel,cpu,yes
+164,msi-ventus-geforce-rtx-3050-8gb-gddr6-pci-express-4-0,MSI Ventus GeForce RTX 3050 8GB GDDR6 PCI Express 4.0,MSI,gpu,yes
+165,amd-ryzen-7-7800x3d-8-cores-16-thread-tray,AMD Ryzen 7 7800X3D (8 Cores/16 Thread) - TRAY,AMD,cpu,yes
+166,gigabyte-z890-aorus-pro-ice-atx-lga1851-ddr5-gaming-motherboard,Gigabyte Z890 Aorus Pro Ice ATX LGA1851 DDR5 Gaming Motherboard,Gigabyte,motherboard,yes
+167,intel-core-i7-12700k-tray-25m-cache-up-to-5-00-ghz,"Intel Core i7 12700K TRAY - 25M Cache, up to 5.00 GHz",Intel,cpu,yes
+168,gigabyte-geforce-rtx-3050-windforce-oc-v2-6g,Gigabyte GeForce RTX 3050 WINDFORCE OC V2 6G,Gigabyte,gpu,yes
+169,samsung-990-evo-internal-ssd-2tb-pcie-4-0-x4-nvme-2-0-m-2-2280-up-to-5-000mb-s-r,"Samsung 990 EVO Internal SSD, 2TB, PCIe 4.0 x4, NVMe 2.0, M.2 2280, Up To 5,000MB/s Read",Samsung,ssd,yes
+170,lexar-nq790-2tb-ssd-m-2-2280-pcie-gen4x4-nvme-1-4-internal-ssd-up-to-7000mb-s-re,"Lexar NQ790 2TB SSD M.2 2280 PCIe Gen4x4 NVMe 1.4 Internal SSD, Up To 7000MB/s Read, High Performance Solid State Drive, PS5 Compatible",Lexar,ssd,yes
+171,msi-z790-gaming-plus-wifi-atx-intel-motherboard,MSI Z790 GAMING PLUS WIFI ATX Intel Motherboard,MSI,motherboard,yes
+172,kingston-fury-beast-16gb-ddr5-desktop-memory-6000mt-s-cl30-amd-expo-intel-xmp-3-,"Kingston FURY Beast 16GB DDR5 Desktop Memory, 6000MT/s CL30, AMD EXPO, Intel XMP 3.0, KF560C30BBE-16",Kingston,ram,yes
+173,intel-core-i7-13700kf-tray-3-4ghz-16-core-processor,Intel Core i7-13700KF - TRAY - 3.4GHz 16-Core Processor,Intel,cpu,yes
+174,msi-mag-321cqf-e18-32-2560-1440-wqhd-180hz-0-5ms-rapid-va-curved-gaming-monitor,"MSI MAG 321CQF E18, 32″ (2560×1440) WQHD 180Hz 0.5ms, Rapid VA Curved Gaming Monitor",MSI,monitor,yes
+175,msi-mag-325qf-e18v-32-2k-2560-1440-wqhd-180hz-0-5ms-rapid-va-gaming-monitor,"MSI MAG 325QF E18V, 32″ 2K (2560×1440) WQHD 180Hz 0.5ms, Rapid VA Gaming Monitor",MSI,monitor,yes
+176,kingston-fury-beast-16gb-ddr5-ram-6000mt-s-cl36-amd-expo-v1-1-and-intel-xmp-3-0-,"Kingston FURY Beast 16GB DDR5 RAM, 6000MT/s CL36, AMD EXPO v1.1 And Intel XMP 3.0, KF560C36BBE2-16 Black",Kingston,ram,yes
+177,amd-ryzen-9-7900x-4-7ghz-12-core-am5-desktop-processor-tray,AMD Ryzen 9 7900X 4.7GHz 12-Core AM5 Desktop Processor - Tray,AMD,cpu,yes
+178,intel-core-ultra-7-265kf-desktop-processor,Intel Core Ultra 7 265KF Desktop Processor,Intel,cpu,yes
+179,samsung-9100-pro-nvme-m-2-gen-5-ssd-1tb-2tb-4tb,Samsung 9100 PRO NVMe M.2 GEN 5 SSD - 1TB/2TB/4TB,Samsung,ssd,yes
+180,lian-li-edge-platinum-v2-1350w-eg1350p-80-plus-platinum-certified-fully-modular-,Lian Li Edge Platinum V2 1350W (EG1350P) 80 PLUS Platinum Certified Fully Modular ATX Power Supply - Black/White,Lian Li,psu,yes
+181,kingston-fury-beast-16gb-ddr5-desktop-memory-5600mt-s-cl40-288-pin-dimm-intel-xm,"Kingston Fury Beast 16GB DDR5 Desktop Memory, 5600MT/s CL40 288-Pin DIMM, Intel XMP 3.0, KF556C40BB-16",Kingston,ram,yes
+182,wd-blue-sn5100-nvme-ssd-2tb-pcie-gen4-read-up-to-7100mb-s-m-2-2280,"WD Blue SN5100 NVMe SSD 2TB, PCIe Gen4, Read Up To 7100MB/s, M.2 2280",WD,ssd,yes
+183,amd-ryzen-7-9700x-desktop-processor,AMD Ryzen 7 9700X Desktop Processor,AMD,cpu,yes
+184,kingston-fury-beast-black-rgb-16gb-5600mt-s-ddr5-cl40-dimm-desktop-gaming-memory,"Kingston FURY Beast Black RGB 16GB 5600MT/s DDR5 CL40 DIMM Desktop Gaming Memory, Intel XMP 3.0, KF556C40BBA-16",Kingston,ram,yes
+185,msi-mag-x870e-tomahawk-wifi-atx-am5-ddr5-gaming-motherboard,MSI MAG X870E Tomahawk Wifi ATX AM5 DDR5 Gaming Motherboard,MSI,motherboard,yes
+186,msi-pro-z790-p-wifi-atx-motherboard-intel-lga-1700-ddr5-wi-fi-6e,"MSI PRO Z790-P WIFI ATX Motherboard Intel LGA 1700 DDR5, Wi-Fi 6E",MSI,motherboard,yes
+187,kingston-nv3-2tb-m-2-2280-pcie-4-0-nvme-ssd-snv3s-2000g-6000mb-s,"Kingston NV3 2TB M.2 2280 PCIe 4.0 NVMe SSD SNV3S/2000G, 6000MB/s",Kingston,ssd,yes
+188,asus-proart-z890-creator-wifi-atx-lga1851-ddr5-gaming-motherboard,Asus ProArt Z890-Creator WiFi ATX LGA1851 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+189,asus-dual-geforce-rtx-3050-6gb-oc-new-without-box,ASUS Dual GeForce RTX 3050 6GB OC – NEW (without Box),ASUS,gpu,yes
+190,samsung-9100-pro-mz-vap1t0b-1tb-ssd-nvme-m-2-pcie-5-0-x4-up-to-14800mb-s-read,"Samsung 9100 PRO MZ-VAP1T0B 1TB SSD NVMe M.2, PCIe 5.0 x4, Up To 14800MB/s Read",Samsung,ssd,yes
+191,samsung-990-pro-1tb-pcie-4-0-nvme-m-2-ssd,Samsung 990 PRO 1TB PCIe 4.0 NVMe M.2 SSD,Samsung,ssd,yes
+192,samsung-990-pro-1tb-internal-ssd-pcie-gen4x4-nvme-2-0-m-2-2280-up-to-7450mb-s-mz,Samsung 990 PRO 1TB Internal SSD PCIe Gen4x4 NVMe 2.0 M.2 2280 Up To 7450MB/s MZ-V9P1T0,Samsung,ssd,yes
+193,asus-tuf-gaming-b850-e-wifi-am5-ddr5-gaming-motherboard,Asus Tuf Gaming B850-E WiFi AM5 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+194,asus-prime-z790-p-wifi-ddr5-csm,ASUS PRIME Z790-P WiFi DDR5 (CSM),ASUS,motherboard,yes
+195,intel-core-i5-14600k-14-cores-6-p-cores-8-e-cores-tray,Intel Core i5 14600K 14 cores (6 P-cores + 8 E-cores) - TRAY,Intel,cpu,yes
+196,transcend-jetram-16gb-16gbx1-5600mhz-cl46-ddr5,Transcend JetRam 16GB (16GBx1) 5600MHZ CL46 DDR5,Transcend,ram,yes
+197,lexar-sodimm-16gb-ddr5-ram-5600-mhz-laptop-ram-memory-ld5s16g56c46st-bgs,Lexar SODIMM 16GB DDR5 RAM 5600 MHz Laptop RAM Memory LD5S16G56C46ST-BGS,Lexar,ram,yes
+198,lexar-nm990-1tb-m-2-2280-pcie-5-0-nvme-ssd-up-to-14-000mb-s-read,"Lexar NM990 1TB M.2 2280 PCIe 5.0 NVMe SSD, Up to 14,000MB/s Read",Lexar,ssd,yes
+199,lexar-16gb-1x16gb-5600mt-s-ddr5-udimm-desktop-memory,Lexar 16GB (1x16GB) 5600MT/s DDR5 UDIMM Desktop Memory,Lexar,ram,yes
+200,msi-b650m-project-zero-m-atx-am5-ddr5-gaming-motherboard,MSI B650M Project Zero M-ATX AM5 DDR5 Gaming Motherboard,MSI,motherboard,yes
+201,transcend-jetram-16gb-1x16gb-6400mhz-cl52-cudimm-ddr5-ram,Transcend Jetram 16GB (1x16GB) 6400Mhz CL52 CUDIMM DDR5 Ram,Transcend,ram,yes
+202,corsair-vengeance-lpx-ddr4-ram-32gb-2x16gb-up-to-3200mhz-cl16-20-20-38-1-35v-int,"CORSAIR Vengeance LPX DDR4 RAM 32GB (2x16GB), Up to 3200MHz, CL16-20-20-38, 1.35V, Intel XMP, AMD EXPO, Black, CMK32GX4M2E3200C16 (New, Without Warranty)",Corsair,ram,yes
+203,msi-b850-gaming-plus-wifi6e-am5-ddr5-gaming-motherboard,MSI B850 Gaming Plus WiFI6E AM5 DDR5 Gaming Motherboard,MSI,motherboard,yes
+204,msi-b850m-gaming-plus-wifi6e-am5-m-atx-ddr5-gaming-motherboard,MSI B850M Gaming Plus WiFi6E AM5 M-ATX DDR5 Gaming Motherboard,MSI,motherboard,yes
+205,adata-premier-ddr5-5600mhz-16gb-udimm-memory-ram-module-cl46-1-1v-ad5u560016g-s,"ADATA Premier DDR5 5600MHz 16GB UDIMM Memory RAM Module, CL46, 1.1V - AD5U560016G-S",XPG,ram,yes
+206,asus-b850-max-gaming-wifi-w-amd-am5-atx-motherboard-ddr5-8000-mt-s-pcie-5-0-3x-m,"Asus B850 Max Gaming Wifi W AMD AM5 ATX Motherboard, DDR5 8000+MT/s, PCIe 5.0, 3x M.2, Wi-Fi 6E, 2.5Gb LAN, USB 10Gbps Type-C, White PCB",ASUS,motherboard,yes
+207,intel-core-i7-12700kf-desktop-processor-tray,Intel Core i7-12700KF Desktop Processor - Tray,Intel,cpu,yes
+208,xpg-cybercore-1300w-80-platinum-fully-modular-power-supply,XPG CYBERCORE 1300W 80+ Platinum Fully Modular Power Supply,XPG,psu,yes
+209,msi-mag-274qf-x24-27-2k-2560-1440-wqhd-240hz-0-5ms-rapid-ips-gaming-monitor,"MSI MAG 274QF X24, 27″ 2K (2560×1440) WQHD 240Hz 0.5ms, Rapid IPS Gaming Monitor",MSI,monitor,yes
+210,adata-16gb-1x16gb-5600mhz-c46-ddr5-u-dimm-desktop-memory,Adata 16GB (1x16GB) 5600MHz C46 DDR5 U-DIMM Desktop Memory,XPG,ram,yes
+211,msi-pro-mp273u-27-4k-3840-2160-uhd-60hz-ips-monitor,"MSI PRO MP273U, 27″ 4K (3840×2160) UHD 60Hz, IPS Monitor",MSI,monitor,yes
+212,intel-core-i5-14600kf-tray-14-core-6-p-cores-8-e-cores,Intel Core i5 14600KF - TRAY - 14 Core (6 P-cores + 8 E-cores),Intel,cpu,yes
+213,xpg-gammix-s70-blade-pcie-gen4x4-m-2-2280-ssd-512gb-1tb-2tb-4tb,XPG GAMMIX S70 BLADE PCIe Gen4x4 M.2 2280 SSD - 512GB/1TB/2TB/4TB,XPG,ssd,yes
+214,asus-prime-b850-plus-wifi-csm-atx-am5-ddr5-gaming-motherboard,Asus Prime B850-Plus WiFi-CSM ATX AM5 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+215,msi-mag-275qf-e20-27-2560-1440-wqhd-200hz-0-5ms-rapid-ips-gaming-monitor,"MSI MAG 275QF E20, 27″ (2560×1440) WQHD 200Hz 0.5ms, Rapid IPS Gaming Monitor",MSI,monitor,yes
+216,msi-b650m-project-zero-gaming-motherboard-micro-atx-am5-ddr5-pcie-4-0-wi-fi-6e-b,"MSI B650M Project Zero Gaming Motherboard Micro ATX AM5, DDR5, PCIe 4.0, Wi-Fi 6E, Bluetooth 5.3, 2.5Gbps LAN",MSI,motherboard,yes
+217,lexar-ddr4-3200-32gb-sodimm-laptop-memory,Lexar DDR4-3200 32GB SODIMM Laptop Memory,Lexar,ram,yes
+218,intel-core-i5-13600kf-14-core-tray-processor,Intel Core i5-13600KF 14-Core TRAY Processor,Intel,cpu,yes
+219,amd-ryzen-7-7700x-4-5ghz-8-core-am5-processor-tray,AMD Ryzen 7 7700X 4.5GHz 8-Core AM5 Processor - Tray,AMD,cpu,yes
+220,msi-pro-b850-s-wifi6e-atx-am5-ddr5-gaming-motherboard,MSI Pro B850-S WIFI6E ATX AM5 DDR5 Gaming Motherboard,MSI,motherboard,yes
+221,super-flower-leadex-vii-platinum-pro-1200w-power-supply-atx-3-1-pcie-5-1-ready-8,"Super Flower LEADEX VII Platinum PRO 1200W Power Supply, ATX 3.1, PCIe 5.1 Ready, 80 PLUS and Cybenetics Platinum Certified, Full Modular, Black, SF-1200F14XP",Super Flower,psu,yes
+222,lian-li-edge-platinum-v2-1200w-eg1200p-80-plus-platinum-certified-fully-modular-,Lian Li Edge Platinum V2 1200W (EG1200P) 80 PLUS Platinum Certified Fully Modular ATX Power Supply - Black/White,Lian Li,psu,yes
+223,msi-pro-b650-s-wifi-proseries-motherboard-am5-atx-ddr5-7200-mhz-oc-pcie-4-0-m-2-,"MSI PRO B650-S WiFi ProSeries Motherboard, AM5, ATX, DDR5 7200+MHz OC, PCIe 4.0, M.2 Slots, SATA 6Gb/s, USB 3.2 Gen 2, HDMI and DP, Wi-Fi 6E, Bluetooth 5.3, 2.5Gbps LAN",MSI,motherboard,yes
+224,msi-pro-b650-s-wifi-atx-am5-ddr5-gaming-motherboard,MSI PRO B650-S WIFI ATX AM5 DDR5 Gaming Motherboard,MSI,motherboard,yes
+225,msi-mag-a1250gl-pcie5-fully-modular-compact-gaming-power-supply-1250w-80-plus-go,"MSI MAG A1250GL PCIE5 Fully Modular Compact Gaming Power Supply, 1250W, 80 Plus Gold, ATX 3.1 and PCIe 5.1 Ready, Native Dual-Color 12V-2x6 Cable",MSI,psu,yes
+226,msi-mag-272f-x24-27-1920-1080-fhd-240hz-0-5ms-rapid-ips-gaming-monitor,"MSI MAG 272F X24, 27″ (1920×1080) FHD 240Hz 0.5ms, Rapid IPS Gaming Monitor",MSI,monitor,yes
+227,amd-ryzen-7-7700-gaming-processor-tray,AMD Ryzen 7 7700 Gaming Processor - TRAY,AMD,cpu,yes
+228,amd-ryzen-5-9600x-desktop-processor,AMD Ryzen 5 9600X Desktop Processor,AMD,cpu,yes
+229,lian-li-edge-platinum-v2-1000w-eg1000p-80-plus-platinum-certified-fully-modular-,Lian Li Edge Platinum V2 1000W (EG1000P) 80 PLUS Platinum Certified Fully Modular ATX Power Supply - Black/White,Lian Li,psu,yes
+230,msi-mag-275f-e20-27-1920-1080-fhd-200hz-0-5ms-rapid-ips-gaming-monitor,"MSI MAG 275F E20, 27″ (1920×1080) FHD 200Hz 0.5ms, Rapid IPS Gaming Monitor",MSI,monitor,yes
+231,samsung-odyssey-g4-27-1920-1080-fhd-240hz-1ms-ips-gaming-monitor,"Samsung Odyssey G4, 27″ (1920×1080) FHD 240Hz 1ms, IPS Gaming Monitor",Samsung,monitor,yes
+232,intel-core-i5-12400-tray-processor-lga-1700-only-chip,Intel Core i5-12400 TRAY Processor LGA 1700 (Only Chip),Intel,cpu,yes
+233,lian-li-sx-platinum-1200w-power-supply-80-plus-platinum-atx-3-1-black-sx1200p,"Lian Li SX Platinum 1200W Power Supply, 80 PLUS Platinum, ATX 3.1, Black SX1200P",Lian Li,psu,yes
+234,dell-se2722h-27-1920-1080-fhd-75hz-va-monitor,"Dell SE2722H, 27″ (1920×1080) FHD 75Hz, VA Monitor",Dell,monitor,yes
+235,sapphire-pulse-amd-radeon-rx-6400,Sapphire PULSE AMD Radeon RX 6400,Sapphire,gpu,yes
+236,msi-pro-mp275-e2-27-1920-1080-fhd-120hz-1ms-ips-business-monitor,"MSI Pro MP275 E2, 27″ (1920×1080) FHD 120Hz 1ms, IPS Business Monitor",MSI,monitor,yes
+237,kingston-nv3-pcie-nvme-gen-4-ssd-500gb-1tb-2tb-4tb,Kingston NV3 PCIe NVMe Gen 4 SSD - 500GB/1TB/2TB/4TB,Kingston,ssd,yes
+238,msi-pro-mp273-e14a-27-1920-1080-fhd-144hz-1ms-ips-business-monitor,"MSI Pro MP273 E14A, 27″ (1920×1080) FHD 144Hz 1ms, IPS Business Monitor",MSI,monitor,yes
+239,lian-li-edge-1000w-power-supply-fully-modular-atx3-1-pcie5-1-80-plus-gold-with-u,"Lian Li Edge 1000W Power Supply, Fully Modular, ATX3.1 PCIe5.1, 80 Plus Gold, With USB and Fan Hub, Black EG1000G.WB",Lian Li,psu,yes
+240,lian-li-edge-gold-v2-1000w-psu-80-plus-gold-efficiency-includes-edge-hub-v2-eg10,"Lian Li Edge Gold V2 1000W PSU, 80 Plus Gold Efficiency, Includes Edge Hub V2, EG1000C.WH, White",Lian Li,psu,yes
+241,lian-li-sx-series-modular-power-supply-1000w-80-plus-platinum-efficiency-atx-3-1,"Lian Li SX Series Modular Power Supply, 1000W, 80 PLUS Platinum Efficiency, ATX 3.1 and PCIe 5.1 Compliant, Fully Modular Braided Cables, 120mm FDB Fan with Zero RPM Mode, Black SX1000P",Lian Li,psu,yes
+242,msi-mag-a1000gls-pcie5-fully-modular-compact-gaming-1000w-power-supply-80-plus-g,"MSI MAG A1000GLS PCIE5 Fully Modular Compact Gaming 1000W Power Supply, 80 Plus Gold Up To 90% Efficiency, ATX 3.1 and PCIe 5.1 Ready, Native Dual-Color 12V-2x6 Cables, Low-Noise",MSI,psu,yes
+243,xpg-core-reactor-ii-1000w-power-supply-unit-atx-3-1-80-plus-gold-cybenetics-plat,"XPG CORE REACTOR II 1000W Power Supply Unit, ATX 3.1, 80 Plus GOLD, Cybenetics PLATINUM, Modular Cable Design, 135mm FDB Fan",XPG,psu,yes
+244,amd-ryzen-5-7600x-4-7ghz-6-core-am5-tray,AMD Ryzen 5 7600X 4.7GHz 6-Core AM5 - TRAY,AMD,cpu,yes
+245,intel-core-i5-14400f-desktop-processor-tray,Intel Core i5-14400F Desktop Processor - TRAY,Intel,cpu,yes
+246,wd-blue-sn5100-nvme-m-2-gen-4-ssd-500gb-1tb-2tb-4tb,WD Blue SN5100 NVMe M.2 Gen 4 SSD - 500GB/1TB/2TB/4TB,WD,ssd,yes
+247,adata-legend-860-m-2-2280-pcie-gen-4-4-nvme-ssd-500gb-1tb-2tb,Adata Legend 860 M.2 2280 PCIe Gen 4×4 NVMe SSD - 500GB/1TB/2TB,XPG,ssd,yes
+248,msi-b760m-bomber-wifi-ddr5-m-atx-lga-1700-gaming-motherboard,MSI B760M BOMBER WIFI DDR5 M-ATX LGA 1700 Gaming Motherboard,MSI,motherboard,yes
+249,thermalright-sg-1000-1000w-80-plus-gold-fully-modular-power-supply-black-white,Thermalright SG-1000 1000W 80 Plus Gold Fully Modular Power Supply - Black/White,Thermalright,psu,yes
+250,xpg-core-reactor-ii-1000w-80-plus-gold-power-supply-atx-fully-modular,XPG Core Reactor II 1000w 80 PLUS Gold Power Supply ATX Fully Modular,XPG,psu,yes
+251,wd-blue-sn5100-nvme-ssd-1tb-pcie-gen-4-0-m-2-2280-read-up-to-7100mb-s,"WD Blue SN5100 NVMe SSD 1TB, PCIe Gen 4.0, M.2 2280, Read Up To 7100MB/s",WD,ssd,yes
+252,teamgroup-nv5000-pcie-nvme-m-2-gen-4-ssd-500gb-1tb-2tb,Teamgroup NV5000 PCIe NVMe M.2 Gen 4 SSD - 500GB/1TB/2TB,TeamGroup,ssd,yes
+253,kingston-nv3-1tb-m-2-2280-pcie-4-0-nvme-ssd-snv3s-1000g-6000mb-s,"Kingston NV3 1TB M.2 2280 PCIe 4.0 NVMe SSD SNV3S/1000G, 6000MB/s",Kingston,ssd,yes
+254,kingston-valueram-ddr5-sodimm-laptop-memory-8gb-5600mt-s-cl46-kvr56s46bs6-8,Kingston ValueRAM DDR5 SODIMM Laptop Memory 8GB 5600MT/s CL46 KVR56S46BS6-8,Kingston,ram,yes
+255,msi-mag-255f-x24-25-1920-1080-fhd-240hz-0-5ms-rapid-ips-gaming-monitor,"MSI MAG 255F X24, 25″ (1920×1080) FHD 240Hz 0.5ms, Rapid IPS Gaming Monitor",MSI,monitor,yes
+256,lexar-1tb-nq780-ssd-pcie-gen4-nvme-m-2-2280-internal-solid-state-drive-up-to-600,"Lexar 1TB NQ780 SSD PCIe Gen4 NVMe M.2 2280 Internal Solid State Drive, Up To 6000MB/s Read, Compatible With PS5",Lexar,ssd,yes
+257,msi-mpg-a850gs-pcie5-power-supply-850w-80-plus-gold-full-modular-native-12v-2x6-,"MSI MPG A850GS PCIE5 Power Supply 850W 80 PLUS Gold Full Modular, Native 12V-2x6, Dual-Color 12V-2x6 Cable",MSI,psu,yes
+258,intel-core-i5-13400f-10-cores-desktop-processor-tray,Intel Core i5-13400F 10 Cores Desktop Processor - TRAY,Intel,cpu,yes
+259,wd-green-sn3000-nvme-m-2-gen-4-ssd-500gb-1tb-2tb,WD Green SN3000 NVMe M.2 GEN 4 SSD - 500GB/1TB/2TB,WD,ssd,yes
+260,adata-8gb-ddr5-5600-u-dimm-memory-module-8gb-ddr5-5600mhz-ad5u56008g-s,"ADATA 8GB DDR5-5600 U-DIMM Memory Module, 8GB DDR5-5600MHz, AD5U56008G-S",XPG,ram,yes
+261,amd-ryzen-5-7600-gaming-processor-tray,AMD Ryzen 5 7600 Gaming Processor - TRAY,AMD,cpu,yes
+262,msi-pro-b760m-p-ddr5-lga-1700-matx-motherboard,MSI PRO B760M-P DDR5 LGA 1700 mATX Motherboard,MSI,motherboard,yes
+263,msi-mpg-a850g-pcie5-850w-power-supply-full-modular-80-gold-active-pfc-japanese-1,"MSI MPG A850G PCIE5 850W Power Supply, Full Modular, 80+ Gold, Active PFC, Japanese 105C Capacitors, Flat Cables",MSI,psu,yes
+264,antec-neoeco-ne850g-850w-white-80-plus-gold-certified-fully-modular-power-supply,Antec NeoEco NE850G 850W WHITE 80 PLUS GOLD Certified Fully-Modular Power Supply,Antec,psu,yes
+265,adata-su650-1tb-2-5-sata-iii-3d-nand-internal-solid-state-drive-ssd,ADATA SU650 1TB 2.5″ SATA III 3D NAND Internal Solid State Drive (SSD),XPG,ssd,yes
+266,silverstone-da850r-gold-850w-80-plus-gold-power-supply,SilverStone DA850R Gold 850W 80 PLUS Gold Power Supply,SilverStone,psu,yes
+267,thermalright-ag-1000-1000w-80-plus-gold-fully-modular-power-supply-atx-3-1-and-p,"Thermalright AG-1000 1000W 80 PLUS Gold Fully Modular Power Supply, ATX 3.1 and PCIe 5.1 Supported",Thermalright,psu,yes
+268,thermalright-ax-1000-1000w-80-plus-gold-fully-modular-power-supply-intel-atx-3-1,"Thermalright AX-1000 1000W 80 PLUS Gold Fully Modular Power Supply, Intel ATX 3.1 Certified",Thermalright,psu,yes
+269,intel-core-i5-12400f-tray-processor-lga-1700-only-chip,Intel Core i5-12400F TRAY Processor LGA 1700 (Only Chip),Intel,cpu,yes
+270,xpg-core-reactor-ii-850w-80-plus-gold-power-supply-atx-3-1-fully-modular-white,XPG Core Reactor II 850w 80 PLUS Gold Power Supply ATX 3.1 Fully Modular - White,XPG,psu,yes
+271,msi-pro-mp251-e14a-25-1920-1080-fhd-144hz-1ms-ips-business-monitor,"MSI Pro MP251 E14A, 25″ (1920×1080) FHD 144Hz 1ms, IPS Business Monitor",MSI,monitor,yes
+272,thermalright-sp-1000-1000w-fully-modular-power-supply-80-plus-platinum-intel-atx,"Thermalright SP-1000 1000W Fully Modular Power Supply, 80 PLUS Platinum, Intel ATX 3.1 Certified",Thermalright,psu,yes
+273,adata-16gb-1-16-ddr4-3200mhz-premier-desktop-memory-stick,ADATA 16GB (1×16) DDR4 3200MHz Premier Desktop Memory Stick,XPG,ram,yes
+274,lexar-16gb-1x16gb-3200mhz-ddr4-memory,Lexar 16GB (1x16GB) 3200MHz DDR4 Memory,Lexar,ram,yes
+275,lexar-16gb-ddr4-3200-udimm-desktop-memory-1-2v,Lexar 16GB DDR4-3200 UDIMM Desktop Memory 1.2V,Lexar,ram,yes
+276,super-flower-leadex-iii-gold-up-power-supply-850w-80-plus-gold-atx-3-1-fully-mod,"Super Flower Leadex III Gold Up Power Supply, 850W 80 Plus Gold, ATX 3.1 Fully Modular, SLI and CrossFire Compatible, Black",Super Flower,psu,yes
+277,lian-li-edge-gold-850w-full-modular-power-supply-atx-3-1-pcie-5-1-12v-2x6-eg0850,"Lian Li Edge Gold 850W Full Modular Power Supply, ATX 3.1, PCIe 5.1, 12V-2x6, EG0850G, Black",Lian Li,psu,yes
+278,msi-pro-b650m-b-ddr5-am5,MSI PRO B650M-B DDR5 AM5,MSI,motherboard,yes
+279,lian-li-edge-gold-v2-850w-eg0850c-power-supply-80-plus-gold-fully-modular-atx-3-,"Lian Li EDGE Gold V2 850W EG0850C Power Supply, 80 PLUS Gold, Fully Modular ATX 3.1, L-Shaped ATX Form Factor, Black",Lian Li,psu,yes
+280,antec-neoeco-ne750g-750w-80-plus-gold-certified-fully-modular-power-supply,Antec NeoEco NE750G 750W 80 PLUS GOLD Certified Fully-Modular Power Supply,Antec,psu,yes
+281,deepcool-pm850d-80-gold-uk-power-supply,DeepCool PM850D 80+ Gold (UK) Power Supply,Deepcool,psu,yes
+282,amd-ryzen-5-7500f-am5-6c-12t-processor-tray,AMD RYZEN 5 7500F AM5 (6C/12T) Processor - Tray,AMD,cpu,yes
+283,asus-prime-b760m-k-ddr5-m-atx-motherboard,ASUS PRIME B760M-K DDR5 M-ATX Motherboard,ASUS,motherboard,yes
+284,msi-mag-a850gl-pcie5-850w-atx-3-1-80-plus-gold-fully-modular-power-supply-white,MSI MAG A850GL PCIE5 850W ATX 3.1 80 PLUS Gold Fully Modular Power Supply - White,MSI,psu,yes
+285,xpg-core-reactor-ii-850w-80-plus-gold-power-supply-atx-3-1-fully-modular,XPG Core Reactor II 850w 80 PLUS Gold Power Supply ATX 3.1 Fully Modular,XPG,psu,yes
+286,lexar-ddr4-3200-sodimm-laptop-memory-16gb-ld4as016g-b3200gsst,Lexar DDR4-3200 SODIMM Laptop Memory 16GB | LD4AS016G-B3200GSST,Lexar,ram,yes
+287,asus-prime-a620am-k-csm-m-atx-am5-ddr5-gaming-motherboard,Asus Prime A620AM-K-CSM M-ATX AM5 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+288,msi-pro-b760m-e-ddr4-lga-1700-motherboard,MSI PRO B760M-E DDR4 LGA 1700 Motherboard,MSI,motherboard,yes
+289,silverstone-triton-850rz-850w-80-plus-gold-certified-fully-modular-atx-power-sup,SilverStone Triton 850Rz 850W 80 PLUS Gold Certified Fully Modular ATX Power Supply,SilverStone,psu,yes
+290,msi-pro-a620am-b-evo-motherboard-socket-am5-amd-a620a-chipset-ddr5-6800-mt-s-oc-,"MSI PRO A620AM-B EVO Motherboard, Socket AM5, AMD A620A Chipset, DDR5 6800+MT/s OC, PCIe 4.0 x16, Gen 4 x4 M.2, 2.5G LAN, mATX",MSI,motherboard,yes
+291,thermalright-sp-850-850w-80-plus-platinum-fully-modular-power-supply-intel-atx-3,"Thermalright SP-850 850W 80 PLUS Platinum Fully Modular Power Supply, Intel ATX 3.1 Certified, PCIe 5.1",Thermalright,psu,yes
+292,wd-blue-sn5100-internal-solid-state-drive-500gb-nvme-m-2-2280-pcie-gen-4-0-read-,"WD Blue SN5100 Internal Solid State Drive, 500GB NVMe M.2 2280 PCIe Gen 4.0, Read Speeds Up To 6,600MB/s, WDS500G5B0E",WD,ssd,yes
+293,msi-pro-h610m-e-ddr5-motherboard,MSI PRO H610M-E DDR5 Motherboard,MSI,motherboard,yes
+294,gigabyte-a620m-h-motherboard-socket-amd-am5-ddr5,Gigabyte A620M H Motherboard Socket AMD AM5 DDR5,Gigabyte,motherboard,yes
+295,gigabyte-z790-eagle-ax-wifi-ddr5-atx-lga1700-gaming-motherboard,Gigabyte Z790 EAGLE AX WIFI DDR5 ATX LGA1700 Gaming Motherboard,Gigabyte,motherboard,yes
+296,lexar-nq780-m-2-2280-pcie-gen-4-nvme-ssd-512gb-1tb-2tb-4tb,Lexar NQ780 M.2 2280 PCIe Gen 4 NVMe SSD - 512GB/1TB/2TB/4TB,Lexar,ssd,yes
+297,asus-b760m-ayw-wifi-m-atx-lga1700-ddr5-gaming-motherboard,Asus B760M-AYW WiFi M-ATX LGA1700 DDR5 Gaming Motherboard,ASUS,motherboard,yes
+298,msi-b760-gaming-plus-wifi-atx-lga1700-ddr4-gaming-motherboard,MSI B760 Gaming Plus WiFi ATX LGA1700 DDR4 Gaming Motherboard,MSI,motherboard,yes
+299,thermalright-sg-850-850w-80-plus-gold-fully-modular-power-supply-black-white,Thermalright SG-850 850W 80 Plus Gold Fully Modular Power Supply - Black/White,Thermalright,psu,yes
+300,wd-green-sn3000-500gb-nvme-ssd-m-2-2280-5000mb-s-pcie-gen4,WD Green SN3000 500GB NVMe SSD M.2 2280 5000MB/s PCIe Gen4,WD,ssd,yes
+301,silverstone-triton-850rx-850w-80-plus-gold-power-supply,SilverStone Triton 850Rx 850W 80 Plus Gold Power Supply,SilverStone,psu,yes
+302,thermalright-sp-750-750w-80-plus-platinum-fully-modular-power-supply-intel-atx-3,"Thermalright SP-750 750W 80 PLUS Platinum Fully Modular Power Supply, Intel ATX 3.1 Certified, PCIe 5.1, Black",Thermalright,psu,yes
+303,thermalright-kg-850-power-supply-850w-80-plus-gold-fully-modular-intel-atx-3-1-c,"Thermalright KG-850 Power Supply, 850W 80 Plus Gold Fully Modular, Intel ATX 3.1 Certified",Thermalright,psu,yes
+304,lexar-nq100-2-5-sata-ssd-256gb-512gb-1tb-2tb,Lexar NQ100 2.5″ Sata SSD - 256GB/512GB/1TB/2TB,Lexar,ssd,yes
+305,silverstone-triton-750rx-750w-80-plus-gold-power-supply,SilverStone Triton 750Rx 750W 80 Plus Gold Power Supply,SilverStone,psu,yes
+306,thermalright-kg-750-750w-80-plus-gold-fully-modular-power-supply-intel-atx-3-1-c,"Thermalright KG-750 750W 80 Plus Gold Fully Modular Power Supply, Intel ATX 3.1 Certified, DC-DC Circuit Design, White TR-KG750-W",Thermalright,psu,yes
+307,lexar-nq100-2-5-inch-sata-iii-ssd-512gb-up-to-550mb-s-read,"Lexar NQ100 2.5 Inch SATA III SSD, 512GB, Up To 550MB/s Read",Lexar,ssd,yes
+308,hiksemi-wave-s-ssd-512gb-sataiii-2-5-inch-460mb-s-to-510mb-s-read,"HikSemi WAVE(S) SSD, 512GB SATAIII 2.5 Inch, 460MB/s to 510MB/s Read",HIKSEMI,ssd,yes
+309,lexar-ddr4-3200-8gb-udimm-desktop-memory-8gb-ddr4-3200-ld4au008g-b3200gsst,"Lexar DDR4-3200 8GB UDIMM Desktop Memory, 8GB, DDR4-3200, LD4AU008G-B3200GSST",Lexar,ram,yes
+310,lexar-8gb-1x8-ddr4-3200mhz-desktop-memory-kit,LEXAR 8GB (1X8) DDR4 3200MHz Desktop Memory Kit,Lexar,ram,yes
+311,lexar-8gb-ddr4-3200-sodimm-laptop-memory-ld4as008g-b3200gsst,Lexar 8GB DDR4-3200 SODIMM Laptop Memory | LD4AS008G-B3200GSST,Lexar,ram,yes
+312,lexar-nm620-256gb-m-2-2280-nvme-ssd,Lexar NM620 256GB M.2 2280 NVMe SSD,Lexar,ssd,yes
+313,lexar-ns100-2-5-sata-ssd-128gb-256gb-512gb-1tb,Lexar NS100 2.5″ SATA SSD - 128GB/256GB/512GB/1TB,Lexar,ssd,yes
+314,hiksemi-wave-p-ssd-256gb-m-2-pcie-3-0-nvme-up-to-2-280mb-s-read-3d-nand,"HikSemi Wave(P) SSD, 256GB M.2 PCIe 3.0 NVMe, Up To 2,280MB/s Read, 3D NAND",HIKSEMI,ssd,yes
+315,hiksemi-wave-128gb-ssd-sataiii-2-5-inch-460mb-s-to-510mb-s-read,"HikSemi WAVE 128GB SSD, SATAIII, 2.5 Inch, 460MB/s to 510MB/s Read",HIKSEMI,ssd,yes

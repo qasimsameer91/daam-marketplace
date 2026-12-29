@@ -1,4 +1,4 @@
-import { Grid2x2, Stethoscope } from "lucide-react";
+import { Cpu, Grid2x2, Laptop, Palette, Stethoscope } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { CatalogImage } from "@/components/daam/catalog-image";
@@ -25,6 +25,9 @@ interface Props {
  */
 export async function StoreHome({ phones, brands, highlightImages, children }: Props) {
   const t = await getTranslations("Landing");
+  const tLaptops = await getTranslations("StoreLaptops");
+  const tCase = await getTranslations("CaseStudio");
+  const tPc = await getTranslations("StorePc");
   const shopHref = "/store#all-phones";
   const heroPhone = phones.find((p) => p.renders?.front) ?? phones[0];
   const heroImage = heroPhone ? pic(heroPhone) : "";
@@ -63,6 +66,30 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
         <header className="ap-wrap ap-head">
           <h1 className="ap-title">{t("title")}</h1>
           <ul className="ap-models" aria-label={t("modelsLabel")}>
+            <li>
+              <Link href="/store/laptops" prefetch={false} className="ap-model">
+                <span className="ap-model-img ap-model-icon">
+                  <Laptop aria-hidden />
+                </span>
+                <span>{tLaptops("entry")}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/store/pc" prefetch={false} className="ap-model">
+                <span className="ap-model-img ap-model-icon">
+                  <Cpu aria-hidden />
+                </span>
+                <span>{tPc("entry")}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/store/cases" prefetch={false} className="ap-model">
+                <span className="ap-model-img ap-model-icon">
+                  <Palette aria-hidden />
+                </span>
+                <span>{tCase("entry")}</span>
+              </Link>
+            </li>
             {phones.map((p) => (
               <li key={p.id}>
                 <Link href={p.href} prefetch={false} className="ap-model">

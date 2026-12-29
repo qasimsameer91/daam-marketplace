@@ -10,3 +10,7 @@ lib/supabase/database.types.ts
 docs
 CLAUDE.md
 AGENTS.md
+
+# Written by scripts/price-watch/price_watch.py; keep its own format so daily runs only diff on real changes
+data/pc-parts/
+lib/mock/daam-pc-parts.ts

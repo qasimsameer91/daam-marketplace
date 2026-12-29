@@ -1,0 +1,6 @@
+{
+  "margin_percent": null,
+  "round_to": 100,
+  "max_jump_percent": 30,
+  "note": "margin_percent null = owner's fixed margin tiers (scripts/price-watch/margins.py). Set a number (e.g. 30) to price PC parts at market + that percent."
+}

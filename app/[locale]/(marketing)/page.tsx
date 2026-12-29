@@ -1,8 +1,11 @@
 import {
   BadgeCheck,
   ChevronRight,
+  Cpu,
   Grid2x2,
+  Laptop,
   PackageCheck,
+  Palette,
   Search,
   ShieldCheck,
   Stethoscope,
@@ -35,6 +38,7 @@ const CITY_LABEL: Record<string, string> = {
  */
 export default async function HomePage() {
   const t = await getTranslations("DaamHome");
+  const sec = await getTranslations("Sections");
 
   const cards: MarketCard[] = listings.slice(0, 8).map((l) => {
     const approved = l.ptaStatus === "pta_approved";
@@ -62,6 +66,9 @@ export default async function HomePage() {
 
   const doors = [
     { href: "/phones", label: t("mRowAll"), Icon: Grid2x2 },
+    { href: "/store/laptops", label: sec("laptops"), Icon: Laptop },
+    { href: "/store/pc", label: sec("pc"), Icon: Cpu },
+    { href: "/store/cases", label: sec("cases"), Icon: Palette },
     { href: "/store", label: t("mRowNew"), Icon: PackageCheck },
     { href: "/sell", label: t("mRowSell"), Icon: Tag },
     { href: "/phone-doctor", label: t("mRowDoctor"), Icon: Stethoscope },

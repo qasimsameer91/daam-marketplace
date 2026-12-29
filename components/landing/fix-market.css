@@ -427,7 +427,7 @@
   padding-inline: 0;
 }
 
-/* ===== 15. Urdu (Nastaliq) needs taller lines on the marketplace's Apple-scale type ===== */
+/* ===== 15. Urdu: Nastaliq headings need taller lines; Naskh paragraphs sit at about 1.6 ===== */
 :is([dir="rtl"], :lang(ur))
   .ap:not(.ap-store, .ap-pdp, .ap-cart)
   :is(.ap-title, .ap-h2, .ap-dark-h, .ap-store-title, .ap-sub-h, .ap-tile-h, .ap-static-h2) {
@@ -437,5 +437,5 @@
 :is([dir="rtl"], :lang(ur))
   .ap:not(.ap-store, .ap-pdp, .ap-cart)
   :is(.ap-lead, .ap-tile-p, .ap-dark-sub, .ap-store-count, .ap-static-intro) {
-  line-height: 1.9;
+  line-height: 1.6;
 }

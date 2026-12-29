@@ -224,7 +224,7 @@
   }
 }
 
-/* 14. Urdu (Nastaliq) needs taller lines in the store's headings and paragraphs. */
+/* 14. Urdu: Nastaliq headings need taller lines; paragraphs and tabs are Naskh (about 1.6). */
 [dir="rtl"] #store-content :is(.ap-title, .ap-h2, .ap-dark-h, .ap-store-title, .ap-tile-h) {
   line-height: 1.75;
 }
@@ -232,11 +232,11 @@
   line-height: 1.7;
 }
 [dir="rtl"] #store-content :is(.ap-lead, .ap-hl-text p, .ap-tile-p, .ap-store-count) {
-  line-height: 1.9;
+  line-height: 1.6;
 }
 [dir="rtl"] #store-content .ap-lead {
   margin-top: 20px;
 }
 [dir="rtl"] #store-content .ap-tab {
-  line-height: 1.8;
+  line-height: 1.6;
 }

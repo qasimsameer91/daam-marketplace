@@ -114,7 +114,7 @@
 }
 
 /* 4. Card buttons fit narrow cards: stacked full width when two side by side would not fit. */
-#store-content .ap-catalog .store-card {
+#store-content .store-card {
   container-type: inline-size;
 }
 #store-content .store-card-actions > * {

@@ -29,8 +29,15 @@ export function CardSpecLine({
   if (values) {
     if (values.length === 0) return null;
     return (
-      <span className={cn("block truncate text-[12px] leading-snug text-[#86868b]", className)}>
-        <bdi dir="ltr">{values.join(" · ")}</bdi>
+      // dir="ltr" on the box itself so the ellipsis falls at the end in Urdu too.
+      <span
+        dir="ltr"
+        className={cn(
+          "block truncate text-[12px] leading-snug text-[#86868b] rtl:text-right",
+          className,
+        )}
+      >
+        {values.join(" · ")}
       </span>
     );
   }

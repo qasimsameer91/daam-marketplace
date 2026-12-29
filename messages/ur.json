@@ -2965,7 +2965,7 @@
     "factsLabel": "لیپ ٹاپ ایک نظر میں",
     "factInStock": "{count, plural, one {# اسٹاک میں} other {# اسٹاک میں}}",
     "factBrands": "{count, plural, one {# برانڈ} other {# برانڈز}}",
-    "factFrom": "{price} سے شروع",
+    "factFrom": "<mono>{price}</mono> سے شروع",
     "brandsTitle": "برانڈ کے حساب سے دیکھیں۔",
     "brandCount": "{count, plural, one {# اسٹاک میں} other {# اسٹاک میں}}",
     "findTitle": "اپنا لیپ ٹاپ ڈھونڈیں۔",
@@ -2974,7 +2974,7 @@
     "doors": {
       "top": {
         "title": "بہترین انتخاب",
-        "sub": "16GB یا اس سے زیادہ ریم، {price} سے کم۔"
+        "sub": "16GB یا اس سے زیادہ ریم، <mono>{price}</mono> سے کم۔"
       },
       "low": {
         "title": "سب سے کم دام",

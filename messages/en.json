@@ -2415,5 +2415,35 @@
     "pdpOverview": "Overview",
     "pdpSpecs": "Specs",
     "pdpBuy": "Buy"
+  },
+  "StoreLaptops": {
+    "title": "Laptops",
+    "intro": "New laptops from HP, Lenovo, Dell, Acer, ASUS, Apple and more.",
+    "inStockCount": "{count, plural, one {# laptop in stock} other {# laptops in stock}}",
+    "brands": "Brands",
+    "all": "All brands",
+    "sort": "Sort",
+    "sorts": {
+      "default": "Newest",
+      "low": "Price: low to high",
+      "high": "Price: high to low"
+    },
+    "outOfStock": "Out of stock",
+    "empty": "No laptops match this filter.",
+    "photoSoon": "Laptop photos are being added.",
+    "breadcrumb": "Breadcrumb",
+    "specsTitle": "Specifications",
+    "specNote": "Specifications as listed by the maker's Pakistan sellers. Check with Daam before buying if a detail matters to you.",
+    "spec": {
+      "processor": "Processor",
+      "ram": "RAM",
+      "storage": "Storage",
+      "display": "Screen",
+      "gpu": "Graphics",
+      "os": "OS",
+      "weight": "Weight",
+      "colours": "Colours"
+    },
+    "entry": "Laptops"
   }
 }

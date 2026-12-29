@@ -104,7 +104,7 @@ export default async function LeatherCasePage({
         .join(", "),
     ],
     [t("spec.fits"), t("fitsCount", { count: c.fits.length })],
-    [store("specCondition"), store("conditionNew")],
+    [store("specCondition"), t("product.badge")],
   ];
 
   const similar = similarCases(c).map((s) => ({

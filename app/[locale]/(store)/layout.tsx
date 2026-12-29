@@ -1,5 +1,4 @@
 import { FloatingDoctor } from "@/components/daam/floating-doctor";
-import { SectionStrip } from "@/components/daam/section-strip";
 import { Suspense, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { StoreComparePill } from "@/components/store/store-compare-pill";
@@ -21,9 +20,6 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
     <>
       <Suspense>
         <StoreTopBar brands={storeBrands} />
-      </Suspense>
-      <Suspense>
-        <SectionStrip />
       </Suspense>
       <div
         id="store-content"

@@ -1,11 +1,13 @@
 import { ChevronRight, Grid2x2, Wrench } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { CatalogImage } from "@/components/daam/catalog-image";
 import { PartIcon } from "@/components/store/part-icon";
 import { Link } from "@/lib/i18n/navigation";
 import type { PartCategory } from "@/lib/mock/daam-pc-parts";
 import { categoryHref, type FeaturedPart, type FindTile } from "@/lib/store/pc-home";
 import { PART_CATEGORIES } from "@/lib/store/pc-parts";
+import { partImage } from "@/lib/store/section-images";
 import "./pc-home.css";
 
 interface Props {
@@ -36,16 +38,31 @@ export async function PcHome({ featured, counts, finds, children }: Props) {
         <header className="ap-wrap ap-head">
           <h1 className="ap-title">{tPc("title")}</h1>
           <ul className="ap-models" aria-label={t("featuredLabel")}>
-            {featured.map((f) => (
-              <li key={f.slug}>
-                <Link href={f.href} prefetch={false} className="ap-model">
-                  <span className="ap-model-img ap-model-icon">
-                    <PartIcon category={f.category} />
-                  </span>
-                  <bdi dir="ltr">{f.label}</bdi>
-                </Link>
-              </li>
-            ))}
+            {featured.map((f) => {
+              const img = partImage(f.slug);
+              return (
+                <li key={f.slug}>
+                  <Link href={f.href} prefetch={false} className="ap-model">
+                    {img ? (
+                      <span className="ap-model-img">
+                        <CatalogImage
+                          src={img}
+                          alt=""
+                          fill
+                          sizes="64px"
+                          className="object-contain"
+                        />
+                      </span>
+                    ) : (
+                      <span className="ap-model-img ap-model-icon">
+                        <PartIcon category={f.category} />
+                      </span>
+                    )}
+                    <bdi dir="ltr">{f.label}</bdi>
+                  </Link>
+                </li>
+              );
+            })}
             <li>
               <Link href={SHOP_HREF} prefetch={false} className="ap-model">
                 <span className="ap-model-img ap-model-icon">

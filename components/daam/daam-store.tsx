@@ -2,6 +2,7 @@
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { useCardMotion } from "@/hooks/use-card-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ShoppingCart, Check, Clock, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -16,6 +17,19 @@ import { CardSpecLine } from "@/components/store/card-spec-line";
 import type { CardSpecs } from "@/lib/store/card-specs";
 import { pickHotPhones } from "@/lib/store/hot";
 import { matchesSearch, rankPhones } from "@/lib/store/search";
+import { StoreFilterBar } from "@/components/store/store-filters";
+import {
+  activeFilterCount,
+  matchesFilters,
+  NO_FILTERS,
+  parseFilters,
+  parseSort,
+  sortPhones,
+  writeFilters,
+  type PhoneFacets,
+  type StoreFilters,
+  type StoreSort,
+} from "@/lib/store/filters";
 
 /** Serializable shape the server page passes down. No seller/contact data on Daam stock. */
 export interface StorePhone {
@@ -36,6 +50,8 @@ export interface StorePhone {
   image2?: string | null;
   /** Storage, battery and screen size for the card (unknown ones left out). */
   specs?: CardSpecs;
+  /** RAM/storage/5G/launch for the store filters (from the spec file, on the server). */
+  facets?: PhoneFacets;
 }
 
 interface DaamStoreProps {
@@ -44,8 +60,6 @@ interface DaamStoreProps {
   /** Store slugs, most viewed this week first (from the view counter). */
   trending?: string[];
   initialQuery?: string;
-  initialBrand?: string;
-  initialSort?: "default" | "low" | "high";
   /** Put the cursor in the search box (store bottom bar "Search"). */
   focusSearch?: boolean;
 }
@@ -60,8 +74,6 @@ export function DaamStore({
   brands,
   trending = [],
   initialQuery = "",
-  initialBrand = "all",
-  initialSort = "default",
   focusSearch = false,
 }: DaamStoreProps) {
   const cardMotion = useCardMotion();
@@ -69,15 +81,42 @@ export function DaamStore({
   const router = useRouter();
   const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(initialQuery);
-  const [brand, setBrand] = useState<string>(initialBrand);
-  const [sort, setSort] = useState<"default" | "low" | "high">(initialSort);
   const [shown, setShown] = useState(PAGE);
+  // Brand, filters and sort live in the URL query: a filtered view can be shared, and the back
+  // button steps back through it. Read here; written with history.pushState (no server round
+  // trip; Next keeps useSearchParams in step).
+  const searchParams = useSearchParams();
+  const filters = useMemo(() => parseFilters(searchParams), [searchParams]);
+  const sort = parseSort(searchParams);
+  const brandParam = searchParams.get("brand") ?? "all";
+  const brand = brands.some((b) => b.slug === brandParam) ? brandParam : "all";
   const cart = useStoreCart();
   const signature = useAddToCartSignature();
 
   useEffect(() => {
     if (focusSearch) searchRef.current?.focus();
   }, [focusSearch]);
+
+  function pushQuery(next: { brand?: string; filters?: StoreFilters; sort?: StoreSort }) {
+    const q = writeFilters(
+      new URLSearchParams(window.location.search),
+      next.filters ?? filters,
+      next.sort ?? sort,
+    );
+    const b = next.brand ?? brand;
+    if (b === "all") q.delete("brand");
+    else q.set("brand", b);
+    // Keep the typed search in the link; the one-shot "focus the search box" flag goes.
+    if (query.trim()) q.set("q", query.trim());
+    else q.delete("q");
+    q.delete("focus");
+    const qs = q.toString();
+    window.history.pushState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+    setShown(PAGE);
+  }
+  const setBrand = (slug: string) => pushQuery({ brand: slug });
+  const setSort = (value: StoreSort) => pushQuery({ sort: value });
+  const setFilters = (value: StoreFilters) => pushQuery({ filters: value });
 
   const brandsPresent = useMemo(() => {
     const set = new Set(phones.map((p) => p.brand));
@@ -95,21 +134,25 @@ export function DaamStore({
   }, [phones, brandsPresent]);
 
   const filtered = useMemo(() => {
-    let list = phones.filter(
-      (p) => (brand === "all" || p.brand === brand) && matchesSearch(p.name, query),
+    const list = phones.filter(
+      (p) =>
+        (brand === "all" || p.brand === brand) &&
+        matchesFilters(p, filters) &&
+        matchesSearch(p.name, query),
     );
-    // Same ranking as the search suggestions, so the grid's first cards match the dropdown.
-    if (sort === "default") list = rankPhones(list, query);
-    if (sort === "low")
-      list = [...list].sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
-    if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
-    return list;
-  }, [phones, query, brand, sort]);
+    // Same ranking as the search suggestions, so the grid's first cards match the dropdown;
+    // a sort reorders that (ties keep the ranking).
+    return sortPhones(sort === "default" ? rankPhones(list, query) : list, sort);
+  }, [phones, query, brand, sort, filters]);
 
   // "Hot right now": the most viewed in-stock phones this week, topped up with premium sets
   // while there is little view data.
   const hot = useMemo(() => pickHotPhones(phones, trending, 8), [phones, trending]);
-  const showHot = query.trim() === "" && brand === "all" && sort === "default";
+  const showHot =
+    query.trim() === "" &&
+    brand === "all" &&
+    sort === "default" &&
+    activeFilterCount(filters) === 0;
 
   const inCart = (id: string) => cart.some((i) => i.id === id);
 
@@ -189,15 +232,19 @@ export function DaamStore({
           {t("sortLabel")}:
           <select
             value={sort}
-            onChange={(e) => setSort(e.target.value as "default" | "low" | "high")}
+            onChange={(e) => setSort(e.target.value as StoreSort)}
             className="min-h-11 border border-border bg-white px-3 text-[13px] font-semibold text-ink"
           >
             <option value="default">{query.trim() ? t("bestMatch") : t("hotDeals")}</option>
             <option value="low">{t("priceLow")}</option>
             <option value="high">{t("priceHigh")}</option>
+            <option value="new">{t("sortNewest")}</option>
           </select>
         </label>
       </div>
+
+      {/* FILTERS: price, RAM, storage, 5G (pill row on laptop, sideways row + sheet on phones) */}
+      <StoreFilterBar filters={filters} count={filtered.length} onChange={setFilters} />
 
       {/* HOT STRIP */}
       {showHot && hot.length > 0 ? (
@@ -249,7 +296,18 @@ export function DaamStore({
       </h2>
 
       {filtered.length === 0 ? (
-        <p className="border border-border bg-white p-6 text-sm text-slate">{t("noResults")}</p>
+        <>
+          <p className="border border-border bg-white p-6 text-sm text-slate">{t("noResults")}</p>
+          {activeFilterCount(filters) > 0 ? (
+            <button
+              type="button"
+              className="sf-pill sf-reset mt-4"
+              onClick={() => setFilters(NO_FILTERS)}
+            >
+              {t("filterReset")}
+            </button>
+          ) : null}
+        </>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" {...cardMotion}>

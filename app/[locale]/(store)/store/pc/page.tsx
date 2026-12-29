@@ -112,8 +112,15 @@ export default async function PcPartsPage({ searchParams }: PageProps<"/[locale]
                   <span className="line-clamp-2 font-mono text-[12px] text-muted-foreground">
                     {partSpecLine(p)}
                   </span>
-                  <span className="mt-auto self-start rounded-full bg-lime px-2 py-[2px] font-mono text-[14px] font-bold text-ink">
-                    {formatPKR(p.price)}
+                  <span className="mt-auto flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-lime px-2 py-[2px] font-mono text-[14px] font-bold text-ink">
+                      {formatPKR(p.price)}
+                    </span>
+                    {!p.available ? (
+                      <span className="text-[12px] font-semibold text-muted-foreground">
+                        {t("outOfStock")}
+                      </span>
+                    ) : null}
                   </span>
                 </div>
               </Link>

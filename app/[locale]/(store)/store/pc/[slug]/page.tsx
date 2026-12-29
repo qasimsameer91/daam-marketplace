@@ -104,7 +104,9 @@ export default async function PartPage({ params }: PageProps<"/[locale]/store/pc
           <span className="self-start rounded-full bg-lime px-3 py-1 font-mono text-[24px] font-bold text-ink">
             {formatPKR(p.price)}
           </span>
-          <p className="text-[13px] text-muted-foreground">{t("newSealed")}</p>
+          <p className="text-[13px] text-muted-foreground">
+            {p.available ? t("newSealed") : t("outOfStockNote")}
+          </p>
           <StoreBuyBox
             item={{
               id: `pc-${p.slug}`,
@@ -113,7 +115,7 @@ export default async function PartPage({ params }: PageProps<"/[locale]/store/pc
               image: null,
               href: partHref(p),
             }}
-            available
+            available={p.available}
             comingSoon={false}
           />
         </div>

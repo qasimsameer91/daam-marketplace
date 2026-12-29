@@ -2564,6 +2564,8 @@
       "profile": "Memory profile",
       "cache": "Cache",
       "heatsink": "Heatsink"
-    }
+    },
+    "outOfStock": "Out of stock",
+    "outOfStockNote": "Out of stock at our suppliers right now. Prices and stock are checked every day."
   }
 }

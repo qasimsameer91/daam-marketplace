@@ -21,7 +21,7 @@ export const CATALOG_WIDTHS = [480, 960] as const;
  * never re-encoded lossily — a smaller copy is just the same photo at the size the screen shows.
  */
 export function catalogPhotoUrl(src: string, width: number): string {
-  if (!src.startsWith(CATALOG_PHOTO_BASE)) return src;
+  if (!src.startsWith(CATALOG_PHOTO_BASE) || !src.endsWith(".webp")) return src;
   const size = CATALOG_WIDTHS.find((w) => width <= w);
   return size ? `${CATALOG_PHOTO_BASE}w${size}/${src.slice(CATALOG_PHOTO_BASE.length)}` : src;
 }

@@ -10,6 +10,10 @@ import { catalogPhotoUrl, isCatalogPhoto } from "@/lib/catalog/catalog-photo";
  */
 export function CatalogImage(props: ImageProps) {
   const { src, alt, unoptimized, ...rest } = props;
+  // The 2026 studio PNGs have no pre-made smaller copies, so Next.js' optimiser resizes them.
+  if (typeof src === "string" && isCatalogPhoto(src) && src.endsWith(".png")) {
+    return <Image {...rest} src={src} alt={alt} />;
+  }
   if (typeof src === "string" && isCatalogPhoto(src) && src.startsWith("https://")) {
     return (
       <Image

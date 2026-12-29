@@ -229,7 +229,6 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
                   </div>
                 );
               })}
-              <p className="mt-5 text-[12px] text-muted-foreground">{t("specSource")}</p>
             </>
           ) : (
             <p className="mt-4 text-[13px] text-muted-foreground">{t("specsPending")}</p>

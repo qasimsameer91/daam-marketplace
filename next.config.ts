@@ -9,7 +9,10 @@ const nextConfig: NextConfig = {
   images: {
     // Muse's transparent 3D phone renders for the landing page (2400px PNGs) are resized and
     // served as AVIF/WebP by Next.js; the lossless catalog photos keep their own loader.
-    remotePatterns: [new URL("https://daam-photos.qzm-daam.workers.dev/landing-3d/**")],
+    remotePatterns: [
+      new URL("https://daam-photos.qzm-daam.workers.dev/landing-3d/**"),
+      new URL("https://daam-photos.qzm-daam.workers.dev/phones/new2026/**"),
+    ],
     formats: ["image/avif", "image/webp"],
   },
   experimental: {

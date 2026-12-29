@@ -1,5 +1,13 @@
 # Daam project handoff
 
+## 2026-12-29 (late night) — Claude (Opus 5.5): sections on every page, PC parts price watch
+
+- **Sections strip** (#15, live): `components/daam/section-strip.tsx` — Phones · Laptops · PC parts · Custom case under the header on every store and marketplace page (4 tiles, no sideways scroll at 360px); also in the marketplace mobile menu. Owner reported these sections were hidden on mobile.
+- **PC parts price watch** (#16, live): `scripts/price-watch/price_watch.py` (stdlib only) reads each shop link in `data/pc-parts/catalogue.json` (schema.org JSON-LD on Czone, eezepc, RB Tech), takes the lowest in-stock price, adds the margin from `data/pc-parts/config.json` (`margin_percent: null` = owner tiers), regenerates `lib/mock/daam-pc-parts.ts`, marks out-of-stock items, and holds jumps over 30% in `data/pc-parts/last-report.md`. GitHub Action `pc-price-watch.yml` runs daily 06:17 PKT and pushes to main. First manual run succeeded (2 price changes; 47 shop pages failed from GitHub's servers and kept their last price).
+- **Owner asked (voice):** PC parts margin about 20–40% (gave "1 lakh → about 1.5 lakh" as an example). Exact percent not confirmed yet, so config still uses the tiers. When he picks, set `margin_percent` and run the script.
+- **Owner decisions recorded:** no earbuds/chargers/accessories in the store. Phone cases: only Daam Store sells them. PC parts: individuals and shops may list them on the marketplace with condition rules (next task, not built yet).
+- Checks (my runs): lint ✓, typecheck ✓, 774 tests ✓; previews opened at 360px (en + ur), live pages return 200.
+
 ## 2026-12-29 (night) — Claude (Opus 5.5): custom cases, laptops, PC parts
 
 - **Custom case studio** (#12, live): `/store/cases`, `lib/store/case-shape.ts`, `components/store/case-studio.tsx`. Case size comes from each phone's real dimensions; lens count is read from specs like "48 + 48 + 48 MP". Customer photo stays in the browser (object URL, nothing uploaded). Download preview works; **ordering is off** until the owner sets a price and a printing partner. Phone Doctor button hidden on this page.

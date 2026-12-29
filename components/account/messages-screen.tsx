@@ -120,14 +120,12 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
   const viewing = !!thread && !!listing;
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 md:px-6 md:py-8 lg:px-8">
+    <div className="ap ap-account mx-auto w-full max-w-7xl space-y-5 px-4 py-6 md:px-6 md:py-8 lg:px-8">
       {/* Top chrome — hidden on mobile while a conversation is open so the chat fills the screen */}
       <div className={cn("space-y-5", viewing && "hidden md:block")}>
         <PreviewNotice />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-display text-3xl font-extrabold tracking-display md:text-4xl">
-            {t("title")}
-          </h1>
+          <h1 className="ap-acc-title">{t("title")}</h1>
           <Button asChild variant="ghost">
             <Link href="/dashboard">{shell("openDashboard")}</Link>
           </Button>

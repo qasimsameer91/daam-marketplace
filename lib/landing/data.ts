@@ -12,6 +12,13 @@ export const RENDER_BASE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/
 /** Muse's brand tiles (800x800, transparent), one per Daam Store brand. */
 const BRAND_TILES = new Set([
   "apple",
+  "asus",
+  "google",
+  "huawei",
+  "lenovo",
+  "lg",
+  "oneplus",
+  "sony",
   "honor",
   "infinix",
   "itel",

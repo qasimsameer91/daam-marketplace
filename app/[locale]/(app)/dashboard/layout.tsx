@@ -4,18 +4,16 @@ import { PreviewNotice } from "@/components/account/preview-notice";
 import { AdminCampaignLink } from "@/components/account/admin-campaign-link";
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6 lg:px-8">
+    <div className="ap ap-account mx-auto w-full max-w-7xl px-4 py-8 md:px-6 lg:px-8">
       <PreviewNotice />
       <div className="mt-6 grid gap-8 lg:grid-cols-[200px_minmax(0,1fr)]">
-        <aside className="min-w-0 self-start rounded-card border border-border bg-surface p-3">
+        <aside className="ap-acc-side min-w-0 self-start p-1">
           <AccountNav />
           <Suspense fallback={null}>
             <AdminCampaignLink />
           </Suspense>
         </aside>
-        <main className="min-w-0 rounded-card border border-border bg-surface p-5 md:p-8">
-          {children}
-        </main>
+        <main className="ap-acc-main min-w-0 p-5 md:p-10">{children}</main>
       </div>
     </div>
   );

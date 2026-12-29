@@ -1556,3 +1556,51 @@
   background: #fff;
   border-radius: 18px;
 }
+
+/* ===== Signed-in pages (dashboard, messages, notifications, admin) in the landing's look ===== */
+.ap.ap-account {
+  min-height: auto;
+  overflow-x: visible;
+}
+.ap-account :is(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ap-account h1,
+.ap-acc-title {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.08;
+}
+.ap-acc-note {
+  border-radius: 980px;
+  background: var(--ap-band);
+  padding: 10px 18px;
+  color: var(--ap-sub);
+  font-size: 14px;
+}
+.ap-acc-side {
+  background: transparent;
+}
+.ap-acc-side a[aria-current="page"] {
+  background: var(--ap-plum);
+  color: #fff;
+}
+.ap-acc-side a {
+  border-radius: 980px;
+}
+.ap-acc-main {
+  border-radius: 28px;
+  background: var(--ap-band);
+}
+/* Cards: soft, borderless. White on the grey panel, grey on white pages. */
+.ap-account .rounded-card.border {
+  border-color: transparent;
+  border-radius: 22px;
+  background: var(--ap-band);
+}
+.ap-acc-main .rounded-card.border {
+  background: #fff;
+}
+.ap-account .text-clay-ink {
+  color: #bf4800;
+}

@@ -22,7 +22,7 @@ export function Notifications() {
     },
   ];
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
+    <main className="ap ap-account mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
       <PreviewNotice />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-semibold">{t("title")}</h1>

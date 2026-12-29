@@ -20,20 +20,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const isActive = (href: string) => (href === "/admin" ? path === href : path.startsWith(href));
   return (
-    <div className="mx-auto w-full max-w-[1380px] px-4 py-8 md:px-6 lg:px-8">
+    <div className="ap ap-account mx-auto w-full max-w-[1380px] px-4 py-8 md:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[0.65rem] font-bold tracking-[0.18em] text-clay-ink uppercase">
             {t("eyebrow")}
           </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold tracking-display">
-            {t("title")}
-          </h1>
+          <h1 className="ap-acc-title mt-1">{t("title")}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <span
             className={cn(
-              "inline-flex items-center gap-2 rounded-chip border border-border bg-warning/20 px-3 py-1 text-xs font-medium text-warning-ink",
+              "inline-flex items-center gap-2 rounded-full bg-warning/20 px-3 py-1 text-xs font-medium text-warning-ink",
             )}
           >
             {t("previewBadge")}
@@ -41,11 +39,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <AdminSignOutButton />
         </div>
       </div>
-      <p className="mt-4 rounded-card border border-border bg-muted/50 p-4 text-sm text-muted-foreground">
-        {t("previewNotice")}
-      </p>
+      <p className="ap-acc-note mt-4">{t("previewNotice")}</p>
       <div className="mt-6 grid gap-8 lg:grid-cols-[210px_minmax(0,1fr)]">
-        <aside className="min-w-0 self-start rounded-card border border-border bg-surface p-3">
+        <aside className="ap-acc-side min-w-0 self-start p-1">
           <nav
             aria-label={t("title")}
             className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible"

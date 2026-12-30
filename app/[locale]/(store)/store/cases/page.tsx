@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { ChevronRight } from "lucide-react";
 import { CasePopular } from "@/components/store/case-popular";
 import { CaseSteps } from "@/components/store/case-steps";
 import { CaseStudio, type CaseModel } from "@/components/store/case-studio";
@@ -12,6 +13,7 @@ import { parseMaterial } from "@/lib/store/case-materials";
 import { caseShape } from "@/lib/store/case-shape";
 import { pickHotPhones } from "@/lib/store/hot";
 import { getTrendingSlugs } from "@/lib/store/trending";
+import { Link } from "@/lib/i18n/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("CaseStudio");
@@ -90,6 +92,19 @@ export default async function CustomCasesPage({
               ) : null}
             </div>
             <CaseSteps />
+            <Link
+              href="/store/cases/leather"
+              prefetch={false}
+              className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-[18px] border border-border bg-white px-5 py-4 text-ink outline-none hover:bg-lime focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span>
+                <span className="block font-display text-[17px] font-bold">
+                  {t("leatherTitle")}
+                </span>
+                <span className="block text-[13px] text-muted-foreground">{t("leatherText")}</span>
+              </span>
+              <ChevronRight aria-hidden className="size-5 shrink-0 rtl:rotate-180" />
+            </Link>
           </div>
         </header>
 

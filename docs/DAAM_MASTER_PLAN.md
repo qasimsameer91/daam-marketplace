@@ -54,6 +54,7 @@ This is the source of truth for Daam, a premium marketplace in Pakistan for buyi
 | D-12 | Individuals list free (up to 3 active listings); shops get a free tier, with paid tiers after traction | RECOMMENDED | Pricing in Section 18 is a hypothesis to test |
 | D-13 | **Daam Meter** is the signature feature: a fair-price badge on every listing | LOCKED | The brand name *is* the feature |
 | D-14 | All listings are pre-moderated during the launch period (target review time under 2 hours) | RECOMMENDED | Moves to risk-based moderation once volume grows |
+| D-15 | **PC parts on the marketplace** (owner, 29 Dec 2026): people may list GPUs, CPUs, RAM, SSDs, motherboards, PSUs and monitors they own, with part condition rules. No earbuds, chargers, cables, cases, covers or power banks; phone cases are Daam Store only | PROPOSED | Narrows D-05. Separate `part_listings` table (migration `20261230120000`, not applied); UI behind `NEXT_PUBLIC_PART_LISTINGS` (off). Owner reviews before anything goes live |
 
 ---
 

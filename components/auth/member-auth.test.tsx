@@ -190,6 +190,28 @@ describe("MemberAuth", () => {
     );
   });
 
+  it("from the store checkout, opens on the email code and makes the account", async () => {
+    search = { next: "/store/checkout", for: "checkout" };
+    actions.sendEmailCode.mockResolvedValue({ ok: true, data: { resendIn: 60 } });
+    actions.verifyEmailCode.mockResolvedValue({ ok: true, data: null });
+    renderAuth("signup");
+    expect(
+      screen.getByRole("heading", { name: "Create your account to check out" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
+    type("Email", "a@example.test");
+    fireEvent.click(screen.getByRole("button", { name: "Email me a code" }));
+    await waitFor(() =>
+      expect(actions.sendEmailCode).toHaveBeenCalledWith(
+        expect.objectContaining({ email: "a@example.test", next: "/store/checkout" }),
+      ),
+    );
+    const code = await screen.findByLabelText("Code from the email");
+    fireEvent.change(code, { target: { value: "123456" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create account and continue" }));
+    await waitFor(() => expect(actions.verifyEmailCode).toHaveBeenCalled());
+  });
+
   it("asks for a reset link and never says whether the account exists", async () => {
     actions.requestMemberPasswordReset.mockResolvedValue({ ok: true, data: null });
     renderAuth();

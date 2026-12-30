@@ -7,6 +7,7 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoreCart } from "@/hooks/use-store-cart";
+import { useAccountSession } from "@/lib/auth/account-session";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { cartSummary, lineTotal } from "@/lib/store/cart";
@@ -30,6 +31,17 @@ export function StoreCheckout() {
   const hydrated = useHydrated();
   const items = useStoreCart();
   const [details, setDetails] = useState<CheckoutDetails>(EMPTY_CHECKOUT);
+  const session = useAccountSession();
+  const [prefilled, setPrefilled] = useState(false);
+  // Signed-in buyers: start with their account's email and name (they can still change them).
+  if (!prefilled && session.status === "signed_in") {
+    setPrefilled(true);
+    setDetails((d) => ({
+      ...d,
+      email: d.email || session.email || "",
+      fullName: d.fullName || session.displayName || "",
+    }));
+  }
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [notice, setNotice] = useState<string | null>(null);
   const ready = cardGatewayReady();

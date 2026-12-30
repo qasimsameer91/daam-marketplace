@@ -1238,7 +1238,10 @@
       "no_session": "Your sign-in has ended. Please sign in again.",
       "unreachable": "Can't reach the sign-in service. Check your connection and try again.",
       "failed": "Something went wrong. Please try again."
-    }
+    },
+    "checkoutTitle": "Create your account to check out",
+    "checkoutIntro": "Enter your email. We'll send you a code; type it in and your Daam account is ready. Your cart stays as it is.",
+    "checkoutVerify": "Create account and continue"
   },
   "PhoneVerify": {
     "title": "Verify your phone to post",

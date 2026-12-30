@@ -22,7 +22,7 @@ import {
   verifyEmailCode,
 } from "@/lib/auth/member-auth-actions";
 import type { MemberAuthErrorCode } from "@/lib/auth/member-auth-errors";
-import { safeUserNext } from "@/lib/auth/user-redirect";
+import { CHECKOUT_PATH, safeUserNext } from "@/lib/auth/user-redirect";
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import type { AppLocale } from "@/lib/i18n/routing";
 import { EMAIL_CODE_MAX, MEMBER_PASSWORD_MIN, cleanEmailCode } from "@/lib/validation/member-auth";
@@ -50,11 +50,13 @@ export function MemberAuth({ initialView = "signin" }: { initialView?: "signin" 
   const params = useSearchParams();
   const next = safeUserNext(params.get("next"));
   const noticeParam = params.get("notice");
+  // Sent here from the store checkout: make the account with an email code, then go back.
+  const forCheckout = params.get("for") === "checkout" && next === CHECKOUT_PATH;
   const session = useAccountSession();
   const id = useId();
   const errorId = `${id}-error`;
 
-  const [view, setView] = useState<MemberAuthView>(initialView);
+  const [view, setView] = useState<MemberAuthView>(forCheckout ? "code" : initialView);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -240,8 +242,10 @@ export function MemberAuth({ initialView = "signin" }: { initialView?: "signin" 
     );
   }
 
-  const title =
-    view === "signup"
+  const checkoutCode = forCheckout && view === "code";
+  const title = checkoutCode
+    ? m("checkoutTitle")
+    : view === "signup"
       ? m("signUpTitle")
       : view === "code"
         ? m("codeTitle")
@@ -303,7 +307,9 @@ export function MemberAuth({ initialView = "signin" }: { initialView?: "signin" 
         ? m("sendResetLink")
         : view === "code"
           ? codeSentTo
-            ? m("verifyCode")
+            ? forCheckout
+              ? m("checkoutVerify")
+              : m("verifyCode")
             : m("sendCode")
           : m("signIn");
   const describedBy = error ? errorId : undefined;
@@ -313,7 +319,7 @@ export function MemberAuth({ initialView = "signin" }: { initialView?: "signin" 
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold">{title}</h1>
         <p className="text-sm text-muted-foreground">
-          {view === "forgot" ? m("forgotIntro") : m("intro")}
+          {view === "forgot" ? m("forgotIntro") : checkoutCode ? m("checkoutIntro") : m("intro")}
         </p>
       </div>
 

@@ -3251,5 +3251,199 @@
       "unbranded": "Unbranded",
       "similar": "More leather cases"
     }
+  },
+  "PartSell": {
+    "kind": {
+      "title": "What are you selling?",
+      "sub": "Pick one to start. You can change it later.",
+      "legend": "What are you selling?",
+      "phone": "Phone",
+      "phoneBody": "Used, refurbished or new mobile phones.",
+      "part": "PC part",
+      "partBody": "Graphics cards, processors, RAM, SSDs, motherboards, power supplies and monitors.",
+      "notAllowedTitle": "Not on the marketplace",
+      "notAllowedBody": "Earbuds, chargers, cables, cases, covers and power banks can't be listed. Phone cases are sold by the Daam Store only.",
+      "continue": "Continue",
+      "change": "Change what you're selling",
+      "required": "Choose phone or PC part to continue."
+    },
+    "title": "Sell a PC part",
+    "intro": "Four short steps. Honest answers sell faster.",
+    "previewNote": "Preview: part listings are not open yet. Nothing you enter here is posted.",
+    "stepCount": "{n} / {total}",
+    "steps": {
+      "part": "Your part",
+      "condition": "Condition",
+      "photos": "Photos",
+      "price": "Price & city"
+    },
+    "aside": "Sell your PC part to someone nearby.",
+    "asideBody": "Tell buyers exactly what it is and how it was used. Graphics cards and power supplies ask about mining and warranty, because that's what buyers check first.",
+    "category": {
+      "legend": "What kind of part?",
+      "gpu": "Graphics card",
+      "cpu": "Processor",
+      "ram": "RAM",
+      "ssd": "SSD",
+      "motherboard": "Motherboard",
+      "psu": "Power supply",
+      "monitor": "Monitor"
+    },
+    "brand": {
+      "label": "Brand",
+      "placeholder": "e.g. MSI, AMD, Corsair"
+    },
+    "model": {
+      "label": "Model",
+      "placeholder": "e.g. RTX 3060 Ventus 2X 12GB",
+      "hint": "Write the exact model from the box or the sticker on the part."
+    },
+    "condition": {
+      "legend": "Condition",
+      "new_sealed": "New, sealed",
+      "new_sealedBody": "Never opened. The seal is intact.",
+      "open_box": "Open box",
+      "open_boxBody": "Box opened, unused or barely used, everything in the box.",
+      "used_like_new": "Used, like new",
+      "used_like_newBody": "No marks you can see. Works perfectly.",
+      "used_good": "Used, good",
+      "used_goodBody": "Light marks or dust. Works perfectly.",
+      "used_fair": "Used, fair",
+      "used_fairBody": "Clear wear, or a small fault. Say what it is in the description."
+    },
+    "mining": {
+      "legend": "Was it used for mining?",
+      "hint": "Buyers ask this first. Your answer is shown on the listing.",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "warranty": {
+      "label": "Warranty left (months)",
+      "hint": "Write 0 if there is no warranty left."
+    },
+    "capacity": {
+      "legend": "Capacity",
+      "other": "Other size (GB)",
+      "hint": "1 TB = 1024 GB"
+    },
+    "screen": {
+      "label": "Screen size (inches)",
+      "placeholder": "e.g. 27"
+    },
+    "deadPixels": {
+      "legend": "Any dead pixels?",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "photos": {
+      "tipsTitle": "Photos buyers look for",
+      "front": "The whole part, front and back",
+      "label": "The label or sticker with the model",
+      "ports": "Pins, ports and connectors up close",
+      "box": "Box, bill or warranty card, if you have them",
+      "test": "A screen showing it working (e.g. GPU-Z, CPU-Z, CrystalDiskInfo)"
+    },
+    "price": {
+      "label": "Price",
+      "placeholder": "e.g. 65000 or 65k",
+      "negotiable": "Price is negotiable",
+      "city": "City",
+      "cityPlaceholder": "Choose your city",
+      "description": "Description (optional)",
+      "descriptionHint": "Mention any fault, what's in the box, and the bill or warranty card."
+    },
+    "preview": {
+      "title": "Preview",
+      "lead": "This is how buyers will see your part.",
+      "edit": "Edit",
+      "category": "Part",
+      "brandModel": "Brand and model",
+      "condition": "Condition",
+      "details": "Details",
+      "photos": "Photos",
+      "price": "Price",
+      "city": "City",
+      "description": "Description",
+      "none": "None",
+      "photoCount": "{count, plural, one {# photo} other {# photos}}",
+      "finish": "Finish preview"
+    },
+    "success": {
+      "title": "Preview finished",
+      "body": "PC part listings open soon. Nothing was posted and no one can see this yet.",
+      "another": "Start again"
+    },
+    "toPreview": "Preview",
+    "errors": {
+      "category_required": "Choose the kind of part",
+      "part_brand_required": "Enter the brand",
+      "part_model_required": "Enter the model",
+      "part_text_max": "That's too long",
+      "accessory_not_allowed": "Accessories like earbuds, chargers, cables, cases, covers and power banks can't be listed on Daam. Only PC parts and phones.",
+      "part_condition_required": "Choose the condition",
+      "mining_required": "Say whether it was used for mining",
+      "sealed_cannot_be_mined": "A sealed part can't have been used for mining. Choose another condition, or answer No.",
+      "warranty_required": "Enter the months of warranty left (0 if none)",
+      "warranty_range": "Enter whole months from 0 to 120",
+      "capacity_required": "Choose or enter the capacity",
+      "capacity_range": "Enter a real capacity in GB",
+      "screen_size_required": "Enter the screen size",
+      "screen_size_range": "Enter a size from 10 to 65 inches",
+      "dead_pixels_required": "Say whether it has dead pixels",
+      "photos_min": "Add at least 3 photos",
+      "photos_max": "You can add up to 10 photos",
+      "price_invalid": "Enter the price in rupees, e.g. 65000",
+      "price_range": "Price must be between Rs 1,000 and Rs 2,000,000",
+      "city_required": "Choose your city",
+      "description_max": "Keep the description under 2,000 characters",
+      "fallback": "Please check this field"
+    },
+    "card": {
+      "sample": "Sample",
+      "illustrative": "Part icon",
+      "mined": "Used for mining",
+      "notMined": "Not mined",
+      "warranty": "{months, plural, one {# month warranty} other {# months warranty}}",
+      "noWarranty": "No warranty",
+      "deadPixels": "Dead pixels",
+      "noDeadPixels": "No dead pixels"
+    },
+    "browse": {
+      "metaTitle": "Used PC parts",
+      "title": "PC parts.",
+      "grey": "From people near you.",
+      "sub": "Graphics cards, processors, RAM, SSDs and more, listed by their owners.",
+      "demo": "Preview · Sample listings · No live sales yet",
+      "count": "{count, plural, =0 {No parts} one {# part} other {# parts}}",
+      "show": "Show {count}",
+      "hint": "Filter by part, condition, city and price",
+      "groups": {
+        "category": "Part",
+        "condition": "Condition",
+        "city": "City",
+        "price": "Price"
+      },
+      "bands": {
+        "under_25k": "Under Rs 25k",
+        "25k_75k": "Rs 25k–75k",
+        "75k_150k": "Rs 75k–150k",
+        "over_150k": "Over Rs 150k"
+      },
+      "sortLabel": "Sort",
+      "sorts": {
+        "newest": "Newest",
+        "low": "Lowest price",
+        "high": "Highest price"
+      },
+      "emptyTitle": "No parts match",
+      "emptyBody": "Try fewer filters, or check back soon.",
+      "clear": "Clear filters",
+      "sell": "Sell a PC part",
+      "store": "Want a new part at a Daam price? Shop PC parts",
+      "loading": "Loading parts",
+      "errorTitle": "Parts couldn't load",
+      "errorBody": "Something went wrong on our side. Please try again.",
+      "retry": "Try again"
+    }
   }
 }

@@ -47,8 +47,8 @@
   /* --sm-rows (phones in the longer column) is set by store-motion-hero.tsx. */
   --sm-gap: 16px;
   /* Phones lie on their side, so a slot is as tall as a phone is wide. */
-  --sm-max-h: 130px;
-  --sm-hang: 45%;
+  --sm-max-h: 180px;
+  --sm-hang: 56%;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -119,18 +119,58 @@
   }
   .sm-hero-phones {
     --sm-gap: 12px;
-    /* A lying phone is ≈ 2.25 × as wide as tall: 17vw tall → ≈ 38vw wide; with 58% off-screen
+    /* A lying phone is ≈ 2.25 × as wide as tall: 23vw tall → ≈ 52vw wide; with 69% off-screen
        about 16vw shows, which is the copy's side padding. */
-    --sm-max-h: 17vw;
-    --sm-hang: 58%;
+    --sm-max-h: 23vw;
+    --sm-hang: 69%;
   }
 }
 
 /* ---------- Hero motion: each phone slides in from its own side, by its own position ---------- */
+/* Swings in from its edge: starts further out, turned and a little smaller, overshoots a touch
+   towards the copy, then settles. Transform and opacity only. */
 @keyframes sm-slide-in {
-  from {
+  0% {
     opacity: 0;
-    transform: translateX(calc(var(--sx) * var(--sm-dir) * 130%));
+    transform: translateX(calc(var(--sx) * var(--sm-dir) * 130%))
+      rotate(calc(var(--sx) * var(--sm-dir) * 14deg)) scale(0.88);
+  }
+  55% {
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(calc(var(--sx) * var(--sm-dir) * -5%))
+      rotate(calc(var(--sx) * var(--sm-dir) * -2deg)) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Once in, each phone floats very gently, out of step with its neighbours. */
+@keyframes sm-float {
+  from {
+    transform: translateY(-5px) rotate(calc(var(--sx) * -0.6deg));
+  }
+  to {
+    transform: translateY(5px) rotate(calc(var(--sx) * 0.6deg));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sm-ph-img img:not([data-reduced-motion="true"] *) {
+    animation: sm-float 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+  .sm-ph:nth-child(2) .sm-ph-img img {
+    animation-delay: -1.7s;
+  }
+  .sm-ph:nth-child(3) .sm-ph-img img {
+    animation-delay: -3.1s;
+  }
+  .sm-ph:nth-child(4) .sm-ph-img img {
+    animation-delay: -4.4s;
+  }
+  .sm-col[data-side="end"] .sm-ph-img img {
+    animation-duration: 6.1s;
   }
 }
 @supports (animation-timeline: view()) {
@@ -151,7 +191,9 @@
     /* --sm-p on each .sm-ph (store-motion-env.ts); without it the phone sits in place. */
     .sm-ph-in:not([data-reduced-motion="true"] *) {
       opacity: var(--sm-p, 1);
-      transform: translateX(calc(var(--sx) * var(--sm-dir) * 130% * (1 - var(--sm-p, 1))));
+      transform: translateX(calc(var(--sx) * var(--sm-dir) * 130% * (1 - var(--sm-p, 1))))
+        rotate(calc(var(--sx) * var(--sm-dir) * 14deg * (1 - var(--sm-p, 1))))
+        scale(calc(1 - 0.12 * (1 - var(--sm-p, 1))));
     }
   }
 }

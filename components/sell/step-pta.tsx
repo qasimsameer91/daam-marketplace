@@ -101,7 +101,7 @@ export function StepPta() {
 
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-1 text-sm font-semibold">{t("imeiTitle")}</legend>
-        <p className="flex gap-2 rounded-button bg-muted/60 p-3 text-sm">
+        <p className="flex gap-2 rounded-card bg-muted/60 p-3 text-sm">
           <Lock aria-hidden className="mt-0.5 size-4 shrink-0" />
           {t("imeiPrivate")}
         </p>

@@ -296,7 +296,9 @@
     "ptaTeaserBody": "PTA status and network lock are two separate facts. Know both before you pay.",
     "ptaTeaserCta": "Read the PTA guide",
     "newMobiles": "New mobiles",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "suggestModels": "Models",
+    "suggestCount": "{count, plural, one {# phone} other {# phones}}"
   },
   "Metadata": {
     "title": "Daam: Sahi phone. Sahi daam.",

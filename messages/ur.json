@@ -296,7 +296,9 @@
     "ptaTeaserBody": "پی ٹی اے اسٹیٹس اور نیٹ ورک لاک دو الگ باتیں ہیں۔ ادائیگی سے پہلے دونوں جانیں۔",
     "ptaTeaserCta": "پی ٹی اے گائیڈ پڑھیں",
     "newMobiles": "نئے موبائل",
-    "signOut": "سائن آؤٹ"
+    "signOut": "سائن آؤٹ",
+    "suggestModels": "ماڈل",
+    "suggestCount": "{count, plural, one {# فون} other {# فون}}"
   },
   "Metadata": {
     "title": "دام: صحیح فون۔ صحیح دام۔",

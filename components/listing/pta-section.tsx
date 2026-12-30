@@ -48,7 +48,7 @@ export function PtaSection({
           <span className="text-foreground">{spec(`regTypeValues.${regType}`)}</span>
         </p>
       ) : null}
-      <details className="group rounded-button bg-muted/60 px-3 [&_summary::-webkit-details-marker]:hidden">
+      <details className="group rounded-card bg-muted/60 px-3 [&_summary::-webkit-details-marker]:hidden">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium">
           {t("explain")}
           <ChevronDown

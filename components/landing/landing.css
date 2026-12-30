@@ -911,7 +911,8 @@
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.ap-catalog [role="search"] > div {
+/* The search field is a pill; the suggestion list under it (data-open) is a card, not a pill. */
+.ap-catalog [role="search"] > div:not([data-open]) {
   border: 0;
   border-radius: 980px;
   background: #fff;
@@ -919,6 +920,9 @@
 }
 .ap-catalog [role="search"] button {
   border-radius: 980px;
+}
+.ap-catalog [role="search"] > div[data-open] {
+  border-radius: 18px;
 }
 .ap-catalog select {
   border: 0;

@@ -121,7 +121,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
                 aria-label={t("photo", { n: i + 1, total })}
                 aria-current={i === index ? "true" : undefined}
                 className={cn(
-                  "browse-press relative aspect-square overflow-hidden rounded-button bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "browse-press relative aspect-square overflow-hidden rounded-[10px] bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   i === index ? "ring-2 ring-foreground" : "opacity-70 hover:opacity-100",
                 )}
               >
@@ -141,7 +141,7 @@ export function ListingGallery({ images, title }: { images: GalleryImage[]; titl
           <DialogDescription className="sr-only">
             {t("photo", { n: index + 1, total })}
           </DialogDescription>
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-button bg-muted">
+          <div className="relative min-h-0 flex-1 overflow-hidden rounded-card bg-muted">
             <CatalogImage
               src={current.src}
               alt={current.alt}

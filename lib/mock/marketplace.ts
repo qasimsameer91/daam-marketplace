@@ -18,6 +18,7 @@ import type { PtaCheckSource, PtaRegType } from "@/lib/domain/pta";
 import { DESIGN_NOW, sampleListings } from "./design-samples";
 import { EXTRA_PHONES } from "./extra-listings";
 import { DAAM_PHONES } from "./daam-catalog";
+import { bandForPrice } from "@/lib/domain/daam-meter";
 import { DAAM_STORE_IMAGES } from "./daam-store-images";
 import { DAAM_COMING_SOON } from "./daam-coming-soon";
 
@@ -308,7 +309,7 @@ const base = sampleListings.map((listing, i): MockListing => {
   };
 });
 
-export const listings: MockListing[] = [
+const rawListings: MockListing[] = [
   ...base,
   ...Array.from({ length: 8 }, (_, i): MockListing => {
     const source = base[i % base.length]!;
@@ -416,6 +417,41 @@ export const listings: MockListing[] = [
     };
   }),
 ];
+
+/**
+ * Daam Meter for the demo listings, the way plan §10 describes it: the typical range is the
+ * p25–p75 of comparable listings (same model and storage, new vs used kept apart). The plan wants
+ * 5 comparables; the demo set is small, so 3 here, and fewer gives no range ("unknown"); the band then follows from the price. Before this, demo cards got "great /
+ * fair / high" in turn and every listing borrowed one fixed range from another phone, so an
+ * iPhone 15 Pro Max at Rs 331,000 said "Great daam" under "Typical price Rs 192,000 – 210,000".
+ */
+const MIN_COMPARABLES = 3;
+function quantile(sorted: number[], q: number): number {
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return Math.round(sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (pos - lo));
+}
+function withDaamMeter(all: MockListing[]): MockListing[] {
+  const isNew = (l: MockListing) => l.condition === "brand_new" || l.condition === "open_box";
+  const key = (l: MockListing) => `${l.model}|${l.storage}|${isNew(l) ? "new" : "used"}`;
+  const groups = new Map<string, number[]>();
+  for (const l of all) groups.set(key(l), [...(groups.get(key(l)) ?? []), l.pricePkr]);
+  return all.map((l) => {
+    const prices = [...(groups.get(key(l)) ?? [])].sort((a, b) => a - b);
+    const range =
+      prices.length >= MIN_COMPARABLES
+        ? { low: quantile(prices, 0.25), high: quantile(prices, 0.75) }
+        : null;
+    return {
+      ...l,
+      daamBand: bandForPrice(l.pricePkr, range),
+      detail: { ...l.detail, daamRange: range },
+    };
+  });
+}
+
+export const listings: MockListing[] = withDaamMeter(rawListings);
 
 export const areas = [...new Set(listings.map((l) => l.areaSlug).filter(Boolean))];
 

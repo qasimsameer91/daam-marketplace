@@ -1,5 +1,4 @@
 "use client";
-import { CatalogImage } from "@/components/daam/catalog-image";
 import { useCardMotion } from "@/hooks/use-card-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -13,6 +12,7 @@ import { storeStagger } from "@/lib/store/motion";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
 import { StoreSearch } from "@/components/store/store-search";
+import { CardPhoto } from "@/components/store/card-photo";
 import { CardSpecLine } from "@/components/store/card-spec-line";
 import { StoreProductCard } from "@/components/store/store-product-card";
 import type { CardSpecs } from "@/lib/store/card-specs";
@@ -45,7 +45,10 @@ export interface StorePhone {
   available: boolean;
   /** Not stocked yet: "Will be available soon" instead of "Not available"; price 0 = not announced. */
   comingSoon: boolean;
-  /** Studio hero photo (lossless WebP, served as-is), or null for the placeholder. */
+  /**
+   * Card photo: `cardImage()` of the studio hero (background-free cut-out when one exists), or
+   * null for the placeholder. Also used for search suggestions and the cart line.
+   */
   image: string | null;
   /** Second studio angle (camera close-up), shown on hover or a long press. */
   image2?: string | null;
@@ -264,10 +267,9 @@ export function DaamStore({
               >
                 <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b border-border bg-sand text-[26px] text-ink/40">
                   {p.image ? (
-                    <CatalogImage
+                    <CardPhoto
                       src={p.image}
                       alt={p.name}
-                      fill
                       sizes="180px"
                       className="store-photo object-cover"
                     />

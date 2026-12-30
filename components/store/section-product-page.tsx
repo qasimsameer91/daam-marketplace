@@ -25,13 +25,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CardSpecLine } from "@/components/store/card-spec-line";
 import { OverviewBand } from "@/components/store/store-overview";
 import { StoreBuyBox } from "@/components/store/store-buy-box";
 import { formatPKR } from "@/lib/domain/pricing";
+import { cardImage } from "@/lib/store/card-image";
 import { Link } from "@/lib/i18n/navigation";
 import { storeColumn, storeStagger } from "@/lib/store/motion";
 import {
@@ -88,7 +89,7 @@ export interface SectionSimilarItem {
   name: string;
   price: number;
   specs: string[];
-  /** Hero photo, or null for the icon tile. */
+  /** Original hero photo, or null for the icon tile (the row shows its card cut-out). */
   image: string | null;
 }
 
@@ -263,7 +264,7 @@ export async function SectionProductPage({
                   ) : null}
                 </div>
                 <StoreBuyBox
-                  item={{ id: cartId, name, price, image: images[0] ?? null, href }}
+                  item={{ id: cartId, name, price, image: cardImage(images[0]), href }}
                   available={available}
                   comingSoon={false}
                 />
@@ -330,37 +331,39 @@ export async function SectionProductPage({
               {similarTitle}
             </h2>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {similar.map((p, i) => (
-                <Link
-                  key={p.id}
-                  href={p.href}
-                  prefetch={false}
-                  style={storeColumn(i)}
-                  className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className="relative grid aspect-[4/3] place-items-center overflow-hidden border-b border-border bg-sand text-ink/40">
-                    {p.image ? (
-                      <CatalogImage
-                        src={p.image}
-                        alt={p.name}
-                        fill
-                        loading="lazy"
-                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                        className="store-photo object-cover"
-                      />
-                    ) : (
-                      renderIcon("size-12")
-                    )}
-                  </div>
-                  <div className="p-3">
-                    <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
-                    <CardSpecLine values={p.specs} className="mt-0.5" />
-                    <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold text-ink">
-                      {formatPKR(p.price)}
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {similar.map((p, i) => {
+                const photo = cardImage(p.image);
+                return (
+                  <Link
+                    key={p.id}
+                    href={p.href}
+                    prefetch={false}
+                    style={storeColumn(i)}
+                    className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="relative grid aspect-[4/3] place-items-center overflow-hidden border-b border-border bg-sand text-ink/40">
+                      {photo ? (
+                        <CardPhoto
+                          src={photo}
+                          alt={p.name}
+                          loading="lazy"
+                          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                          className="store-photo object-cover"
+                        />
+                      ) : (
+                        renderIcon("size-12")
+                      )}
+                    </div>
+                    <div className="p-3">
+                      <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
+                      <CardSpecLine values={p.specs} className="mt-0.5" />
+                      <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold text-ink">
+                        {formatPKR(p.price)}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         ) : null}

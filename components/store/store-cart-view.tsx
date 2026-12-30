@@ -14,7 +14,7 @@ import {
 import { useTranslations } from "next-intl";
 import type { CSSProperties, ReactNode } from "react";
 import { toast } from "sonner";
-import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoreCart } from "@/hooks/use-store-cart";
@@ -204,13 +204,7 @@ function CartLine({ item, index }: { item: CartItem; index: number }) {
         className="store-lift relative size-24 shrink-0 overflow-hidden border border-border bg-sand sm:size-28"
       >
         {item.image ? (
-          <CatalogImage
-            src={item.image}
-            alt=""
-            fill
-            sizes="112px"
-            className="store-photo object-cover"
-          />
+          <CardPhoto src={item.image} alt="" sizes="112px" className="store-photo object-cover" />
         ) : (
           <span className="grid size-full place-items-center text-[24px] text-ink/40">⌁</span>
         )}

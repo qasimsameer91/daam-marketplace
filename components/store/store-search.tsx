@@ -11,7 +11,7 @@ import {
   type MouseEvent,
   type RefObject,
 } from "react";
-import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { CardSpecLine } from "@/components/store/card-spec-line";
 import { formatPKR } from "@/lib/domain/pricing";
 import { storeStagger } from "@/lib/store/motion";
@@ -363,13 +363,7 @@ export function StoreSearch({
                   )}
                 >
                   {phone.image ? (
-                    <CatalogImage
-                      src={phone.image}
-                      alt=""
-                      fill
-                      sizes="44px"
-                      className="object-cover"
-                    />
+                    <CardPhoto src={phone.image} alt="" sizes="44px" className="object-cover" />
                   ) : null}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">

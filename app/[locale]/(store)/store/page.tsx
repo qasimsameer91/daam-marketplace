@@ -9,6 +9,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { formatPKR } from "@/lib/domain/pricing";
 import { brands, daamListings } from "@/lib/mock/marketplace";
 import { cardSpecsFor } from "@/lib/store/card-specs";
+import { cardImage } from "@/lib/store/card-image";
 import { getTrendingSlugs } from "@/lib/store/trending";
 import { storeFacets } from "@/lib/store/facets";
 import { activeFilterCount, parseFilters, parseSort } from "@/lib/store/filters";
@@ -37,7 +38,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
     brand: l.brand,
     available: !l.unavailable,
     comingSoon: l.comingSoon === true,
-    image: l.imageUrl,
+    image: cardImage(l.imageUrl),
     image2: l.gallery?.[1] ?? null,
     specs: cardSpecsFor(l.modelName),
     facets: storeFacets(l.modelName),

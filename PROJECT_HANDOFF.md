@@ -8,6 +8,14 @@
 - **Logic:** `lib/domain/offer.ts` (chips, validation, percent below). Strings: `Offer` (en + ur). `ContactActions` got an optional `offer` slot (bar only). No Supabase schema touched.
 - **Checks (my runs):** lint ✓, typecheck ✓, vitest on `lib/domain/offer.test.ts`, `lib/listings/offer-thread.test.ts`, `components/listing/make-offer.test.tsx`, `lib/design/tokens.test.ts`, `lib/auth/user-redirect.test.ts` ✓. Preview checked at 390px (see PR).
 - **Open:** real offers need Phase 8 messaging tables (message kind `offer`, `offer_pkr`, accept/decline by the seller, notifications).
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "cards"): background-free photos on store grid cards (branch `feat/agent-cards`)
+
+- **Owner asked:** every photo on the store grid without its background; the product page keeps the same original photo.
+- **How:** `cardImage()` (lib/store/card-image.ts) is resolved on the server where card data is built (store, laptops, PC, leather, laptop finder, box-packed, `/api/store/suggest`, product-page "similar / more from store" rows, cart "Hot right now", buy-box cart lines). Client components get the resolved URL and style it with `isCutout()` from the new tiny `lib/store/cutout.ts`, so the cut-out map (≈2,100 URLs when complete) never ships in client JS. New `components/store/card-photo.tsx` (`CardPhoto`): cut-out → white surface over the grey slot, `object-contain`, 8% padding; anything else → exactly the old markup. Used by StoreProductCard (main photo only; hover photo stays original), phone hot strip, search suggestions, similar/more rows, cart + checkout lines, cart hot row. Laptops home model row gets the cut-out too.
+- **Images:** `CatalogImage` sends `.cut.webp` through Next's optimiser (no w480/w960 copies exist); `catalogPhotoUrl` leaves cut-outs alone; `next.config.ts` adds `phones/**/*.cut.webp` (laptops/pc/cases already allowed).
+- **Map:** `/home/claude/scripts/wire_cutouts.py <repo>` regenerates `lib/mock/daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json` (https values only). Committed with the cut-outs that existed at the time; re-run when the workers finish.
+- **Not changed:** product pages, ListingGallery, photo viewer, compare table, store-home hero/blocks, custom-case "popular phones" row. Old cart lines (added before this) keep their original thumbnail.
+- **Checks:** see the PR body.
 
 ## 2026-12-30 (11:00) — Claude (Opus 5.5): PC parts margin set by owner
 

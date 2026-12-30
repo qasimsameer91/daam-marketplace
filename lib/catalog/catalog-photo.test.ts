@@ -36,5 +36,7 @@ describe("catalogPhotoUrl", () => {
   it("uses the full original for wide slots and leaves other images alone", () => {
     expect(catalogPhotoUrl(src, 1920)).toBe(src);
     expect(catalogPhotoUrl("/phone-preview.svg", 480)).toBe("/phone-preview.svg");
+    const cut = `${CATALOG_PHOTO_BASE}apple/iphone-17/01-hero.cut.webp`;
+    expect(catalogPhotoUrl(cut, 256)).toBe(cut);
   });
 });

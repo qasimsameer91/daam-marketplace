@@ -2,6 +2,7 @@
 
 import Image, { type ImageProps } from "next/image";
 import { catalogPhotoUrl, isCatalogPhoto } from "@/lib/catalog/catalog-photo";
+import { isCutout } from "@/lib/store/cutout";
 
 /**
  * next/image for phone photos. Studio catalog photos load the lossless copy that fits the slot
@@ -10,6 +11,11 @@ import { catalogPhotoUrl, isCatalogPhoto } from "@/lib/catalog/catalog-photo";
  */
 export function CatalogImage(props: ImageProps) {
   const { src, alt, unoptimized, ...rest } = props;
+  // Background-free card cut-outs (≤800px WebP with transparency) have no smaller copies either;
+  // Next.js resizes them for the slot and keeps the transparency.
+  if (typeof src === "string" && isCutout(src)) {
+    return <Image {...rest} src={src} alt={alt} />;
+  }
   // The 2026 studio PNGs have no pre-made smaller copies, so Next.js' optimiser resizes them.
   if (typeof src === "string" && isCatalogPhoto(src) && src.endsWith(".png")) {
     return <Image {...rest} src={src} alt={alt} />;

@@ -25,6 +25,7 @@ import {
 import { SECTION_PRICE_BANDS, buildFacetGroups } from "@/lib/store/section-filters";
 import { BRAND_NAMES, laptopHref, listLaptops } from "@/lib/store/laptops";
 import { laptopGallery, laptopImage } from "@/lib/store/section-images";
+import { cardImage } from "@/lib/store/card-image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("StoreLaptops");
@@ -41,7 +42,7 @@ export default async function LaptopsPage() {
     priceLabel: formatPKR(l.price),
     available: l.available,
     comingSoon: false,
-    image: laptopImage(l.slug),
+    image: cardImage(laptopImage(l.slug)),
     image2: laptopGallery(l.slug)[1] ?? null,
     specs: laptopCardSpecs(l),
     facets: laptopFacets(l),
@@ -64,7 +65,7 @@ export default async function LaptopsPage() {
     Boolean(laptopImage(slug)),
   ).map((l) => ({
     slug: l.slug,
-    image: laptopImage(l.slug),
+    image: cardImage(laptopImage(l.slug)),
     href: laptopHref(l),
     short: shortLaptopName(l, BRAND_NAMES[l.brand] ?? l.brand),
     gaming: laptopGpuType(l.gpu) === "dedicated",

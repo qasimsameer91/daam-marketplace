@@ -1,5 +1,15 @@
 # Daam project handoff
 
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "motion"): store home motion (branch `feat/agent-motion`)
+
+- **Owner asked (drawn on /en/store screenshots):** phones scattered round the hero that glide in and drift away on scroll; B01/B02 rising into "Best prices"; C01 rising into "Which phone?"; W1–W4 for the "Why buy from Daam" tabs.
+- **Hero** (`components/landing/store-home.tsx` + `store-motion-hero.tsx`): the single centre phone is gone; copy is centred; A01–A08 sit round it (desktop: 4 per side, part off the hero's edges; under 1024px: 5 phones in a band above and below the copy, the other 3 hidden and never downloaded). Each glides in from its edge (500ms, `cubic-bezier(0.2,0,0,1)`, 30ms stagger) once its picture has loaded; on scroll they drift outward and fade over the first 80vh (`animation-timeline: scroll(root)`, rAF + `--sm-p` fallback). A01/A02 preloaded, the rest lazy.
+- **Tiles** (`store-motion-tile.tsx`, wired in `app/[locale]/(store)/store/page.tsx`): "Best prices" = B01 iPhone (from the start side, ends higher) + B02 Galaxy (from the end side); "Which phone?" = C01 straight up the middle. Scroll-linked (`view-timeline`, entry range); fallback = one 500ms rise via IntersectionObserver. "Top phones" keeps its photo.
+- **Why tabs:** W1–W4 (`WHY_IMAGES` in `lib/landing/store-motion.ts`) with alt text (`StoreMotion` namespace, en + ur); inactive tab pictures are `aria-hidden`. /landing keeps Muse's old highlight scenes.
+- Reduced motion (OS or `data-reduced-motion`): everything shown in place, nothing moves. Only transform/opacity animate. `next.config.ts` allows `daam-photos…/store/**`. Old `.ap-hero-pic` CSS removed from `store-home.css`.
+- **Checks (my runs):** `pnpm lint` ✓, `pnpm typecheck` ✓, `vitest run lib/landing/store-motion.test.ts components/landing/store-motion.test.tsx lib/design/tokens.test.ts` ✓. Layout + motion checked on a static HTML copy of the hero/tiles (real CSS files, local copies of the R2 pictures) in Chromium and WebKit, LTR + RTL, 360/390/768/1024/1280/1440px, reduced motion and the no-scroll-timeline fallback: no sideways overflow, no phone over the copy. **Not checked:** the Vercel preview (daily deployment limit hit), real fonts/real page.
+- **Next:** check the preview at 390px and 1440px (en + ur) when Vercel allows deployments again.
+
 ## 2026-12-30 (11:00) — Claude (Opus 5.5): PC parts margin set by owner
 
 - Owner chose the "close to market" option with his own numbers: market price under Rs 1 lakh keeps the fixed tiers; Rs 1–3 lakh +13%; Rs 3–5 lakh +18%; above Rs 5 lakh +25% (rounded up to Rs 100). `data/pc-parts/config.json` `percent_tiers`; `scripts/price-watch/price_watch.py` `daam_price` (+ `test_price_watch.py`). Repriced offline: 145 of 315 items changed. The daily price watch keeps using it.

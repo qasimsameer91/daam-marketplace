@@ -1,4 +1,5 @@
 import { cleanup, render, waitFor } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it } from "vitest";
 import { HERO_MOBILE_COUNT, HERO_PHONES } from "@/lib/landing/store-motion";
 import { StoreMotionHero } from "./store-motion-hero";
@@ -8,7 +9,11 @@ afterEach(cleanup);
 
 describe("StoreMotionHero", () => {
   it("puts the phones in two columns, start side first, as decorative pictures", () => {
-    const { container } = render(<StoreMotionHero />);
+    const { container } = render(
+      <NextIntlClientProvider locale="en" messages={{}}>
+        <StoreMotionHero />
+      </NextIntlClientProvider>,
+    );
     const layer = container.querySelector<HTMLElement>(".sm-hero-phones");
     expect(layer).toHaveAttribute("aria-hidden", "true");
     expect(layer?.style.getPropertyValue("--sm-rows")).toBe("4");
@@ -24,6 +29,13 @@ describe("StoreMotionHero", () => {
     expect(desktopOnly).toHaveLength(HERO_PHONES.length - HERO_MOBILE_COUNT);
     for (const ph of desktopOnly) expect(ph.querySelector("img")).toBeNull();
     expect(container.querySelectorAll("img")).toHaveLength(HERO_MOBILE_COUNT);
+    // Phones lie on their side, camera end towards the copy: left column turned clockwise.
+    const firstStart = decodeURIComponent(
+      start[0]?.querySelector("img")?.getAttribute("src") ?? "",
+    );
+    expect(firstStart).toContain("/motion/lying-cw/");
+    const firstEnd = decodeURIComponent(end[0]?.querySelector("img")?.getAttribute("src") ?? "");
+    expect(firstEnd).toContain("/motion/lying-ccw/");
     for (const img of container.querySelectorAll("img")) {
       expect(img).toHaveAttribute("alt", "");
       expect(img.getAttribute("src")).toContain("straight");
@@ -31,7 +43,11 @@ describe("StoreMotionHero", () => {
   });
 
   it("leaves the phones in place when scroll motion can't run (no --sm-p is set)", () => {
-    const { container } = render(<StoreMotionHero />);
+    const { container } = render(
+      <NextIntlClientProvider locale="en" messages={{}}>
+        <StoreMotionHero />
+      </NextIntlClientProvider>,
+    );
     for (const ph of container.querySelectorAll<HTMLElement>(".sm-ph")) {
       expect(ph.style.getPropertyValue("--sm-p")).toBe("");
     }

@@ -46,7 +46,9 @@
 .sm-hero-phones {
   /* --sm-rows (phones in the longer column) is set by store-motion-hero.tsx. */
   --sm-gap: 16px;
-  --sm-max-h: 300px;
+  /* Phones lie on their side, so a slot is as tall as a phone is wide. */
+  --sm-max-h: 130px;
+  --sm-hang: 45%;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -88,8 +90,8 @@
 .sm-ph-img {
   position: relative;
   height: 100%;
-  /* A third of each phone hangs off the hero's (screen's) edge. */
-  translate: calc(var(--sx) * var(--sm-dir) * 33.333%) 0;
+  /* Part of each lying phone hangs off the hero's (screen's) edge. */
+  translate: calc(var(--sx) * var(--sm-dir) * var(--sm-hang)) 0;
 }
 .sm-ph-img img {
   filter: drop-shadow(0 18px 18px rgb(29 29 31 / 0.16));
@@ -117,8 +119,10 @@
   }
   .sm-hero-phones {
     --sm-gap: 12px;
-    /* width ≈ 0.44 × height, so the visible part stays under 0.29 × 46vw ≈ 13.4vw < 16vw. */
-    --sm-max-h: 46vw;
+    /* A lying phone is ≈ 2.25 × as wide as tall: 17vw tall → ≈ 38vw wide; with 58% off-screen
+       about 16vw shows, which is the copy's side padding. */
+    --sm-max-h: 17vw;
+    --sm-hang: 58%;
   }
 }
 

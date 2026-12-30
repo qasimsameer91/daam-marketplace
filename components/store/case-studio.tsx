@@ -1,27 +1,40 @@
 "use client";
 
 import {
+  Check,
   Download,
   ImagePlus,
+  Info,
+  Layers,
   Palette,
+  PenLine,
   RotateCw,
   Search,
   Smartphone,
-  Sparkles,
+  Stamp,
   Trash2,
   Type,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import {
-  CASE_COLOURS,
-  CASE_FONTS,
-  CASE_TEXT_COLOURS,
-  type CaseShape,
-} from "@/lib/store/case-shape";
-import { cn } from "@/lib/utils";
 import { alphaBounds } from "@/lib/store/case-images";
-import { CasePreview, type CaseFinish, type CaseFont, type CaseTemplate } from "./case-preview";
+import {
+  CASE_MATERIAL_COLOURS,
+  CASE_MATERIALS,
+  CASE_TEXT_SIZES,
+  coloursFor,
+  designKind,
+  fitToMaterial,
+  materialById,
+  type CaseColourId,
+  type CaseMaterialId,
+  type CaseTextSize,
+  type CaseTextStyle,
+} from "@/lib/store/case-materials";
+import { CASE_FONTS, CASE_TEXT_COLOURS, type CaseShape } from "@/lib/store/case-shape";
+import { cn } from "@/lib/utils";
+import { CaseMaterialSwatch } from "./case-material-swatch";
+import { CasePreview, type CaseFont, type CaseTemplate } from "./case-preview";
 
 export interface CaseModel {
   slug: string;
@@ -36,15 +49,16 @@ export interface CaseModel {
 export const CASE_MODEL_EVENT = "daam:case-model";
 
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
-const TABS = ["phone", "photo", "colour", "text", "finish"] as const;
+const TABS = ["phone", "material", "photo", "colour", "text"] as const;
 type Tab = (typeof TABS)[number];
 const TAB_ICONS: Record<Tab, typeof Smartphone> = {
   phone: Smartphone,
+  material: Layers,
   photo: ImagePlus,
   colour: Palette,
   text: Type,
-  finish: Sparkles,
 };
+const SUPPORT_ICONS = { photo: ImagePlus, text: Type, emboss: Stamp, engrave: PenLine } as const;
 
 const chip = "min-h-11 rounded-full border border-border px-4 text-[13px] font-semibold";
 const softBtn =
@@ -74,11 +88,22 @@ function templateBox(img: HTMLImageElement) {
 }
 
 /** Custom case designer: pick the phone, add a photo / colour / name, see it on that phone's case. */
-export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initialSlug?: string }) {
+export function CaseStudio({
+  models,
+  initialSlug,
+  initialMaterial,
+}: {
+  models: CaseModel[];
+  initialSlug?: string;
+  initialMaterial?: CaseMaterialId;
+}) {
   const t = useTranslations("CaseStudio");
   const initial = models.find((m) => m.slug === initialSlug);
   const [model, setModel] = useState<CaseModel>(() => initial ?? models[0]!);
-  const [tab, setTab] = useState<Tab>(initial ? "photo" : "phone");
+  const [tab, setTab] = useState<Tab>(initial ? "material" : "phone");
+  const [materialId, setMaterialId] = useState<CaseMaterialId>(
+    () => materialById(initialMaterial).id,
+  );
   const [query, setQuery] = useState("");
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -87,12 +112,17 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
   const [offX, setOffX] = useState(0);
   const [offY, setOffY] = useState(0);
   const [turns, setTurns] = useState(0);
-  const [colour, setColour] = useState<string>(CASE_COLOURS[1].value);
+  const [colourId, setColourId] = useState<CaseColourId>(
+    () => materialById(initialMaterial).colours[0]!,
+  );
   const [text, setText] = useState("");
   const [textColour, setTextColour] = useState<string>(CASE_TEXT_COLOURS[0].value);
   const [font, setFont] = useState<CaseFont>("sans");
+  const [textSize, setTextSize] = useState<CaseTextSize>("m");
+  const [textStyle, setTextStyle] = useState<CaseTextStyle>(
+    () => materialById(initialMaterial).textStyles[0]!,
+  );
   const [textY, setTextY] = useState(0.78);
-  const [finish, setFinish] = useState<CaseFinish>("glossy");
   const [loadedTemplate, setLoadedTemplate] = useState<(CaseTemplate & { url: string }) | null>(
     null,
   );
@@ -102,6 +132,10 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
   const q = query.trim().toLowerCase();
   const matches = q ? models.filter((m) => m.name.toLowerCase().includes(q)).slice(0, 8) : [];
   const template = loadedTemplate && loadedTemplate.url === model.template ? loadedTemplate : null;
+  const material = materialById(materialId);
+  const photoOk = material.design.photo;
+  const colourLabel = t(`colours.${colourId}`);
+  const shownText = [...text.trim()].slice(0, material.maxText).join("");
 
   useEffect(
     () => () => {
@@ -128,14 +162,30 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
     };
   }, [model.template]);
 
+  /** Keep the choice in the address (?model=…&material=…) so it can be shared or reloaded. */
+  function setParam(key: "model" | "material", value: string) {
+    const url = new URL(window.location.href);
+    url.searchParams.set(key, value);
+    url.hash = "";
+    window.history.replaceState(null, "", url);
+  }
+
   function pickModel(m: CaseModel) {
     setModel(m);
     setQuery("");
     setDownloadError(false);
-    const url = new URL(window.location.href);
-    url.searchParams.set("model", m.slug);
-    url.hash = "";
-    window.history.replaceState(null, "", url);
+    setParam("model", m.slug);
+  }
+
+  function pickMaterial(id: CaseMaterialId) {
+    const next = materialById(id);
+    const fit = fitToMaterial(next, { colour: colourId, textStyle, text });
+    setMaterialId(next.id);
+    setColourId(fit.colour);
+    setTextStyle(fit.textStyle);
+    setText(fit.text);
+    setDownloadError(false);
+    setParam("material", next.id);
   }
 
   // "Popular phones" above the studio: pick the model here, keep the photo and text.
@@ -145,7 +195,7 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
       const m = models.find((x) => x.slug === slug);
       if (!m) return;
       pickModel(m);
-      setTab("photo");
+      setTab("material");
     }
     window.addEventListener(CASE_MODEL_EVENT, onPick);
     return () => window.removeEventListener(CASE_MODEL_EVENT, onPick);
@@ -229,7 +279,7 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
     </label>
   );
 
-  const panel = (id: Tab, children: ReactNode) => (
+  const panel = (id: Tab, children: ReactNode, title?: string) => (
     <section
       id={`cs-panel-${id}`}
       role="tabpanel"
@@ -240,7 +290,7 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
       )}
     >
       <h3 id={`cs-h-${id}`} className="text-[19px] font-semibold tracking-[-0.01em]">
-        {t(`sections.${id}`)}
+        {title ?? t(`sections.${id}`)}
       </h3>
       {children}
     </section>
@@ -261,7 +311,8 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
               shape={model.shape}
               template={template}
               design={{
-                colour,
+                material,
+                colour: CASE_MATERIAL_COLOURS[colourId],
                 photo,
                 zoom,
                 offX,
@@ -270,8 +321,9 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
                 text,
                 textColour,
                 font,
+                textSize,
+                textStyle,
                 textY,
-                finish,
               }}
               label={t("previewAlt", { model: model.name })}
             />
@@ -280,6 +332,9 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
             <p className="text-[12px] text-muted-foreground">{t("modelLabel")}</p>
             <p className="font-mono text-[15px] font-bold break-words" aria-live="polite">
               {model.name}
+            </p>
+            <p className="text-[13px] font-semibold" aria-live="polite">
+              {t(material.labelKey)}
             </p>
             <p className="hidden max-w-[34ch] text-[12px] text-muted-foreground lg:block">
               {shapeNote}
@@ -376,92 +431,228 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
         )}
 
         {panel(
-          "photo",
+          "material",
           <>
-            <div className="flex flex-wrap gap-2">
-              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-lime px-5 text-[14px] font-semibold text-ink focus-within:ring-2 focus-within:ring-ink focus-within:ring-offset-2">
-                <ImagePlus aria-hidden className="size-4" />
-                {photo ? t("changePhoto") : t("uploadPhoto")}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                  onChange={(e) => {
-                    onPhoto(e.target.files?.[0]);
-                    e.target.value = "";
-                  }}
-                />
-              </label>
-              {photo ? (
-                <>
+            <div
+              role="radiogroup"
+              aria-label={t("materialLabel")}
+              className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4"
+            >
+              {CASE_MATERIALS.map((m) => {
+                const on = m.id === materialId;
+                const kind = designKind(m);
+                const SupportIcon = SUPPORT_ICONS[kind];
+                return (
                   <button
+                    key={m.id}
                     type="button"
-                    onClick={() => setTurns((n) => (n + 1) % 4)}
-                    className={softBtn}
+                    role="radio"
+                    aria-checked={on}
+                    aria-describedby={on ? "cs-material-desc" : undefined}
+                    onClick={() => pickMaterial(m.id)}
+                    className={cn(
+                      "relative flex min-h-11 flex-col gap-1.5 rounded-[14px] border bg-paper p-2 text-start motion-safe:transition-transform motion-safe:duration-200 motion-safe:active:scale-[0.98]",
+                      on ? "border-plum ring-2 ring-plum" : "border-border hover:bg-sand",
+                    )}
                   >
-                    <RotateCw aria-hidden className="size-4" />
-                    {t("rotate")}
+                    <CaseMaterialSwatch material={m} />
+                    {on ? (
+                      <span
+                        aria-hidden
+                        className="absolute end-3 top-3 grid size-6 place-items-center rounded-full bg-plum text-paper"
+                      >
+                        <Check className="size-3.5" />
+                      </span>
+                    ) : null}
+                    <span className="px-1 text-[13px] leading-tight font-semibold">
+                      {t(m.labelKey)}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-1 pb-1 text-[11px] leading-tight text-muted-foreground">
+                      <SupportIcon aria-hidden className="size-3.5 shrink-0" />
+                      {t(`supports.${kind}`)}
+                    </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setPhoto(null)}
-                    className={cn(softBtn, "text-danger-ink")}
-                  >
-                    <Trash2 aria-hidden className="size-4" />
-                    {t("removePhoto")}
-                  </button>
-                </>
-              ) : null}
+                );
+              })}
             </div>
-            {photoError ? (
-              <p role="alert" className="text-[13px] font-semibold text-danger-ink">
-                {photoError}
-              </p>
-            ) : null}
-            <p className="text-[12px] text-muted-foreground">{t("photoPrivate")}</p>
-            {photo ? (
-              <div className="grid gap-x-4 gap-y-1 sm:grid-cols-3">
-                {range("cs-zoom", t("zoom"), zoom, setZoom, 1, 3, 0.01)}
-                {range("cs-x", t("moveX"), offX, setOffX, -0.5, 0.5, 0.005, true)}
-                {range("cs-y", t("moveY"), offY, setOffY, -0.5, 0.5, 0.005)}
-              </div>
-            ) : null}
+            <p
+              id="cs-material-desc"
+              aria-live="polite"
+              className="text-[13px] text-muted-foreground"
+            >
+              <span className="font-semibold text-ink">{t(material.labelKey)}: </span>
+              {t(material.descKey)}
+            </p>
           </>,
         )}
 
         {panel(
+          "photo",
+          photoOk ? (
+            <>
+              <div className="flex flex-wrap gap-2">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-lime px-5 text-[14px] font-semibold text-ink focus-within:ring-2 focus-within:ring-ink focus-within:ring-offset-2">
+                  <ImagePlus aria-hidden className="size-4" />
+                  {photo ? t("changePhoto") : t("uploadPhoto")}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(e) => {
+                      onPhoto(e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+                {photo ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setTurns((n) => (n + 1) % 4)}
+                      className={softBtn}
+                    >
+                      <RotateCw aria-hidden className="size-4" />
+                      {t("rotate")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPhoto(null)}
+                      className={cn(softBtn, "text-danger-ink")}
+                    >
+                      <Trash2 aria-hidden className="size-4" />
+                      {t("removePhoto")}
+                    </button>
+                  </>
+                ) : null}
+              </div>
+              {photoError ? (
+                <p role="alert" className="text-[13px] font-semibold text-danger-ink">
+                  {photoError}
+                </p>
+              ) : null}
+              <p className="text-[12px] text-muted-foreground">{t("photoPrivate")}</p>
+              {photo ? (
+                <div className="grid gap-x-4 gap-y-1 sm:grid-cols-3">
+                  {range("cs-zoom", t("zoom"), zoom, setZoom, 1, 3, 0.01)}
+                  {range("cs-x", t("moveX"), offX, setOffX, -0.5, 0.5, 0.005, true)}
+                  {range("cs-y", t("moveY"), offY, setOffY, -0.5, 0.5, 0.005)}
+                </div>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <p className="flex items-start gap-2 rounded-[14px] bg-sand p-4 text-[14px]">
+                <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
+                <span>{t("photoOff", { material: t(material.labelKey) })}</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTab("text")}
+                  className={cn(softBtn, "lg:hidden")}
+                >
+                  <Type aria-hidden className="size-4" />
+                  {t("sections.text")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab("material")}
+                  className={cn(softBtn, "lg:hidden")}
+                >
+                  <Layers aria-hidden className="size-4" />
+                  {t("sections.material")}
+                </button>
+              </div>
+              {photo ? <p className="text-[12px] text-muted-foreground">{t("photoKept")}</p> : null}
+            </>
+          ),
+        )}
+
+        {panel(
           "colour",
-          <div className="flex flex-wrap gap-3" role="radiogroup" aria-label={t("colour")}>
-            {CASE_COLOURS.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                role="radio"
-                aria-checked={colour === c.value}
-                aria-label={t(`colours.${c.id}`)}
-                title={t(`colours.${c.id}`)}
-                onClick={() => setColour(c.value)}
-                style={{ background: c.value }}
-                className={cn(
-                  "size-11 rounded-full border border-border",
-                  colour === c.value && "ring-2 ring-ink ring-offset-2",
-                )}
-              />
-            ))}
-          </div>,
+          <>
+            <div className="flex flex-wrap gap-3" role="radiogroup" aria-label={t("colour")}>
+              {coloursFor(material).map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={colourId === c.id}
+                  aria-label={t(`colours.${c.id}`)}
+                  title={t(`colours.${c.id}`)}
+                  onClick={() => setColourId(c.id)}
+                  style={{ background: c.value }}
+                  className={cn(
+                    "size-11 rounded-full border border-border",
+                    colourId === c.id && "ring-2 ring-ink ring-offset-2",
+                  )}
+                />
+              ))}
+            </div>
+            <p className="text-[13px]" aria-live="polite">
+              <span className="text-muted-foreground">
+                {material.colourIsPhone ? t("summaryPhoneColour") : t("summaryColour")}:{" "}
+              </span>
+              <span className="font-semibold">{colourLabel}</span>
+            </p>
+            {material.colourIsPhone ? (
+              <p className="flex items-start gap-2 text-[12px] text-muted-foreground">
+                <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+                {t("clearNote")}
+              </p>
+            ) : null}
+          </>,
+          material.colourIsPhone ? t("sections.phoneColour") : undefined,
         )}
 
         {panel(
           "text",
           <>
-            <input
-              value={text}
-              maxLength={24}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={t("textPlaceholder")}
-              aria-label={t("text")}
-              className="min-h-11 rounded-full border border-border bg-paper px-4 text-[16px] lg:text-[14px]"
-            />
+            <div className="relative">
+              <input
+                value={text}
+                maxLength={material.maxText}
+                onChange={(e) => setText(e.target.value)}
+                placeholder={t("textPlaceholder")}
+                aria-label={t("text")}
+                aria-describedby="cs-text-count"
+                className="min-h-11 w-full rounded-full border border-border bg-paper ps-4 pe-16 text-[16px] lg:text-[14px]"
+              />
+              <span
+                id="cs-text-count"
+                className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 font-mono text-[12px] text-muted-foreground"
+              >
+                <span aria-hidden dir="ltr">
+                  {[...text].length}/{material.maxText}
+                </span>
+                <span className="sr-only">
+                  {t("textCount", { n: [...text].length, max: material.maxText })}
+                </span>
+              </span>
+            </div>
+            {material.textStyles.length > 1 || textStyle !== "print" ? (
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-2 text-[13px] font-semibold">{t("textStyle")}</legend>
+                <div className="flex flex-wrap items-center gap-2">
+                  {material.textStyles.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-pressed={textStyle === s}
+                      onClick={() => setTextStyle(s)}
+                      className={cn(
+                        chip,
+                        "inline-flex items-center gap-1.5",
+                        textStyle === s ? "border-plum bg-plum text-paper" : "bg-paper",
+                      )}
+                    >
+                      {textStyle === s ? <Check aria-hidden className="size-3.5" /> : null}
+                      {t(`textStyles.${s}`)}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            ) : null}
             <div className="flex flex-wrap items-center gap-2">
               {(Object.keys(CASE_FONTS) as CaseFont[]).map((f) => (
                 <button
@@ -475,54 +666,79 @@ export function CaseStudio({ models, initialSlug }: { models: CaseModel[]; initi
                 </button>
               ))}
             </div>
-            <div
-              className="flex flex-wrap items-center gap-3"
-              role="radiogroup"
-              aria-label={t("textColour")}
-            >
-              {CASE_TEXT_COLOURS.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={textColour === c.value}
-                  aria-label={t(`textColours.${c.id}`)}
-                  title={t(`textColours.${c.id}`)}
-                  onClick={() => setTextColour(c.value)}
-                  style={{ background: c.value }}
-                  className={cn(
-                    "size-11 rounded-full border border-border",
-                    textColour === c.value && "ring-2 ring-ink ring-offset-2",
-                  )}
-                />
-              ))}
-            </div>
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 text-[13px] font-semibold">{t("textSize")}</legend>
+              <div className="flex flex-wrap items-center gap-2">
+                {(Object.keys(CASE_TEXT_SIZES) as CaseTextSize[]).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    aria-pressed={textSize === s}
+                    onClick={() => setTextSize(s)}
+                    className={cn(
+                      chip,
+                      textSize === s ? "border-plum bg-plum text-paper" : "bg-paper",
+                    )}
+                  >
+                    {t(`textSizes.${s}`)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            {textStyle === "print" ? (
+              <div
+                className="flex flex-wrap items-center gap-3"
+                role="radiogroup"
+                aria-label={t("textColour")}
+              >
+                {CASE_TEXT_COLOURS.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={textColour === c.value}
+                    aria-label={t(`textColours.${c.id}`)}
+                    title={t(`textColours.${c.id}`)}
+                    onClick={() => setTextColour(c.value)}
+                    style={{ background: c.value }}
+                    className={cn(
+                      "size-11 rounded-full border border-border",
+                      textColour === c.value && "ring-2 ring-ink ring-offset-2",
+                    )}
+                  />
+                ))}
+              </div>
+            ) : null}
             {text.trim()
               ? range("cs-ty", t("textPosition"), textY, setTextY, 0.25, 0.95, 0.005)
               : null}
           </>,
         )}
 
-        {panel(
-          "finish",
-          <div className="flex flex-wrap gap-2">
-            {(["glossy", "matte", "soft"] as CaseFinish[]).map((f) => (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={finish === f}
-                onClick={() => setFinish(f)}
-                className={cn(chip, finish === f ? "border-plum bg-plum text-paper" : "bg-paper")}
-              >
-                {t(`finishes.${f}`)}
-              </button>
-            ))}
-          </div>,
-        )}
-
         {/* ORDER: off until the owner sets a price for custom cases. */}
         <div className="rounded-[28px] bg-paper p-5 lg:p-7">
-          <p className="flex items-baseline justify-between gap-3 text-[14px]">
+          <h3 className="text-[17px] font-semibold">{t("summaryTitle")}</h3>
+          <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[14px]">
+            <dt className="text-muted-foreground">{t("modelLabel")}</dt>
+            <dd className="font-mono font-semibold break-words">{model.name}</dd>
+            <dt className="text-muted-foreground">{t("summaryMaterial")}</dt>
+            <dd className="font-semibold">{t(material.labelKey)}</dd>
+            <dt className="text-muted-foreground">
+              {material.colourIsPhone ? t("summaryPhoneColour") : t("summaryColour")}
+            </dt>
+            <dd className="font-semibold">{colourLabel}</dd>
+            <dt className="text-muted-foreground">{t("summaryText")}</dt>
+            <dd className="font-semibold break-words">
+              {shownText ? (
+                <>
+                  <bdi>{shownText}</bdi> · {t(`textStyles.${textStyle}`)}
+                </>
+              ) : (
+                t("summaryNone")
+              )}
+            </dd>
+          </dl>
+          <p className="mt-4 flex items-baseline justify-between gap-3 border-t border-border pt-4 text-[14px]">
             <span className="text-muted-foreground">{t("priceLabel")}</span>
             <span className="font-mono font-bold">{t("priceSoon")}</span>
           </p>

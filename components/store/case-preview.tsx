@@ -2,8 +2,15 @@
 
 import { useEffect, type RefObject } from "react";
 import type { CaseBox } from "@/lib/store/case-images";
+import {
+  CASE_TEXT_SIZES,
+  type CaseMaterial,
+  type CaseTextSize,
+  type CaseTextStyle,
+} from "@/lib/store/case-materials";
 import { CASE_FONTS, type CaseShape } from "@/lib/store/case-shape";
 import { cn } from "@/lib/utils";
+import { paintName, paintRim, paintSheen, paintTexture } from "./case-material-swatch";
 
 /** A loaded blank-case picture and the box around the case inside it. */
 export interface CaseTemplate {
@@ -11,11 +18,12 @@ export interface CaseTemplate {
   box: CaseBox;
 }
 
-export type CaseFinish = "soft" | "glossy" | "matte";
 export type CaseFont = keyof typeof CASE_FONTS;
 
 /** Everything the customer chose, drawn on the case. */
 export interface CaseDesign {
+  material: CaseMaterial;
+  /** Case colour (for clear cases: the phone's colour behind it). */
   colour: string;
   photo: HTMLImageElement | null;
   zoom: number;
@@ -26,69 +34,79 @@ export interface CaseDesign {
   text: string;
   textColour: string;
   font: CaseFont;
+  textSize: CaseTextSize;
+  textStyle: CaseTextStyle;
   /** Text height as a fraction of the case height. */
   textY: number;
-  finish: CaseFinish;
 }
 
 /** Logical drawing width in CSS pixels; the canvas is shown smaller on phones by CSS. */
 const DRAW_W = 280;
+/** Corner radius as a share of the case width (the drawn case and the template estimate). */
+const RADIUS = 0.14;
 
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
+function drawPhoto(ctx: CanvasRenderingContext2D, W: number, H: number, d: CaseDesign) {
+  const photo = d.photo;
+  if (!photo) return;
+  ctx.save();
+  ctx.translate(W / 2 + d.offX * W, H / 2 + d.offY * H);
+  ctx.rotate((d.turns * Math.PI) / 2);
+  const sideways = d.turns % 2 === 1;
+  const iw = sideways ? photo.naturalHeight : photo.naturalWidth;
+  const ih = sideways ? photo.naturalWidth : photo.naturalHeight;
+  const cover = Math.max(W / iw, H / ih) * d.zoom;
+  ctx.drawImage(
+    photo,
+    (-photo.naturalWidth * cover) / 2,
+    (-photo.naturalHeight * cover) / 2,
+    photo.naturalWidth * cover,
+    photo.naturalHeight * cover,
+  );
+  ctx.restore();
 }
 
-/** Colour, photo, text and finish over the whole W×H area (the caller clips it to the case). */
-function drawDesign(ctx: CanvasRenderingContext2D, W: number, H: number, d: CaseDesign) {
+/** Material, colour, photo, name and light over the whole W×H area (the caller clips it). */
+function drawDesign(
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  H: number,
+  d: CaseDesign,
+  onPicture = false,
+) {
+  const m = d.material;
+  const f = m.finish;
+  const r = W * RADIUS;
   ctx.fillStyle = d.colour;
   ctx.fillRect(0, 0, W, H);
-  if (d.photo) {
-    const photo = d.photo;
-    ctx.save();
-    ctx.translate(W / 2 + d.offX * W, H / 2 + d.offY * H);
-    ctx.rotate((d.turns * Math.PI) / 2);
-    const sideways = d.turns % 2 === 1;
-    const iw = sideways ? photo.naturalHeight : photo.naturalWidth;
-    const ih = sideways ? photo.naturalWidth : photo.naturalHeight;
-    const cover = Math.max(W / iw, H / ih) * d.zoom;
-    ctx.drawImage(
-      photo,
-      (-photo.naturalWidth * cover) / 2,
-      (-photo.naturalHeight * cover) / 2,
-      photo.naturalWidth * cover,
-      photo.naturalHeight * cover,
-    );
-    ctx.restore();
-  }
-  const text = d.text.trim();
-  if (text) {
-    const size = Math.min(W * 0.12, (W * 1.5) / Math.max(text.length, 1));
-    ctx.save();
-    ctx.font = CASE_FONTS[d.font].replace("1em", `${size}px`);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.direction = "inherit";
-    ctx.shadowColor = "rgba(0,0,0,0.25)";
-    ctx.shadowBlur = 6;
-    ctx.fillStyle = d.textColour;
-    ctx.fillText(text, W / 2, H * d.textY, W * 0.86);
-    ctx.restore();
-  }
-  if (d.finish !== "matte") {
-    const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, `rgba(255,255,255,${d.finish === "glossy" ? 0.22 : 0.1})`);
-    g.addColorStop(0.45, "rgba(255,255,255,0)");
-    ctx.fillStyle = g;
+  if (f.surface === "clear") {
+    // Clear plastic over the phone: a faint cool haze; the print sits inside the clear edge,
+    // so the phone's own colour shows around it (and through any transparent part of a PNG).
+    ctx.fillStyle = "rgba(225,235,245,0.14)";
     ctx.fillRect(0, 0, W, H);
+    if (d.photo && m.design.photo) {
+      const inset = W * 0.065;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(inset, inset, W - inset * 2, H - inset * 2, Math.max(4, r - inset));
+      ctx.clip();
+      drawPhoto(ctx, W, H, d);
+      ctx.restore();
+    }
+  } else {
+    paintTexture(ctx, W, H, f);
+    if (m.design.photo) drawPhoto(ctx, W, H, d);
   }
+  const text = [...d.text.trim()].slice(0, m.maxText).join("");
+  if (text && m.design.text) {
+    const fit = Math.min(W * 0.12, (W * 1.5) / Math.max([...text].length, 1));
+    const size = fit * CASE_TEXT_SIZES[d.textSize];
+    ctx.font = CASE_FONTS[d.font].replace("1em", `${size}px`);
+    const style = m.textStyles.includes(d.textStyle) ? d.textStyle : m.textStyles[0]!;
+    paintName(ctx, text, W / 2, H * d.textY, W * 0.86, style, d.colour, d.textColour, f);
+  }
+  // Glossy / matte prints get their light over the photo too.
+  paintSheen(ctx, W, H, f);
+  paintRim(ctx, W, H, r, f, d.colour, onPicture ? 0 : r);
 }
 
 /** The drawn case: rounded outline from the phone's size and a rough camera block. */
@@ -99,9 +117,10 @@ function drawDrawnCase(
   shape: CaseShape,
   d: CaseDesign,
 ) {
-  const r = W * 0.14;
+  const r = W * RADIUS;
   ctx.save();
-  roundRect(ctx, 1, 1, W - 2, H - 2, r);
+  ctx.beginPath();
+  ctx.roundRect(1, 1, W - 2, H - 2, r);
   ctx.clip();
   drawDesign(ctx, W, H, d);
   // Camera area (rough position; the print is fitted to the exact model).
@@ -110,7 +129,8 @@ function drawDrawnCase(
   const cy = c.y * H;
   const cw = c.w * W;
   const ch = c.h * H;
-  roundRect(ctx, cx, cy, cw, ch, Math.min(cw, ch) * 0.28);
+  ctx.beginPath();
+  ctx.roundRect(cx, cy, cw, ch, Math.min(cw, ch) * 0.28);
   ctx.fillStyle = "rgba(18,18,18,0.92)";
   ctx.fill();
   const cols = cw > ch ? Math.min(c.lenses, 2) : 1;
@@ -121,15 +141,16 @@ function drawDrawnCase(
     const ly = cy + (ch / rows) * (Math.floor(i / cols) + 0.5);
     ctx.beginPath();
     ctx.arc(lx, ly, lens, 0, Math.PI * 2);
-    ctx.fillStyle = "#2c2c30";
+    ctx.fillStyle = "rgb(44,44,48)";
     ctx.fill();
     ctx.beginPath();
     ctx.arc(lx, ly, lens * 0.55, 0, Math.PI * 2);
-    ctx.fillStyle = "#08080a";
+    ctx.fillStyle = "rgb(8,8,10)";
     ctx.fill();
   }
   ctx.restore();
-  roundRect(ctx, 1, 1, W - 2, H - 2, r);
+  ctx.beginPath();
+  ctx.roundRect(1, 1, W - 2, H - 2, r);
   ctx.lineWidth = 2;
   ctx.strokeStyle = "rgba(0,0,0,0.28)";
   ctx.stroke();
@@ -149,7 +170,7 @@ function drawOnTemplate(
   const { img, box } = template;
   const paint = () => ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, W, H);
   ctx.save();
-  drawDesign(ctx, W, H, d);
+  drawDesign(ctx, W, H, d, true);
   ctx.globalCompositeOperation = "destination-in";
   paint();
   ctx.globalCompositeOperation = "multiply";
@@ -158,6 +179,22 @@ function drawOnTemplate(
   ctx.globalCompositeOperation = "destination-in";
   paint();
   ctx.restore();
+}
+
+/** Draws the whole case at W wide (height from the template or the phone's size); returns H. */
+export function drawCase(
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  shape: CaseShape,
+  template: CaseTemplate | null,
+  d: CaseDesign,
+): number {
+  const H = template
+    ? Math.round((W * template.box.h) / Math.max(template.box.w, 1))
+    : Math.round((W * shape.height) / shape.width);
+  if (template) drawOnTemplate(ctx, W, H, template, d);
+  else drawDrawnCase(ctx, W, H, shape, d);
+  return H;
 }
 
 /** Canvas preview of the customer's case; redraws whenever the design changes. */
@@ -177,7 +214,21 @@ export function CasePreview({
   canvasRef: RefObject<HTMLCanvasElement | null>;
   className?: string;
 }) {
-  const { colour, photo, zoom, offX, offY, turns, text, textColour, font, textY, finish } = design;
+  const {
+    material,
+    colour,
+    photo,
+    zoom,
+    offX,
+    offY,
+    turns,
+    text,
+    textColour,
+    font,
+    textSize,
+    textStyle,
+    textY,
+  } = design;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -194,6 +245,7 @@ export function CasePreview({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const d: CaseDesign = {
+      material,
       colour,
       photo,
       zoom,
@@ -203,8 +255,9 @@ export function CasePreview({
       text,
       textColour,
       font,
+      textSize,
+      textStyle,
       textY,
-      finish,
     };
     if (template) drawOnTemplate(ctx, W, H, template, d);
     else drawDrawnCase(ctx, W, H, shape, d);
@@ -212,6 +265,7 @@ export function CasePreview({
     canvasRef,
     shape,
     template,
+    material,
     colour,
     photo,
     zoom,
@@ -221,8 +275,9 @@ export function CasePreview({
     text,
     textColour,
     font,
+    textSize,
+    textStyle,
     textY,
-    finish,
   ]);
 
   return (

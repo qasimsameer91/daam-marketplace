@@ -48,18 +48,7 @@ export function caseShape(brand: string, specs: StoreSpecs | undefined): CaseSha
   return { width, height, fromSpecs: dims !== null, camera };
 }
 
-/** Case colours offered in the studio (product colours, drawn on the canvas — not UI tokens). */
-export const CASE_COLOURS = [
-  { id: "clear", value: "rgba(255,255,255,0.18)" },
-  { id: "black", value: "#151515" },
-  { id: "plum", value: "#2b0f1c" },
-  { id: "ivory", value: "#f4efe4" },
-  { id: "lime", value: "#d8f500" },
-  { id: "navy", value: "#1d2a4a" },
-  { id: "rose", value: "#e9b8c2" },
-  { id: "sage", value: "#9fb59a" },
-] as const;
-
+/** Ink colours for printed text (product colours, drawn on the canvas — not UI tokens). */
 export const CASE_TEXT_COLOURS = [
   { id: "white", value: "#ffffff" },
   { id: "black", value: "#151515" },

@@ -3097,7 +3097,7 @@ export const DAAM_LAPTOPS: StoreLaptop[] = [
   {
     slug: "hp-victus-15-fa2392tx-ci7-13th-gen-13620h-16gb-ram-512gb-ssd-rtx-4050-6-gb",
     name: "HP VICTUS 15-FA2392TX Ci7 13TH GEN 13620H (16GB RAM - 512GB SSD) RTX 4050 6 GB",
-    brand: "lenovo",
+    brand: "hp",
     series: "Victus",
     price: 370999,
     available: true,

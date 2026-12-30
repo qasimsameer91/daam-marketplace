@@ -2448,7 +2448,7 @@
   },
   "CaseStudio": {
     "title": "Custom phone cases",
-    "intro": "Pick your phone, add your own photo, a colour or your name, and see it on your phone's case as you go.",
+    "intro": "Pick your phone and the case material, add your own photo, a colour or your name, and see it on your phone's case as you go.",
     "modelLabel": "Phone",
     "modelSearch": "Search your phone model",
     "noMatch": "No phone found with that name.",
@@ -2476,7 +2476,15 @@
       "lime": "Lime",
       "navy": "Navy",
       "rose": "Rose",
-      "sage": "Sage"
+      "sage": "Sage",
+      "white": "White",
+      "graphite": "Graphite",
+      "tan": "Tan",
+      "brown": "Brown",
+      "burgundy": "Burgundy",
+      "walnut": "Walnut",
+      "maple": "Maple",
+      "rosewood": "Rosewood"
     },
     "text": "Name or text",
     "textPlaceholder": "e.g. your name",
@@ -2506,14 +2514,17 @@
       "photo": "Photo",
       "colour": "Colour",
       "text": "Text",
-      "finish": "Finish"
+      "finish": "Finish",
+      "material": "Material"
     },
     "sections": {
       "phone": "Your phone",
       "photo": "Your photo",
       "colour": "Case colour",
       "text": "Name or text",
-      "finish": "Finish"
+      "finish": "Finish",
+      "material": "Case material",
+      "phoneColour": "Your phone's colour"
     },
     "textColours": {
       "white": "White",
@@ -2522,7 +2533,71 @@
       "plum": "Plum"
     },
     "priceLabel": "Price",
-    "priceSoon": "Price soon"
+    "priceSoon": "Price soon",
+    "materialLabel": "Case material",
+    "materials": {
+      "glossy-hard": {
+        "label": "Glossy hard case",
+        "desc": "Slim hard shell, UV-printed with a shiny finish. Photos come out bright."
+      },
+      "matte-hard": {
+        "label": "Matte hard case",
+        "desc": "Slim hard shell, UV-printed with a smooth, non-shiny finish that hides fingerprints."
+      },
+      "silicone": {
+        "label": "Soft-touch silicone",
+        "desc": "Flexible and soft in the hand, with a velvety finish."
+      },
+      "clear": {
+        "label": "Clear case",
+        "desc": "See-through soft case. Your design is printed on it and your phone's own colour shows through."
+      },
+      "shockproof": {
+        "label": "Shockproof case",
+        "desc": "Thicker raised edges and cushioned corners for drops."
+      },
+      "leather": {
+        "label": "PU leather",
+        "desc": "Leather-look back with your name pressed in or raised. No photo print."
+      },
+      "carbon": {
+        "label": "Carbon-fibre texture",
+        "desc": "Woven carbon look. Text only, laser-engraved or printed."
+      },
+      "wood": {
+        "label": "Wood back",
+        "desc": "Wooden back with your name laser-engraved. Text only."
+      }
+    },
+    "supports": {
+      "photo": "Photo + name",
+      "text": "Text",
+      "emboss": "Name pressed in",
+      "engrave": "Engraved name"
+    },
+    "clearNote": "On a clear case your phone's own colour shows through. Pick it so the preview looks right.",
+    "photoOff": "{material} can't take a photo print. Add your name in the Text step instead.",
+    "photoKept": "Your photo is kept and comes back when you pick a case that can be printed.",
+    "textSize": "Text size",
+    "textSizes": {
+      "s": "Small",
+      "m": "Medium",
+      "l": "Large"
+    },
+    "textStyle": "How it's made",
+    "textStyles": {
+      "print": "Printed",
+      "emboss": "Raised",
+      "deboss": "Pressed in",
+      "engrave": "Laser engraved"
+    },
+    "textCount": "{n} of {max} letters",
+    "summaryTitle": "Your case",
+    "summaryMaterial": "Material",
+    "summaryColour": "Colour",
+    "summaryPhoneColour": "Phone colour",
+    "summaryText": "Name",
+    "summaryNone": "None"
   },
   "StorePc": {
     "title": "PC parts",
@@ -3043,8 +3118,8 @@
     "stepNumber": "Step {n}",
     "step1Title": "Pick your phone",
     "step1Body": "Choose your model so the case is shaped for it.",
-    "step2Title": "Add your photo or name",
-    "step2Body": "Upload a picture, pick a colour, write a name.",
+    "step2Title": "Choose material and design",
+    "step2Body": "Hard, soft, clear, shockproof, leather or wood. Then add a photo, colour or name.",
     "step3Title": "Preview and order",
     "step3Body": "See it on your case. Ordering opens once the price is set.",
     "popularTitle": "Popular phones",

@@ -16,6 +16,12 @@
 - **Map:** `/home/claude/scripts/wire_cutouts.py <repo>` regenerates `lib/mock/daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json` (https values only). Committed with the cut-outs that existed at the time; re-run when the workers finish.
 - **Not changed:** product pages, ListingGallery, photo viewer, compare table, store-home hero/blocks, custom-case "popular phones" row. Old cart lines (added before this) keep their original thumbnail.
 - **Checks:** see the PR body.
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "angles"): case photos = product angles only (branch `feat/agent-angles`)
+
+- **Leather (all 13 styles, incl. detachable-flip and pu-flip-case):** `lib/mock/daam-leather-images.ts` now builds every set from Muse's R2 `cases/leather/<slug>/angles/` shots: back (hero), front, left, right, top, bottom, open (8 styles shot with a cover), quality close-up, name close-up. Old hero/detail/side shots dropped. Order + file names in `lib/store/case-angles.ts` (`caseAngleSet`, `caseAngleView`, `caseAngleViews`, `caseAngleUrl`). Leather product page alt text names each view (`SectionProductPage` got an optional `imageAlts` prop); the 08 shot is captioned "Detail close-up" on leather (not personalised).
+- **Custom case studio:** `CASE_MATERIAL_ANGLES` + `materialAngles()` in `lib/store/case-materials.ts`; new `components/store/case-angle-row.tsx` ("See this material": 8 captioned thumbs under the material description, full-screen viewer like the listing gallery). Note under it: the design and the name "Ayesha" are only an example. Swatches (01-macro) unchanged. Strings: `CaseAngles` (en + ur).
+- **Checks (my runs):** all 176 R2 URLs return 200; built URLs equal round3.json exactly (one-off test, not committed); lint ✓, typecheck ✓, targeted vitest ✓ (case-angles, case-materials, leather-cases, section-images, leather-grid, leather-purchase, tokens, case-angle-row). **Not checked:** Vercel preview (daily deployment limit hit).
+- **Open (for owner):** several leather shots show a "DAAM" stamp (big on booklet-flip-wallet's 08), which the supplier's cases won't have; card-slot-wrist-strap is a "back" case in the data but Muse shot a flip wallet (with open shot); some material sets mix two sample designs/colours across angles (matte-hard, clear, leather); glossy-hard 06-bottom looks like a clear case.
 
 ## 2026-12-30 (11:00) — Claude (Opus 5.5): PC parts margin set by owner
 

@@ -3290,5 +3290,28 @@
       "emptyTitle": "Start the conversation",
       "emptyBody": "Say hello or make an offer. Preview only: nothing is sent to the seller."
     }
+  },
+  "CaseAngles": {
+    "views": {
+      "back": "Back",
+      "front": "Front",
+      "left": "Left side",
+      "right": "Right side",
+      "top": "Top edge",
+      "bottom": "Bottom edge",
+      "open": "Open cover",
+      "quality": "Quality close-up",
+      "name": "Name close-up"
+    },
+    "detail": "Detail close-up",
+    "photoAlt": "{name}: {view}",
+    "see": "See this material",
+    "seeHint": "A finished case from every side, plus close-ups.",
+    "exampleNote": "The design and the name “Ayesha” on these photos are only an example. Your own design and name go here.",
+    "openView": "See the {view} photo larger",
+    "viewerTitle": "{material}: {view}",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "Photo {n} of {total}"
   }
 }

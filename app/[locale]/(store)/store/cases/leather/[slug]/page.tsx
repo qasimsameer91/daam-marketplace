@@ -26,6 +26,7 @@ import {
   listLeatherCases,
   type StoreLeatherCase,
 } from "@/lib/store/leather-cases";
+import { caseAngleView } from "@/lib/store/case-angles";
 import { absoluteUrl } from "@/lib/site";
 
 export async function generateMetadata({
@@ -70,6 +71,14 @@ export default async function LeatherCasePage({
   const store = await getTranslations("DaamStore");
   const href = leatherHref(c.slug);
   const photos = leatherImages(c.slug)?.gallery ?? [];
+  const angles = await getTranslations("CaseAngles");
+  // Leather styles aren't personalised, so their 08 shot is captioned as a detail close-up.
+  const photoAlts = photos.map((src) => {
+    const view = caseAngleView(src);
+    if (!view) return null;
+    const label = view === "name" ? angles("detail") : angles(`views.${view}`);
+    return angles("photoAlt", { name: c.name, view: label });
+  });
   const { min } = leatherPriceRange(c);
   const maker = c.maker ?? t("product.unbranded");
   const material = t(`opt.leather.${c.leather}`);
@@ -139,6 +148,7 @@ export default async function LeatherCasePage({
       cartId={`leather-${c.slug}`}
       href={href}
       images={photos}
+      imageAlts={photoAlts}
       renderIcon={(className) => <LeatherIcon style={c.style} className={className} />}
       crumbs={[
         { label: t("crumbCases"), href: "/store/cases" },

@@ -25,6 +25,7 @@ import {
   coloursFor,
   designKind,
   fitToMaterial,
+  materialAngles,
   materialById,
   type CaseColourId,
   type CaseMaterialId,
@@ -33,6 +34,7 @@ import {
 } from "@/lib/store/case-materials";
 import { CASE_FONTS, CASE_TEXT_COLOURS, type CaseShape } from "@/lib/store/case-shape";
 import { cn } from "@/lib/utils";
+import { CaseAngleRow } from "./case-angle-row";
 import { CaseMaterialSwatch } from "./case-material-swatch";
 import { CasePreview, type CaseFont, type CaseTemplate } from "./case-preview";
 
@@ -483,6 +485,11 @@ export function CaseStudio({
               <span className="font-semibold text-ink">{t(material.labelKey)}: </span>
               {t(material.descKey)}
             </p>
+            <CaseAngleRow
+              key={material.id}
+              materialName={t(material.labelKey)}
+              photos={materialAngles(material.id)}
+            />
           </>,
         )}
 

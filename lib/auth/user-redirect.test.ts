@@ -74,3 +74,23 @@ describe("loginRedirectPath", () => {
     expect(loginRedirectPath("en", "/en/dashboard")).toBe("/en/login");
   });
 });
+
+describe("store checkout gate", () => {
+  it("gates the checkout but not the rest of the store", () => {
+    expect(matchProtectedPath("/en/store/checkout")).toBe("en");
+    expect(matchProtectedPath("/ur/store/checkout")).toBe("ur");
+    expect(matchProtectedPath("/en/store/cart")).toBeNull();
+    expect(matchProtectedPath("/en/store/checkouts")).toBeNull();
+  });
+
+  it("sends signed-out buyers to sign-up with an email code, then back to checkout", () => {
+    expect(safeUserNext("/store/checkout")).toBe("/store/checkout");
+    expect(safeUserNext("/store/cart")).toBe(AFTER_LOGIN_PATH);
+    expect(loginRedirectPath("en", "/en/store/checkout")).toBe(
+      "/en/signup?next=%2Fstore%2Fcheckout&for=checkout",
+    );
+    expect(loginRedirectPath("ur", "/ur/store/checkout")).toBe(
+      "/ur/signup?next=%2Fstore%2Fcheckout&for=checkout",
+    );
+  });
+});

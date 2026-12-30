@@ -2,59 +2,70 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { BEST_PRICE_PHONES, FINDER_PHONES } from "@/lib/landing/store-motion";
-import { motionAllowed, supportsScrollTimeline } from "./store-motion-env";
+import { BEST_PRICE_PHONES, FINDER_PHONE, TILE_RISE_RANGE } from "@/lib/landing/store-motion";
+import { driveScrollProgress } from "./store-motion-env";
 
 /**
- * The cut-out phones in the "Best prices" (iPhone 17 Pro Max + Galaxy S25 Ultra) and
- * "Which phone?" (Motorola Edge 60 Pro) tiles. They rise into place as the tile scrolls into
- * view: CSS scroll-driven where supported, else a one-off 500ms rise when the tile shows.
- * Reduced motion: shown in place. Decorative; the tile's link carries the words.
+ * The phones in the "Best prices" (iPhone 17 Pro Max + Galaxy S25 Ultra) and "Which phone?"
+ * (one big upright screen) tiles. They start below the card's bottom edge, out of sight, and
+ * rise into place as the card moves up the screen, like a camera panning up: CSS scroll-driven
+ * where supported, else driveScrollProgress feeds --sm-p from the scroll position, so it moves
+ * (and reverses) with the finger on older iOS too. Reduced motion: shown in place.
+ * The pictures load once the tile is within ~1.5 screens (they sit outside the clipped card at
+ * first, where the browser's own lazy loading would wait too long). Decorative.
  */
 export function StoreMotionTile({ kind }: { kind: "budget" | "finder" }) {
   const art = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"idle" | "armed" | "in">("idle");
-  const phones = kind === "budget" ? BEST_PRICE_PHONES : FINDER_PHONES;
+  const [near, setNear] = useState(false);
+  const phones = kind === "budget" ? BEST_PRICE_PHONES : [FINDER_PHONE];
 
   useEffect(() => {
     const el = art.current;
-    if (!el || supportsScrollTimeline() || !motionAllowed(el)) return;
-    if (!("IntersectionObserver" in window)) return;
-    // Already on screen when the page opens: leave the phones where they are.
-    if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
+    if (!el) return;
+    return driveScrollProgress([el], TILE_RISE_RANGE);
+  }, []);
+
+  useEffect(() => {
+    const el = art.current;
+    if (!el || near) return;
+    if (!("IntersectionObserver" in window)) {
+      const frame = requestAnimationFrame(() => setNear(true));
+      return () => cancelAnimationFrame(frame);
+    }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setState("in");
+          setNear(true);
           io.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { rootMargin: "150% 0px" },
     );
-    // Arm (hide below) only once the observer is ready, so nothing stays hidden by mistake.
-    setState("armed");
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [near]);
 
   return (
-    <div
-      ref={art}
-      className="sm-tile-art"
-      data-kind={kind}
-      data-fallback={state === "idle" ? undefined : state}
-      aria-hidden
-    >
+    <div ref={art} className="sm-tile-art" data-kind={kind} aria-hidden>
       {phones.map((p, i) => (
-        <div key={p.src} className={`sm-tp sm-tp-${i + 1}`}>
-          <div className="sm-tp-img" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
-            <Image
-              src={p.src}
-              alt=""
-              fill
-              sizes="(max-width: 760px) 40vw, 200px"
-              className="object-contain"
-            />
+        <div key={`${p.src}-${i}`} className={`sm-tp sm-tp-${i + 1}`}>
+          <div className="sm-tp-in">
+            <div className="sm-tp-img" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
+              {near ? (
+                <Image
+                  src={p.src}
+                  alt=""
+                  fill
+                  loading="eager"
+                  sizes={
+                    kind === "finder"
+                      ? "(max-width: 760px) 78vw, 300px"
+                      : "(max-width: 760px) 40vw, 180px"
+                  }
+                  className="object-contain"
+                />
+              ) : null}
+            </div>
           </div>
         </div>
       ))}

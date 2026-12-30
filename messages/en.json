@@ -3513,5 +3513,18 @@
     "whyAltPta": "A phone standing upright under full 5G signal bars.",
     "whyAltPrice": "A phone beside a dark price tag marked Rs.",
     "whyAltBacked": "A phone beside a shield with a tick: sold and backed by Daam."
+  },
+  "CaseRender": {
+    "bgLegend": "Background",
+    "bgOriginal": "Original",
+    "bgRemoved": "Remove background",
+    "bgWorking": "Removing background…",
+    "bgDownloading": "Getting the tool ready ({pct}%)",
+    "bgDone": "Background removed. Tap Original to see your photo as it was.",
+    "bgNote": "This runs on your phone, so your photo is not uploaded. The first time, it downloads about 8 MB.",
+    "bgErrorLoad": "Couldn't load the background tool. Check your internet. Your original photo is used.",
+    "bgErrorRun": "Couldn't remove the background. Your original photo is used.",
+    "bgErrorNoSubject": "Couldn't find a person or pet to keep. Your original photo is used.",
+    "bgRetry": "Try again"
   }
 }

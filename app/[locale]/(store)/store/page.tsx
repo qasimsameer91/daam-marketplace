@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
 import { StoreHome } from "@/components/landing/store-home";
+import { StoreMotionTile } from "@/components/landing/store-motion-tile";
 import { getLandingProps } from "@/lib/landing/data";
 import { Link } from "@/lib/i18n/navigation";
 import { formatPKR } from "@/lib/domain/pricing";
@@ -45,7 +46,14 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   const inStock = phones.filter((p) => p.available).length;
 
   const TILE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/store/";
-  const tiles = [
+  const tiles: {
+    href: string;
+    image?: string;
+    art?: "budget" | "finder";
+    title: string;
+    sub: string;
+    cta: string;
+  }[] = [
     {
       href: "/store?sort=high",
       image: `${TILE}store-new.png`,
@@ -55,14 +63,14 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
     },
     {
       href: "/store?sort=low",
-      image: `${TILE}store-budget.png`,
+      art: "budget",
       title: t("tileBudgetTitle"),
       sub: t("tileBudgetSub"),
       cta: t("tileShop"),
     },
     {
       href: "/phone-doctor",
-      image: `${TILE}store-finder.png`,
+      art: "finder",
       title: t("tileFinderTitle"),
       sub: t("tileFinderSub"),
       cta: t("tileAsk"),
@@ -94,10 +102,11 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
   }
 
   // Store home: hero, brands, tiles and the catalogue first; picture sections load under it.
-  const { phones: featured, brands: brandTiles, highlightImages } = getLandingProps();
+  const { phones: featured, brands: brandTiles } = getLandingProps();
   return (
-    <StoreHome phones={featured} brands={brandTiles} highlightImages={highlightImages}>
-      {/* STORE TILES: Muse's scenes, one door each. */}
+    <StoreHome phones={featured} brands={brandTiles}>
+      {/* STORE TILES: one door each. Best prices and Which phone? get cut-out phones that rise
+          in as the tile scrolls into view (store-motion-tile.tsx). */}
       <section className="ap-wrap ap-tiles-sec ap-store-tiles" aria-labelledby="ap-tiles-title">
         <h2 id="ap-tiles-title" className="ap-h2 ap-rise">
           {t("tilesTitle")}
@@ -106,13 +115,17 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
           {tiles.map((tile) => (
             <li key={tile.href}>
               <Link href={tile.href} prefetch={false} className="ap-tile">
-                <CatalogImage
-                  src={tile.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 760px) 33vw, 100vw"
-                  className="ap-tile-img object-cover"
-                />
+                {tile.art ? (
+                  <StoreMotionTile kind={tile.art} />
+                ) : (
+                  <CatalogImage
+                    src={tile.image ?? ""}
+                    alt=""
+                    fill
+                    sizes="(min-width: 760px) 33vw, 100vw"
+                    className="ap-tile-img object-cover"
+                  />
+                )}
                 <span className="ap-tile-copy">
                   <span className="ap-tile-h">{tile.title}</span>
                   <span className="ap-tile-p">{tile.sub}</span>

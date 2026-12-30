@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
       new URL("https://daam-photos.qzm-daam.workers.dev/laptops/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/pc/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/cases/**"),
+      // Store home motion: hero/tile phone cut-outs (store/motion/) and "why Daam" pictures (store/why/).
+      new URL("https://daam-photos.qzm-daam.workers.dev/store/**"),
     ],
     formats: ["image/avif", "image/webp"],
   },

@@ -17,7 +17,8 @@ export interface StoreExtrasLineupItem {
 
 export interface StoreExtrasProps {
   lineup: StoreExtrasLineupItem[];
-  highlights: { k: string; h: string; p: string; img: string }[];
+  /** img + alt: the tab's picture and its description (empty alt = decorative). */
+  highlights: { k: string; h: string; p: string; img: string; alt?: string }[];
   /** All four highlights have Muse's full-bleed scenes. */
   scenes: boolean;
   text: {
@@ -89,10 +90,15 @@ export default function StoreExtras({ lineup, highlights, scenes, text }: StoreE
           <div className="ap-hl-stage" data-scenes={scenes || undefined}>
             {highlights.map((h, i) =>
               h.img ? (
-                <div key={h.k} className="ap-hl-img" data-on={i === tab || undefined}>
+                <div
+                  key={h.k}
+                  className="ap-hl-img"
+                  data-on={i === tab || undefined}
+                  aria-hidden={i === tab ? undefined : true}
+                >
                   <CatalogImage
                     src={h.img}
-                    alt=""
+                    alt={h.alt ?? ""}
                     fill
                     sizes="(max-width: 760px) 80vw, 46vw"
                     className="object-contain"

@@ -2,8 +2,7 @@
  * Daam Store leather cases (/store/cases/leather): pricing rule, data access, facets and cart ids.
  *
  * Data: lib/mock/daam-leather-cases.ts (public: names, models, colours, Daam prices). Where Daam
- * buys each case (supplier price + link) is in lib/mock/daam-leather-sources.ts, which is
- * server-only and never rendered.
+ * buys each case (supplier price + link) is kept privately, outside this public repo.
  */
 import { DAAM_LEATHER_CASES } from "@/lib/mock/daam-leather-cases";
 import { DAAM_LEATHER_IMAGES } from "@/lib/mock/daam-leather-images";

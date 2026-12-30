@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { DAAM_LEATHER_CASES } from "@/lib/mock/daam-leather-cases";
-import { DAAM_LEATHER_SOURCES, LEATHER_SUPPLIER } from "@/lib/mock/daam-leather-sources";
 import {
   LEATHER_BRAND_NAMES,
   LEATHER_PRICE_TIERS,
@@ -99,19 +98,16 @@ describe("catalogue data", () => {
     }
   });
 
-  it("prices every fit by the owner's rule from its supplier price", () => {
+  it("sells every fit at one of the owner's three prices", () => {
+    // Supplier prices stay out of this public repo (kept privately with the build script);
+    // the build script applies leatherDaamPrice to them.
     for (const c of DAAM_LEATHER_CASES)
-      for (const f of c.fits) {
-        const src = DAAM_LEATHER_SOURCES[`${c.slug}|${f.key}`];
-        expect(src, `${c.slug}|${f.key}`).toBeDefined();
-        expect(src!.url.startsWith(`${LEATHER_SUPPLIER.site}/products/`)).toBe(true);
-        expect(f.price).toBe(leatherDaamPrice(src!.price));
-      }
+      for (const f of c.fits) expect([2500, 3000, 3500]).toContain(f.price);
   });
 
   it("keeps supplier prices and links out of the public data", () => {
     const text = JSON.stringify(DAAM_LEATHER_CASES);
-    expect(text.toLowerCase()).not.toContain("clair");
+    expect(text).not.toMatch(/https?:\/\//);
     expect(text).not.toMatch(/"(source|url|cost)"/);
   });
 

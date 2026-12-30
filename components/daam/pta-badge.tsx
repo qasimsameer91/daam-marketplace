@@ -34,7 +34,14 @@ export function PtaBadge({
       data-slot="pta-badge"
       data-status={status}
       title={fullLabel}
-      className={cn(chipBase, chipSizes[size], toneClasses[badge.tone], className)}
+      className={cn(
+        chipBase,
+        chipSizes[size],
+        toneClasses[badge.tone],
+        // The long CPID line wraps instead of running out of its card on small phones.
+        cpidSuffix && "h-auto max-w-full shrink py-1 whitespace-normal",
+        className,
+      )}
     >
       <StatusIcon icon={badge.icon} />
       <span className="sr-only">{fullLabel}</span>

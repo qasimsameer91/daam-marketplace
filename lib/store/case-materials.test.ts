@@ -104,7 +104,10 @@ describe("case materials", () => {
   });
 
   it("returns swatch photos only for safe image links", () => {
-    expect(materialSwatch("wood")).toBeNull();
+    expect(materialSwatch("wood", {})).toBeNull();
+    for (const id of CASE_MATERIAL_IDS) {
+      expect(materialSwatch(id)).toMatch(/^https:\/\/daam-photos\..+\/cases\/materials\/.+\.png$/);
+    }
     const map = {
       wood: "https://example.com/wood.webp",
       leather: "http://example.com/leather.png",

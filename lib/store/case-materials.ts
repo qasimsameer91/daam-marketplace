@@ -272,10 +272,20 @@ export function fitToMaterial(
 }
 
 /**
- * Real macro photos of each material (Muse is producing them). Empty for now: until a photo is
- * here the studio draws the swatch from the material's own texture.
+ * Real macro photos of each material (Muse, 2000×2000; in-hand and flat-lay shots sit beside them
+ * under cases/materials/<id>/). A material missing here gets a swatch drawn from its own texture.
  */
-export const CASE_MATERIAL_SWATCHES: Readonly<Partial<Record<CaseMaterialId, string>>> = {};
+export const CASE_MATERIAL_SWATCHES: Readonly<Partial<Record<CaseMaterialId, string>>> = {
+  "glossy-hard":
+    "https://daam-photos.qzm-daam.workers.dev/cases/materials/glossy-hard/01-macro.png",
+  "matte-hard": "https://daam-photos.qzm-daam.workers.dev/cases/materials/matte-hard/01-macro.png",
+  silicone: "https://daam-photos.qzm-daam.workers.dev/cases/materials/silicone/01-macro.png",
+  clear: "https://daam-photos.qzm-daam.workers.dev/cases/materials/clear/01-macro.png",
+  shockproof: "https://daam-photos.qzm-daam.workers.dev/cases/materials/shockproof/01-macro.png",
+  leather: "https://daam-photos.qzm-daam.workers.dev/cases/materials/leather/01-macro.png",
+  carbon: "https://daam-photos.qzm-daam.workers.dev/cases/materials/carbon/01-macro.png",
+  wood: "https://daam-photos.qzm-daam.workers.dev/cases/materials/wood/01-macro.png",
+};
 
 /** The swatch photo for a material, or null to draw it. Only https JPG/PNG/WebP. */
 export function materialSwatch(

@@ -36,7 +36,7 @@ export function StoreCheckout() {
 
   if (!hydrated) {
     return (
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <Skeleton className="h-[520px] rounded-[28px]" />
         <Skeleton className="h-[320px] rounded-[28px]" />
       </div>
@@ -77,7 +77,11 @@ export function StoreCheckout() {
   }
 
   return (
-    <form noValidate onSubmit={submit} className="grid items-start gap-6 lg:grid-cols-[1fr_380px]">
+    <form
+      noValidate
+      onSubmit={submit}
+      className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]"
+    >
       <div className="flex flex-col gap-6">
         <div>
           <Link

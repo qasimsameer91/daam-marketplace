@@ -368,9 +368,10 @@ export function isTemplateUrl(url: string): boolean {
 
 /** Muse's photoreal lifestyle shots for the custom case page hero (2400×1600, no text). */
 export const CASE_HERO_IMAGES: readonly string[] = [
+  // First is the page hero. The owner wants no in-hand photos, so the flat-lay leads.
+  "https://daam-photos.qzm-daam.workers.dev/cases/hero/03-hero-flatlay-photo-prints.png",
   "https://daam-photos.qzm-daam.workers.dev/cases/hero/01-hero-cafe-floral.png",
   "https://daam-photos.qzm-daam.workers.dev/cases/hero/02-hero-street-bold.png",
-  "https://daam-photos.qzm-daam.workers.dev/cases/hero/03-hero-flatlay-photo-prints.png",
   "https://daam-photos.qzm-daam.workers.dev/cases/hero/04-hero-campus-cricket.png",
 ];
 

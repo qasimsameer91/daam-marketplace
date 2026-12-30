@@ -60,11 +60,19 @@ def tier_margin(market: int) -> int:
 
 
 def daam_price(market: int, cfg: dict) -> int:
-    pct = cfg.get("margin_percent")
-    if pct is None:
-        return market + tier_margin(market)
     step = int(cfg.get("round_to") or 100)
-    return int(math.ceil(market * (1 + float(pct) / 100) / step) * step)
+
+    def up(value: float) -> int:
+        return int(math.ceil(value / step) * step)
+
+    pct = cfg.get("margin_percent")
+    if pct is not None:
+        return up(market * (1 + float(pct) / 100))
+    # Percentage bands for pricier parts (owner, 30 Dec 2026); below the first band, fixed tiers.
+    for band in sorted(cfg.get("percent_tiers") or [], key=lambda b: -b["from"]):
+        if market >= band["from"]:
+            return up(market * (1 + float(band["percent"]) / 100))
+    return market + tier_margin(market)
 
 
 # ---------- reading a shop page ----------
@@ -204,7 +212,13 @@ def main() -> int:
 
     today = date.today().isoformat()
     lines = [f"# PC parts price watch — {today}", ""]
-    mode = "owner's margin tiers" if cfg.get("margin_percent") is None else f"market + {cfg['margin_percent']}%"
+    if cfg.get("margin_percent") is not None:
+        mode = f"market + {cfg['margin_percent']}%"
+    elif cfg.get("percent_tiers"):
+        bands = ", ".join(f"from Rs {b['from']:,} +{b['percent']}%" for b in cfg["percent_tiers"])
+        mode = f"fixed tiers below the first band; {bands}"
+    else:
+        mode = "owner's margin tiers"
     lines += [f"Margin: {mode}. Items checked: {len(checked)} of {len(items)}. Shop pages that failed: {failed}.", ""]
     lines += [f"## Market price changes applied ({len(changes)})", ""]
     lines += [f"- {i['name']}: Rs {o:,} → Rs {n:,} (Daam Rs {i['price']:,})" for i, o, n in changes] or ["- none"]

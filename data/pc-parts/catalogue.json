@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "items": [
   {
    "slug": "sapphire-pulse-amd-radeon-rx-6400",
@@ -121,7 +121,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 123990,
+   "price": 127700,
    "specs": [
     [
      "gpu",
@@ -167,7 +167,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 135999,
+   "price": 141300,
    "specs": [
     [
      "gpu",
@@ -217,7 +217,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 149990,
+   "price": 157100,
    "specs": [
     [
      "gpu",
@@ -255,7 +255,7 @@
    "brand": "Sapphire",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 165499,
+   "price": 172900,
    "specs": [
     [
      "gpu",
@@ -297,7 +297,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 170499,
+   "price": 178600,
    "specs": [
     [
      "gpu",
@@ -343,7 +343,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 179500,
+   "price": 188800,
    "specs": [
     [
      "gpu",
@@ -381,7 +381,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 180490,
+   "price": 189900,
    "specs": [
     [
      "gpu",
@@ -423,7 +423,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 182490,
+   "price": 192100,
    "specs": [
     [
      "gpu",
@@ -465,7 +465,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 189500,
+   "price": 200100,
    "specs": [
     [
      "gpu",
@@ -499,7 +499,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 190500,
+   "price": 201200,
    "specs": [
     [
      "gpu",
@@ -533,7 +533,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 197500,
+   "price": 209100,
    "specs": [
     [
      "gpu",
@@ -579,7 +579,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 212490,
+   "price": 226000,
    "specs": [
     [
      "gpu",
@@ -629,7 +629,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 227990,
+   "price": 241900,
    "specs": [
     [
      "gpu",
@@ -663,7 +663,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 269999,
+   "price": 287100,
    "specs": [
     [
      "gpu",
@@ -709,7 +709,7 @@
    "brand": "Sapphire",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 274999,
+   "price": 292700,
    "specs": [
     [
      "gpu",
@@ -747,7 +747,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 278000,
+   "price": 296100,
    "specs": [
     [
      "gpu",
@@ -789,7 +789,7 @@
    "brand": "PNY",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 281000,
+   "price": 299500,
    "specs": [
     [
      "gpu",
@@ -831,7 +831,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 291000,
+   "price": 310800,
    "specs": [
     [
      "gpu",
@@ -865,7 +865,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 300990,
+   "price": 322100,
    "specs": [
     [
      "gpu",
@@ -899,7 +899,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 300999,
+   "price": 322100,
    "specs": [
     [
      "gpu",
@@ -941,7 +941,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 328000,
+   "price": 361100,
    "specs": [
     [
      "gpu",
@@ -975,7 +975,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 330000,
+   "price": 363500,
    "specs": [
     [
      "gpu",
@@ -1017,7 +1017,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 331900,
+   "price": 365700,
    "specs": [
     [
      "gpu",
@@ -1063,7 +1063,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 345990,
+   "price": 382400,
    "specs": [
     [
      "gpu",
@@ -1101,7 +1101,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 347000,
+   "price": 383500,
    "specs": [
     [
      "gpu",
@@ -1147,7 +1147,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 473999,
+   "price": 529900,
    "specs": [
     [
      "gpu",
@@ -1185,7 +1185,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 489999,
+   "price": 548700,
    "specs": [
     [
      "gpu",
@@ -1231,7 +1231,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 494999,
+   "price": 554600,
    "specs": [
     [
      "gpu",
@@ -1269,7 +1269,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 629999,
+   "price": 750000,
    "specs": [
     [
      "gpu",
@@ -1303,7 +1303,7 @@
    "brand": "Manli",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 667499,
+   "price": 787500,
    "specs": [
     [
      "gpu",
@@ -1337,7 +1337,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 687499,
+   "price": 812500,
    "specs": [
     [
      "gpu",
@@ -1375,7 +1375,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 717499,
+   "price": 850000,
    "specs": [
     [
      "gpu",
@@ -1409,7 +1409,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 737499,
+   "price": 875000,
    "specs": [
     [
      "gpu",
@@ -1455,7 +1455,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 787499,
+   "price": 937500,
    "specs": [
     [
      "gpu",
@@ -1497,7 +1497,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 2587499,
+   "price": 3187500,
    "specs": [
     [
      "gpu",
@@ -1535,7 +1535,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 2837500,
+   "price": 3500000,
    "specs": [
     [
      "gpu",
@@ -1569,7 +1569,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 3387500,
+   "price": 4187500,
    "specs": [
     [
      "gpu",
@@ -1607,7 +1607,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 143990,
+   "price": 150300,
    "specs": [
     [
      "gpu",
@@ -1649,7 +1649,7 @@
    "brand": "Palit",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 180490,
+   "price": 189900,
    "specs": [
     [
      "gpu",
@@ -1691,7 +1691,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 311990,
+   "price": 334500,
    "specs": [
     [
      "gpu",
@@ -1729,7 +1729,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 210490,
+   "price": 223800,
    "specs": [
     [
      "gpu",
@@ -1767,7 +1767,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 218990,
+   "price": 231700,
    "specs": [
     [
      "gpu",
@@ -1805,7 +1805,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 787490,
+   "price": 937500,
    "specs": [
     [
      "gpu",
@@ -1843,7 +1843,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 198490,
+   "price": 210200,
    "specs": [
     [
      "gpu",
@@ -1881,7 +1881,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 155990,
+   "price": 163900,
    "specs": [
     [
      "gpu",
@@ -1923,7 +1923,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 221990,
+   "price": 235100,
    "specs": [
     [
      "gpu",
@@ -1957,7 +1957,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 524990,
+   "price": 590000,
    "specs": [
     [
      "gpu",
@@ -1991,7 +1991,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 331990,
+   "price": 365800,
    "specs": [
     [
      "gpu",
@@ -2025,7 +2025,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 310999,
+   "price": 333400,
    "specs": [
     [
      "gpu",
@@ -2063,7 +2063,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 166490,
+   "price": 174100,
    "specs": [
     [
      "gpu",
@@ -2097,7 +2097,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 787499,
+   "price": 937500,
    "specs": [
     [
      "gpu",
@@ -2139,7 +2139,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 275999,
+   "price": 293800,
    "specs": [
     [
      "gpu",
@@ -2177,7 +2177,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 187490,
+   "price": 197800,
    "specs": [
     [
      "gpu",
@@ -2215,7 +2215,7 @@
    "brand": "MSI",
    "category": "gpu",
    "series": "RTX 30 series",
-   "price": 187490,
+   "price": 197800,
    "specs": [
     [
      "gpu",
@@ -2295,7 +2295,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 218990,
+   "price": 231700,
    "specs": [
     [
      "gpu",
@@ -2341,7 +2341,7 @@
    "brand": "PowerColor",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 211490,
+   "price": 224900,
    "specs": [
     [
      "gpu",
@@ -2383,7 +2383,7 @@
    "brand": "PowerColor",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 200490,
+   "price": 212500,
    "specs": [
     [
      "gpu",
@@ -2421,7 +2421,7 @@
    "brand": "Sapphire",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 211490,
+   "price": 224900,
    "specs": [
     [
      "gpu",
@@ -2463,7 +2463,7 @@
    "brand": "Gigabyte",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 228990,
+   "price": 243000,
    "specs": [
     [
      "gpu",
@@ -2505,7 +2505,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 212499,
+   "price": 226000,
    "specs": [
     [
      "gpu",
@@ -2543,7 +2543,7 @@
    "brand": "ASRock",
    "category": "gpu",
    "series": "RX 9000 series",
-   "price": 202499,
+   "price": 214700,
    "specs": [
     [
      "gpu",
@@ -2619,7 +2619,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 192499,
+   "price": 203400,
    "specs": [
     [
      "gpu",
@@ -2661,7 +2661,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 2587499,
+   "price": 3187500,
    "specs": [
     [
      "gpu",
@@ -2695,7 +2695,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 361999,
+   "price": 401200,
    "specs": [
     [
      "gpu",
@@ -2729,7 +2729,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 275999,
+   "price": 293800,
    "specs": [
     [
      "gpu",
@@ -2771,7 +2771,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 687499,
+   "price": 812500,
    "specs": [
     [
      "gpu",
@@ -2805,7 +2805,7 @@
    "brand": "Zotac",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 315999,
+   "price": 339000,
    "specs": [
     [
      "gpu",
@@ -2839,7 +2839,7 @@
    "brand": "XPG",
    "category": "ram",
    "series": null,
-   "price": 416999,
+   "price": 466100,
    "specs": [
     [
      "type",
@@ -2881,7 +2881,7 @@
    "brand": "Crucial",
    "category": "ram",
    "series": null,
-   "price": 341999,
+   "price": 377600,
    "specs": [
     [
      "type",
@@ -2919,7 +2919,7 @@
    "brand": "Crucial",
    "category": "ram",
    "series": null,
-   "price": 341999,
+   "price": 377600,
    "specs": [
     [
      "type",
@@ -2957,7 +2957,7 @@
    "brand": "XPG",
    "category": "ram",
    "series": null,
-   "price": 189999,
+   "price": 200600,
    "specs": [
     [
      "type",
@@ -2999,7 +2999,7 @@
    "brand": "G.Skill",
    "category": "ram",
    "series": null,
-   "price": 187499,
+   "price": 197800,
    "specs": [
     [
      "type",
@@ -3041,7 +3041,7 @@
    "brand": "Crucial",
    "category": "ram",
    "series": null,
-   "price": 182499,
+   "price": 192100,
    "specs": [
     [
      "type",
@@ -3079,7 +3079,7 @@
    "brand": "Crucial",
    "category": "ram",
    "series": null,
-   "price": 177499,
+   "price": 186500,
    "specs": [
     [
      "type",
@@ -3117,7 +3117,7 @@
    "brand": "Kingston",
    "category": "ram",
    "series": null,
-   "price": 164000,
+   "price": 171200,
    "specs": [
     [
      "type",
@@ -3159,7 +3159,7 @@
    "brand": "Kingston",
    "category": "ram",
    "series": null,
-   "price": 147999,
+   "price": 154900,
    "specs": [
     [
      "type",
@@ -3581,7 +3581,7 @@
    "brand": "Patriot",
    "category": "ram",
    "series": null,
-   "price": 207499,
+   "price": 220400,
    "specs": [
     [
      "type",
@@ -3623,7 +3623,7 @@
    "brand": "Apacer",
    "category": "ram",
    "series": null,
-   "price": 167499,
+   "price": 175200,
    "specs": [
     [
      "type",
@@ -3665,7 +3665,7 @@
    "brand": "Apacer",
    "category": "ram",
    "series": null,
-   "price": 167499,
+   "price": 175200,
    "specs": [
     [
      "type",
@@ -3703,7 +3703,7 @@
    "brand": "Apacer",
    "category": "ram",
    "series": null,
-   "price": 164999,
+   "price": 172400,
    "specs": [
     [
      "type",
@@ -3745,7 +3745,7 @@
    "brand": "Apacer",
    "category": "ram",
    "series": null,
-   "price": 164500,
+   "price": 171800,
    "specs": [
     [
      "type",
@@ -3783,7 +3783,7 @@
    "brand": "Lexar",
    "category": "ram",
    "series": null,
-   "price": 157999,
+   "price": 166200,
    "specs": [
     [
      "type",
@@ -3825,7 +3825,7 @@
    "brand": "Apacer",
    "category": "ram",
    "series": null,
-   "price": 150990,
+   "price": 158200,
    "specs": [
     [
      "type",
@@ -3867,7 +3867,7 @@
    "brand": "Lexar",
    "category": "ram",
    "series": null,
-   "price": 149999,
+   "price": 157100,
    "specs": [
     [
      "type",
@@ -4287,7 +4287,7 @@
    "brand": "WD",
    "category": "ssd",
    "series": null,
-   "price": 177499,
+   "price": 186500,
    "specs": [
     [
      "capacity",
@@ -4317,7 +4317,7 @@
    "brand": "WD",
    "category": "ssd",
    "series": null,
-   "price": 150999,
+   "price": 158200,
    "specs": [
     [
      "capacity",
@@ -4351,7 +4351,7 @@
    "brand": "Samsung",
    "category": "ssd",
    "series": null,
-   "price": 135999,
+   "price": 141300,
    "specs": [
     [
      "capacity",
@@ -4385,7 +4385,7 @@
    "brand": "Samsung",
    "category": "ssd",
    "series": null,
-   "price": 124000,
+   "price": 127700,
    "specs": [
     [
      "capacity",
@@ -5431,7 +5431,7 @@
    "brand": "AMD",
    "category": "cpu",
    "series": null,
-   "price": 172499,
+   "price": 180800,
    "specs": [
     [
      "socket",
@@ -5485,7 +5485,7 @@
    "brand": "Intel",
    "category": "cpu",
    "series": null,
-   "price": 153499,
+   "price": 161100,
    "specs": [
     [
      "socket",
@@ -5523,7 +5523,7 @@
    "brand": "AMD",
    "category": "cpu",
    "series": null,
-   "price": 151500,
+   "price": 158800,
    "specs": [
     [
      "socket",
@@ -5569,7 +5569,7 @@
    "brand": "AMD",
    "category": "cpu",
    "series": null,
-   "price": 145999,
+   "price": 152600,
    "specs": [
     [
      "socket",
@@ -5603,7 +5603,7 @@
    "brand": "Intel",
    "category": "cpu",
    "series": null,
-   "price": 140999,
+   "price": 146900,
    "specs": [
     [
      "cores",
@@ -5641,7 +5641,7 @@
    "brand": "AMD",
    "category": "cpu",
    "series": null,
-   "price": 128499,
+   "price": 132800,
    "specs": [
     [
      "socket",
@@ -5687,7 +5687,7 @@
    "brand": "AMD",
    "category": "cpu",
    "series": null,
-   "price": 120999,
+   "price": 124300,
    "specs": [
     [
      "socket",
@@ -5713,7 +5713,7 @@
    "brand": "Intel",
    "category": "cpu",
    "series": null,
-   "price": 118499,
+   "price": 121500,
    "specs": [
     [
      "cores",
@@ -5743,7 +5743,7 @@
    "brand": "AMD",
    "category": "cpu",
    "series": null,
-   "price": 115999,
+   "price": 118700,
    "specs": [
     [
      "socket",
@@ -5777,7 +5777,7 @@
    "brand": "Intel",
    "category": "cpu",
    "series": null,
-   "price": 113499,
+   "price": 115900,
    "specs": [
     [
      "cores",
@@ -6599,7 +6599,7 @@
    "brand": "ASUS",
    "category": "motherboard",
    "series": null,
-   "price": 305999,
+   "price": 327700,
    "specs": [
     [
      "socket",
@@ -6641,7 +6641,7 @@
    "brand": "Gigabyte",
    "category": "motherboard",
    "series": null,
-   "price": 172499,
+   "price": 180800,
    "specs": [
     [
      "socket",
@@ -6675,7 +6675,7 @@
    "brand": "MSI",
    "category": "motherboard",
    "series": null,
-   "price": 155499,
+   "price": 163300,
    "specs": [
     [
      "socket",
@@ -6717,7 +6717,7 @@
    "brand": "MSI",
    "category": "motherboard",
    "series": null,
-   "price": 154999,
+   "price": 162800,
    "specs": [
     [
      "socket",
@@ -6751,7 +6751,7 @@
    "brand": "Gigabyte",
    "category": "motherboard",
    "series": null,
-   "price": 139999,
+   "price": 145800,
    "specs": [
     [
      "socket",
@@ -6785,7 +6785,7 @@
    "brand": "ASUS",
    "category": "motherboard",
    "series": null,
-   "price": 135500,
+   "price": 140700,
    "specs": [
     [
      "socket",
@@ -6819,7 +6819,7 @@
    "brand": "MSI",
    "category": "motherboard",
    "series": null,
-   "price": 134400,
+   "price": 139500,
    "specs": [
     [
      "socket",
@@ -6857,7 +6857,7 @@
    "brand": "MSI",
    "category": "motherboard",
    "series": null,
-   "price": 123300,
+   "price": 126900,
    "specs": [
     [
      "socket",
@@ -6899,7 +6899,7 @@
    "brand": "ASUS",
    "category": "motherboard",
    "series": null,
-   "price": 120500,
+   "price": 123800,
    "specs": [
     [
      "socket",
@@ -6941,7 +6941,7 @@
    "brand": "Gigabyte",
    "category": "motherboard",
    "series": null,
-   "price": 115999,
+   "price": 118700,
    "specs": [
     [
      "socket",
@@ -8431,7 +8431,7 @@
    "brand": "MSI",
    "category": "psu",
    "series": null,
-   "price": 172400,
+   "price": 180700,
    "specs": [
     [
      "wattage",
@@ -8659,7 +8659,7 @@
    "brand": "SilverStone",
    "category": "psu",
    "series": null,
-   "price": 147999,
+   "price": 154900,
    "specs": [
     [
      "wattage",
@@ -9873,7 +9873,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 474900,
+   "price": 530900,
    "specs": [
     [
      "resolution",
@@ -9915,7 +9915,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 474900,
+   "price": 530900,
    "specs": [
     [
      "resolution",
@@ -9957,7 +9957,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 453999,
+   "price": 506300,
    "specs": [
     [
      "size",
@@ -9995,7 +9995,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 449999,
+   "price": 501500,
    "specs": [
     [
      "resolution",
@@ -10041,7 +10041,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 419800,
+   "price": 469500,
    "specs": [
     [
      "size",
@@ -10067,7 +10067,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 406999,
+   "price": 454300,
    "specs": [
     [
      "resolution",
@@ -10109,7 +10109,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 403999,
+   "price": 450800,
    "specs": [
     [
      "resolution",
@@ -10151,7 +10151,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 406999,
+   "price": 454300,
    "specs": [
     [
      "resolution",
@@ -10193,7 +10193,7 @@
    "brand": "Samsung",
    "category": "monitor",
    "series": null,
-   "price": 390999,
+   "price": 435500,
    "specs": [
     [
      "size",
@@ -10219,7 +10219,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 386999,
+   "price": 430700,
    "specs": [
     [
      "resolution",
@@ -10265,7 +10265,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 385999,
+   "price": 429600,
    "specs": [
     [
      "size",
@@ -10307,7 +10307,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 375999,
+   "price": 417800,
    "specs": [
     [
      "size",
@@ -10345,7 +10345,7 @@
    "brand": "Samsung",
    "category": "monitor",
    "series": null,
-   "price": 371999,
+   "price": 413000,
    "specs": [
     [
      "refresh",
@@ -10379,7 +10379,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 361999,
+   "price": 401200,
    "specs": [
     [
      "size",
@@ -10417,7 +10417,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 345999,
+   "price": 382400,
    "specs": [
     [
      "size",
@@ -10451,7 +10451,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 339499,
+   "price": 374700,
    "specs": [
     [
      "resolution",
@@ -10485,7 +10485,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 336999,
+   "price": 371700,
    "specs": [
     [
      "resolution",
@@ -10527,7 +10527,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 305999,
+   "price": 327700,
    "specs": [
     [
      "size",
@@ -10561,7 +10561,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 305900,
+   "price": 327600,
    "specs": [
     [
      "size",
@@ -10587,7 +10587,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 300999,
+   "price": 322100,
    "specs": [
     [
      "resolution",
@@ -10629,7 +10629,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 284999,
+   "price": 304000,
    "specs": [
     [
      "size",
@@ -10667,7 +10667,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 263999,
+   "price": 282500,
    "specs": [
     [
      "size",
@@ -10697,7 +10697,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 263000,
+   "price": 281400,
    "specs": [
     [
      "size",
@@ -10735,7 +10735,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 247500,
+   "price": 263900,
    "specs": [
     [
      "size",
@@ -10765,7 +10765,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 237999,
+   "price": 253200,
    "specs": [
     [
      "resolution",
@@ -10807,7 +10807,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 236999,
+   "price": 252000,
    "specs": [
     [
      "resolution",
@@ -10849,7 +10849,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 202000,
+   "price": 214200,
    "specs": [
     [
      "size",
@@ -10883,7 +10883,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 188499,
+   "price": 198900,
    "specs": [
     [
      "resolution",
@@ -10925,7 +10925,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 169999,
+   "price": 178000,
    "specs": [
     [
      "resolution",
@@ -10959,7 +10959,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 159999,
+   "price": 168400,
    "specs": [
     [
      "size",
@@ -11001,7 +11001,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 152200,
+   "price": 159600,
    "specs": [
     [
      "resolution",
@@ -11043,7 +11043,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 138499,
+   "price": 144100,
    "specs": [
     [
      "resolution",
@@ -11077,7 +11077,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 133400,
+   "price": 138400,
    "specs": [
     [
      "resolution",
@@ -11123,7 +11123,7 @@
    "brand": "ASUS",
    "category": "monitor",
    "series": null,
-   "price": 128999,
+   "price": 133400,
    "specs": [
     [
      "size",
@@ -11161,7 +11161,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 115999,
+   "price": 118700,
    "specs": [
     [
      "resolution",

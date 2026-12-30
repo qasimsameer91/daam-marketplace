@@ -1,5 +1,10 @@
 # Daam project handoff
 
+## 2026-12-30 (11:00) — Claude (Opus 5.5): PC parts margin set by owner
+
+- Owner chose the "close to market" option with his own numbers: market price under Rs 1 lakh keeps the fixed tiers; Rs 1–3 lakh +13%; Rs 3–5 lakh +18%; above Rs 5 lakh +25% (rounded up to Rs 100). `data/pc-parts/config.json` `percent_tiers`; `scripts/price-watch/price_watch.py` `daam_price` (+ `test_price_watch.py`). Repriced offline: 145 of 315 items changed. The daily price watch keeps using it.
+- Leather cases (#33) live; supplier details kept out of this public repo (`/home/claude/r2/leather/`). Case material picker (#32) live.
+
 ## 2026-12-30 — Claude (Opus 5.5, subagent "leather"): leather cases section (branch `feat/agent-leather`)
 
 - **Owner asked (voice):** sell top-quality leather cases for iPhone and every phone; cases costing ~Rs 1,500–2,000 sell at Rs 2,500 / 3,000 / 3,500. Correction: take them from **one** Pakistani store website and list them here.

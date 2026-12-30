@@ -413,8 +413,9 @@ export function CaseMaterialSwatch({
           src={photo}
           alt=""
           fill
-          unoptimized
-          sizes="160px"
+          // Resized by next/image: the 2000px originals are ~5 MB each and left the cards empty
+          // on phones while they downloaded.
+          sizes="(max-width: 640px) 92vw, 360px"
           className="object-cover"
           onError={() => setPhotoFailed(true)}
         />

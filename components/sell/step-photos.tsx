@@ -119,8 +119,12 @@ function SortablePhoto({
   );
 }
 
-/** Screen 5 (plan §8): 3–10 photos, local previews, drag-and-drop order, first = cover. */
-export function StepPhotos() {
+/**
+ * Screen 5 (plan §8): 3–10 photos, local previews, drag-and-drop order, first = cover.
+ * `tips` swaps the phone shot list for another kind of item (the PC part form); without it the
+ * phone tips show as before.
+ */
+export function StepPhotos({ tips }: { tips?: { title: string; items: string[] } } = {}) {
   const t = useTranslations("Sell.photos");
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -273,12 +277,12 @@ export function StepPhotos() {
       <section className="flex flex-col gap-2 rounded-card bg-muted/60 p-4">
         <h3 className="flex items-center gap-2 text-sm font-semibold">
           <Camera aria-hidden className="size-4" />
-          {t("tipsTitle")}
+          {tips?.title ?? t("tipsTitle")}
         </h3>
         <ul className="grid gap-1 text-sm sm:grid-cols-2">
-          {TIP_KEYS.map((k) => (
-            <li key={k} className="before:me-2 before:content-['·']">
-              {t(`tips.${k}`)}
+          {(tips?.items ?? TIP_KEYS.map((k) => t(`tips.${k}`))).map((tip) => (
+            <li key={tip} className="before:me-2 before:content-['·']">
+              {tip}
             </li>
           ))}
         </ul>

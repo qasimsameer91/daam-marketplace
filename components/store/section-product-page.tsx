@@ -105,6 +105,7 @@ export async function SectionProductPage({
   cartId,
   href,
   images = [],
+  imageAlts,
   renderIcon,
   crumbs,
   tiles,
@@ -126,6 +127,8 @@ export async function SectionProductPage({
   href: string;
   /** Studio photos, hero first. Without any the page shows a sand tile with the section icon. */
   images?: readonly string[];
+  /** Alt text per photo (same order as `images`); missing ones get "<name>, photo n of total". */
+  imageAlts?: readonly (string | null)[];
   /** Draws the section icon (Laptop icon or PartIcon) at the given size class. */
   renderIcon: (className: string) => ReactNode;
   /** Breadcrumb after "Daam Store": section, then brand or category. */
@@ -206,9 +209,10 @@ export async function SectionProductPage({
                 images={images.map((src, i) => ({
                   src,
                   alt:
-                    images.length > 1
+                    imageAlts?.[i] ??
+                    (images.length > 1
                       ? t("photoAlt", { name, n: i + 1, total: images.length })
-                      : name,
+                      : name),
                 }))}
                 title={name}
               />

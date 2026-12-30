@@ -9,6 +9,8 @@
  * No prices here: custom case prices aren't set yet.
  */
 
+import { caseAngleSet, caseAngleView, type CaseAngleView } from "@/lib/store/case-angles";
+
 export const CASE_MATERIAL_IDS = [
   "glossy-hard",
   "matte-hard",
@@ -301,6 +303,27 @@ export function materialSwatch(
   } catch {
     return null;
   }
+}
+
+/**
+ * Product shots of each material as a finished case (Muse, R2 cases/materials/<id>/angles/):
+ * back, front, left, right, top, bottom, a quality close-up and a name close-up. The sample
+ * design and the example name ("Ayesha") on them are Muse's; the studio says so in words.
+ */
+export const CASE_MATERIAL_ANGLES: Readonly<Record<CaseMaterialId, readonly string[]>> =
+  Object.fromEntries(
+    CASE_MATERIAL_IDS.map((id) => [id, caseAngleSet(`cases/materials/${id}`, false).gallery]),
+  ) as Record<CaseMaterialId, readonly string[]>;
+
+/** A material's angle photos with the view each one shows, in gallery order. */
+export function materialAngles(
+  id: CaseMaterialId,
+  angles: Readonly<Partial<Record<CaseMaterialId, readonly string[]>>> = CASE_MATERIAL_ANGLES,
+): { src: string; view: CaseAngleView }[] {
+  return (angles[id] ?? []).flatMap((src) => {
+    const view = caseAngleView(src);
+    return view ? [{ src, view }] : [];
+  });
 }
 
 /** Text size choices: a multiplier of the size that fits the case. */

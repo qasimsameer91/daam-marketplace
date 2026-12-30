@@ -1,101 +1,38 @@
-// Studio photos for the Daam Store leather cases (Muse, 1600×1600). Product shots only: the owner
-// wants no in-hand or lifestyle photos, so 04-lifestyle is left out. detachable-flip and pu-flip-case
-// have none yet: Muse's sets 12 and 13 were slim back cases, not flips, so they were not used.
+// Studio photos for the Daam Store leather cases (Muse, product shots only: the owner wants no
+// in-hand, people or lifestyle photos). Every one of the 13 styles has the same set of angles:
+// back, front, left side, right side, top, bottom, the open cover (cases Muse shot with a cover),
+// a quality close-up and a name close-up. The back shot is the hero (grid card + first slide).
 // Keyed by StoreLeatherCase.slug. Same shape as lib/mock/daam-laptop-images.ts.
 //
-// Planned R2 key convention (bucket served by https://daam-photos.qzm-daam.workers.dev/<key>):
-//   cases/leather/<slug>/0N-<view>.png    e.g. cases/leather/caseme-retro-flip-wallet/01-hero.png
-// `gallery` lists every photo in display order and starts with `hero`. next.config already allows
+// R2 key convention (bucket served by https://daam-photos.qzm-daam.workers.dev/<key>):
+//   cases/leather/<slug>/angles/0N-<view>.png   e.g. cases/leather/pu-flip-case/angles/01-back.png
+// File numbers and gallery order live in lib/store/case-angles.ts. next.config already allows
 // `/cases/**` in images.remotePatterns.
+import { caseAngleSet } from "@/lib/store/case-angles";
 import type { SectionImageSet } from "@/lib/store/section-images";
 
-export const DAAM_LEATHER_IMAGES: Readonly<Record<string, SectionImageSet>> = {
-  "back-card-slot": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/back-card-slot/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/back-card-slot/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/back-card-slot/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/back-card-slot/03-side.png",
-    ],
-  },
-  "booklet-flip-wallet": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/booklet-flip-wallet/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/booklet-flip-wallet/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/booklet-flip-wallet/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/booklet-flip-wallet/03-side.png",
-    ],
-  },
-  "butterfly-flip-wallet": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/butterfly-flip-wallet/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/butterfly-flip-wallet/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/butterfly-flip-wallet/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/butterfly-flip-wallet/03-side.png",
-    ],
-  },
-  "carbon-fibre-booklet": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/carbon-fibre-booklet/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/carbon-fibre-booklet/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/carbon-fibre-booklet/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/carbon-fibre-booklet/03-side.png",
-    ],
-  },
-  "card-slot-wrist-strap": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/card-slot-wrist-strap/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/card-slot-wrist-strap/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/card-slot-wrist-strap/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/card-slot-wrist-strap/03-side.png",
-    ],
-  },
-  "caseme-flip-wallet": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-flip-wallet/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-flip-wallet/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-flip-wallet/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-flip-wallet/03-side.png",
-    ],
-  },
-  "caseme-retro-flip-wallet": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-retro-flip-wallet/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-retro-flip-wallet/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-retro-flip-wallet/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-retro-flip-wallet/03-side.png",
-    ],
-  },
-  "crocodile-grain-back": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/crocodile-grain-back/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/crocodile-grain-back/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/crocodile-grain-back/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/crocodile-grain-back/03-side.png",
-    ],
-  },
-  "gkk-triumph-slim": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/gkk-triumph-slim/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/gkk-triumph-slim/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/gkk-triumph-slim/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/gkk-triumph-slim/03-side.png",
-    ],
-  },
-  "slim-leather-kickstand": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-leather-kickstand/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-leather-kickstand/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-leather-kickstand/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-leather-kickstand/03-side.png",
-    ],
-  },
-  "slim-magsafe-leather": {
-    hero: "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-magsafe-leather/01-hero.png",
-    gallery: [
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-magsafe-leather/01-hero.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-magsafe-leather/02-detail.png",
-      "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-magsafe-leather/03-side.png",
-    ],
-  },
-};
+/** Styles with an open-cover shot (09-open). */
+const WITH_OPEN = [
+  "booklet-flip-wallet",
+  "butterfly-flip-wallet",
+  "carbon-fibre-booklet",
+  "card-slot-wrist-strap",
+  "caseme-flip-wallet",
+  "caseme-retro-flip-wallet",
+  "detachable-flip",
+  "pu-flip-case",
+] as const;
+
+/** Styles shot without a cover (8 angles). */
+const WITHOUT_OPEN = [
+  "back-card-slot",
+  "crocodile-grain-back",
+  "gkk-triumph-slim",
+  "slim-leather-kickstand",
+  "slim-magsafe-leather",
+] as const;
+
+export const DAAM_LEATHER_IMAGES: Readonly<Record<string, SectionImageSet>> = Object.fromEntries([
+  ...WITH_OPEN.map((slug) => [slug, caseAngleSet(`cases/leather/${slug}`, true)] as const),
+  ...WITHOUT_OPEN.map((slug) => [slug, caseAngleSet(`cases/leather/${slug}`, false)] as const),
+]);

@@ -296,6 +296,10 @@
 }
 .ap-browse .mk-browse-q {
   height: 48px;
+}
+/* The box itself (inside the wrapper that holds the model suggestions). */
+.ap-browse .mk-browse-q > input {
+  height: 48px;
   border: 0;
   border-radius: 980px;
   background: #f5f5f7;
@@ -303,7 +307,7 @@
   font-size: 16px;
   box-shadow: none;
 }
-.ap-browse .mk-browse-q:focus-visible {
+.ap-browse .mk-browse-q > input:focus-visible {
   background: #fff;
   box-shadow: 0 0 0 2px var(--color-plum, #2b0f1c);
 }

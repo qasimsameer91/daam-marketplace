@@ -20,6 +20,7 @@ import { ListingCard } from "@/components/daam/listing-card";
 import { EmptyState } from "@/components/daam/empty-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ModelSuggestInput } from "@/components/marketplace/model-suggest-input";
 import {
   Drawer,
   DrawerTrigger,
@@ -277,6 +278,9 @@ export function BrowseClient({
     sort: query.sort || (query.q ? "relevant" : "newest"),
   };
   const results = filterListings(listings, filters, mockNow, models);
+  const listed = new Map<string, number>();
+  for (const l of listings) listed.set(l.model, (listed.get(l.model) ?? 0) + 1);
+  const suggestModels = models.map((m) => ({ ...m, count: listed.get(m.slug) ?? 0 }));
   const update: Update = (values) => {
     void setQuery(values);
   };
@@ -297,12 +301,14 @@ export function BrowseClient({
             centerSearch && "mx-auto max-w-2xl justify-center",
           )}
         >
-          <Input
+          <ModelSuggestInput
             disabled={!ready}
-            aria-label={t("q")}
+            ariaLabel={t("q")}
             placeholder={t("searchPlaceholder")}
             value={query.q}
-            onChange={(e) => update({ q: e.target.value })}
+            onChange={(q) => update({ q })}
+            onPick={(m) => update({ q: "", brand: m.brand, model: m.slug })}
+            models={suggestModels}
             className={cn(
               "mk-browse-q min-w-0 flex-1 basis-40",
               centerSearch && "h-12 basis-full text-base",

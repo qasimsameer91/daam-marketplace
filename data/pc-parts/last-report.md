@@ -1,11 +1,10 @@
-# PC parts price watch — 2026-12-29
+# PC parts price watch — 2026-12-30
 
-Margin: owner's margin tiers. Items checked: 315 of 315. Shop pages that failed: 47.
+Margin: fixed tiers below the first band; from Rs 100,000 +13%, from Rs 300,000 +18%, from Rs 500,000 +25%. Items checked: 0 of 315. Shop pages that failed: 0.
 
-## Market price changes applied (2)
+## Market price changes applied (0)
 
-- GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF 12G: Rs 306,990 → Rs 308,000 (Daam Rs 330,000)
-- GIGABYTE Radeon RX 9070 XT Gaming OC 16G: Rs 304,990 → Rs 309,900 (Daam Rs 331,900)
+- none
 
 ## Held for a person to check: jumped more than 30% (0)
 

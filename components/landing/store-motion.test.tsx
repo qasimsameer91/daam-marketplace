@@ -38,7 +38,7 @@ describe("StoreMotionHero", () => {
     expect(firstEnd).toContain("/motion/lying-ccw/");
     for (const img of container.querySelectorAll("img")) {
       expect(img).toHaveAttribute("alt", "");
-      expect(img.getAttribute("src")).toContain("straight");
+      expect(img.getAttribute("src")).toMatch(/lying-c?cw/);
     }
   });
 

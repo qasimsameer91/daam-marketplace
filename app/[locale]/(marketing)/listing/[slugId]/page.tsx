@@ -11,16 +11,19 @@ import { ContactActions } from "@/components/listing/contact-actions";
 import { CpidBanner } from "@/components/listing/cpid-banner";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { ListingViewBeacon } from "@/components/listing/listing-view-beacon";
+import { MakeOffer } from "@/components/listing/make-offer";
 import { PtaSection } from "@/components/listing/pta-section";
 import { ReportListingDialog } from "@/components/listing/report-listing-dialog";
 import { SellerCard } from "@/components/listing/seller-card";
 import { SpecTable } from "@/components/listing/spec-table";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
+import { canTakeOffers } from "@/lib/domain/offer";
 import { formatPKR } from "@/lib/domain/pricing";
 import { requiresCpidBanner } from "@/lib/domain/pta";
 import { Link, redirect } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
+import { listingThreadId } from "@/lib/listings/offer-thread";
 import {
   brands,
   cities,
@@ -96,6 +99,19 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   const cityName = cityLabel(market, listing);
   const title = `${listing.modelName} · ${listing.variantLabel}`;
   const d = listing.detail;
+  // Marketplace listings only: Daam Store phones have one fixed price and never take offers.
+  const offersOn =
+    !listing.soldByDaam &&
+    !listing.comingSoon &&
+    !listing.unavailable &&
+    canTakeOffers(listing.pricePkr);
+  const offerProps = {
+    threadId: listingThreadId(listing.shortId),
+    model: `${listing.modelName} ${listing.variantLabel}`,
+    askingPkr: listing.pricePkr,
+    negotiable: d.isNegotiable,
+    chatEnabled: d.contact.chat,
+  };
   const images = Array.from({ length: Math.max(d.imageCount, 1) }, (_, i) => ({
     src: listing.gallery?.[i] ?? listing.imageUrl ?? "/phone-preview.svg",
     alt: listing.isDemo
@@ -104,7 +120,9 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   }));
 
   return (
-    <main className="ap ap-pdp ap-listing mx-auto w-full max-w-7xl px-4 pt-6 pb-36 md:px-6 md:pb-16 lg:px-8">
+    <main
+      className={`ap ap-pdp ap-listing mx-auto w-full max-w-7xl px-4 pt-6 md:px-6 md:pb-16 lg:px-8 ${offersOn ? "pb-52" : "pb-36"}`}
+    >
       {LISTING_VIEW_BEACON_ENABLED ? <ListingViewBeacon shortId={listing.shortId} /> : null}
       <JsonLd
         data={productOfferJsonLd({
@@ -228,6 +246,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
           <div className="hidden flex-col gap-2 md:flex">
             <h2 className="text-sm font-semibold">{t("contactTitle")}</h2>
             <ContactActions contact={d.contact} />
+            {offersOn ? <MakeOffer {...offerProps} /> : null}
           </div>
           <ReportListingDialog />
         </div>
@@ -295,7 +314,11 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
         </div>
       </section>
 
-      <ContactActions contact={d.contact} variant="bar" />
+      <ContactActions
+        contact={d.contact}
+        variant="bar"
+        offer={offersOn ? <MakeOffer {...offerProps} variant="bar" /> : undefined}
+      />
     </main>
   );
 }

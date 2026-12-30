@@ -1,5 +1,14 @@
 # Daam project handoff
 
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "offer"): "Make an offer" on marketplace listings (branch `feat/agent-offer`)
+
+- **Owner asked:** listing pages had Chat / WhatsApp / Show number but no way to bid. Added "Make an offer" (marketplace listings only; never Daam Store phones, sold-out or coming-soon items).
+- **Listing page:** outline "Make an offer" button under the contact buttons (desktop) and as a full-width row on top of the mobile sticky contact bar (page bottom padding raised to fit). Disabled with a reason when the seller turned chat off. Dialog: asking price, amount field (`parsePKR`, integer PKR, Rs 1,000–2,000,000, never above asking), quick chips 95% / 90% rounded to Rs 500, live "x% below the asking price", fixed-price note when not negotiable, honest preview note, inline errors.
+- **Send:** stores `{thread, amount, at}` in this tab's sessionStorage (`daam-pending-offer-v1`, 30 min) and opens `/messages/l-<shortId>`, a preview chat for that listing (`lib/listings/offer-thread.ts`); the chat adds the offer once with the existing "preview only, not sent" toast, and the bubble says it is waiting for the seller and nobody was notified. Real sign-in on + signed out: a sign-in prompt linking to `/login?next=/messages/l-<shortId>` (the offer waits in the tab). Demo mode: straight to the preview chat.
+- **Logic:** `lib/domain/offer.ts` (chips, validation, percent below). Strings: `Offer` (en + ur). `ContactActions` got an optional `offer` slot (bar only). No Supabase schema touched.
+- **Checks (my runs):** lint ✓, typecheck ✓, vitest on `lib/domain/offer.test.ts`, `lib/listings/offer-thread.test.ts`, `components/listing/make-offer.test.tsx`, `lib/design/tokens.test.ts`, `lib/auth/user-redirect.test.ts` ✓. Preview checked at 390px (see PR).
+- **Open:** real offers need Phase 8 messaging tables (message kind `offer`, `offer_pkr`, accept/decline by the seller, notifications).
+
 ## 2026-12-30 (11:00) — Claude (Opus 5.5): PC parts margin set by owner
 
 - Owner chose the "close to market" option with his own numbers: market price under Rs 1 lakh keeps the fixed tiers; Rs 1–3 lakh +13%; Rs 3–5 lakh +18%; above Rs 5 lakh +25% (rounded up to Rs 100). `data/pc-parts/config.json` `percent_tiers`; `scripts/price-watch/price_watch.py` `daam_price` (+ `test_price_watch.py`). Repriced offline: 145 of 315 items changed. The daily price watch keeps using it.

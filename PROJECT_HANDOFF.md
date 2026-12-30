@@ -518,3 +518,16 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 - 45 graphics cards had no power data, so the PC build helper could not check a power supply for them. Added `power` (board power) and `psu` (recommended system power) from the chip maker's own spec pages (nvidia.com compare + RTX 30 pages, amd.com product pages): RTX 5090 575/1000 W, 5080 360/850, 5070 Ti 300/750, 5070 250/650, 5060 Ti 180/600, 5060 145/550, 5050 130/550, 3060 170/550, 3050 8GB 130/550, 3050 6GB 70/300; RX 9070 XT 304/750, 9070 220/650, 9070 GRE 220/650, 9060 XT 16GB 160/450, 8GB 150/450, RX 6400 53/350. These are reference-design values; factory-OC cards can draw a little more, and `powerNeed` already adds CPU + 100 W headroom. Edited data/pc-parts/catalogue.json and regenerated lib/mock/daam-pc-parts.ts with `ts_file` from scripts/price-watch/price_watch.py (no price change). Now 72/72 cards give a power estimate.
 - HP Victus 15-FA2392TX was listed under Lenovo: brand set to hp in lib/mock/daam-laptops.ts and data/photo-lists/laptops-missing.csv.
 - PC part photos: Muse delivered all 315 (DAAM-PC-1..8.zip, board daam-pc-parts-photos). DAAM-PC-8 (35 monitors) unpacked in the Cloudflare API sandbox and uploaded to R2 pc/monitor/<slug>/{01-hero,02-detail,03-pedestal}.png; wired in lib/mock/daam-pc-images.ts. DAAM-PC-1..7 (128–233 MB) exceed the sandbox's ~100 MB download limit (the R2 REST API has no range reads), so Muse was asked (same board topic) to re-upload items 001–280 as zips of at most 90 MB named DAAM-PC-S01.. . Wire them the same way when they land.
+
+## 2026-12-30 12:20 PKT — Claude (Opus 5.5, cloud session)
+
+**Changes (PR #36, merged, live):**
+
+- Checkout: long item names (PC parts, laptops) pushed the form to ~650px on phones and cut it off. Grid columns now `minmax(0,1fr)`. Verified in WebKit and Chromium at 393px, en + ur.
+- PTA guide (ur): the detailed CPID badge ran out of its card at 360px; it now wraps.
+- Photos: Muse sets wired — 8 case material swatches (`CASE_MATERIAL_SWATCHES`, R2 `cases/materials/<id>/`), 11 leather styles (`DAAM_LEATHER_IMAGES`, hero/detail/side only), PC parts 281–315 (all 315 now), 4 more laptops (234/235; Dell Latitude "E5430 12th Gen" skipped by Muse — listing name looks wrong, real model is likely Latitude 5430).
+- Owner rule: no in-hand / people / lifestyle photos for cases. Leather 04-lifestyle dropped, scenes strip removed (scene photos stay in R2 `cases/scenes/`, unused), case page hero is now the flat-lay.
+- No leather photos yet for `detachable-flip` and `pu-flip-case` (Muse's sets 12/13 were back cases).
+  **Checks run:** lint, typecheck, vitest (954 pass); full-site scan script `/home/claude/scripts/site_scan.py` (172 page views: 360/1440, en/ur) on live and preview — only remaining hit was the CPID badge, fixed. Scanner now also catches content clipped by `overflow-x: clip` wrappers.
+  **Open:** Muse brief posted on board topic `daam-case-angles` (8 product angles per case: back, front, left, right, top, bottom, quality macro, name close-up; flips + open shot; no hands) — needs Qasim's approval in Muse chat. `/account` is not a route (account lives at `/dashboard`).
+  **Next:** when DAAM-ANGLES-* zips land, ingest and replace leather galleries and add material angle galleries.

@@ -410,3 +410,20 @@ export function alphaBounds(
   if (maxX < 0) return null;
   return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
 }
+
+/** Muse's photoreal shots of people in Pakistan using phones in cases (2400×1600, no text). */
+export const CASE_SCENE_IMAGES: readonly {
+  src: string;
+  key: "lahore" | "cafe" | "campus" | "office";
+}[] = [
+  {
+    src: "https://daam-photos.qzm-daam.workers.dev/cases/scenes/01-lahore-street.png",
+    key: "lahore",
+  },
+  {
+    src: "https://daam-photos.qzm-daam.workers.dev/cases/scenes/02-islamabad-cafe.png",
+    key: "cafe",
+  },
+  { src: "https://daam-photos.qzm-daam.workers.dev/cases/scenes/03-university.png", key: "campus" },
+  { src: "https://daam-photos.qzm-daam.workers.dev/cases/scenes/04-office.png", key: "office" },
+];

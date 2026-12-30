@@ -1,5 +1,5 @@
 // Studio photos for the Daam Store laptops (Muse studio set, served from Cloudflare R2).
-// Keyed by slug. Muse studio sets DAAM-LAPTOPS-1..16, reviewed and uploaded Dec 30 2026 (230 laptops).
+// Keyed by slug. Muse studio sets DAAM-LAPTOPS-1..16, reviewed and uploaded Dec 30 2026 (234 laptops).
 //
 // R2 key convention (bucket served by https://daam-photos.qzm-daam.workers.dev/<key>):
 //   laptops/<brand>/<slug>/0N-<view>.png     e.g. laptops/acer/acer-aspire-lite-15-al15-54p-56lu/01-hero.png
@@ -351,6 +351,15 @@ export const DAAM_LAPTOP_IMAGES: Readonly<Record<string, SectionImageSet>> = {
       "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-13-6-inches-m2-chip-mlxy3/04-pedestal.png",
     ],
   },
+  "apple-macbook-air-13-6-inches-m5-chip-16gb-512gb-ssd": {
+    hero: "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-13-6-inches-m5-chip-16gb-512gb-ssd/01-hero.png",
+    gallery: [
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-13-6-inches-m5-chip-16gb-512gb-ssd/01-hero.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-13-6-inches-m5-chip-16gb-512gb-ssd/02-keyboard.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-13-6-inches-m5-chip-16gb-512gb-ssd/03-profile.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-13-6-inches-m5-chip-16gb-512gb-ssd/04-pedestal.png",
+    ],
+  },
   "apple-macbook-air-13-6-m2-chip-mly43-8-512gb": {
     hero: "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-13-6-m2-chip-mly43-8-512gb/01-hero.png",
     gallery: [
@@ -495,6 +504,15 @@ export const DAAM_LAPTOP_IMAGES: Readonly<Record<string, SectionImageSet>> = {
       "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-air-mxcv3-m3-8-core-chip/04-pedestal.png",
     ],
   },
+  "apple-macbook-neo-13-inch": {
+    hero: "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-neo-13-inch/01-hero.png",
+    gallery: [
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-neo-13-inch/01-hero.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-neo-13-inch/02-keyboard.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-neo-13-inch/03-profile.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-neo-13-inch/04-pedestal.png",
+    ],
+  },
   "apple-macbook-pro-13-3-inches-m1-chip-8gb-ram-256gb-ssd-myd82": {
     hero: "https://daam-photos.qzm-daam.workers.dev/laptops/apple/apple-macbook-pro-13-3-inches-m1-chip-8gb-ram-256gb-ssd-myd82/01-hero.png",
     gallery: [
@@ -601,6 +619,15 @@ export const DAAM_LAPTOP_IMAGES: Readonly<Record<string, SectionImageSet>> = {
       "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-e410m-14-inches-celeron-n4020-4gb-ram-256gb-ssd/02-keyboard.png",
       "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-e410m-14-inches-celeron-n4020-4gb-ram-256gb-ssd/03-profile.png",
       "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-e410m-14-inches-celeron-n4020-4gb-ram-256gb-ssd/04-pedestal.png",
+    ],
+  },
+  "asus-expertbook-b1-502cb-12th-ci5-235u": {
+    hero: "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-expertbook-b1-502cb-12th-ci5-235u/01-hero.png",
+    gallery: [
+      "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-expertbook-b1-502cb-12th-ci5-235u/01-hero.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-expertbook-b1-502cb-12th-ci5-235u/02-keyboard.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-expertbook-b1-502cb-12th-ci5-235u/03-profile.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/asus/asus-expertbook-b1-502cb-12th-ci5-235u/04-pedestal.png",
     ],
   },
   "asus-expertbook-b1402cba-12th-gen-core-i5-8gb-512gb": {
@@ -1330,6 +1357,15 @@ export const DAAM_LAPTOP_IMAGES: Readonly<Record<string, SectionImageSet>> = {
       "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am0073dx-core-ultra-7-255h-rtx-5060-8-gb-16gb-1tb/02-keyboard.png",
       "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am0073dx-core-ultra-7-255h-rtx-5060-8-gb-16gb-1tb/03-profile.png",
       "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am0073dx-core-ultra-7-255h-rtx-5060-8-gb-16gb-1tb/04-pedestal.png",
+    ],
+  },
+  "hp-omen-16-am2013dx-core-ultra-7-356h-16gb-1tb-ssd-rtx-5060-8gb-gaming-laptop": {
+    hero: "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am2013dx-core-ultra-7-356h-16gb-1tb-ssd-rtx-5060-8gb-gaming-laptop/01-hero.png",
+    gallery: [
+      "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am2013dx-core-ultra-7-356h-16gb-1tb-ssd-rtx-5060-8gb-gaming-laptop/01-hero.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am2013dx-core-ultra-7-356h-16gb-1tb-ssd-rtx-5060-8gb-gaming-laptop/02-keyboard.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am2013dx-core-ultra-7-356h-16gb-1tb-ssd-rtx-5060-8gb-gaming-laptop/03-profile.png",
+      "https://daam-photos.qzm-daam.workers.dev/laptops/hp/hp-omen-16-am2013dx-core-ultra-7-356h-16gb-1tb-ssd-rtx-5060-8gb-gaming-laptop/04-pedestal.png",
     ],
   },
   "hp-omen-16-ap0167ax-r9-8940hx-16gb-512gb-rtx-5060-8gb": {

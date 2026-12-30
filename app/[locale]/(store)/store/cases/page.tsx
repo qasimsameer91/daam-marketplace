@@ -8,7 +8,7 @@ import { CaseStudio, type CaseModel } from "@/components/store/case-studio";
 import { getLandingProps } from "@/lib/landing/data";
 import { daamListings } from "@/lib/mock/marketplace";
 import { DAAM_STORE_SPECS } from "@/lib/mock/daam-store-specs";
-import { CASE_HERO_IMAGES, caseTemplateFor } from "@/lib/store/case-images";
+import { CASE_HERO_IMAGES, CASE_SCENE_IMAGES, caseTemplateFor } from "@/lib/store/case-images";
 import { parseMaterial } from "@/lib/store/case-materials";
 import { caseShape } from "@/lib/store/case-shape";
 import { pickHotPhones } from "@/lib/store/hot";
@@ -123,6 +123,29 @@ export default async function CustomCasesPage({
             <CasePopular phones={popular} label={t("popularTitle")} />
           </section>
         ) : null}
+
+        {/* REAL LIFE */}
+        <section className="ap-wrap pt-[clamp(48px,7vw,96px)]" aria-labelledby="case-scenes-title">
+          <h2 id="case-scenes-title" className="text-[clamp(24px,2.6vw,34px)] font-semibold">
+            {t("scenesTitle")}
+          </h2>
+          <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {CASE_SCENE_IMAGES.map((scene) => (
+              <li
+                key={scene.key}
+                className="relative aspect-[3/2] overflow-hidden rounded-[14px] bg-muted"
+              >
+                <Image
+                  src={scene.src}
+                  alt={t(`scenes.${scene.key}`)}
+                  fill
+                  sizes="(min-width: 1024px) 280px, 46vw"
+                  className="object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* STUDIO */}
         <section

@@ -5,57 +5,62 @@ import { CatalogImage } from "@/components/daam/catalog-image";
 import { Link } from "@/lib/i18n/navigation";
 import type { LandingPhone } from "./daam-landing";
 import { pic } from "./landing-pic";
+import { WHY_IMAGES } from "@/lib/landing/store-motion";
 import { StoreExtrasLazy } from "./store-extras-lazy";
+import { StoreMotionHero } from "./store-motion-hero";
 import "./store-home.css";
+import "./store-motion.css";
 
 interface Props {
   phones: LandingPhone[];
   brands: { slug: string; name: string; image?: string }[];
-  /** Muse's full-bleed scenes for the four "why Daam" tabs, in tab order. */
-  highlightImages?: string[];
   /** The store's own sections (tiles and the full catalogue), placed right after the brands. */
   children?: ReactNode;
 }
 
 /**
- * Daam Store home, built for buying: the title with the row of models, one still hero picture
- * and headline, the brands, then the store's tiles and catalogue. Nothing here needs an
- * animation library or WebGL. The lineup and "why Daam" picture sections sit under the
- * catalogue and load only when the shopper scrolls near them.
+ * Daam Store home, built for buying: the title with the row of models, the headline with phones
+ * scattered round it (they glide in and drift away on scroll, store-motion-hero.tsx), the
+ * brands, then the store's tiles and catalogue. No animation library or WebGL. The lineup and
+ * "why Daam" picture sections sit under the catalogue and load only when the shopper scrolls
+ * near them.
  */
-export async function StoreHome({ phones, brands, highlightImages, children }: Props) {
+export async function StoreHome({ phones, brands, children }: Props) {
   const t = await getTranslations("Landing");
+  const tMotion = await getTranslations("StoreMotion");
   const tLaptops = await getTranslations("StoreLaptops");
   const tCase = await getTranslations("CaseStudio");
   const tPc = await getTranslations("StorePc");
   const shopHref = "/store#all-phones";
-  const heroPhone = phones.find((p) => p.renders?.front) ?? phones[0];
-  const heroImage = heroPhone ? pic(heroPhone) : "";
 
   const highlights = [
     {
       k: t("ch1k"),
       h: t("ch1h"),
       p: t("ch1p"),
-      img: highlightImages?.[0] ?? (phones[0] ? pic(phones[0], "front") : ""),
+      img: WHY_IMAGES[0],
+      alt: tMotion("whyAltSealed"),
     },
     {
       k: t("ch2k"),
       h: t("ch2h"),
       p: t("ch2p"),
-      img: highlightImages?.[1] ?? (phones[2] ? pic(phones[2], "front") : ""),
+      img: WHY_IMAGES[1],
+      alt: tMotion("whyAltPta"),
     },
     {
       k: t("ch3k"),
       h: t("ch3h"),
       p: t("ch3p"),
-      img: highlightImages?.[2] ?? (phones[1] ? pic(phones[1], "back") : ""),
+      img: WHY_IMAGES[2],
+      alt: tMotion("whyAltPrice"),
     },
     {
       k: t("ch4k"),
       h: t("ch4h"),
       p: t("ch4p"),
-      img: highlightImages?.[3] ?? (phones[0] ? pic(phones[0], "side") : ""),
+      img: WHY_IMAGES[3],
+      alt: tMotion("whyAltBacked"),
     },
   ];
 
@@ -125,9 +130,10 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
           </ul>
         </header>
 
-        {/* HERO: one still picture and the headline */}
+        {/* HERO: the headline, with phones scattered round it */}
         <section className="ap-wrap" aria-labelledby="ap-hero-title">
-          <div className="ap-hero ap-hero-still">
+          <div className="ap-hero sm-hero">
+            <StoreMotionHero />
             <div className="ap-hero-copy">
               <h2 id="ap-hero-title" className="ap-h2">
                 {t("h1a")} <span className="ap-grey">{t("h1b")}</span>
@@ -142,22 +148,6 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
                 </Link>
               </div>
             </div>
-            {heroImage ? (
-              <div
-                className="ap-hero-pic"
-                data-photo={heroPhone?.renders?.front ? undefined : true}
-                aria-hidden
-              >
-                <CatalogImage
-                  src={heroImage}
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 760px) 78vw, 520px"
-                  className="object-contain"
-                />
-              </div>
-            ) : null}
           </div>
         </section>
 
@@ -208,7 +198,7 @@ export async function StoreHome({ phones, brands, highlightImages, children }: P
             image: pic(p, "lineup"),
           }))}
           highlights={highlights}
-          scenes={highlightImages?.length === 4}
+          scenes
           text={{
             lineupTitle: t("lineupTitle"),
             lineupAll: t("lineupAll"),

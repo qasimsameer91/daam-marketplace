@@ -1,0 +1,341 @@
+/* Daam Store home motion (/store): phones scattered round the hero that glide in from the edges
+   and drift away on scroll, and phones rising into the "Best prices" / "Which phone?" tiles.
+   Only transform and opacity move. Scroll-linked parts use CSS scroll-driven animations where
+   the browser has them; store-motion-hero.tsx / store-motion-tile.tsx cover the rest.
+   Reduced motion (OS setting or the site's data-reduced-motion toggle): everything in place. */
+
+.sm-hero,
+.sm-tile-art {
+  --sm-dir: 1;
+  --sm-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+[dir="rtl"] :is(.sm-hero, .sm-tile-art) {
+  --sm-dir: -1;
+}
+
+/* ---------- Hero frame: copy in the middle, phones round it ---------- */
+.ap-store-home .ap-hero.sm-hero {
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr;
+  min-height: clamp(600px, 74svh, 700px);
+  isolation: isolate;
+}
+.sm-hero .ap-hero-copy {
+  z-index: 2;
+  max-width: 560px;
+  padding: 56px 0;
+  text-align: center;
+}
+.sm-hero .ap-hero-copy .ap-grey {
+  display: block;
+}
+.sm-hero .ap-lead {
+  margin-inline: auto;
+}
+.sm-hero .ap-ctas {
+  justify-content: center;
+}
+
+.sm-hero-phones {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sm-ph {
+  --sgn: calc(var(--sx) * var(--sm-dir));
+  position: absolute;
+  top: var(--y);
+  width: var(--w);
+}
+.sm-ph:is(.sm-ph-1, .sm-ph-3, .sm-ph-5, .sm-ph-7) {
+  --sx: -1;
+  inset-inline-start: var(--x);
+}
+.sm-ph:is(.sm-ph-2, .sm-ph-4, .sm-ph-6, .sm-ph-8) {
+  --sx: 1;
+  inset-inline-end: var(--x);
+}
+.sm-ph-img {
+  position: relative;
+  width: 100%;
+  rotate: calc(var(--r) * var(--sm-dir));
+}
+.sm-ph-img img {
+  filter: drop-shadow(0 22px 22px rgb(29 29 31 / 0.16));
+}
+
+/* Desktop: four phones down each side, partly off the hero's edges, clear of the copy. */
+.sm-ph-1 {
+  --i: 0;
+  --x: 6%;
+  --y: 5%;
+  --w: 12.5%;
+  --r: -8deg;
+}
+.sm-ph-2 {
+  --i: 1;
+  --x: 7%;
+  --y: 7%;
+  --w: 11%;
+  --r: 9deg;
+}
+.sm-ph-3 {
+  --i: 2;
+  --x: -3.5%;
+  --y: 40%;
+  --w: 14%;
+  --r: 11deg;
+}
+.sm-ph-4 {
+  --i: 3;
+  --x: -4%;
+  --y: 34%;
+  --w: 13.5%;
+  --r: -12deg;
+}
+.sm-ph-5 {
+  --i: 4;
+  --x: 13%;
+  --y: 66%;
+  --w: 10%;
+  --r: -5deg;
+}
+.sm-ph-6 {
+  --i: 5;
+  --x: 12%;
+  --y: 64%;
+  --w: 12%;
+  --r: 7deg;
+}
+.sm-ph-7 {
+  --i: 6;
+  --x: 19.5%;
+  --y: -9%;
+  --w: 8.5%;
+  --r: 14deg;
+}
+.sm-ph-8 {
+  --i: 7;
+  --x: -3%;
+  --y: 82%;
+  --w: 13%;
+  --r: -10deg;
+}
+
+/* Phones and tablets: the copy fills the width, so the phones sit in a band above it and a band
+   below it, peeking in from the edges. Only five show; the others never download. */
+@media (max-width: 1023px) {
+  .ap-store-home .ap-hero.sm-hero {
+    min-height: 0;
+  }
+  .sm-hero .ap-hero-copy {
+    max-width: 640px;
+    padding: clamp(150px, 40vw, 230px) clamp(22px, 5vw, 40px) clamp(190px, 50vw, 290px);
+  }
+  .sm-ph[data-desktop-only] {
+    display: none;
+  }
+  .sm-ph {
+    top: auto;
+    bottom: auto;
+  }
+  .sm-ph-1 {
+    --x: -5%;
+    --w: 27%;
+    --r: -12deg;
+    top: -3%;
+  }
+  .sm-ph-2 {
+    --x: -4%;
+    --w: 24%;
+    --r: 11deg;
+    top: -2%;
+  }
+  .sm-ph-3 {
+    --x: -7%;
+    --w: 28%;
+    --r: 12deg;
+    bottom: -4%;
+  }
+  .sm-ph-6 {
+    --x: -6%;
+    --w: 28%;
+    --r: -10deg;
+    bottom: -3%;
+  }
+  .sm-ph.sm-ph-8 {
+    --sx: -1;
+    inset-inline-end: auto;
+    inset-inline-start: 37%;
+    --w: 25%;
+    --r: 4deg;
+    bottom: -8%;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sm-ph:not([data-desktop-only]) {
+    --w: 19%;
+  }
+  .sm-ph.sm-ph-8 {
+    inset-inline-start: 40%;
+  }
+}
+
+/* ---------- Hero motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Glide in from the edge once the picture is in (data-in); never stays hidden past 4s. */
+  .sm-ph-in:not([data-reduced-motion="true"] *) {
+    opacity: 0;
+    transform: translateX(calc(var(--sgn) * 90%));
+    transition:
+      opacity 500ms var(--sm-ease),
+      transform 500ms var(--sm-ease);
+    transition-delay: calc(var(--i) * 30ms);
+    animation: sm-show 1ms 4s forwards;
+  }
+  .sm-ph-in[data-in]:not([data-reduced-motion="true"] *) {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sm-show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Drift outward and fade as the hero scrolls away. */
+@keyframes sm-drift {
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--sgn) * 45%), -12%);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The hero is the first thing on the page: drift over the first 80vh of scrolling
+       (HERO_DRIFT_VIEWPORTS in lib/landing/store-motion.ts). */
+    .sm-ph:not([data-reduced-motion="true"] *) {
+      animation: sm-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 80vh;
+    }
+  }
+}
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* --sm-p (0–1) is set on scroll by store-motion-hero.tsx (heroDriftProgress). */
+    .sm-ph:not([data-reduced-motion="true"] *) {
+      opacity: calc(1 - var(--sm-p, 0));
+      transform: translate(calc(var(--sgn) * 45% * var(--sm-p, 0)), calc(-12% * var(--sm-p, 0)));
+    }
+  }
+}
+
+/* ---------- Tiles: phones rising into "Best prices" and "Which phone?" ---------- */
+.sm-tile-art {
+  position: absolute;
+  inset: 42% 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.sm-tp {
+  --sgn: calc(var(--sx, 0) * var(--sm-dir));
+  position: absolute;
+  bottom: var(--b);
+  inset-inline-start: var(--x);
+  width: var(--w);
+}
+.sm-tp-img {
+  position: relative;
+  width: 100%;
+  rotate: calc(var(--r, 0deg) * var(--sm-dir));
+}
+.sm-tp-img img {
+  filter: drop-shadow(0 24px 24px rgb(29 29 31 / 0.18));
+}
+/* Best prices: the iPhone comes in from the start side and ends higher; the Galaxy from the end. */
+.sm-tile-art[data-kind="budget"] .sm-tp-1 {
+  --i: 0;
+  --sx: -1;
+  --x: 12%;
+  --w: 38%;
+  --b: -8%;
+  --r: -4deg;
+  z-index: 2;
+}
+.sm-tile-art[data-kind="budget"] .sm-tp-2 {
+  --i: 1;
+  --sx: 1;
+  --x: 46%;
+  --w: 40%;
+  --b: -30%;
+  --r: 5deg;
+  z-index: 1;
+}
+/* Which phone?: one phone up the middle. */
+.sm-tile-art[data-kind="finder"] .sm-tp-1 {
+  --i: 0;
+  --x: 32%;
+  --w: 36%;
+  --b: -20%;
+}
+@media (max-width: 760px) {
+  /* fix-store.css puts the picture in the bottom --tile-img of the tile on phones. */
+  #store-content .ap-store-tiles .sm-tile-art,
+  .ap-store-tiles .sm-tile-art {
+    inset: auto 0 0;
+    height: var(--tile-img, 260px);
+  }
+  .sm-tile-art[data-kind="budget"] .sm-tp-1 {
+    --x: 15%;
+    --w: 34%;
+    --b: -6%;
+  }
+  .sm-tile-art[data-kind="budget"] .sm-tp-2 {
+    --x: 48%;
+    --w: 36%;
+    --b: -26%;
+  }
+  .sm-tile-art[data-kind="finder"] .sm-tp-1 {
+    --x: 34%;
+    --w: 32%;
+    --b: -12%;
+  }
+}
+
+@keyframes sm-rise {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--sgn) * 18%), 60%);
+  }
+}
+@supports (animation-timeline: view()) {
+  .sm-tile-art {
+    view-timeline: --sm-tile block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sm-tp:not([data-reduced-motion="true"] *) {
+      animation: sm-rise linear both;
+      animation-timeline: --sm-tile;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+/* No scroll-driven animations: store-motion-tile.tsx arms the tile below the fold and lets the
+   phones rise once (500ms) when it shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .sm-tile-art[data-fallback] .sm-tp:not([data-reduced-motion="true"] *) {
+    transition:
+      opacity 500ms var(--sm-ease),
+      transform 500ms var(--sm-ease);
+    transition-delay: calc(var(--i, 0) * 30ms);
+  }
+  .sm-tile-art[data-fallback="armed"] .sm-tp:not([data-reduced-motion="true"] *) {
+    opacity: 0;
+    transform: translate(calc(var(--sgn) * 18%), 60%);
+  }
+}

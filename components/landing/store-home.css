@@ -1,21 +1,5 @@
-/* Daam Store home (/store): a short, still hero with one picture, so the catalogue comes up
-   fast. Scoped to .ap-store-home; the /landing page keeps its own floating-phone hero. */
-.ap-store-home .ap-hero.ap-hero-still {
-  min-height: min(520px, 68svh);
-}
-.ap-store-home .ap-hero-pic {
-  position: relative;
-  min-height: 300px;
-  margin: 8px auto 0;
-  width: min(72%, 520px);
-}
-.ap-store-home .ap-hero-pic img {
-  filter: drop-shadow(0 30px 28px rgb(29 29 31 / 0.16));
-}
-.ap-store-home .ap-hero-pic[data-photo] img {
-  mix-blend-mode: multiply;
-  filter: brightness(1.11) contrast(1.06);
-}
+/* Daam Store home (/store). The hero's phones and their motion live in store-motion.css;
+   the /landing page keeps its own floating-phone hero. */
 
 /* Sections loaded below the catalogue fade in once, unless motion is reduced. */
 @media (prefers-reduced-motion: no-preference) {
@@ -31,11 +15,5 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@media (max-width: 760px) {
-  .ap-store-home .ap-hero-pic {
-    width: 78%;
-    min-height: 260px;
   }
 }

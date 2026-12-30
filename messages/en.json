@@ -3507,5 +3507,11 @@
       "errorBody": "Something went wrong on our side. Please try again.",
       "retry": "Try again"
     }
+  },
+  "StoreMotion": {
+    "whyAltSealed": "A sealed white phone box with a lime Daam seal on its corner.",
+    "whyAltPta": "A phone standing upright under full 5G signal bars.",
+    "whyAltPrice": "A phone beside a dark price tag marked Rs.",
+    "whyAltBacked": "A phone beside a shield with a tick: sold and backed by Daam."
   }
 }

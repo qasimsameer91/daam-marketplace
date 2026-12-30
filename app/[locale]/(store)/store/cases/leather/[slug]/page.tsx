@@ -7,6 +7,7 @@ import { LeatherIcon } from "@/components/store/leather-icon";
 import { LeatherPurchase } from "@/components/store/leather-purchase";
 import { SectionProductPage } from "@/components/store/section-product-page";
 import { formatPKR } from "@/lib/domain/pricing";
+import { cardImage } from "@/lib/store/card-image";
 import { isAppLocale } from "@/lib/i18n/routing";
 import { daamListings } from "@/lib/mock/marketplace";
 import { productOfferJsonLd } from "@/lib/seo/json-ld";
@@ -122,7 +123,7 @@ export default async function LeatherCasePage({
       slug={c.slug}
       name={c.name}
       href={href}
-      image={photos[0] ?? null}
+      image={cardImage(photos[0])}
       fits={fits}
       modelGroups={modelGroups}
       priceFrom={min}

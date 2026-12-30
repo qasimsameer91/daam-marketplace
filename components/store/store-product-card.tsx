@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Check, Clock, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { Link } from "@/lib/i18n/navigation";
 import { storeReveal } from "@/lib/store/motion";
 import { cn } from "@/lib/utils";
@@ -17,8 +18,12 @@ export interface StoreCardItem {
   available: boolean;
   /** Not stocked yet: "Will be available soon" instead of "Not available". */
   comingSoon: boolean;
+  /**
+   * Card photo: `cardImage()` of the hero (a background-free cut-out when one exists), resolved
+   * on the server. Product pages keep the original photos.
+   */
   image: string | null;
-  /** Second angle, shown on hover or a long press. */
+  /** Second angle (original photo), shown on hover or a long press. */
   image2?: string | null;
 }
 
@@ -67,10 +72,9 @@ export function StoreProductCard({
         className="store-wipe relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border bg-sand text-[26px] text-ink/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {item.image ? (
-          <CatalogImage
+          <CardPhoto
             src={item.image}
             alt={item.name}
-            fill
             loading="lazy"
             sizes="(min-width: 1024px) 25vw, 50vw"
             className="store-photo object-cover"

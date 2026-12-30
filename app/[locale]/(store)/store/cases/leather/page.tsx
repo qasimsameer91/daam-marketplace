@@ -5,6 +5,7 @@ import { LeatherGrid, type LeatherGridItem } from "@/components/store/leather-gr
 import { LeatherHome } from "@/components/store/leather-home";
 import { StoreCardSkeleton } from "@/components/store/store-card-skeleton";
 import { formatPKR } from "@/lib/domain/pricing";
+import { cardImage } from "@/lib/store/card-image";
 import {
   LEATHER_BRAND_ORDER,
   LEATHER_PILL_FACETS,
@@ -45,7 +46,7 @@ export default async function LeatherCasesPage() {
       priceLabel: min === max ? formatPKR(min) : t("fromPrice", { price: formatPKR(min) }),
       available: leatherAvailable(c),
       comingSoon: false,
-      image: photos?.hero ?? null,
+      image: cardImage(photos?.hero),
       image2: photos?.gallery[1] ?? null,
       specs: [
         t(`opt.style.${c.style}`),

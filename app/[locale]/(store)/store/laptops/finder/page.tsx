@@ -24,6 +24,7 @@ import {
 import { BRAND_NAMES, laptopHref } from "@/lib/store/laptops";
 import { laptopCardSpecs } from "@/lib/store/section-facets";
 import { laptopImage } from "@/lib/store/section-images";
+import { cardImage } from "@/lib/store/card-image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("LaptopFinder");
@@ -89,7 +90,7 @@ export default async function LaptopFinderPage({
     priceLabel: formatPKR(laptop.price),
     available: laptop.available,
     comingSoon: false,
-    image: laptopImage(laptop.slug),
+    image: cardImage(laptopImage(laptop.slug)),
     specs: laptopCardSpecs(laptop),
     reason: reasonText(t, reason),
   }));

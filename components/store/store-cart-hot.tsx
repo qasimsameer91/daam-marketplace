@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { daamListings } from "@/lib/mock/marketplace";
+import { cardImage } from "@/lib/store/card-image";
 import { pickHotPhones } from "@/lib/store/hot";
 import { storeStagger } from "@/lib/store/motion";
 import { getTrendingSlugs } from "@/lib/store/trending";
@@ -18,7 +19,7 @@ export async function StoreCartHot() {
       name: l.modelName,
       price: l.pricePkr,
       available: !l.unavailable,
-      image: l.imageUrl,
+      image: cardImage(l.imageUrl),
     })),
     trending,
     4,
@@ -43,10 +44,9 @@ export async function StoreCartHot() {
             >
               <span className="relative aspect-square overflow-hidden border-b border-border bg-sand">
                 {p.image ? (
-                  <CatalogImage
+                  <CardPhoto
                     src={p.image}
                     alt={p.name}
-                    fill
                     sizes="(min-width: 768px) 25vw, 50vw"
                     className="store-photo object-cover"
                   />

@@ -22,6 +22,8 @@ export const CATALOG_WIDTHS = [480, 960] as const;
  */
 export function catalogPhotoUrl(src: string, width: number): string {
   if (!src.startsWith(CATALOG_PHOTO_BASE) || !src.endsWith(".webp")) return src;
+  // Card cut-outs (`.cut.webp`) have no w480/w960 copies.
+  if (src.endsWith(".cut.webp")) return src;
   const size = CATALOG_WIDTHS.find((w) => width <= w);
   return size ? `${CATALOG_PHOTO_BASE}w${size}/${src.slice(CATALOG_PHOTO_BASE.length)}` : src;
 }

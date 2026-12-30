@@ -1,5 +1,14 @@
 # Daam project handoff
 
+## 2026-12-30 (evening) — Claude (Opus 5.5, subagent "motion"): store home motion v2 after the owner's iPhone review (branch `feat/agent-motion`, PR #46)
+
+- **Why it looked still:** the hero box and the tile cards used `overflow: hidden`, which makes them scroll containers; CSS `view()` timelines inside them attached to those boxes (which never scroll) and froze. Now `overflow: clip` (hidden kept as the fallback), so the timelines follow the page scroll. Checked with WebKit and Chromium by reading positions at each scroll step.
+- **Hero:** straight backs only, 0°: A01, S1, S4, S2, S3, A03, A04, A08 (`HERO_PHONES`, alternating start/end columns, colours mixed). A column down each side, a third of each phone off the edge, columns half a row apart. Desktop shows 8 (4 rows); phones/tablets 6 (3 rows; desktop-only pictures only load on wide screens). Each phone slides in from its side by its own scroll position (`cover 15%–42%`), one after another, stays, reverses on scroll up.
+- **Best prices:** straight B01/B02 start below the card's bottom edge and rise into place as the card crosses the screen (`cover 10%–55%` of the picture area); iPhone ends higher.
+- **Which phone?:** Muse's F1 (straight front, 1129x2400), 76% of the card width on phones, top just under "Ask Phone Doctor", rising the same way.
+- Fallback without CSS scroll timelines: `driveScrollProgress` sets `--sm-p` per box from its position on every scroll frame (same maths, `rangeProgress` in `lib/landing/store-motion.ts`). Forced-fallback WebKit run gave the same numbers as the CSS path.
+- **Checks (my runs):** eslint ✓, tsc ✓, `vitest run lib/landing/store-motion.test.ts components/landing/store-motion.test.tsx` ✓ (15). Local production build (`next build --webpack` with temporary `@tailwindcss/postcss`, reverted) on :3200: WebKit + Chromium, en + ur, 360/390/1440px, reduced motion (all in place), no sideways overflow. Video: `/home/claude/r2/local/motion-v2.mp4` (WebKit frames, 390x844).
+
 ## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "motion"): store home motion (branch `feat/agent-motion`)
 
 - **Owner asked (drawn on /en/store screenshots):** phones scattered round the hero that glide in and drift away on scroll; B01/B02 rising into "Best prices"; C01 rising into "Which phone?"; W1–W4 for the "Why buy from Daam" tabs.

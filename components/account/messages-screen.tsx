@@ -209,19 +209,28 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
                       <span className="size-1.5 rounded-full bg-live" />
                       {t("online")}
                     </span>
-                  ) : thread.lastSeenMinutes === null ? (
-                    <span>{o("chat.asking", { price: formatPKR(listing.pricePkr) })}</span>
-                  ) : (
+                  ) : thread.lastSeenMinutes === null ? null : (
                     <span>
                       {thread.lastSeenMinutes < 60
                         ? t("lastSeenMinutes", { count: thread.lastSeenMinutes })
                         : t("lastSeenHours", { count: Math.round(thread.lastSeenMinutes / 60) })}
                     </span>
                   )}
-                  <span className="opacity-40">·</span>
-                  <Link href={listing.href} className="truncate underline underline-offset-2">
+                  {thread.lastSeenMinutes === null ? null : <span className="opacity-40">·</span>}
+                  <Link
+                    href={listing.href}
+                    className="min-w-0 truncate underline underline-offset-2"
+                  >
                     {listing.modelName}
                   </Link>
+                  {thread.fromListing ? (
+                    <>
+                      <span className="opacity-40">·</span>
+                      <span className="shrink-0 whitespace-nowrap">
+                        {o("chat.asking", { price: formatPKR(listing.pricePkr) })}
+                      </span>
+                    </>
+                  ) : null}
                 </p>
               </div>
               <Button
@@ -334,7 +343,8 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
                   )}
                 </div>
               ))}
-              {threadMessages.length > 0 ? (
+              {/* No "sent/seen" tick in a listing preview thread: nothing is sent there. */}
+              {threadMessages.length > 0 && !thread.fromListing ? (
                 <p className="ms-auto flex items-center gap-1 pe-1 text-[11px] text-muted-foreground">
                   {thread.online ? (
                     <CheckCheck aria-hidden className="size-3.5 text-live" />

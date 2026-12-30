@@ -108,7 +108,7 @@ export function MakeOffer({
         disabled={!chatEnabled}
         title={chatEnabled ? undefined : t("chatOff")}
         onClick={() => setOpen(true)}
-        className={cn("w-full border-ink", bar && "min-w-0", className)}
+        className={cn("w-full bg-sand hover:bg-mist", bar && "min-w-0", className)}
       >
         <HandCoins aria-hidden />
         <span className="truncate">{t("button")}</span>

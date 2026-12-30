@@ -13,7 +13,9 @@ import {
   materialById,
   materialSwatch,
   parseMaterial,
+  renderLayers,
   seededRandom,
+  CASE_RENDER_LAYERS,
 } from "./case-materials";
 
 describe("case materials", () => {
@@ -152,6 +154,34 @@ describe("case materials", () => {
         expect(msgs.materials[m.id]?.desc).toBeTruthy();
         for (const c of m.colours) expect(msgs.colours[c]).toBeTruthy();
       }
+    }
+  });
+
+  it("gives render layers only for safe image links, and none for a missing material", () => {
+    const layers = {
+      leather: {
+        texture: "https://daam-photos.qzm-daam.workers.dev/cases/render/T-leather.png",
+        lighting: " https://daam-photos.qzm-daam.workers.dev/cases/render/L-leather.png ",
+      },
+      carbon: { texture: "http://x.test/T.png", lighting: "https://x.test/L.gif" },
+      wood: { texture: "not a url" },
+    };
+    expect(renderLayers("leather", layers)).toEqual({
+      texture: "https://daam-photos.qzm-daam.workers.dev/cases/render/T-leather.png",
+      lighting: "https://daam-photos.qzm-daam.workers.dev/cases/render/L-leather.png",
+    });
+    expect(renderLayers("carbon", layers)).toEqual({ texture: null, lighting: null });
+    expect(renderLayers("wood", layers)).toEqual({ texture: null, lighting: null });
+    expect(renderLayers("clear", layers)).toEqual({ texture: null, lighting: null });
+  });
+
+  it("lists Muse's layers for every material, all valid", () => {
+    expect(Object.keys(CASE_RENDER_LAYERS).sort()).toEqual([...CASE_MATERIAL_IDS].sort());
+    for (const [id, entry] of Object.entries(CASE_RENDER_LAYERS)) {
+      expect(CASE_MATERIAL_IDS).toContain(id);
+      const got = renderLayers(id as (typeof CASE_MATERIAL_IDS)[number]);
+      if (entry?.texture) expect(got.texture).not.toBeNull();
+      if (entry?.lighting) expect(got.lighting).not.toBeNull();
     }
   });
 });

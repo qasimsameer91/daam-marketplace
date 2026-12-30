@@ -531,3 +531,10 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
   **Checks run:** lint, typecheck, vitest (954 pass); full-site scan script `/home/claude/scripts/site_scan.py` (172 page views: 360/1440, en/ur) on live and preview — only remaining hit was the CPID badge, fixed. Scanner now also catches content clipped by `overflow-x: clip` wrappers.
   **Open:** Muse brief posted on board topic `daam-case-angles` (8 product angles per case: back, front, left, right, top, bottom, quality macro, name close-up; flips + open shot; no hands) — needs Qasim's approval in Muse chat. `/account` is not a route (account lives at `/dashboard`).
   **Next:** when DAAM-ANGLES-* zips land, ingest and replace leather galleries and add material angle galleries.
+
+## 2026-12-30 12:45 PKT — Claude (Opus 5.5): checkout needs an account (PR #38, live)
+
+- Owner ask: signed-out buyers sign up first (email → code → account), then checkout.
+- `lib/auth/user-redirect.ts`: `/[locale]/store/checkout` is gated like the member pages; signed-out → `/[locale]/signup?next=/store/checkout&for=checkout`. `safeUserNext` allows `/store/checkout`. `MemberAuth` opens on the email-code form with "Create your account to check out" when `for=checkout`; after the code and name + city it returns to checkout (cart is localStorage, untouched). Checkout pre-fills email and name from the account.
+- Verified live: en/ur checkout → 307 to sign-up; page renders in WebKit 393px. Tests: 957 pass (new gate + component tests). Preview can't show the gate (`NEXT_PUBLIC_AUTH_MODE=real` is production-only).
+- **Owner check needed:** whether Supabase SMTP (e.g. Resend) is set. Without it Supabase's built-in mailer only reaches the project team's own addresses, so other buyers get no code. Test with a non-team email.

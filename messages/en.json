@@ -3109,7 +3109,7 @@
     "switcherLabel": "Part categories"
   },
   "CaseHome": {
-    "heroAlt": "A phone in a custom floral case with a name printed on it",
+    "heroAlt": "Three phones in custom cases on a table: a family photo, a mountain lake, and a red case with a name",
     "heroA": "Your photo. Your name.",
     "heroB": "Made for your exact phone.",
     "lead": "Design a case in a minute and see it on your own phone model as you go.",
@@ -3127,14 +3127,7 @@
     "studioTitle": "Design your case",
     "empty": "No phones to design for right now. Please check back soon.",
     "leatherTitle": "Premium leather cases",
-    "leatherText": "Ready-made leather and flip wallet cases for your exact phone, from Rs 2,500.",
-    "scenesTitle": "Daam cases in real life",
-    "scenes": {
-      "lahore": "Friends on a Lahore street checking their phones in custom cases",
-      "cafe": "Friends at an Islamabad cafe with their phones in custom cases",
-      "campus": "Students on a university campus using phones in custom cases",
-      "office": "Colleagues in an office with their phones in custom cases"
-    }
+    "leatherText": "Ready-made leather and flip wallet cases for your exact phone, from Rs 2,500."
   },
   "LeatherCases": {
     "title": "Leather cases",

@@ -14,6 +14,7 @@ import { brands, daamListings } from "@/lib/mock/marketplace";
 import { cardSpecsFor } from "@/lib/store/card-specs";
 import { cardImage } from "@/lib/store/card-image";
 import { getTrendingSlugs } from "@/lib/store/trending";
+import { storeCounts } from "@/lib/store/store-counts";
 import { storeFacets } from "@/lib/store/facets";
 import { activeFilterCount, parseFilters, parseSort } from "@/lib/store/filters";
 
@@ -62,7 +63,7 @@ export default async function StoreHomePage({ searchParams }: PageProps<"/[local
     specs: cardSpecsFor(l.modelName),
     facets: storeFacets(l.modelName),
   }));
-  const inStock = phones.filter((p) => p.available).length;
+  const { inStock } = storeCounts(phones);
 
   const TILE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/store/";
   const tiles: {

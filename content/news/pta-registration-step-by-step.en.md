@@ -7,7 +7,7 @@ slug: pta-registration-step-by-step
 
 # PTA Registration Step by Step: The Official DIRBS Method
 
-If you buy a phone from outside Pakistan, or an imported phone inside Pakistan, check one thing first: is it registered with PTA or not? PTA means Pakistan Telecommunication Authority. DIRBS is the system PTA uses to register mobile devices and block unregistered ones. If a phone is not registered in DIRBS, its SIM may stop working in Pakistan after the allowed time.
+If you buy a phone from outside Pakistan, or an imported phone inside Pakistan, check one thing first: is it registered with PTA or not? PTA means Pakistan Telecommunication Authority. DIRBS is the system PTA uses to register mobile devices and block unregistered ones. If a phone is not registered in DIRBS, it may stop working on Pakistani networks after the allowed time.
 
 This guide from Pakfon explains the official method only, in simple words. There is no shortcut and no unofficial trick here. The official way is through the PTA website and the DIRBS portal, and you can check your phone status by sending an SMS to 8484.
 
@@ -19,13 +19,13 @@ If the IMEI is not registered, or tax is not paid, the device can be marked non-
 
 ## The Only Official Ways
 
-There are only official channels for this work. The PTA website gives information and links for device registration. The DIRBS portal is where you create an account, enter device details and complete registration. The SMS service on 8484 lets you check an IMEI: send the IMEI number in a message to 8484 and you get a reply about that device's status.
+Use only the official channels for this work. The PTA website gives information and links for device registration. The DIRBS portal is where you create an account, enter device details and complete registration. The SMS service on 8484 lets you check an IMEI: send the IMEI number in a message to 8484 and you get a reply about that device's status.
 
 If someone offers another way and calls it official, be careful. A shop, a website or a person on social media cannot give PTA approval by themselves. Only registration in DIRBS through the official PTA system counts as PTA approval.
 
 ## Before You Start
 
-Keep your phone with you. Dial *#06# to see the IMEI on screen. The number shown by *#06# is safest. Write down every IMEI carefully; one wrong digit can give a wrong result.
+Keep your phone with you. Dial `*#06#` to see the IMEI on screen. The number shown by `*#06#` is safest. Write down every IMEI carefully; one wrong digit can give a wrong result.
 
 Keep your CNIC ready, because the DIRBS portal asks for personal details. If you brought the phone from abroad, keep your passport and travel details ready. If you bought it in Pakistan, keep the receipt safe.
 

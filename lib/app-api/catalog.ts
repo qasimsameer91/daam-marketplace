@@ -255,9 +255,10 @@ export function listingDetail(slugId: string, now: Date): ListingDetail | null {
     colorName: d.colorName,
     storageGb: l.storage,
     ramGb: l.ram,
-    screen: d.screen,
-    body: d.body,
-    boxStatus: d.boxStatus,
+    // The app API serves the sample catalogue only, where these are always set; "" never ships.
+    screen: d.screen ?? "",
+    body: d.body ?? "",
+    boxStatus: d.boxStatus ?? "",
     accessories: [...d.accessories],
     warranty: { type: d.warranty.type, monthsLeft: d.warranty.monthsLeft },
     repairs: [...d.repairs],

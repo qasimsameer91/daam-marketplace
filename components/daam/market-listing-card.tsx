@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { FlaskConical } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { CatalogImage } from "@/components/daam/catalog-image";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +17,13 @@ export type MarketCard = {
   badge: string;
   pta: string;
   ptaApproved: boolean;
-  battery: string;
+  /** null: the seller didn't give battery health (real listings only). */
+  battery: string | null;
   id: string;
+  /** First seller photo of a real listing. */
+  imageUrl?: string | null;
+  /** Sample (demo) listing: always shows the "Sample" badge. */
+  sample?: boolean;
 };
 
 export function MarketListingCard({
@@ -30,6 +37,7 @@ export function MarketListingCard({
   style?: CSSProperties;
 }) {
   const t = useTranslations("DaamHome");
+  const lc = useTranslations("ListingCard");
   const [saved, setSaved] = useState(false);
   // Bumped on each tap so the star glyph re-mounts and bounces (not on first render).
   const [taps, setTaps] = useState(0);
@@ -45,10 +53,34 @@ export function MarketListingCard({
       )}
     >
       <div className="mk-ph relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden bg-sand">
-        <span className="mk-ph-mark browse-photo flex size-12 items-center justify-center rounded-full text-[22px] text-ink/50">
-          ⌁
-        </span>
-        <span className="text-xs font-semibold tracking-wide text-ink/50">{t("sellerPhoto")}</span>
+        {card.imageUrl ? (
+          <CatalogImage
+            src={card.imageUrl}
+            alt={card.name}
+            fill
+            loading="lazy"
+            sizes="(min-width: 1024px) 25vw, 50vw"
+            className="browse-photo object-cover"
+          />
+        ) : (
+          <>
+            <span className="mk-ph-mark browse-photo flex size-12 items-center justify-center rounded-full text-[22px] text-ink/50">
+              ⌁
+            </span>
+            <span className="text-xs font-semibold tracking-wide text-ink/50">
+              {t("sellerPhoto")}
+            </span>
+          </>
+        )}
+        {card.sample ? (
+          <span
+            data-slot="sample-badge"
+            className="mk-pill absolute start-[10px] bottom-[10px] inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-[3px] text-[11px] font-semibold text-ink"
+          >
+            <FlaskConical aria-hidden className="size-3" />
+            {lc("sampleBadge")}
+          </span>
+        ) : null}
         <button
           type="button"
           onClick={(e) => {
@@ -91,9 +123,11 @@ export function MarketListingCard({
           >
             {card.pta}
           </span>
-          <span className="mk-pill mk-chip rounded-full bg-sand px-2.5 py-[3px] text-[11px] font-semibold">
-            🔋 <bdi dir="ltr">{card.battery}</bdi>
-          </span>
+          {card.battery ? (
+            <span className="mk-pill mk-chip rounded-full bg-sand px-2.5 py-[3px] text-[11px] font-semibold">
+              🔋 <bdi dir="ltr">{card.battery}</bdi>
+            </span>
+          ) : null}
         </div>
         <div className="mk-meta mt-[11px] flex items-center gap-[7px] pt-[11px] text-[12.5px] font-semibold text-slate">
           <span>◉ {card.city}</span>

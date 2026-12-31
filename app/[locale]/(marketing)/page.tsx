@@ -23,6 +23,8 @@ import { stripArrow } from "@/components/marketplace/strip-arrow";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { getLandingProps, RENDER_BASE } from "@/lib/landing/data";
+import { getRealListings } from "@/lib/data/public-listings";
+import { mergeRealFirst } from "@/lib/listings/public-listing-map";
 import { listings } from "@/lib/mock/marketplace";
 
 const CITY_LABEL: Record<string, string> = {
@@ -45,29 +47,53 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function HomePage() {
   const t = await getTranslations("DaamHome");
+  const cond = await getTranslations("Condition");
   const sec = await getTranslations("Sections");
 
-  const cards: MarketCard[] = listings.slice(0, 8).map((l) => {
-    const approved = l.ptaStatus === "pta_approved";
-    const isNew = l.box && l.condition === "like_new";
-    return {
-      id: l.id,
-      href: l.href,
-      name: `${l.modelName}`,
-      storage: `${l.storage} GB`,
-      price: formatPKR(l.pricePkr),
-      city: CITY_LABEL[l.citySlug] ?? l.city,
-      condition: isNew
-        ? t("condNew")
-        : l.condition === "like_new"
-          ? t("condVeryGood")
-          : t("condGood"),
-      badge: isNew ? t("badgeNew") : t("badgeUsed"),
-      pta: approved ? t("ptaApproved") : t("nonPta"),
-      ptaApproved: approved,
-      battery: l.batteryHealth ? `${l.batteryHealth}%` : "100%",
-    };
-  });
+  const locale = await getLocale();
+  const [pta, real] = await Promise.all([getTranslations("Pta"), getRealListings(locale, 8)]);
+  // Fresh listings: real sellers' approved listings first, then samples (labelled "Sample").
+  const cards: MarketCard[] = mergeRealFirst(real.listings, listings)
+    .slice(0, 8)
+    .map((l) => {
+      const approved = l.ptaStatus === "pta_approved";
+      const isNew = l.box && l.condition === "like_new";
+      if (!l.isDemo) {
+        return {
+          id: l.id,
+          href: l.href,
+          name: l.modelName,
+          storage: l.variantLabel,
+          price: formatPKR(l.pricePkr),
+          city: l.city,
+          condition: cond(l.condition),
+          badge: l.condition === "brand_new" ? t("badgeNew") : t("badgeUsed"),
+          pta: pta(`status.${l.ptaStatus}`),
+          ptaApproved: approved,
+          battery: l.batteryHealth !== null ? `${l.batteryHealth}%` : null,
+          imageUrl: l.imageUrl,
+          sample: false,
+        };
+      }
+      return {
+        id: l.id,
+        href: l.href,
+        name: `${l.modelName}`,
+        storage: `${l.storage} GB`,
+        price: formatPKR(l.pricePkr),
+        city: CITY_LABEL[l.citySlug] ?? l.city,
+        condition: isNew
+          ? t("condNew")
+          : l.condition === "like_new"
+            ? t("condVeryGood")
+            : t("condGood"),
+        badge: isNew ? t("badgeNew") : t("badgeUsed"),
+        pta: approved ? t("ptaApproved") : t("nonPta"),
+        ptaApproved: approved,
+        battery: l.batteryHealth ? `${l.batteryHealth}%` : "100%",
+        sample: true,
+      };
+    });
   const cities = new Set(listings.map((l) => l.citySlug)).size;
   const { brands } = getLandingProps();
 

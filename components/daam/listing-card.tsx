@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { FlaskConical } from "lucide-react";
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { useTranslations } from "next-intl";
 import type { PhoneCondition } from "@/lib/domain/condition";
@@ -116,6 +117,16 @@ export function ListingCard({
             {t("notAvailable")}
           </span>
         ) : null}
+        {/* Sample (demo) listings are always labelled, icon + text, never colour alone. */}
+        {listing.isDemo && !listing.soldByDaam ? (
+          <span
+            data-slot="sample-badge"
+            className="mk-pill absolute start-[10px] bottom-[10px] inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-[3px] text-[11px] font-semibold text-ink"
+          >
+            <FlaskConical aria-hidden className="size-3" />
+            {t("sampleBadge")}
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col px-[15px] pt-[14px] pb-4">
@@ -157,7 +168,8 @@ export function ListingCard({
           <span className="opacity-40">|</span>
           <span className="shrink-0">{condition(listing.condition)}</span>
         </div>
-        {listing.unavailable || listing.soldByDaam ? null : (
+        {/* Chat / bid counts are illustrative sample data; real listings don't show invented numbers. */}
+        {listing.unavailable || listing.soldByDaam || !listing.isDemo ? null : (
           <div className="mt-[9px] flex items-center gap-3 text-[12px] font-semibold text-slate">
             <span>💬 {t("chatsCount", { count: chats })}</span>
             <span>🔨 {t("bidsCount", { count: bids })}</span>

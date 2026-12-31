@@ -301,7 +301,10 @@
     "suggestModels": "Models",
     "suggestCount": "{count, plural, one {# phone} other {# phones}}",
     "brandsIntro": "Pick a brand to see its phones and prices.",
-    "footerStatus": "Marketplace listings are samples until selling opens. Pakfon Store orders open when card payment goes live."
+    "footerStatus": "Marketplace listings are samples until selling opens. Pakfon Store orders open when card payment goes live.",
+    "samplesNote": "Listings marked “Sample” are examples, not phones for sale. Real sellers' listings are shown first.",
+    "realFailed": "Sellers' listings couldn't load right now, so only sample listings are shown. Please try again in a minute.",
+    "sampleListingNote": "This is a sample listing: an example of how a listing looks. It isn't a real phone for sale, and chat here is a preview."
   },
   "Metadata": {
     "title": "Pakfon — Mobile Prices in Pakistan | New & Used Phones, PTA Approved",
@@ -396,7 +399,8 @@
     "sellerPhoto": "Seller's photo",
     "notAvailable": "Not available",
     "chatsCount": "{count, plural, one {# chat} other {# chats}}",
-    "bidsCount": "{count, plural, one {# bid} other {# bids}}"
+    "bidsCount": "{count, plural, one {# bid} other {# bids}}",
+    "sampleBadge": "Sample"
   },
   "BrandTile": {
     "listings": "{count, plural, =0 {No listings yet} one {# listing} other {# listings}}"
@@ -827,7 +831,25 @@
     "userReported": "Report submitted — our team will review it.",
     "userBlocked": "Seller blocked.",
     "userUnblocked": "Seller unblocked.",
-    "blockedNote": "You blocked this seller. Their contact options are hidden."
+    "blockedNote": "You blocked this seller. Their contact options are hidden.",
+    "chatWithSeller": "Chat with seller",
+    "chatOpening": "Opening chat…",
+    "chatOwnTitle": "This is your listing",
+    "chatOwnBody": "You can't send a message to yourself. Buyers' messages about it will show in Messages.",
+    "chatUnavailableTitle": "Chat isn't available",
+    "chatUnavailableBody": "This listing can't receive messages right now. It may be sold or removed.",
+    "chatErrorTitle": "Couldn't open chat",
+    "chatErrorBody": "Something went wrong. Please try again in a minute.",
+    "chatLoginTitle": "Log in to chat with the seller",
+    "chatLoginBody": "Chat keeps your phone number private. Log in or create a free account to message the seller.",
+    "chatOnlyNote": "Contact on Pakfon is by chat. The seller's phone number is never shown on the page.",
+    "sellerTitle": "Seller",
+    "sellerMember": "Pakfon member",
+    "logInCta": "Log in",
+    "chatOwnCta": "Open Messages",
+    "reportSaved": "Report sent. Our team will review it.",
+    "reportNeedLogin": "Log in to send a report.",
+    "reportFailed": "The report couldn't be sent. Please try again."
   },
   "Spec": {
     "brand": "Brand",
@@ -1518,7 +1540,28 @@
     "lastSeenMinutes": "Last seen {count, plural, =0 {just now} one {# minute} other {# minutes}} ago",
     "lastSeenHours": "Last seen {count, plural, one {# hour} other {# hours}} ago",
     "seen": "Seen",
-    "sent": "Sent"
+    "sent": "Sent",
+    "signedOutTitle": "Log in to see your messages",
+    "signedOutBody": "Your chats with buyers and sellers are private. Log in to read and reply.",
+    "loginCta": "Log in",
+    "unconfiguredTitle": "Messaging isn't connected yet",
+    "unconfiguredBody": "The message service isn't set up on this site yet, so no conversations can be shown or sent.",
+    "errorTitle": "Messages couldn't be loaded",
+    "errorBody": "Check your connection and try again.",
+    "notFoundTitle": "Conversation not found",
+    "notFoundBody": "It may have been removed, or you're not part of it.",
+    "browseCta": "Browse phones",
+    "unknownUser": "Pakfon member",
+    "unknownListing": "Listing no longer available",
+    "photoMessage": "Photo",
+    "flagged": "Pakfon flagged this message. Never pay an advance before you've seen and checked the phone.",
+    "sending": "Sending…",
+    "sendFailed": "Message not sent. Try again.",
+    "rateLimited": "You're sending messages too fast. Wait a minute and try again.",
+    "notAllowed": "You can't send messages in this conversation.",
+    "signedOutError": "Your session has ended. Log in again to send messages.",
+    "plainTextNote": "Messages are private to you and the other person. Never share OTP codes or pay in advance.",
+    "realEmptyBody": "When you message a seller from a listing, or a buyer messages you, the chat shows up here."
   },
   "Notifications": {
     "title": "Notifications",

@@ -124,9 +124,10 @@ export const models = [
 export interface MockListingDetail {
   description: string;
   colorName: string;
-  screen: ScreenCondition;
-  body: BodyCondition;
-  boxStatus: BoxStatus;
+  /** null: the seller didn't say (real listings; samples always have one). */
+  screen: ScreenCondition | null;
+  body: BodyCondition | null;
+  boxStatus: BoxStatus | null;
   accessories: Accessory[];
   warranty: { type: WarrantyType; monthsLeft: number | null };
   repairs: Repair[];
@@ -153,7 +154,8 @@ export interface MockListing extends ListingCardData {
   areaSlug: string;
   storage: number;
   ram: number;
-  color: "black" | "silver" | "green";
+  /** Lower-case colour name ("black"); real listings use the catalogue colour, "" when unknown. */
+  color: string;
   warranty: boolean;
   box: boolean;
   imeiOnFile: boolean;

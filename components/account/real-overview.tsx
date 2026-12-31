@@ -106,17 +106,29 @@ export function RealOverview({
 
       <p className="text-base text-muted-foreground">{t("greeting", { name })}</p>
 
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
-        {stats.map(({ key, value, Icon }) => (
-          <div key={key} className="rounded-card border border-border bg-card p-3 sm:p-5">
-            <Icon aria-hidden className="mb-2 size-5 text-muted-foreground sm:mb-4" />
-            <p className="font-mono text-2xl font-semibold sm:text-3xl">{value}</p>
-            <p className="mt-1 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
-              {t(`overview.${key}`)}
-            </p>
+      {account.listings.active + pending === 0 ? (
+        <section className="flex flex-col gap-3 rounded-card border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="font-semibold">{t("overview.firstTitle")}</h2>
+            <p className="text-sm text-muted-foreground">{t("overview.firstBody")}</p>
           </div>
-        ))}
-      </div>
+          <Button asChild className="min-h-11 shrink-0">
+            <Link href="/sell">{t("overview.firstCta")}</Link>
+          </Button>
+        </section>
+      ) : (
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          {stats.map(({ key, value, Icon }) => (
+            <div key={key} className="rounded-card border border-border bg-card p-3 sm:p-5">
+              <Icon aria-hidden className="mb-2 size-5 text-muted-foreground sm:mb-4" />
+              <p className="font-mono text-2xl font-semibold sm:text-3xl">{value}</p>
+              <p className="mt-1 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
+                {t(`overview.${key}`)}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <Link
         href="/dashboard/shop"

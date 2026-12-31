@@ -1377,7 +1377,10 @@
       "errorBody": "Check your connection and reload the page.",
       "signedOutTitle": "Sign in to see your account",
       "signedOutBody": "Your listings, favourites and messages are saved to your Pakfon account.",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "firstTitle": "Sell your first phone",
+      "firstBody": "Post a phone in a few minutes. Buyers message you on Pakfon chat; your number stays private.",
+      "firstCta": "Sell a phone"
     },
     "listings": {
       "title": "My listings",

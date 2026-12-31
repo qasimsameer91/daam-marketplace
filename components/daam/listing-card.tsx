@@ -169,10 +169,14 @@ export function ListingCard({
           <span className="shrink-0">{condition(listing.condition)}</span>
         </div>
         {/* Chat / bid counts are illustrative sample data; real listings don't show invented numbers. */}
-        {listing.unavailable || listing.soldByDaam || !listing.isDemo ? null : (
+        {/* Zero counts are left out: "0 chats · 0 bids" reads as a dead listing. */}
+        {listing.unavailable ||
+        listing.soldByDaam ||
+        !listing.isDemo ||
+        (chats <= 0 && bids <= 0) ? null : (
           <div className="mt-[9px] flex items-center gap-3 text-[12px] font-semibold text-slate">
-            <span>💬 {t("chatsCount", { count: chats })}</span>
-            <span>🔨 {t("bidsCount", { count: bids })}</span>
+            {chats > 0 ? <span>💬 {t("chatsCount", { count: chats })}</span> : null}
+            {bids > 0 ? <span>🔨 {t("bidsCount", { count: bids })}</span> : null}
           </div>
         )}
       </div>

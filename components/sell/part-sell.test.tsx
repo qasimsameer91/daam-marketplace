@@ -76,7 +76,7 @@ describe("SellKindPicker", () => {
     fireEvent.click(screen.getByRole("radio", { name: /PC part/ }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
     expect(onPick).toHaveBeenCalledWith("pc_part");
-    expect(screen.getByText(/Phone cases are sold by the Daam Store only/)).toBeInTheDocument();
+    expect(screen.getByText(/Only phones and PC parts/)).toBeInTheDocument();
   });
 
   it("renders in Urdu", () => {

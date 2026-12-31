@@ -3,10 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import nextConfig from "@/next.config";
 import { DAAM_CARD_CUTOUTS } from "@/lib/mock/daam-card-cutouts";
 import { DAAM_LAPTOP_IMAGES } from "@/lib/mock/daam-laptop-images";
-import { DAAM_LEATHER_IMAGES } from "@/lib/mock/daam-leather-images";
 import { daamListings } from "@/lib/mock/marketplace";
 import { DAAM_PC_IMAGES } from "@/lib/mock/daam-pc-images";
-import { leatherImages } from "@/lib/store/leather-cases";
 import { laptopGallery, laptopImage, partGallery } from "@/lib/store/section-images";
 import { cardImage, isCutout } from "./card-image";
 
@@ -52,7 +50,6 @@ describe("card cut-outs vs product pages", () => {
       `${PHOTO_HOST}phones/apple/iphone-11/01-hero.cut.webp`,
       `${PHOTO_HOST}laptops/acer/x/01-hero.cut.webp`,
       `${PHOTO_HOST}pc/ram/x/01-hero.cut.webp`,
-      `${PHOTO_HOST}cases/leather/x/01-hero.cut.webp`,
     ];
     for (const src of samples) {
       expect(
@@ -66,7 +63,6 @@ describe("card cut-outs vs product pages", () => {
     const galleries: (readonly string[])[] = [
       ...Object.keys(DAAM_LAPTOP_IMAGES).map((slug) => laptopGallery(slug)),
       ...Object.keys(DAAM_PC_IMAGES).map((slug) => partGallery(slug)),
-      ...Object.keys(DAAM_LEATHER_IMAGES).map((slug) => leatherImages(slug)?.gallery ?? []),
       ...daamListings.map((l) => [...(l.gallery ?? []), ...(l.imageUrl ? [l.imageUrl] : [])]),
     ];
     for (const photos of galleries) {

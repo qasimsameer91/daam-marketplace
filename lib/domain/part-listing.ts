@@ -1,7 +1,7 @@
 /**
  * PC part listings on the marketplace (owner decision, 29 Dec): people may list PC parts they own,
  * new or used, with condition rules. Accessories (earbuds, chargers, cables, cases, covers, power
- * banks) are never listed; phone cases are sold by the Daam Store only.
+ * banks) are never listed. Daam does not sell phone cases either (owner, 31 Dec 2026).
  *
  * Pure functions: no React, no I/O. The Zod schema (lib/validation/part-listing.ts) and the
  * proposed DB checks (supabase/migrations/20261230120000_part_listings.sql) follow these rules.

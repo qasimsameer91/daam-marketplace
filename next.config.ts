@@ -25,12 +25,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       new URL("https://daam-photos.qzm-daam.workers.dev/landing-3d/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/phones/new2026/**"),
-      // Background-free card cut-outs (`<name>.cut.webp`, lib/store/card-image.ts). Laptop, PC
-      // and case cut-outs are already covered by their folders below.
+      // Background-free card cut-outs (`<name>.cut.webp`, lib/store/card-image.ts). Laptop and PC
+      // cut-outs are already covered by their folders below.
       new URL("https://daam-photos.qzm-daam.workers.dev/phones/**/*.cut.webp"),
       new URL("https://daam-photos.qzm-daam.workers.dev/laptops/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/pc/**"),
-      new URL("https://daam-photos.qzm-daam.workers.dev/cases/**"),
       // Store home motion: hero/tile phone cut-outs (store/motion/) and "why Daam" pictures (store/why/).
       new URL("https://daam-photos.qzm-daam.workers.dev/store/**"),
     ],

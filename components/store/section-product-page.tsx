@@ -106,7 +106,6 @@ export async function SectionProductPage({
   cartId,
   href,
   images = [],
-  imageAlts,
   renderIcon,
   crumbs,
   tiles,
@@ -115,9 +114,6 @@ export async function SectionProductPage({
   similarTitle,
   similar,
   jsonLd,
-  buy,
-  trust: trustOverride,
-  badgeLabel,
 }: {
   name: string;
   brand: string;
@@ -128,8 +124,6 @@ export async function SectionProductPage({
   href: string;
   /** Studio photos, hero first. Without any the page shows a sand tile with the section icon. */
   images?: readonly string[];
-  /** Alt text per photo (same order as `images`); missing ones get "<name>, photo n of total". */
-  imageAlts?: readonly (string | null)[];
   /** Draws the section icon (Laptop icon or PartIcon) at the given size class. */
   renderIcon: (className: string) => ReactNode;
   /** Breadcrumb after "Daam Store": section, then brand or category. */
@@ -140,12 +134,6 @@ export async function SectionProductPage({
   similarTitle: string;
   similar: SectionSimilarItem[];
   jsonLd: object;
-  /** Replaces the price + buy buttons (leather cases pick a phone model and colour first). */
-  buy?: ReactNode;
-  /** Replaces the three default trust lines. */
-  trust?: { icon: LucideIcon; label: string }[];
-  /** Replaces "Brand new · Sealed box" on the in-stock badge. */
-  badgeLabel?: string;
 }) {
   const t = await getTranslations("SectionProduct");
   const store = await getTranslations("DaamStore");
@@ -158,7 +146,7 @@ export async function SectionProductPage({
     return t(`subs.${s.key}`);
   };
 
-  const trust = trustOverride ?? [
+  const trust = [
     { icon: PackageCheck, label: t("trust.sealed") },
     { icon: BadgeCheck, label: t("trust.warranty") },
     { icon: ShieldCheck, label: t("trust.daam") },
@@ -210,10 +198,9 @@ export async function SectionProductPage({
                 images={images.map((src, i) => ({
                   src,
                   alt:
-                    imageAlts?.[i] ??
-                    (images.length > 1
+                    images.length > 1
                       ? t("photoAlt", { name, n: i + 1, total: images.length })
-                      : name),
+                      : name,
                 }))}
                 title={name}
               />
@@ -236,7 +223,7 @@ export async function SectionProductPage({
               {available ? (
                 <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
                   <PackageCheck aria-hidden className="size-[14px]" />
-                  {badgeLabel ?? t("badgeNew")}
+                  {t("badgeNew")}
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-white px-2 py-[3px] text-[12px] font-bold text-ink">
@@ -252,31 +239,27 @@ export async function SectionProductPage({
             <h1 className="font-display text-[clamp(28px,3.6vw,46px)] leading-[0.98] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
               {name}
             </h1>
-            {buy ?? (
-              <>
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-signature-price
-                    className="store-price-swing daam-shine-host inline-block self-start bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
-                  >
-                    {formatPKR(price)}
-                  </span>
-                  {!available ? (
-                    <p role="status" className="text-[13px] text-muted-foreground">
-                      {t("outOfStockNote")}
-                    </p>
-                  ) : null}
-                </div>
-                <StoreBuyBox
-                  item={{ id: cartId, name, price, image: cardImage(images[0]), href }}
-                  available={available}
-                  comingSoon={false}
-                />
-                {available ? (
-                  <p className="text-[13px] text-muted-foreground">{t("confirmNote")}</p>
-                ) : null}
-              </>
-            )}
+            <div className="flex flex-col gap-1">
+              <span
+                data-signature-price
+                className="store-price-swing daam-shine-host inline-block self-start bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
+              >
+                {formatPKR(price)}
+              </span>
+              {!available ? (
+                <p role="status" className="text-[13px] text-muted-foreground">
+                  {t("outOfStockNote")}
+                </p>
+              ) : null}
+            </div>
+            <StoreBuyBox
+              item={{ id: cartId, name, price, image: cardImage(images[0]), href }}
+              available={available}
+              comingSoon={false}
+            />
+            {available ? (
+              <p className="text-[13px] text-muted-foreground">{t("confirmNote")}</p>
+            ) : null}
 
             <ul className="flex flex-col gap-3 border-t border-border pt-5">
               {trust.map(({ icon: Icon, label }) => (

@@ -2,28 +2,6 @@
 // Generated from /home/claude/r2/cut/done-*.json by /home/claude/scripts/wire_cutouts.py; do not edit by hand.
 // Grid cards use these; product pages and the photo viewer keep the original photos.
 export const DAAM_CARD_CUTOUTS: Readonly<Record<string, string>> = {
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/back-card-slot/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/back-card-slot/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/booklet-flip-wallet/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/booklet-flip-wallet/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/butterfly-flip-wallet/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/butterfly-flip-wallet/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/carbon-fibre-booklet/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/carbon-fibre-booklet/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/card-slot-wrist-strap/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/card-slot-wrist-strap/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-flip-wallet/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-flip-wallet/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-retro-flip-wallet/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/caseme-retro-flip-wallet/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/crocodile-grain-back/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/crocodile-grain-back/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/gkk-triumph-slim/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/gkk-triumph-slim/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-leather-kickstand/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-leather-kickstand/01-hero.cut.webp",
-  "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-magsafe-leather/01-hero.png":
-    "https://daam-photos.qzm-daam.workers.dev/cases/leather/slim-magsafe-leather/01-hero.cut.webp",
   "https://daam-photos.qzm-daam.workers.dev/laptops/acer/acer-aspire-go-15-ag15-72p-531e-intel-core-5-120u/01-hero.png":
     "https://daam-photos.qzm-daam.workers.dev/laptops/acer/acer-aspire-go-15-ag15-72p-531e-intel-core-5-120u/01-hero.cut.webp",
   "https://daam-photos.qzm-daam.workers.dev/laptops/acer/acer-aspire-go-15-ag15-72p-71ma-intel-core-7-150u-1-year-warranty/01-hero.png":

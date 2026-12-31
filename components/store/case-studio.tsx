@@ -37,6 +37,7 @@ import { useBgRemoval } from "@/hooks/use-bg-removal";
 import { cn } from "@/lib/utils";
 import { CaseAngleRow } from "./case-angle-row";
 import { CaseBgToggle } from "./case-bg-toggle";
+import { CaseGiftHint } from "./case-gift-hint";
 import { CaseMaterialSwatch } from "./case-material-swatch";
 import { CasePreview, type CaseFont, type CaseTemplate } from "./case-preview";
 import { hasRenderLayers, loadRenderLayers, type CaseRenderLayers } from "./case-render";
@@ -788,6 +789,7 @@ export function CaseStudio({
           <p id="cs-order-note" className="mt-2 text-[13px] text-muted-foreground">
             {t("orderSoon")}
           </p>
+          <CaseGiftHint />
         </div>
       </div>
     </div>

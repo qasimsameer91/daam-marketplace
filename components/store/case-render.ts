@@ -28,13 +28,6 @@ import {
   textureBlend,
   tileScale,
 } from "@/lib/store/case-render";
-import {
-  CALLIGRAPHY_FOILS,
-  calligraphyAllowed,
-  fitCalligraphy,
-  type CalligraphyFinish,
-  type CalligraphyStyle,
-} from "@/lib/store/case-calligraphy";
 import { alphaBounds, type CaseBox } from "@/lib/store/case-images";
 import { CASE_FONTS, type CaseShape } from "@/lib/store/case-shape";
 import { paintName, paintRim, paintSheen, paintTexture } from "./case-material-swatch";
@@ -49,22 +42,6 @@ export type CaseFont = keyof typeof CASE_FONTS;
 
 /** The customer's photo: the original picture, or its background-free cut-out. */
 export type CasePhoto = HTMLImageElement | HTMLCanvasElement;
-
-/** A calligraphy name: the style, the foil and the loaded font's CSS family. */
-export interface CaseCalligraphyDraw {
-  style: CalligraphyStyle;
-  finish: CalligraphyFinish;
-  /** CSS font-family of the style's font (next/font's family name). */
-  family: string;
-  /** Changes when the font file finishes loading, so the preview redraws in the real font. */
-  loaded?: number;
-}
-
-/** What a render found out that the studio shows in words. */
-export interface CaseRenderResult {
-  /** The calligraphy name had to be drawn below the legible size to fit the case width. */
-  calligraphyTooLong: boolean;
-}
 
 /** Everything the customer chose, drawn on the case. */
 export interface CaseDesign {
@@ -84,8 +61,6 @@ export interface CaseDesign {
   textStyle: CaseTextStyle;
   /** Text height as a fraction of the case height. */
   textY: number;
-  /** The name in calligraphy with a foil finish, instead of the plain name; null for plain. */
-  calligraphy: CaseCalligraphyDraw | null;
 }
 
 /** A texture tile ready to paint: split around its grey average, or used as it is. */
@@ -415,119 +390,6 @@ function paintPressedName(
   inner("rgba(0,0,0,0.42)", -e * 0.8, -e * 0.9, e);
 }
 
-/**
- * A calligraphy name hot-stamped in metal foil: a metallic gradient across the letters, a bright
- * top-left and a dark bottom-right letter edge (the foil is pressed a little into the case), one
- * soft specular streak and a small shadow. Arabic-script styles are drawn right to left, so the
- * browser shapes and orders the letters correctly. `ctx.font` must already be set.
- */
-function paintFoilName(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  size: number,
-  d: CaseCalligraphyDraw,
-) {
-  const dev = ctx.canvas;
-  const tf = ctx.getTransform();
-  const dpr = Math.hypot(tf.a, tf.b) || 1;
-  const foil = CALLIGRAPHY_FOILS[d.finish];
-  const dir: CanvasDirection = d.style.script === "arabic" ? "rtl" : "ltr";
-  const setup = (g: CanvasRenderingContext2D) => {
-    g.setTransform(tf);
-    g.font = ctx.font;
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.direction = dir;
-  };
-  const layer = scratchCanvas(3, dev.width, dev.height);
-  const g = layer.getContext("2d");
-  const edge = scratchCanvas(4, dev.width, dev.height);
-  const eg = edge.getContext("2d");
-  if (!g || !eg) return;
-  setup(g);
-  const m = g.measureText(text);
-  const half = m.width / 2;
-  const top = y - (m.actualBoundingBoxAscent || size * 0.6);
-  const bottom = y + (m.actualBoundingBoxDescent || size * 0.4);
-
-  // 1. The foil: a metallic gradient running diagonally across the whole name.
-  const grad = g.createLinearGradient(x - half, top, x + half, bottom);
-  for (const [at, c] of foil.stops) grad.addColorStop(at, c);
-  g.fillStyle = grad;
-  g.fillText(text, x, y);
-
-  // 2. Letter edges: the letters minus a shifted copy leave a thin rim on one side.
-  const e = Math.max(0.5, size * 0.028);
-  const rim = (colour: string, dx: number, dy: number) => {
-    eg.setTransform(1, 0, 0, 1, 0, 0);
-    eg.globalCompositeOperation = "source-over";
-    eg.clearRect(0, 0, edge.width, edge.height);
-    setup(eg);
-    eg.fillStyle = colour;
-    eg.fillText(text, x, y);
-    eg.globalCompositeOperation = "destination-out";
-    eg.fillStyle = "rgb(0,0,0)";
-    eg.fillText(text, x + dx, y + dy);
-    eg.globalCompositeOperation = "source-over";
-    g.save();
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalCompositeOperation = "source-atop";
-    g.drawImage(edge, 0, 0);
-    g.restore();
-  };
-  rim(foil.edgeLight, e, e);
-  rim(foil.edgeDark, -e, -e);
-
-  // 3. One soft specular streak across the metal (only on the letters).
-  g.save();
-  g.globalCompositeOperation = "source-atop";
-  const streak = g.createLinearGradient(x - half, top, x + half * 0.4, bottom);
-  streak.addColorStop(0, "rgba(255,255,255,0)");
-  streak.addColorStop(0.42, "rgba(255,255,255,0)");
-  streak.addColorStop(0.5, "rgba(255,255,255,0.5)");
-  streak.addColorStop(0.58, "rgba(255,255,255,0)");
-  streak.addColorStop(1, "rgba(255,255,255,0)");
-  g.fillStyle = streak;
-  g.fillRect(x - half - size, top - size, (half + size) * 2, bottom - top + size * 2);
-  g.restore();
-
-  // 4. Onto the case with a small, soft shadow.
-  ctx.save();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.shadowColor = "rgba(0,0,0,0.35)";
-  ctx.shadowOffsetX = e * 0.6 * dpr;
-  ctx.shadowOffsetY = e * 0.9 * dpr;
-  ctx.shadowBlur = e * 1.5 * dpr;
-  ctx.drawImage(layer, 0, 0);
-  ctx.restore();
-}
-
-/**
- * Font and size for a calligraphy name on a W-wide case: the asked-for size, drawn smaller
- * (never squeezed) when the name is wider than the case allows.
- */
-function setCalligraphyFont(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  W: number,
-  textSize: CaseTextSize,
-  c: CaseCalligraphyDraw,
-): { size: number; tooLong: boolean } {
-  const font = (px: number) => `${c.style.weight} ${px}px ${c.family}`;
-  const ref = 100;
-  ctx.font = font(ref);
-  const before = ctx.direction;
-  ctx.direction = c.style.script === "arabic" ? "rtl" : "ltr";
-  const measured = ctx.measureText(text).width;
-  ctx.direction = before;
-  const wanted = W * 0.17 * CASE_TEXT_SIZES[textSize] * c.style.scale;
-  const fit = fitCalligraphy({ measured, refSize: ref, W, wanted });
-  ctx.font = font(fit.size);
-  return fit;
-}
-
 /** Material, colour, photo, name and light over the whole W×H area (the caller clips it). */
 function drawDesign(
   ctx: CanvasRenderingContext2D,
@@ -536,7 +398,7 @@ function drawDesign(
   d: CaseDesign,
   layers: CaseRenderLayers | null,
   onPicture: boolean,
-): CaseRenderResult {
+) {
   const m = d.material;
   const f = m.finish;
   const r = W * RADIUS;
@@ -576,14 +438,8 @@ function drawDesign(
   }
   const text = m.design.text ? [...d.text.trim()].slice(0, m.maxText).join("") : "";
   const style = m.textStyles.includes(d.textStyle) ? d.textStyle : m.textStyles[0]!;
-  const foil = text && d.calligraphy && calligraphyAllowed(m) ? d.calligraphy : null;
   let size = 0;
-  let tooLong = false;
-  if (text && foil) {
-    const fit = setCalligraphyFont(ctx, text, W, d.textSize, foil);
-    size = fit.size;
-    tooLong = fit.tooLong;
-  } else if (text) {
+  if (text) {
     const fit = Math.min(W * 0.12, (W * 1.5) / Math.max([...text].length, 1));
     size = fit * CASE_TEXT_SIZES[d.textSize];
     ctx.font = CASE_FONTS[d.font].replace("1em", `${size}px`);
@@ -595,10 +451,8 @@ function drawDesign(
   // 2. Muse's texture over the design.
   if (tile) applyTexture(ctx, W, H, m, tile, d.colour);
 
-  // 3. Names made in the material itself; foil is stamped on top of the surface.
-  if (foil) {
-    paintFoilName(ctx, text, W / 2, H * d.textY, size, foil);
-  } else if (text && nameOverTexture(style)) {
+  // 3. Names made in the material itself.
+  if (text && nameOverTexture(style)) {
     if (style === "emboss" || style === "deboss") {
       paintPressedName(ctx, text, W / 2, H * d.textY, W * 0.86, size, style);
     } else {
@@ -613,7 +467,6 @@ function drawDesign(
   // 5. The case's edge: Muse's plates carry their own (bumpers, stitching, clear rim);
   //    otherwise the drawn one (on a template the picture's own outline trims it).
   if (!light) paintRim(ctx, W, H, r, f, d.colour, onPicture ? 0 : r);
-  return { calligraphyTooLong: tooLong };
 }
 
 /** The drawn case: rounded outline from the phone's size and a rough camera block. */
@@ -624,13 +477,13 @@ function drawDrawnCase(
   shape: CaseShape,
   d: CaseDesign,
   layers: CaseRenderLayers | null,
-): CaseRenderResult {
+) {
   const r = W * RADIUS;
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(1, 1, W - 2, H - 2, r);
   ctx.clip();
-  const result = drawDesign(ctx, W, H, d, layers, false);
+  drawDesign(ctx, W, H, d, layers, false);
   // Camera area (rough position; the print is fitted to the exact model).
   const c = shape.camera;
   const cx = c.x * W;
@@ -662,7 +515,6 @@ function drawDrawnCase(
   ctx.lineWidth = 2;
   ctx.strokeStyle = "rgba(0,0,0,0.28)";
   ctx.stroke();
-  return result;
 }
 
 /**
@@ -676,11 +528,11 @@ function drawOnTemplate(
   template: CaseTemplate,
   d: CaseDesign,
   layers: CaseRenderLayers | null,
-): CaseRenderResult {
+) {
   const { img, box } = template;
   const paint = () => ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, W, H);
   ctx.save();
-  const result = drawDesign(ctx, W, H, d, layers, true);
+  drawDesign(ctx, W, H, d, layers, true);
   ctx.globalCompositeOperation = "destination-in";
   paint();
   ctx.globalCompositeOperation = "multiply";
@@ -689,7 +541,6 @@ function drawOnTemplate(
   ctx.globalCompositeOperation = "destination-in";
   paint();
   ctx.restore();
-  return result;
 }
 
 /** Case height for a W-wide drawing (from the template picture or the phone's size). */
@@ -716,27 +567,25 @@ export function renderCase(
     design: CaseDesign;
     layers: CaseRenderLayers | null;
   },
-): CaseRenderResult {
+): void {
   const { W, dpr, shape, template, design, layers } = opts;
   const H = caseHeight(W, shape, template);
   const pad = shadowPad(W);
   out.width = Math.round((W + pad * 2) * dpr);
   out.height = Math.round((H + pad * 2) * dpr);
-  const none: CaseRenderResult = { calligraphyTooLong: false };
   const octx = out.getContext("2d");
-  if (!octx) return none;
+  if (!octx) return;
 
   // The case on its own layer (so the shadow is cast by its exact outline).
   caseLayer ??= makeCanvas(1, 1);
   caseLayer.width = Math.round(W * dpr);
   caseLayer.height = Math.round(H * dpr);
   const cctx = caseLayer.getContext("2d");
-  if (!cctx) return none;
+  if (!cctx) return;
   cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cctx.clearRect(0, 0, W, H);
-  const result = template
-    ? drawOnTemplate(cctx, W, H, template, design, layers)
-    : drawDrawnCase(cctx, W, H, shape, design, layers);
+  if (template) drawOnTemplate(cctx, W, H, template, design, layers);
+  else drawDrawnCase(cctx, W, H, shape, design, layers);
 
   octx.setTransform(1, 0, 0, 1, 0, 0);
   octx.clearRect(0, 0, out.width, out.height);
@@ -746,5 +595,4 @@ export function renderCase(
   octx.shadowOffsetY = W * 0.018 * dpr;
   octx.drawImage(caseLayer, pad * dpr, pad * dpr, caseLayer.width, caseLayer.height);
   octx.restore();
-  return result;
 }

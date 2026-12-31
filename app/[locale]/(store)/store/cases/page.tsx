@@ -4,12 +4,10 @@ import { getTranslations } from "next-intl/server";
 import { ChevronRight } from "lucide-react";
 import { CasePopular } from "@/components/store/case-popular";
 import { CaseSteps } from "@/components/store/case-steps";
-import type { CaseModel } from "@/components/store/case-studio";
-import { CaseStudioModes } from "@/components/store/case-studio-modes";
+import { CaseStudio, type CaseModel } from "@/components/store/case-studio";
 import { getLandingProps } from "@/lib/landing/data";
 import { daamListings } from "@/lib/mock/marketplace";
 import { DAAM_STORE_SPECS } from "@/lib/mock/daam-store-specs";
-import { parseStudioMode } from "@/lib/store/case-couple";
 import { CASE_HERO_IMAGES, caseTemplateFor } from "@/lib/store/case-images";
 import { parseMaterial } from "@/lib/store/case-materials";
 import { caseShape } from "@/lib/store/case-shape";
@@ -44,9 +42,6 @@ export default async function CustomCasesPage({
   const hero = CASE_HERO_IMAGES[0];
   const initial = typeof sp.model === "string" ? sp.model : undefined;
   const initialMaterial = parseMaterial(sp.material);
-  const initialMode = parseStudioMode(sp.mode);
-  const initialLeft = typeof sp.left === "string" ? sp.left : undefined;
-  const initialRight = typeof sp.right === "string" ? sp.right : undefined;
 
   // Popular phones: most viewed in-stock phones with a photo, then the store's featured picks.
   const featured = getLandingProps().phones.map((p) => p.id);
@@ -140,14 +135,7 @@ export default async function CustomCasesPage({
               {t("studioTitle")}
             </h2>
             {models.length > 0 ? (
-              <CaseStudioModes
-                models={models}
-                initialMode={initialMode}
-                initialSlug={initial}
-                initialMaterial={initialMaterial}
-                initialLeft={initialLeft}
-                initialRight={initialRight}
-              />
+              <CaseStudio models={models} initialSlug={initial} initialMaterial={initialMaterial} />
             ) : (
               <p role="status" className="rounded-[28px] bg-paper p-8 text-[15px]">
                 {t("empty")}

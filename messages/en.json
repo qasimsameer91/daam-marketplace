@@ -2602,40 +2602,7 @@
     "summaryColour": "Colour",
     "summaryPhoneColour": "Phone colour",
     "summaryText": "Name",
-    "summaryNone": "None",
-    "calligraphy": {
-      "toggle": "Calligraphy name (gold / silver foil)",
-      "placeholder": "e.g. Ayesha or عائشہ",
-      "styleLabel": "Calligraphy style",
-      "scriptArabic": "Urdu / Arabic styles. Type in English to see English styles.",
-      "scriptLatin": "English styles. Type in Urdu to see Urdu / Arabic styles.",
-      "loading": "Loading calligraphy styles…",
-      "loadFailed": "The calligraphy styles couldn't load. Check your connection and try again.",
-      "retry": "Try again",
-      "noStyles": "No calligraphy style can write this name. Try removing unusual letters.",
-      "finishLabel": "Foil",
-      "finishes": {
-        "gold": "Gold foil",
-        "silver": "Silver foil"
-      },
-      "tooLong": "This name is too long for the case width and will look small. Use a shorter name, or pick a smaller text size.",
-      "notOnMaterial": "{material} is laser-engraved, so it can't take a foil calligraphy name.",
-      "summary": "Calligraphy · {style} · {finish}",
-      "sampleArabic": "نام",
-      "sampleLatin": "Name",
-      "styles": {
-        "nastaliq": "Nastaliq",
-        "gulzar": "Gulzar Nastaliq",
-        "naskh": "Naskh",
-        "ruqah": "Ruqah",
-        "kufi": "Kufic",
-        "lateef": "Lateef",
-        "script": "Script",
-        "pinyon": "Copperplate",
-        "monogram": "Serif monogram",
-        "minimal": "Minimal"
-      }
-    }
+    "summaryNone": "None"
   },
   "StorePc": {
     "title": "PC parts",
@@ -3559,54 +3526,5 @@
     "bgErrorRun": "Couldn't remove the background. Your original photo is used.",
     "bgErrorNoSubject": "Couldn't find a person or pet to keep. Your original photo is used.",
     "bgRetry": "Try again"
-  },
-  "CaseCouple": {
-    "modeLabel": "Case type",
-    "modeSingle": "Single case",
-    "modeCouple": "Couple set",
-    "intro": "Two phones, one picture. Pick both phones (they can be different), then one photo or design: we split it down the middle so it carries on from one case to the other when the phones sit side by side.",
-    "tabsLabel": "Couple set parts",
-    "tabs": {
-      "phones": "Phones",
-      "material": "Material",
-      "design": "Picture"
-    },
-    "sections": {
-      "phones": "Your two phones",
-      "material": "Case material",
-      "design": "Your picture"
-    },
-    "left": "Left phone",
-    "right": "Right phone",
-    "searchFor": "Search the {side}",
-    "sameMaterial": "Same material for both cases",
-    "materialFor": "{side} case",
-    "photoOnly": "Couple sets are printed edge to edge, so only materials that take a photo are listed.",
-    "readyTitle": "Ready couple designs",
-    "readyAlt": "Ready couple design {n}",
-    "orUpload": "Or use your own photo",
-    "splitNote": "Left half goes on the left phone, right half on the right phone, with a small gap in the middle where the two cases meet.",
-    "emptyDesign": "Add a photo or pick a design to see it across both cases.",
-    "designLoading": "Loading the design…",
-    "designFailed": "This design didn't load. Try again or pick another one.",
-    "retry": "Try again",
-    "viewLabel": "Preview",
-    "apart": "Apart",
-    "together": "Together",
-    "previewAlt": "Couple cases: {left} and {right}",
-    "caseAlt": "{side}: {model}",
-    "cameraWarn": "Part of your picture is under the camera on the {model} case. Move or zoom the picture.",
-    "cameraHint": "Each case's camera hole hides its top corner. Keep faces away from it.",
-    "summaryTitle": "Your couple set",
-    "pairName": "Couple set: {left} + {right}",
-    "summaryDesign": "Picture",
-    "designUpload": "Your photo",
-    "designReady": "Ready design",
-    "priceNote": "The two cases' normal prices added together.",
-    "addPair": "Add pair to cart",
-    "added": "Couple set added to your cart",
-    "addFailed": "Couldn't add the set. Try again.",
-    "cartDetail": "{left} · {right}",
-    "orderSoon": "Orders open as soon as custom case prices are set."
   }
 }

@@ -16,7 +16,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { toast } from "sonner";
 import { CardPhoto } from "@/components/store/card-photo";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useCasePairLabel } from "@/hooks/use-case-pair-label";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { formatPKR } from "@/lib/domain/pricing";
@@ -177,13 +176,10 @@ function CheckoutButton({ compact = false }: { compact?: boolean }) {
 
 function CartLine({ item, index }: { item: CartItem; index: number }) {
   const t = useTranslations("DaamStore");
-  const pairLabel = useCasePairLabel();
-  // A couple case set is one line: "Couple set: A + B" with the two cases' materials.
-  const pair = item.pair ? pairLabel(item.pair) : null;
   const split = splitVariant(item.name);
-  const model = pair ? pair.name : split.model;
+  const model = split.model;
   // A variant picked on the product page wins over one written in the name.
-  const variant = pair ? undefined : (item.variant ?? split.variant);
+  const variant = item.variant ?? split.variant;
 
   function remove() {
     const removed = removeFromCart(item.id);
@@ -242,13 +238,7 @@ function CartLine({ item, index }: { item: CartItem; index: number }) {
                   <bdi>{item.color}</bdi>
                 </span>
               ) : null}
-              {pair ? (
-                <span className="border-[1.5px] border-border bg-sand px-1.5 py-px font-semibold">
-                  {pair.detail}
-                </span>
-              ) : (
-                <span className="text-slate">{t("boxPackedNew")}</span>
-              )}
+              <span className="text-slate">{t("boxPackedNew")}</span>
             </div>
           </div>
           <div className="shrink-0 text-end">

@@ -3,7 +3,6 @@
 import {
   Check,
   Download,
-  Feather,
   ImagePlus,
   Info,
   Layers,
@@ -16,30 +15,8 @@ import {
   Trash2,
   Type,
 } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type ReactNode,
-} from "react";
-import { useCalligraphyFonts } from "@/hooks/use-calligraphy-fonts";
-import {
-  calligraphyAllowed,
-  calligraphyMaxLetters,
-  calligraphyStyle,
-  cleanCalligraphyName,
-  letterCount,
-  scriptFor,
-  detectScript,
-  stylesFor,
-  type CaseCalligraphyChoice,
-  type CalligraphyFinish,
-  type CalligraphyStyleId,
-} from "@/lib/store/case-calligraphy";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { alphaBounds } from "@/lib/store/case-images";
 import {
   CASE_MATERIAL_COLOURS,
@@ -60,15 +37,8 @@ import { useBgRemoval } from "@/hooks/use-bg-removal";
 import { cn } from "@/lib/utils";
 import { CaseAngleRow } from "./case-angle-row";
 import { CaseBgToggle } from "./case-bg-toggle";
-import { CaseCalligraphyPicker } from "./case-calligraphy-picker";
 import { CaseMaterialSwatch } from "./case-material-swatch";
-import {
-  CasePreview,
-  type CaseCalligraphyDraw,
-  type CaseFont,
-  type CaseRenderResult,
-  type CaseTemplate,
-} from "./case-preview";
+import { CasePreview, type CaseFont, type CaseTemplate } from "./case-preview";
 import { hasRenderLayers, loadRenderLayers, type CaseRenderLayers } from "./case-render";
 
 export interface CaseModel {
@@ -133,7 +103,6 @@ export function CaseStudio({
   initialMaterial?: CaseMaterialId;
 }) {
   const t = useTranslations("CaseStudio");
-  const locale = useLocale();
   const initial = models.find((m) => m.slug === initialSlug);
   const [model, setModel] = useState<CaseModel>(() => initial ?? models[0]!);
   const [tab, setTab] = useState<Tab>(initial ? "material" : "phone");
@@ -159,13 +128,6 @@ export function CaseStudio({
     () => materialById(initialMaterial).textStyles[0]!,
   );
   const [textY, setTextY] = useState(0.78);
-  // Calligraphy name: off until the customer opens it; the fonts load only then.
-  const [callOn, setCallOn] = useState(false);
-  const [callStyle, setCallStyle] = useState<CalligraphyStyleId>(() =>
-    locale === "ur" ? "nastaliq" : "script",
-  );
-  const [callFinish, setCallFinish] = useState<CalligraphyFinish>("gold");
-  const [callTooLong, setCallTooLong] = useState(false);
   const [loadedTemplate, setLoadedTemplate] = useState<(CaseTemplate & { url: string }) | null>(
     null,
   );
@@ -182,39 +144,6 @@ export function CaseStudio({
   const photoOk = material.design.photo;
   const colourLabel = t(`colours.${colourId}`);
   const shownText = [...text.trim()].slice(0, material.maxText).join("");
-
-  // Calligraphy: styles for the script typed (the page language until a letter is typed); a
-  // chosen style that doesn't fit the name now shows as the first one that does.
-  const callFallback = locale === "ur" ? "arabic" : "latin";
-  const callScript = scriptFor(detectScript(text), callFallback);
-  const callStyles = stylesFor(text, callFallback);
-  const callActive: CalligraphyStyleId = callStyles.some((s) => s.id === callStyle)
-    ? callStyle
-    : (callStyles[0]?.id ?? callStyle);
-  const callOk = calligraphyAllowed(material);
-  const callShown = callOn && callOk;
-  const callMax = calligraphyMaxLetters(material);
-  const fonts = useCalligraphyFonts(callShown, callActive, text);
-  const callFamily = fonts.families?.[callActive];
-  const callLoaded = fonts.loaded;
-  // Only when it really changes, so the canvas isn't redrawn on unrelated studio updates.
-  const calligraphy = useMemo<CaseCalligraphyDraw | null>(
-    () =>
-      callOn && calligraphyAllowed(materialById(materialId)) && callFamily
-        ? {
-            style: calligraphyStyle(callActive),
-            finish: callFinish,
-            family: callFamily,
-            loaded: callLoaded,
-          }
-        : null,
-    [callOn, materialId, callFamily, callActive, callFinish, callLoaded],
-  );
-  /** The calligraphy part of the case design (carried into the order once ordering opens). */
-  const callChoice: CaseCalligraphyChoice | null = callShown
-    ? { style: callActive, finish: callFinish }
-    : null;
-  const onRender = useCallback((r: CaseRenderResult) => setCallTooLong(r.calligraphyTooLong), []);
 
   useEffect(
     () => () => {
@@ -274,11 +203,7 @@ export function CaseStudio({
     setMaterialId(next.id);
     setColourId(fit.colour);
     setTextStyle(fit.textStyle);
-    setText(
-      callOn && calligraphyAllowed(next)
-        ? cleanCalligraphyName(fit.text, calligraphyMaxLetters(next))
-        : fit.text,
-    );
+    setText(fit.text);
     setDownloadError(false);
     setParam("material", next.id);
   }
@@ -330,13 +255,6 @@ export function CaseStudio({
     } catch {
       setDownloadError(true);
     }
-  }
-
-  function toggleCalligraphy() {
-    if (callOn) return setCallOn(false);
-    setCallOn(true);
-    setText((v) => cleanCalligraphyName(v, callMax));
-    fonts.load();
   }
 
   function onTabKey(e: KeyboardEvent<HTMLDivElement>) {
@@ -428,9 +346,7 @@ export function CaseStudio({
                 textSize,
                 textStyle,
                 textY,
-                calligraphy,
               }}
-              onRender={onRender}
               label={t("previewAlt", { model: model.name })}
             />
           </div>
@@ -731,15 +647,10 @@ export function CaseStudio({
               <input
                 value={text}
                 maxLength={material.maxText}
-                onChange={(e) =>
-                  setText(
-                    callShown ? cleanCalligraphyName(e.target.value, callMax) : e.target.value,
-                  )
-                }
-                placeholder={callShown ? t("calligraphy.placeholder") : t("textPlaceholder")}
+                onChange={(e) => setText(e.target.value)}
+                placeholder={t("textPlaceholder")}
                 aria-label={t("text")}
                 aria-describedby="cs-text-count"
-                dir="auto"
                 className="min-h-11 w-full rounded-full border border-border bg-paper ps-4 pe-16 text-[16px] lg:text-[14px]"
               />
               <span
@@ -747,58 +658,14 @@ export function CaseStudio({
                 className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 font-mono text-[12px] text-muted-foreground"
               >
                 <span aria-hidden dir="ltr">
-                  {callShown ? letterCount(text) : [...text].length}/
-                  {callShown ? callMax : material.maxText}
+                  {[...text].length}/{material.maxText}
                 </span>
                 <span className="sr-only">
-                  {callShown
-                    ? t("textCount", { n: letterCount(text), max: callMax })
-                    : t("textCount", { n: [...text].length, max: material.maxText })}
+                  {t("textCount", { n: [...text].length, max: material.maxText })}
                 </span>
               </span>
             </div>
-            {callOk ? (
-              <button
-                type="button"
-                aria-pressed={callOn}
-                aria-controls="cs-calligraphy"
-                onClick={toggleCalligraphy}
-                className={cn(
-                  chip,
-                  "inline-flex items-center gap-2 self-start",
-                  callOn ? "border-plum bg-plum text-paper" : "bg-paper",
-                )}
-              >
-                {callOn ? (
-                  <Check aria-hidden className="size-4" />
-                ) : (
-                  <Feather aria-hidden className="size-4" />
-                )}
-                {t("calligraphy.toggle")}
-              </button>
-            ) : (
-              <p className="flex items-start gap-2 text-[12px] text-muted-foreground">
-                <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-                {t("calligraphy.notOnMaterial", { material: t(material.labelKey) })}
-              </p>
-            )}
-            {callShown ? (
-              <div id="cs-calligraphy">
-                <CaseCalligraphyPicker
-                  text={text}
-                  script={callScript}
-                  styles={callStyles}
-                  active={callActive}
-                  finish={callFinish}
-                  fonts={fonts.state}
-                  onStyle={setCallStyle}
-                  onFinish={setCallFinish}
-                  onRetry={fonts.load}
-                  tooLong={callTooLong && text.trim() !== ""}
-                />
-              </div>
-            ) : null}
-            {!callShown && (material.textStyles.length > 1 || textStyle !== "print") ? (
+            {material.textStyles.length > 1 || textStyle !== "print" ? (
               <fieldset className="flex flex-col gap-2">
                 <legend className="mb-2 text-[13px] font-semibold">{t("textStyle")}</legend>
                 <div className="flex flex-wrap items-center gap-2">
@@ -821,7 +688,7 @@ export function CaseStudio({
                 </div>
               </fieldset>
             ) : null}
-            <div className={cn("flex flex-wrap items-center gap-2", callShown && "hidden")}>
+            <div className="flex flex-wrap items-center gap-2">
               {(Object.keys(CASE_FONTS) as CaseFont[]).map((f) => (
                 <button
                   key={f}
@@ -853,7 +720,7 @@ export function CaseStudio({
                 ))}
               </div>
             </fieldset>
-            {textStyle === "print" && !callShown ? (
+            {textStyle === "print" ? (
               <div
                 className="flex flex-wrap items-center gap-3"
                 role="radiogroup"
@@ -899,13 +766,7 @@ export function CaseStudio({
             <dd className="font-semibold break-words">
               {shownText ? (
                 <>
-                  <bdi>{shownText}</bdi> ·{" "}
-                  {callChoice
-                    ? t("calligraphy.summary", {
-                        style: t(`calligraphy.styles.${callChoice.style}`),
-                        finish: t(`calligraphy.finishes.${callChoice.finish}`),
-                      })
-                    : t(`textStyles.${textStyle}`)}
+                  <bdi>{shownText}</bdi> · {t(`textStyles.${textStyle}`)}
                 </>
               ) : (
                 t("summaryNone")

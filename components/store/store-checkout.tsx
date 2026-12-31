@@ -5,13 +5,12 @@ import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent } from "react";
 import { CardPhoto } from "@/components/store/card-photo";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useCasePairLabel } from "@/hooks/use-case-pair-label";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { useAccountSession } from "@/lib/auth/account-session";
 import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
-import { cartSummary, lineTotal, type CartItem } from "@/lib/store/cart";
+import { cartSummary, lineTotal } from "@/lib/store/cart";
 import {
   EMPTY_CHECKOUT,
   cardGatewayReady,
@@ -210,7 +209,23 @@ export function StoreCheckout() {
         </h2>
         <ul className="flex flex-col gap-3">
           {items.map((item) => (
-            <CheckoutLine key={item.id} item={item} />
+            <li key={item.id} className="flex items-center gap-3">
+              <span className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-white">
+                {item.image ? (
+                  <CardPhoto src={item.image} alt="" sizes="56px" className="object-cover" />
+                ) : null}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-semibold">{item.name}</span>
+                <span className="block text-[13px] text-[#6e6e73]">
+                  {[item.color, item.variant].filter(Boolean).join(" · ")}
+                  {item.qty > 1 ? ` · ×${item.qty}` : ""}
+                </span>
+              </span>
+              <bdi dir="ltr" className="shrink-0 text-[15px] font-semibold">
+                {formatPKR(lineTotal(item))}
+              </bdi>
+            </li>
           ))}
         </ul>
         <dl className="flex flex-col gap-2 border-t border-black/10 pt-4 text-[15px]">
@@ -325,32 +340,5 @@ function Field({
         </p>
       ) : null}
     </div>
-  );
-}
-
-/** One summary line; a couple case set reads "Couple set: A + B" with its two materials. */
-function CheckoutLine({ item }: { item: CartItem }) {
-  const pairLabel = useCasePairLabel();
-  const pair = item.pair ? pairLabel(item.pair) : null;
-  return (
-    <li className="flex items-center gap-3">
-      <span className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-white">
-        {item.image ? (
-          <CardPhoto src={item.image} alt="" sizes="56px" className="object-cover" />
-        ) : null}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-semibold">
-          {pair ? pair.name : item.name}
-        </span>
-        <span className="block text-[13px] text-[#6e6e73]">
-          {pair ? pair.detail : [item.color, item.variant].filter(Boolean).join(" · ")}
-          {item.qty > 1 ? ` · ×${item.qty}` : ""}
-        </span>
-      </span>
-      <bdi dir="ltr" className="shrink-0 text-[15px] font-semibold">
-        {formatPKR(lineTotal(item))}
-      </bdi>
-    </li>
   );
 }

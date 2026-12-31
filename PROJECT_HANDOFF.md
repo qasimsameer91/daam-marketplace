@@ -1,6 +1,11 @@
 # Daam project handoff
 
-## 2026-12-31 11:15 PKT — Claude (main session): case system wave 1 combined
+## 2026-12-31 11:25 PKT — Claude (main session): case system wave cancelled
+
+- Owner (11:19): "case wala seen rehne hi do, isko cancel kar do". Calligraphy + couple removed again from `integrate/round3` (tree restored to bb0a95c = PR #47 caserender merged; handoff kept). Branches `feat/case-calligraphy`, `feat/case-couple`, `feat/case-gift` kept unmerged; nothing deleted. Muse jobs on board `daam-case-system` cancelled.
+- Asked owner whether the existing custom case page (and PR #47 render) should also come off the site — not done without his answer.
+
+## 2026-12-31 11:15 PKT — Claude (main session): case system wave 1 combined (superseded above)
 
 - Merged into `integrate/round3`: PR #47 caserender (bb0a95c), `feat/case-calligraphy`, `feat/case-couple`; fixed one type error after the merge (couple stage design lacked `calligraphy: null`, ea16edb).
 - NOT merged: `feat/case-gift` — owner said gift mode is not wanted (Dec 31). Branch kept, nothing deleted. Muse told to skip JOB 1 PART C.

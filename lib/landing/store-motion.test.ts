@@ -20,14 +20,14 @@ const file = (p: MotionPhone) => p.src.split("/").pop();
 describe("store motion pictures", () => {
   it("uses eight straight back views for the hero, six of them on phones", () => {
     expect(HERO_PHONES.map(file)).toEqual([
-      "A01-iphone-17-pro-max.png",
-      "S1-samsung-galaxy-s25-ultra-back-titanium-silverblue.png",
-      "S4-xiaomi-15-back-black.png",
-      "S2-tecno-camon-40-pro-back-emerald-green.png",
-      "S3-oppo-reno-13-back-luminous-blue.png",
-      "A03-poco-f7-pro.png",
-      "A04-infinix-note-50-pro.png",
-      "A08-iphone-16.png",
+      "A01-iphone-17-pro-max.webp",
+      "S1-samsung-galaxy-s25-ultra-back-titanium-silverblue.webp",
+      "S4-xiaomi-15-back-black.webp",
+      "S2-tecno-camon-40-pro-back-emerald-green.webp",
+      "S3-oppo-reno-13-back-luminous-blue.webp",
+      "A03-poco-f7-pro.webp",
+      "A04-infinix-note-50-pro.webp",
+      "A08-iphone-16.webp",
     ]);
     expect(HERO_PHONES.length).toBeLessThanOrEqual(HERO_MAX_PHONES);
     expect(HERO_MOBILE_COUNT).toBeGreaterThanOrEqual(4);
@@ -41,15 +41,15 @@ describe("store motion pictures", () => {
 
   it("uses B01 + B02 for Best prices, Muse's F1 front for Which phone, W1–W4 for the tabs", () => {
     expect(BEST_PRICE_PHONES.map(file)).toEqual([
-      "B01-iphone-17-pro-max.png",
-      "B02-samsung-galaxy-s25-ultra.png",
+      "B01-iphone-17-pro-max.webp",
+      "B02-samsung-galaxy-s25-ultra.webp",
     ]);
-    expect(file(FINDER_PHONE)).toBe("F1-iphone-17-pro-max-front-deep-blue.png");
+    expect(file(FINDER_PHONE)).toBe("F1-iphone-17-pro-max-front-deep-blue.webp");
     expect(WHY_IMAGES).toEqual([
-      `${STORE_MOTION_BASE}why/W1-sealed.png`,
-      `${STORE_MOTION_BASE}why/W2-pta.png`,
-      `${STORE_MOTION_BASE}why/W3-one-price.png`,
-      `${STORE_MOTION_BASE}why/W4-backed.png`,
+      `${STORE_MOTION_BASE}why/W1-sealed.webp`,
+      `${STORE_MOTION_BASE}why/W2-pta.webp`,
+      `${STORE_MOTION_BASE}why/W3-one-price.webp`,
+      `${STORE_MOTION_BASE}why/W4-backed.webp`,
     ]);
   });
 });

@@ -7,7 +7,7 @@ export const STORE_MOTION_BASE = "https://daam-photos.qzm-daam.workers.dev/store
 
 export interface MotionPhone {
   src: string;
-  /** Natural size of the transparent PNG, so each slot keeps its shape before it loads. */
+  /** Natural size of the original transparent PNG (the served WebP keeps its shape), so each slot keeps its shape before it loads. */
   width: number;
   height: number;
 }
@@ -26,14 +26,14 @@ const straight = (file: string, width: number, height: number): MotionPhone => (
  * desktop shows up to HERO_MAX_PHONES. Spare: A06 Vivo V50 (mint, too close to its neighbours).
  */
 export const HERO_PHONES: readonly MotionPhone[] = [
-  straight("A01-iphone-17-pro-max.png", 628, 1437), // orange
-  straight("S1-samsung-galaxy-s25-ultra-back-titanium-silverblue.png", 719, 1600), // silver-blue
-  straight("S4-xiaomi-15-back-black.png", 709, 1600), // black
-  straight("S2-tecno-camon-40-pro-back-emerald-green.png", 681, 1600), // emerald
-  straight("S3-oppo-reno-13-back-luminous-blue.png", 676, 1600), // light blue
-  straight("A03-poco-f7-pro.png", 619, 1519), // black
-  straight("A04-infinix-note-50-pro.png", 604, 1460), // green
-  straight("A08-iphone-16.png", 621, 1449), // teal
+  straight("A01-iphone-17-pro-max.webp", 628, 1437), // orange
+  straight("S1-samsung-galaxy-s25-ultra-back-titanium-silverblue.webp", 719, 1600), // silver-blue
+  straight("S4-xiaomi-15-back-black.webp", 709, 1600), // black
+  straight("S2-tecno-camon-40-pro-back-emerald-green.webp", 681, 1600), // emerald
+  straight("S3-oppo-reno-13-back-luminous-blue.webp", 676, 1600), // light blue
+  straight("A03-poco-f7-pro.webp", 619, 1519), // black
+  straight("A04-infinix-note-50-pro.webp", 604, 1460), // green
+  straight("A08-iphone-16.webp", 621, 1449), // teal
 ];
 
 /** The most hero slots the layout is built for (4 down each side, desktop). */
@@ -44,23 +44,23 @@ export const HERO_MOBILE_COUNT = 6;
 
 /** "Best prices" tile: iPhone 17 Pro Max (ends higher) and Galaxy S25 Ultra, straight fronts. */
 export const BEST_PRICE_PHONES: readonly MotionPhone[] = [
-  straight("B01-iphone-17-pro-max.png", 674, 1484),
-  straight("B02-samsung-galaxy-s25-ultra.png", 690, 1503),
+  straight("B01-iphone-17-pro-max.webp", 674, 1484),
+  straight("B02-samsung-galaxy-s25-ultra.webp", 690, 1503),
 ];
 
 /** "Which phone?" tile: one big, upright, front-facing screen (Muse's F1, 1129x2400). */
 export const FINDER_PHONE: MotionPhone = straight(
-  "F1-iphone-17-pro-max-front-deep-blue.png",
+  "F1-iphone-17-pro-max-front-deep-blue.webp",
   1129,
   2400,
 );
 
 /** "Why buy from Daam" pictures (2400x1600), in tab order: Sealed, PTA, One price, Backed. */
 export const WHY_IMAGES = [
-  `${STORE_MOTION_BASE}why/W1-sealed.png`,
-  `${STORE_MOTION_BASE}why/W2-pta.png`,
-  `${STORE_MOTION_BASE}why/W3-one-price.png`,
-  `${STORE_MOTION_BASE}why/W4-backed.png`,
+  `${STORE_MOTION_BASE}why/W1-sealed.webp`,
+  `${STORE_MOTION_BASE}why/W2-pta.webp`,
+  `${STORE_MOTION_BASE}why/W3-one-price.webp`,
+  `${STORE_MOTION_BASE}why/W4-backed.webp`,
 ] as const;
 
 export interface HeroSlot {

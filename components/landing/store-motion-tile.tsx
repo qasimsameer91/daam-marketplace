@@ -53,6 +53,7 @@ export function StoreMotionTile({ kind }: { kind: "budget" | "finder" }) {
             <div className="sm-tp-img" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
               {near ? (
                 <Image
+                  unoptimized
                   src={p.src}
                   alt=""
                   fill

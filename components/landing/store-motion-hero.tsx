@@ -63,6 +63,7 @@ export function StoreMotionHero() {
             <div className="sm-ph-img" style={{ aspectRatio: `${phone.height} / ${phone.width}` }}>
               {index < HERO_MOBILE_COUNT || wide ? (
                 <Image
+                  unoptimized
                   src={lying(phone.src, side)}
                   alt=""
                   fill

@@ -1,10 +1,9 @@
-import { DaamSignatureMark } from "@/components/motion/daam-signature/daam-signature-mark";
 import { cn } from "@/lib/utils";
 
 /**
- * Pakfon Store wordmark: the Pakfon bracket mark with a lime STORE tag.
- * `signature`: the brackets snap in with the lime shine (page open) and the STORE tag
- * slides in after them. CSS only; static under reduced motion.
+ * Pakfon Store logo: the approved Pakfon "P" symbol (same as the marketplace header — do not
+ * redesign) followed by the word STORE in place of PAKFON (owner, 31 Dec 2026).
+ * `signature`: the symbol and word fade/slide in once on page open; static under reduced motion.
  */
 export function StoreLogo({
   className,
@@ -19,22 +18,23 @@ export function StoreLogo({
   return (
     <span
       dir="ltr"
+      data-store-logo
       className={cn(
-        "inline-flex items-center gap-2 font-display text-[1.5rem] leading-none font-extrabold",
+        "inline-flex items-center gap-2 font-display text-lg leading-none font-extrabold tracking-[0.12em]",
+        signature && "motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in",
         className,
       )}
     >
       {label ? <span className="sr-only">{label}</span> : null}
-      <DaamSignatureMark play={signature ? "once" : "static"} />
-      <span
-        aria-hidden
-        className={cn(
-          "bg-lime px-[7px] py-[4px] text-[0.46em] tracking-[0.14em] text-ink",
-          signature && "daam-mark-tag",
-        )}
-      >
-        STORE
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/pakfon-icon-192.png"
+        alt=""
+        width={36}
+        height={36}
+        className="size-9 rounded-[8px]"
+      />
+      <span aria-hidden>STORE</span>
     </span>
   );
 }

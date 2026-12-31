@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowLeft, CreditCard, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, CreditCard, Gift, Lock, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent } from "react";
 import { CardPhoto } from "@/components/store/card-photo";
+import { CheckoutGift } from "@/components/store/checkout-gift";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoreCart } from "@/hooks/use-store-cart";
@@ -19,6 +20,15 @@ import {
   type CheckoutErrors,
   type CheckoutField,
 } from "@/lib/store/checkout";
+import {
+  EMPTY_GIFT,
+  GIFT_WRAP_PRICE_PKR,
+  isCaseLine,
+  validateGift,
+  type GiftErrors,
+  type GiftState,
+} from "@/lib/store/gift";
+import { buildOrderDraft, orderSummaryOf, saveOrderSummary } from "@/lib/store/order";
 
 /**
  * Card-only checkout: the order, then "Pay by card" (the card itself is typed on the
@@ -44,6 +54,10 @@ export function StoreCheckout() {
   }
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [notice, setNotice] = useState<string | null>(null);
+  const [gift, setGift] = useState<GiftState>(EMPTY_GIFT);
+  const [giftErrors, setGiftErrors] = useState<GiftErrors>({});
+  const [orderSaved, setOrderSaved] = useState(false);
+  const tg = useTranslations("StoreGift");
   const ready = cardGatewayReady();
 
   if (!hydrated) {
@@ -68,6 +82,21 @@ export function StoreCheckout() {
   }
 
   const { count, subtotal } = cartSummary(items);
+  // Gift packing is free until the owner sets GIFT_WRAP_PRICE_PKR.
+  const giftWrap = gift.enabled ? GIFT_WRAP_PRICE_PKR : 0;
+  const total = subtotal + giftWrap;
+  const hasCase = items.some(isCaseLine);
+
+  function changeGift(patch: Partial<GiftState>) {
+    setGift((g) => ({ ...g, ...patch }));
+    setOrderSaved(false);
+    if (patch.message !== undefined && giftErrors.message) {
+      setGiftErrors((e) => ({ ...e, message: undefined }));
+    }
+    if (patch.recipient !== undefined && giftErrors.recipient) {
+      setGiftErrors((e) => ({ ...e, recipient: undefined }));
+    }
+  }
 
   function set(field: CheckoutField, value: string) {
     setDetails((d) => ({ ...d, [field]: value }));
@@ -78,13 +107,20 @@ export function StoreCheckout() {
     e.preventDefault();
     const found = validateCheckout(details);
     setErrors(found);
+    const foundGift = validateGift(gift);
+    setGiftErrors(foundGift);
     const first = Object.keys(found)[0];
-    if (first) {
+    const firstGift = Object.keys(foundGift)[0];
+    if (first || firstGift) {
       setNotice(null);
-      document.getElementById(`co-${first}`)?.focus();
+      setOrderSaved(false);
+      document.getElementById(first ? `co-${first}` : `co-gift-${firstGift}`)?.focus();
       return;
     }
-    // No card gateway yet: stop here. Nothing is sent, saved or charged.
+    // No card gateway yet: stop here. Nothing is sent to a server or charged. A contact-free
+    // summary (lines, totals, gift) stays in this tab so the buyer can see the order + gift card.
+    const order = buildOrderDraft(details, items, gift);
+    setOrderSaved(order.ok && saveOrderSummary(orderSummaryOf(order.data)));
     setNotice(ready ? t("redirecting") : t("notOpen"));
   }
 
@@ -197,6 +233,9 @@ export function StoreCheckout() {
             />
           </div>
         </section>
+
+        {/* 3. Gift (optional, free). */}
+        <CheckoutGift gift={gift} errors={giftErrors} highlight={hasCase} onChange={changeGift} />
       </div>
 
       {/* Order summary + Pay. */}
@@ -235,6 +274,15 @@ export function StoreCheckout() {
               <bdi dir="ltr">{formatPKR(subtotal)}</bdi>
             </dd>
           </div>
+          {gift.enabled ? (
+            <div className="flex justify-between gap-4">
+              <dt className="flex items-center gap-1.5">
+                <Gift aria-hidden className="size-4" />
+                {tg("wrapLine")}
+              </dt>
+              <dd>{giftWrap > 0 ? <bdi dir="ltr">{formatPKR(giftWrap)}</bdi> : tg("wrapFree")}</dd>
+            </div>
+          ) : null}
           <div className="flex justify-between gap-4">
             <dt>{t("delivery")}</dt>
             <dd className="text-[#6e6e73]">{t("deliveryNote")}</dd>
@@ -242,17 +290,26 @@ export function StoreCheckout() {
           <div className="flex items-baseline justify-between gap-4 border-t border-black/10 pt-3">
             <dt className="text-[17px] font-semibold">{t("total")}</dt>
             <dd className="text-[22px] font-semibold">
-              <bdi dir="ltr">{formatPKR(subtotal)}</bdi>
+              <bdi dir="ltr">{formatPKR(total)}</bdi>
             </dd>
           </div>
         </dl>
         <button type="submit" className="ap-co-pay">
           <Lock aria-hidden className="size-4" />
-          {t("pay", { amount: formatPKR(subtotal) })}
+          {t("pay", { amount: formatPKR(total) })}
         </button>
         <p role="status" aria-live="polite" className="text-[14px] text-[#bf4800] empty:hidden">
           {notice}
         </p>
+        {notice && orderSaved ? (
+          <Link
+            href="/store/checkout/order"
+            className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-plum underline underline-offset-4"
+          >
+            {tg("seeOrder")}
+            <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
+          </Link>
+        ) : null}
         <p className="flex items-start gap-2 text-[13px] text-[#6e6e73]">
           <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
           {t("noCod")}

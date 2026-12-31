@@ -328,7 +328,9 @@
     "samplesNote": "Listings marked “Sample” are examples, not phones for sale. Real sellers' listings are shown first.",
     "realFailed": "Sellers' listings couldn't load right now, so only sample listings are shown. Please try again in a minute.",
     "sampleListingNote": "This is a sample listing: an example of how a listing looks. It isn't a real phone for sale, and chat here is a preview.",
-    "footerStatusLive": "Marketplace phones are listed by their own sellers. Pakfon Store orders open when card payment goes live."
+    "footerStatusLive": "Marketplace phones are listed by their own sellers. Pakfon Store orders open when card payment goes live.",
+    "followTitle": "Follow Pakfon",
+    "opensNewTab": "(opens in a new tab)"
   },
   "Metadata": {
     "title": "Pakfon — Mobile Prices in Pakistan | New & Used Phones, PTA Approved",

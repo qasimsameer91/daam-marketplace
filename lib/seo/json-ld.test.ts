@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { articleJsonLd, faqPageJsonLd, productOfferJsonLd, serializeJsonLd } from "./json-ld";
+import { PAKFON_PROFILES } from "@/lib/site";
+import {
+  articleJsonLd,
+  faqPageJsonLd,
+  organizationWebsiteJsonLd,
+  productOfferJsonLd,
+  serializeJsonLd,
+} from "./json-ld";
 
 describe("serializeJsonLd", () => {
   it("cannot close the script tag or inject HTML", () => {
@@ -97,5 +104,16 @@ describe("articleJsonLd", () => {
     expect(articleJsonLd({ ...base, published: "2027-01-05" })).toMatchObject({
       datePublished: "2027-01-05",
     });
+  });
+});
+
+describe("organizationWebsiteJsonLd", () => {
+  it("links every official Pakfon profile in sameAs", () => {
+    const ld = organizationWebsiteJsonLd("en", "https://pakfon.com");
+    const org = ld["@graph"][0] as { "@type": string; sameAs: string[] };
+    expect(org["@type"]).toBe("Organization");
+    expect(org.sameAs).toEqual([...PAKFON_PROFILES]);
+    expect(org.sameAs).toContain("https://www.youtube.com/@Pakfonoffical");
+    expect(org.sameAs.some((url) => /wikipedia/i.test(url))).toBe(false);
   });
 });

@@ -1,5 +1,6 @@
 "use client";
 import { getAuthMode } from "@/lib/auth/auth-mode";
+import { PakfonSocialLinks } from "@/components/daam/pakfon-social-links";
 import {
   Home,
   Search,
@@ -349,6 +350,7 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
+        <PakfonSocialLinks className="border-t border-border py-6" />
         <div className="flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
           <span dir="ltr">PAKFON · {r("madeForPakistan")}</span>
           <span className="max-w-lg">

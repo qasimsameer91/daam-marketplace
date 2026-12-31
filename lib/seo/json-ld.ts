@@ -1,4 +1,4 @@
-import { SUPPORT_EMAIL } from "@/lib/site";
+import { PAKFON_PROFILES, SUPPORT_EMAIL } from "@/lib/site";
 /**
  * JSON-LD helpers (plan §16.4). Pure: builds schema.org objects and serializes them safely
  * for a `<script type="application/ld+json">` tag.
@@ -92,7 +92,7 @@ export function faqPageJsonLd(items: { question: string; answer: string }[]) {
   };
 }
 
-/** Organization + WebSite for the root layout (once per page). No logo/sameAs until real files/profiles exist. */
+/** Organization + WebSite for the root layout (once per page). `sameAs`: Pakfon's official profiles (lib/site.ts). */
 export function organizationWebsiteJsonLd(locale: string, site: string) {
   const ur = locale === "ur";
   return {
@@ -111,6 +111,7 @@ export function organizationWebsiteJsonLd(locale: string, site: string) {
         email: SUPPORT_EMAIL,
         founder: { "@type": "Person", name: "Muhammad Qasim" },
         areaServed: { "@type": "Country", name: "Pakistan" },
+        sameAs: [...PAKFON_PROFILES],
       },
       {
         "@type": "WebSite",

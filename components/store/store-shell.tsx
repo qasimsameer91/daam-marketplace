@@ -7,6 +7,7 @@ import { useStoreCart } from "@/hooks/use-store-cart";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { cartCount } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
+import { PakfonSocialLinks } from "@/components/daam/pakfon-social-links";
 import { StoreLogo } from "./store-logo";
 import { StoreSearch } from "./store-search";
 import { StoreSearchOverlay, onSearchLinkClick } from "./store-search-overlay";
@@ -231,6 +232,7 @@ export function StoreFooter() {
           </li>
         </ul>
       </div>
+      <PakfonSocialLinks className="mx-auto mt-6 max-w-[1440px] border-t border-border pt-6" />
     </footer>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_CHECKOUT, normalizePkMobile, validateCheckout } from "./checkout";
+import { EMPTY_CHECKOUT, normalizePkMobile, storeOfferState, validateCheckout } from "./checkout";
 
 const good = {
   fullName: "Ali Raza",
@@ -39,5 +39,22 @@ describe("validateCheckout", () => {
     expect(validateCheckout({ ...good, phone: "12345", email: "ali@", address: "Lahore" })).toEqual(
       { phone: "invalid", email: "invalid", address: "invalid" },
     );
+  });
+});
+
+describe("storeOfferState", () => {
+  it("claims no offer while card payment is not connected", () => {
+    expect(storeOfferState(true, false)).toBe("not_orderable");
+    expect(storeOfferState(false, false)).toBe("not_orderable");
+  });
+
+  it("is in stock or out of stock once payment is open", () => {
+    expect(storeOfferState(true, true)).toBe("in_stock");
+    expect(storeOfferState(false, true)).toBe("out_of_stock");
+  });
+
+  it("defaults to the configured gateway (unset here, so no offer)", () => {
+    expect(process.env.NEXT_PUBLIC_CARD_GATEWAY ?? "").toBe("");
+    expect(storeOfferState(true)).toBe("not_orderable");
   });
 });

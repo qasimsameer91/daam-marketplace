@@ -7,6 +7,7 @@ import { formatPKR } from "@/lib/domain/pricing";
 import { isAppLocale } from "@/lib/i18n/routing";
 import { DAAM_PC_PARTS } from "@/lib/mock/daam-pc-parts";
 import { productOfferJsonLd } from "@/lib/seo/json-ld";
+import { storeOfferState } from "@/lib/store/checkout";
 import { findPart, partHref } from "@/lib/store/pc-parts";
 import { partCardSpecs } from "@/lib/store/section-facets";
 import { partOverviewTiles } from "@/lib/store/section-overview";
@@ -137,7 +138,7 @@ export default async function PartPage({ params }: PageProps<"/[locale]/store/pc
         image: photos[0] ?? null,
         pricePkr: p.price,
         condition: "brand_new",
-        sold: !p.available,
+        offer: storeOfferState(p.available),
       })}
     />
   );

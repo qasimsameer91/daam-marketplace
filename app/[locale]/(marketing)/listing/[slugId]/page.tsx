@@ -149,7 +149,8 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
           image: null,
           pricePkr: listing.pricePkr,
           condition: listing.condition,
-          sold: false,
+          // Sample listings can't be bought; a real seller's live listing is an in-stock offer.
+          offer: listing.isDemo || listing.unavailable ? "not_orderable" : "in_stock",
         })}
       />
 

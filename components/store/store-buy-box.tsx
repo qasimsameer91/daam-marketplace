@@ -1,12 +1,13 @@
 "use client";
 
-import { Check, Clock, ShoppingCart } from "lucide-react";
+import { Check, Clock, CreditCard, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import { addToCart, type CartItem } from "@/lib/store/cart";
+import { cardGatewayReady } from "@/lib/store/checkout";
 import { cn } from "@/lib/utils";
 
 /**
@@ -69,41 +70,51 @@ export function StoreBuyBox({
   }
 
   return (
-    <div className="flex gap-3">
-      {inCart ? (
-        <Link
-          href="/store/cart"
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-border bg-success text-[15px] font-bold"
-        >
-          <Check aria-hidden className="size-4" />
-          {t("inCart")}
-        </Link>
-      ) : (
+    <div className="flex flex-col gap-2">
+      <div className="flex gap-3">
+        {inCart ? (
+          <Link
+            href="/store/cart"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-border bg-success text-[15px] font-bold"
+          >
+            <Check aria-hidden className="size-4" />
+            {t("inCart")}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={(e) =>
+              // Pakfon signature: the gallery photo flies into the cart, the price shines.
+              signature(e.currentTarget, () => {
+                addToCart(item);
+                toast.success(t("addedToCart"));
+              })
+            }
+            className="store-press inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-border bg-white text-[15px] font-bold hover:bg-sand"
+          >
+            <ShoppingCart aria-hidden className="size-4" />
+            {t("addToCart")}
+          </button>
+        )}
         <button
           type="button"
-          onClick={(e) =>
-            // Pakfon signature: the gallery photo flies into the cart, the price shines.
-            signature(e.currentTarget, () => {
-              addToCart(item);
-              toast.success(t("addedToCart"));
-            })
-          }
-          className="store-press inline-flex min-h-12 flex-1 items-center justify-center gap-2 border border-border bg-white text-[15px] font-bold hover:bg-sand"
+          onClick={() => {
+            addToCart(item);
+            router.push("/store/checkout");
+          }}
+          className="store-press inline-flex min-h-12 flex-1 items-center justify-center border border-border bg-lime text-[15px] font-bold text-ink"
         >
-          <ShoppingCart aria-hidden className="size-4" />
-          {t("addToCart")}
+          {t("buyNow")}
         </button>
+      </div>
+      {/* Card payment is not connected yet (NEXT_PUBLIC_CARD_GATEWAY unset): say so here, so the
+          page matches the checkout and the product's structured data (no live offer). */}
+      {cardGatewayReady() ? null : (
+        <p role="note" className="flex items-start gap-2 text-[13px] text-muted-foreground">
+          <CreditCard aria-hidden className="mt-0.5 size-4 shrink-0" />
+          {t("ordersSoon")}
+        </p>
       )}
-      <button
-        type="button"
-        onClick={() => {
-          addToCart(item);
-          router.push("/store/checkout");
-        }}
-        className="store-press inline-flex min-h-12 flex-1 items-center justify-center border border-border bg-lime text-[15px] font-bold text-ink"
-      >
-        {t("buyNow")}
-      </button>
     </div>
   );
 }

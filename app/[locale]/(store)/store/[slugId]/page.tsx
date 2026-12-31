@@ -14,6 +14,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
 import { brands, daamListings, findStorePhone, moreFromStore } from "@/lib/mock/marketplace";
 import { breadcrumbJsonLd, productOfferJsonLd } from "@/lib/seo/json-ld";
+import { storeOfferState } from "@/lib/store/checkout";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { storeColumn, storeStagger } from "@/lib/store/motion";
 import { DAAM_STORE_SPECS, type StoreSpecs } from "@/lib/mock/daam-store-specs";
@@ -140,7 +141,7 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             image: photos[0] ?? null,
             pricePkr: phone.pricePkr,
             condition: "brand_new",
-            sold: !available,
+            offer: storeOfferState(available),
           })}
         />
         <StoreViewBeacon slug={phone.slug} />

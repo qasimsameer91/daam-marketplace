@@ -23,11 +23,11 @@ describe("schema builders", () => {
     const ld = productOfferJsonLd({
       name: "iPhone 14 Pro 256GB",
       brand: "Apple",
-      url: "https://daam.pk/en/listing/iphone-14-pro-256gb-abc12345",
+      url: "https://pakfon.com/en/listing/iphone-14-pro-256gb-abc12345",
       image: null,
       pricePkr: 189000,
       condition: "grade_9",
-      sold: false,
+      offer: "in_stock",
     });
     expect(ld.offers).toMatchObject({
       priceCurrency: "PKR",
@@ -38,13 +38,29 @@ describe("schema builders", () => {
     expect(ld).not.toHaveProperty("image");
   });
 
-  it("maps new and refurbished conditions", () => {
-    const base = { name: "x", brand: "y", url: "u", image: "i", pricePkr: 1000, sold: true };
-    expect(productOfferJsonLd({ ...base, condition: "brand_new" }).offers.itemCondition).toBe(
-      "https://schema.org/NewCondition",
-    );
-    expect(productOfferJsonLd({ ...base, condition: "refurbished" }).offers.availability).toBe(
-      "https://schema.org/SoldOut",
+  it("maps new and refurbished conditions and every availability", () => {
+    const base = { name: "x", brand: "y", url: "u", image: "i", pricePkr: 1000 };
+    expect(
+      productOfferJsonLd({ ...base, condition: "brand_new", offer: "in_stock" }).offers
+        ?.itemCondition,
+    ).toBe("https://schema.org/NewCondition");
+    expect(
+      productOfferJsonLd({ ...base, condition: "refurbished", offer: "sold_out" }).offers
+        ?.availability,
+    ).toBe("https://schema.org/SoldOut");
+    expect(
+      productOfferJsonLd({ ...base, condition: "brand_new", offer: "out_of_stock" }).offers
+        ?.availability,
+    ).toBe("https://schema.org/OutOfStock");
+  });
+
+  it("claims no Offer when nothing can be ordered, or the price isn't announced", () => {
+    const base = { name: "x", brand: "y", url: "u", image: null, condition: "brand_new" };
+    const closed = productOfferJsonLd({ ...base, pricePkr: 50000, offer: "not_orderable" });
+    expect(closed).not.toHaveProperty("offers");
+    expect(closed).toMatchObject({ "@type": "Product", name: "x" });
+    expect(productOfferJsonLd({ ...base, pricePkr: 0, offer: "in_stock" })).not.toHaveProperty(
+      "offers",
     );
   });
 

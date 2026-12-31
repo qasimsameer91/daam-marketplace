@@ -26,7 +26,27 @@ const CONDITION_SCHEMA: Record<string, string> = {
   for_parts: "https://schema.org/DamagedCondition",
 };
 
-/** Product + Offer for a listing page. Uses catalog fields only, never the free-text description. */
+/**
+ * What a product page can honestly claim as an Offer:
+ * - `in_stock`: it can be bought now (InStock);
+ * - `out_of_stock`: it could be bought, but there is none right now (OutOfStock);
+ * - `sold_out`: a one-off item that has been sold (SoldOut);
+ * - `not_orderable`: nothing can be bought here yet (sample listing, or Pakfon Store orders not
+ *   open because card payment isn't connected). No Offer is emitted at all.
+ */
+export type OfferState = "in_stock" | "out_of_stock" | "sold_out" | "not_orderable";
+
+const AVAILABILITY: Record<Exclude<OfferState, "not_orderable">, string> = {
+  in_stock: "https://schema.org/InStock",
+  out_of_stock: "https://schema.org/OutOfStock",
+  sold_out: "https://schema.org/SoldOut",
+};
+
+/**
+ * Product (+ Offer when something can really be ordered) for a listing or store page. Uses
+ * catalog fields only, never the free-text description. A price of 0 (not announced) never
+ * becomes an Offer.
+ */
 export function productOfferJsonLd(input: {
   name: string;
   brand: string;
@@ -34,22 +54,27 @@ export function productOfferJsonLd(input: {
   image: string | null;
   pricePkr: number;
   condition: string;
-  sold: boolean;
+  offer: OfferState;
 }) {
+  const withOffer = input.offer !== "not_orderable" && input.pricePkr > 0;
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: input.name,
     brand: { "@type": "Brand", name: input.brand },
     ...(input.image ? { image: [input.image] } : {}),
-    offers: {
-      "@type": "Offer",
-      url: input.url,
-      priceCurrency: "PKR",
-      price: input.pricePkr,
-      itemCondition: CONDITION_SCHEMA[input.condition] ?? "https://schema.org/UsedCondition",
-      availability: input.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-    },
+    ...(withOffer && input.offer !== "not_orderable"
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: input.url,
+            priceCurrency: "PKR",
+            price: input.pricePkr,
+            itemCondition: CONDITION_SCHEMA[input.condition] ?? "https://schema.org/UsedCondition",
+            availability: AVAILABILITY[input.offer],
+          },
+        }
+      : {}),
   };
 }
 

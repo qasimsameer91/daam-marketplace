@@ -2,22 +2,25 @@
 -- (migration 20261226130000, on top of 20261226120000). Fixtures roll back.
 begin;
 
--- A Google / email member: no phone, no profile — signing in needs none.
+-- A Google / email member: a profile from sign-up (20261231120000), name from onboarding
+-- metadata, no phone.
 insert into auth.users (id, email, raw_user_meta_data)
 values ('51000000-0000-0000-0000-000000000001', 'member@example.test',
         jsonb_build_object('daam_name', '  Ayesha   K  ', 'daam_city_id', (select min(id) from public.cities)::text,
                            'full_name', 'Google Name'));
 do $$ begin
-  if exists (select 1 from public.profiles where id = '51000000-0000-0000-0000-000000000001') then
-    raise exception 'Profile created for an email-only member';
+  if not exists (select 1 from public.profiles where id = '51000000-0000-0000-0000-000000000001'
+                 and phone_e164 is null and display_name = 'Ayesha K') then
+    raise exception 'No phone-less profile (with the onboarding name) for an email-only member';
   end if;
 end $$;
 
--- phone_change requested but not confirmed yet: still no profile.
+-- phone_change requested but not confirmed yet: still no phone on the profile.
 update auth.users set phone_change = '923001112233' where id = '51000000-0000-0000-0000-000000000001';
 do $$ begin
-  if exists (select 1 from public.profiles where id = '51000000-0000-0000-0000-000000000001') then
-    raise exception 'Profile created before the phone was confirmed';
+  if exists (select 1 from public.profiles where id = '51000000-0000-0000-0000-000000000001'
+             and phone_e164 is not null) then
+    raise exception 'Phone copied before it was confirmed';
   end if;
 end $$;
 

@@ -3479,7 +3479,8 @@ SELECT v.key, v.value::jsonb FROM (VALUES
   ('premoderation_enabled', 'true'),
   ('scam_price_ratio', '0.5'),
   ('listing_expiry_days', '30'),
-  ('daam_min_comparables', '5')
+  ('daam_min_comparables', '5'),
+  ('phone_required_to_post', 'true')
 ) AS v(key, value);
 
 DO $$ BEGIN
@@ -3492,5 +3493,5 @@ DO $$ BEGIN
   IF (SELECT count(*) FROM public.model_variants) <> 892 THEN RAISE EXCEPTION 'Seed count mismatch: model_variants'; END IF;
   IF (SELECT count(*) FROM public.model_colors) <> 393 THEN RAISE EXCEPTION 'Seed count mismatch: model_colors'; END IF;
   IF (SELECT count(*) FROM public.content_blocks) <> 66 THEN RAISE EXCEPTION 'Seed count mismatch: content_blocks'; END IF;
-  IF (SELECT count(*) FROM public.app_settings) <> 6 THEN RAISE EXCEPTION 'Seed count mismatch: app_settings'; END IF;
+  IF (SELECT count(*) FROM public.app_settings) <> 7 THEN RAISE EXCEPTION 'Seed count mismatch: app_settings'; END IF;
 END $$;

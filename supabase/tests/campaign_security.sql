@@ -4,7 +4,9 @@ insert into auth.users (id) values
   ('50000000-0000-0000-0000-000000000002');
 insert into public.profiles (id, display_name, phone_e164, role) values
   ('50000000-0000-0000-0000-000000000001', 'Campaign admin', 'campaign-admin', 'admin'),
-  ('50000000-0000-0000-0000-000000000002', 'Campaign user', 'campaign-user', 'user');
+  ('50000000-0000-0000-0000-000000000002', 'Campaign user', 'campaign-user', 'user')
+  -- Since 20261231120000 the auth.users insert above already made a bare profile.
+  on conflict (id) do update set display_name = excluded.display_name, phone_e164 = excluded.phone_e164, role = excluded.role;
 insert into public.campaign_banners (id, title_en, title_ur, cta_en, cta_ur, cta_url, placement, starts_at, ends_at, status, is_active) values
   ('60000000-0000-0000-0000-000000000001', 'Live', 'براہ راست', 'Browse', 'دیکھیں', '/phones', 'below_hero', now() - interval '1 day', now() + interval '1 day', 'published', true),
   ('60000000-0000-0000-0000-000000000002', 'Future', 'آئندہ', 'Browse', 'دیکھیں', '/phones', 'below_hero', now() + interval '1 day', now() + interval '2 days', 'published', true),

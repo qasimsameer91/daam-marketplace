@@ -201,6 +201,8 @@ async function resolveCatalog(db: Client, v: ListingValues): Promise<ResolvedCat
 }
 
 interface Settings {
+  /** `phone_required_to_post` (missing = true): only members with a confirmed phone may post. */
+  phoneRequired: boolean;
   allowCpid: boolean;
   maxIndividual: number;
   premoderation: boolean;
@@ -217,6 +219,7 @@ async function readSettings(admin: Client): Promise<Settings> {
         "max_free_listings_individual",
         "premoderation_enabled",
         "listing_expiry_days",
+        "phone_required_to_post",
       ]),
   );
   const get = (key: string) => settingRows.find((r) => r.key === key)?.value;
@@ -233,6 +236,8 @@ async function readSettings(admin: Client): Promise<Settings> {
     return Number.isInteger(n) && n > 0 ? n : fallback;
   };
   return {
+    // Fail safe: without a readable setting, the old rule (verified phone needed) applies.
+    phoneRequired: bool(get("phone_required_to_post"), true),
     allowCpid: bool(get("allow_cpid_listings"), true),
     maxIndividual: int(get("max_free_listings_individual"), DEFAULT_MAX_INDIVIDUAL),
     // Fail safe: without a readable setting, new listings wait for review.
@@ -303,7 +308,7 @@ export async function createListingCore(
     const profile = must(
       await deps.user
         .from("profiles")
-        .select("id, account_type, is_suspended")
+        .select("id, account_type, is_suspended, phone_e164, phone_verified_at")
         .eq("id", sellerId)
         .maybeSingle(),
     );
@@ -343,6 +348,10 @@ export async function createListingCore(
     const v = parsed.data;
 
     const settings = await readSettings(deps.admin);
+    // A profile alone no longer means a verified phone (profiles exist from sign-up since
+    // 20261231120000). Same answer as the wizard's gate: "no_profile" → verify / "opens soon".
+    const hasPhone = Boolean(profile.phone_e164 && profile.phone_verified_at);
+    if (settings.phoneRequired && !hasPhone) throw new StepError("no_profile");
     if (v.ptaStatus === "cpid_patched" && !settings.allowCpid) {
       throw new StepError("cpid_not_allowed");
     }
@@ -427,8 +436,9 @@ export async function createListingCore(
       city_id: catalog.cityId,
       area_id: catalog.areaId,
       contact_chat: v.contactChat,
-      contact_whatsapp: v.contactWhatsapp,
-      contact_call: v.contactCall,
+      // Without a confirmed phone there is no number to reveal: chat only.
+      contact_whatsapp: hasPhone && v.contactWhatsapp,
+      contact_call: hasPhone && v.contactCall,
     };
 
     const inserted = one(

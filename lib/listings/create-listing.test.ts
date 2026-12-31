@@ -83,7 +83,15 @@ function seed(): Record<string, Row[]> {
     model_colors: [{ id: 5, model_id: 10, name: "Midnight" }],
     cities: [{ id: 1, slug: "lahore" }],
     areas: [{ id: 7, city_id: 1, slug: "dha" }],
-    profiles: [{ id: SELLER, account_type: "individual", is_suspended: false }],
+    profiles: [
+      {
+        id: SELLER,
+        account_type: "individual",
+        is_suspended: false,
+        phone_e164: "+920000000000",
+        phone_verified_at: "2026-12-30T00:00:00Z",
+      },
+    ],
     shops: [],
     app_settings: [
       { key: "allow_cpid_listings", value: true },
@@ -291,11 +299,35 @@ describe("createListingCore: idempotency", () => {
   });
 });
 
+describe("createListingCore: members without a phone", () => {
+  it("posts chat-only when an admin switched phone_required_to_post off", async () => {
+    state.tables.profiles![0]!.phone_e164 = null;
+    state.tables.profiles![0]!.phone_verified_at = null;
+    state.tables.app_settings!.push({ key: "phone_required_to_post", value: false });
+    const result = await run(request({ contactWhatsapp: true, contactCall: true }));
+    expect(result.ok && result.data.status).toBe("pending_review");
+    expect(state.tables.listings![0]).toMatchObject({
+      contact_chat: true,
+      contact_whatsapp: false,
+      contact_call: false,
+    });
+  });
+});
+
 describe("createListingCore: refusals", () => {
   it("needs a signed-in user with a profile", async () => {
     expect(await run(request(), null)).toEqual({ ok: false, error: "not_signed_in" });
     state.tables.profiles = [];
     expect(await run()).toEqual({ ok: false, error: "no_profile" });
+  });
+
+  it("needs a confirmed phone while phone_required_to_post is on (or missing)", async () => {
+    state.tables.profiles![0]!.phone_e164 = null;
+    state.tables.profiles![0]!.phone_verified_at = null;
+    expect(await run()).toEqual({ ok: false, error: "no_profile" });
+    state.tables.app_settings!.push({ key: "phone_required_to_post", value: true });
+    expect(await run()).toEqual({ ok: false, error: "no_profile" });
+    expect(state.tables.listings).toHaveLength(0);
   });
 
   it("refuses suspended sellers", async () => {

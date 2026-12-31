@@ -23,7 +23,9 @@ insert into auth.users (id) values
   ('00000000-0000-0000-0000-000000000002');
 insert into public.profiles (id, display_name, phone_e164, is_suspended) values
   ('00000000-0000-0000-0000-000000000001', 'Test owner', 'test-owner', false),
-  ('00000000-0000-0000-0000-000000000002', 'Test suspended', 'test-suspended', true);
+  ('00000000-0000-0000-0000-000000000002', 'Test suspended', 'test-suspended', true)
+  -- Since 20261231120000 the auth.users insert above already made a bare profile.
+  on conflict (id) do update set display_name = excluded.display_name, phone_e164 = excluded.phone_e164, is_suspended = excluded.is_suspended;
 insert into public.listings (id, short_id, slug, seller_id, title, price_pkr, condition, status) values
   ('10000000-0000-0000-0000-000000000001', 'test0001', 'active', '00000000-0000-0000-0000-000000000001', 'Active test', 1000, 'used', 'active'),
   ('10000000-0000-0000-0000-000000000002', 'test0002', 'draft', '00000000-0000-0000-0000-000000000001', 'Draft test', 1000, 'used', 'draft');

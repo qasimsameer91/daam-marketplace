@@ -15,11 +15,13 @@ export function SpecTable({ listing, brandName }: { listing: MockListing; brandN
   const rows: { label: string; value: React.ReactNode; mono?: boolean }[] = [
     { label: t("brand"), value: brandName },
     { label: t("model"), value: listing.modelName },
-    { label: t("storage"), value: `${listing.storage}GB`, mono: true },
-    ...(listing.brand === "apple"
+    ...(listing.storage
+      ? [{ label: t("storage"), value: `${listing.storage}GB`, mono: true }]
+      : []),
+    ...(listing.brand === "apple" || !listing.ram
       ? []
       : [{ label: t("ram"), value: `${listing.ram}GB`, mono: true }]),
-    { label: t("color"), value: d.colorName },
+    { label: t("color"), value: d.colorName || t("notSaid") },
     { label: t("condition"), value: <ConditionChip condition={listing.condition} /> },
     {
       label: t("battery"),
@@ -30,9 +32,9 @@ export function SpecTable({ listing, brandName }: { listing: MockListing; brandN
           t("notSaid")
         ),
     },
-    { label: t("screen"), value: t(`screenValues.${d.screen}`) },
-    { label: t("body"), value: t(`bodyValues.${d.body}`) },
-    { label: t("box"), value: t(`boxValues.${d.boxStatus}`) },
+    { label: t("screen"), value: d.screen ? t(`screenValues.${d.screen}`) : t("notSaid") },
+    { label: t("body"), value: d.body ? t(`bodyValues.${d.body}`) : t("notSaid") },
+    { label: t("box"), value: d.boxStatus ? t(`boxValues.${d.boxStatus}`) : t("notSaid") },
     { label: t("accessories"), value: list(d.accessories, (a) => t(`accessoryValues.${a}`)) },
     {
       label: t("warranty"),

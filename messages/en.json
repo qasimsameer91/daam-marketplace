@@ -81,7 +81,8 @@
     "perk2Title": "Direct chat",
     "perk2Body": "Sellers aur shops se photos aur voice notes ke sath baat karein.",
     "perk3Title": "Abhi shuruaat hai",
-    "perk3Body": "Pakfon abhi preview mein hai aur listings sample hain. Pehle sellers aur shops ko khush-aamdeed."
+    "perk3Body": "Pakfon abhi preview mein hai aur listings sample hain. Pehle sellers aur shops ko khush-aamdeed.",
+    "perk3BodyLive": "Pakfon abhi shuru hua hai: sellers ki listings review ke baad live hoti hain, aur “Sample” wali listings sirf misaal hain. Pehle sellers aur shops ko khush-aamdeed."
   },
   "AdminCampaigns": {
     "title": "Promotional banners",
@@ -170,7 +171,7 @@
     "offerInvalid": "Enter an amount from Rs 1,000 to Rs 2,000,000.",
     "addOffer": "Add preview offer",
     "sampleNotification": "Sample notification",
-    "noticeRealSession": "You're signed in with your real account. Listings, chats and numbers on these pages are still sample data while the rest of Pakfon is connected."
+    "noticeRealSession": "You're signed in with your real account. My listings and Messages are real; favourites, notifications and shop stats here are still sample data."
   },
   "Market": {
     "recent": "Recent searches",
@@ -301,7 +302,11 @@
     "suggestModels": "Models",
     "suggestCount": "{count, plural, one {# phone} other {# phones}}",
     "brandsIntro": "Pick a brand to see its phones and prices.",
-    "footerStatus": "Marketplace listings are samples until selling opens. Pakfon Store orders open when card payment goes live."
+    "footerStatus": "Marketplace listings are samples until selling opens. Pakfon Store orders open when card payment goes live.",
+    "samplesNote": "Listings marked “Sample” are examples, not phones for sale. Real sellers' listings are shown first.",
+    "realFailed": "Sellers' listings couldn't load right now, so only sample listings are shown. Please try again in a minute.",
+    "sampleListingNote": "This is a sample listing: an example of how a listing looks. It isn't a real phone for sale, and chat here is a preview.",
+    "footerStatusLive": "Sellers' listings are checked by Pakfon before they go live; listings marked “Sample” are examples. Pakfon Store orders open when card payment goes live."
   },
   "Metadata": {
     "title": "Pakfon — Mobile Prices in Pakistan | New & Used Phones, PTA Approved",
@@ -396,7 +401,8 @@
     "sellerPhoto": "Seller's photo",
     "notAvailable": "Not available",
     "chatsCount": "{count, plural, one {# chat} other {# chats}}",
-    "bidsCount": "{count, plural, one {# bid} other {# bids}}"
+    "bidsCount": "{count, plural, one {# bid} other {# bids}}",
+    "sampleBadge": "Sample"
   },
   "BrandTile": {
     "listings": "{count, plural, =0 {No listings yet} one {# listing} other {# listings}}"
@@ -827,7 +833,27 @@
     "userReported": "Report submitted — our team will review it.",
     "userBlocked": "Seller blocked.",
     "userUnblocked": "Seller unblocked.",
-    "blockedNote": "You blocked this seller. Their contact options are hidden."
+    "blockedNote": "You blocked this seller. Their contact options are hidden.",
+    "chatWithSeller": "Chat with seller",
+    "chatOpening": "Opening chat…",
+    "chatOwnTitle": "This is your listing",
+    "chatOwnBody": "You can't send a message to yourself. Buyers' messages about it will show in Messages.",
+    "chatUnavailableTitle": "Chat isn't available",
+    "chatUnavailableBody": "This listing can't receive messages right now. It may be sold or removed.",
+    "chatErrorTitle": "Couldn't open chat",
+    "chatErrorBody": "Something went wrong. Please try again in a minute.",
+    "chatLoginTitle": "Log in to chat with the seller",
+    "chatLoginBody": "Chat keeps your phone number private. Log in or create a free account to message the seller.",
+    "chatOnlyNote": "Contact on Pakfon is by chat. The seller's phone number is never shown on the page.",
+    "sellerTitle": "Seller",
+    "sellerMember": "Pakfon member",
+    "logInCta": "Log in",
+    "chatOwnCta": "Open Messages",
+    "reportSaved": "Report sent. Our team will review it.",
+    "reportNeedLogin": "Log in to send a report.",
+    "reportFailed": "The report couldn't be sent. Please try again.",
+    "reportBodyReal": "Tell us what's wrong with this listing. A Pakfon moderator reviews every report; the seller isn't told who reported it.",
+    "reportSubmitReal": "Send report"
   },
   "Spec": {
     "brand": "Brand",
@@ -1031,7 +1057,8 @@
       "safetyBody": "Read this before you buy or sell a phone.",
       "stolenBody": "Tell us about a stolen phone.",
       "directTitle": "Email",
-      "directBody": "Email us for help with your account, a listing or anything else. WhatsApp is coming soon."
+      "directBody": "Email us for help with your account, a listing or anything else. WhatsApp is coming soon.",
+      "directStatus": "Coming soon"
     },
     "help": {
       "title": "Help centre",
@@ -1518,7 +1545,28 @@
     "lastSeenMinutes": "Last seen {count, plural, =0 {just now} one {# minute} other {# minutes}} ago",
     "lastSeenHours": "Last seen {count, plural, one {# hour} other {# hours}} ago",
     "seen": "Seen",
-    "sent": "Sent"
+    "sent": "Sent",
+    "signedOutTitle": "Log in to see your messages",
+    "signedOutBody": "Your chats with buyers and sellers are private. Log in to read and reply.",
+    "loginCta": "Log in",
+    "unconfiguredTitle": "Messaging isn't connected yet",
+    "unconfiguredBody": "The message service isn't set up on this site yet, so no conversations can be shown or sent.",
+    "errorTitle": "Messages couldn't be loaded",
+    "errorBody": "Check your connection and try again.",
+    "notFoundTitle": "Conversation not found",
+    "notFoundBody": "It may have been removed, or you're not part of it.",
+    "browseCta": "Browse phones",
+    "unknownUser": "Pakfon member",
+    "unknownListing": "Listing no longer available",
+    "photoMessage": "Photo",
+    "flagged": "Pakfon flagged this message. Never pay an advance before you've seen and checked the phone.",
+    "sending": "Sending…",
+    "sendFailed": "Message not sent. Try again.",
+    "rateLimited": "You're sending messages too fast. Wait a minute and try again.",
+    "notAllowed": "You can't send messages in this conversation.",
+    "signedOutError": "Your session has ended. Log in again to send messages.",
+    "plainTextNote": "Messages are private to you and the other person. Never share OTP codes or pay in advance.",
+    "realEmptyBody": "When you message a seller from a listing, or a buyer messages you, the chat shows up here."
   },
   "Notifications": {
     "title": "Notifications",
@@ -1551,13 +1599,17 @@
     "overview": {
       "statsTitle": "Key numbers",
       "liveListings": "Live listings",
-      "pendingReview": "Pending review",
+      "pendingReview": "Waiting for review",
       "openReports": "Open reports",
       "flagged": "Flagged",
       "verifiedShops": "Verified shops",
       "totalUsers": "Users",
       "recentModeration": "Recent moderation",
-      "viewAll": "View all"
+      "viewAll": "View all",
+      "onHold": "On hold (IMEI check)",
+      "members": "Members",
+      "suspended": "Suspended members",
+      "auditNote": "Counts come straight from the database. Moderation actions are recorded in the audit log."
     },
     "moderationStatus": {
       "pending": "Pending",
@@ -1577,7 +1629,8 @@
       "open": "Open",
       "reviewing": "Reviewing",
       "resolved": "Resolved",
-      "dismissed": "Dismissed"
+      "dismissed": "Dismissed",
+      "actioned": "Action taken"
     },
     "userRole": {
       "member": "Member",
@@ -1593,7 +1646,7 @@
     "listings": {
       "title": "Listing moderation",
       "intro": "Review submitted listings. In this preview, actions don't change any real listing.",
-      "empty": "No listings in the queue.",
+      "empty": "Nothing is waiting for review.",
       "filter": {
         "all": "All",
         "pending": "Pending",
@@ -1606,7 +1659,20 @@
         "status": "Status",
         "action": "Action",
         "view": "View"
-      }
+      },
+      "realIntro": "Listings sellers submitted, oldest first. Approve to publish now; reject with a reason the seller will see.",
+      "status": {
+        "pending_review": "Waiting for review",
+        "on_hold": "On hold"
+      },
+      "unnamedSeller": "Member (no name yet)",
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "holdReasons": "Held because",
+      "hold": {
+        "duplicate_imei": "the IMEI is on another live listing",
+        "stolen_imei": "the IMEI matches a stolen-phone report"
+      },
+      "viewNote": "The public page only opens once the listing is approved."
     },
     "users": {
       "title": "Users",
@@ -1621,8 +1687,17 @@
     },
     "reports": {
       "title": "Reports",
-      "intro": "Safety and scam reports from buyers and sellers.",
-      "empty": "No reports."
+      "intro": "Reports from members, open ones first.",
+      "empty": "No reports yet.",
+      "decision": "Decision",
+      "note": "Note",
+      "save": "Save decision",
+      "saved": "Report updated.",
+      "target": {
+        "listing": "Reported listing is no longer visible",
+        "user": "Reported member",
+        "message": "Reported message"
+      }
     },
     "settings": {
       "title": "Settings",
@@ -1639,7 +1714,69 @@
       "maintenanceMode": "Maintenance mode",
       "maintenanceModeHint": "Shows a maintenance page to visitors.",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "realIntro": "Marketplace rules from app_settings. Changes apply right away and are written to the audit log.",
+      "save": "Save settings",
+      "saved": "Settings saved.",
+      "keys": {
+        "phone_required_to_post": "Confirmed phone needed to post",
+        "phone_required_to_postHint": "Off: members signed in with Google or email can post without a phone (chat-only contact). SMS verification isn't available yet.",
+        "premoderation_enabled": "Review listings before they go live",
+        "premoderation_enabledHint": "On: new listings wait in Listings until approved.",
+        "allow_cpid_listings": "Allow CPID (patched) listings",
+        "allow_cpid_listingsHint": "Off: patched phones can't be posted and are hidden from browse.",
+        "max_free_listings_individual": "Live listings per member",
+        "max_free_listings_individualHint": "How many listings an individual can have live or waiting",
+        "listing_expiry_days": "Listing lifetime in days",
+        "listing_expiry_daysHint": "An approved listing stays up this long"
+      }
+    },
+    "realNotice": "Live data. Every approve, reject, suspension, report decision and settings change is saved and written to the audit log under your account.",
+    "liveBadge": "Live",
+    "review": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "confirmReject": "Reject listing",
+      "cancel": "Cancel",
+      "reasonLabel": "Reason (the seller sees this)",
+      "reasonPlaceholder": "e.g. Photos are not of this phone",
+      "approved": "Approved: {title}",
+      "rejected": "Rejected: {title}",
+      "error": {
+        "reason": "Write a short reason first.",
+        "invalid": "Check the form and try again.",
+        "forbidden": "Your account isn't allowed to do this.",
+        "not_waiting": "This listing isn't waiting for review any more. Refresh the page.",
+        "failed": "That didn't save. Try again."
+      }
+    },
+    "members": {
+      "intro": "Every member account, newest first. Phone numbers are never shown here, only whether one is confirmed.",
+      "adminsOnly": "Only admins can open this page.",
+      "noName": "No name yet",
+      "role": {
+        "user": "Member",
+        "support": "Support",
+        "moderator": "Moderator",
+        "admin": "Admin",
+        "super_admin": "Super admin"
+      },
+      "phoneYes": "Phone confirmed",
+      "phoneNo": "No phone yet",
+      "liveListings": "{count, plural, one {# live or pending listing} other {# live or pending listings}}",
+      "joined": "Joined {date}",
+      "suspend": "Suspend",
+      "confirmSuspend": "Suspend member",
+      "restore": "Lift suspension",
+      "reasonLabel": "Reason for suspending",
+      "suspendedToast": "{name} is suspended.",
+      "restoredToast": "{name} can use Pakfon again."
+    },
+    "state": {
+      "noRoleTitle": "Your admin role isn't in the database yet",
+      "noRoleBody": "You're signed in as the Pakfon admin, but the database doesn't list this account as staff, so real listings, members and reports can't be shown or changed. The pending database update (member profiles) fixes this.",
+      "errorTitle": "Admin data couldn't be loaded",
+      "errorBody": "Check your connection and refresh the page."
     }
   },
   "Shops": {

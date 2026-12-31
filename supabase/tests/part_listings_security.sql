@@ -8,7 +8,9 @@ insert into auth.users (id) values
 insert into public.profiles (id, display_name, phone_e164, role) values
   ('70000000-0000-0000-0000-000000000001', 'Part seller', 'part-seller', 'user'),
   ('70000000-0000-0000-0000-000000000002', 'Part other', 'part-other', 'user'),
-  ('70000000-0000-0000-0000-000000000003', 'Part moderator', 'part-moderator', 'moderator');
+  ('70000000-0000-0000-0000-000000000003', 'Part moderator', 'part-moderator', 'moderator')
+  -- Since 20261231120000 the auth.users insert above already made a bare profile.
+  on conflict (id) do update set display_name = excluded.display_name, phone_e164 = excluded.phone_e164, role = excluded.role;
 insert into public.part_listings (id, short_id, slug, seller_id, status, category, brand, model, title,
     condition, used_for_mining, warranty_months_left, price_pkr, moderation_note) values
   ('80000000-0000-0000-0000-000000000001', 'part0001', 'part-active', '70000000-0000-0000-0000-000000000001',

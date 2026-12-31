@@ -1,11 +1,12 @@
 -- Profile creation on verified phone sign-in (migration 20261226120000). Fixtures roll back.
 begin;
 
--- Unconfirmed phone → no profile yet.
+-- Unconfirmed phone → a bare profile (since 20261231120000) without any phone.
 insert into auth.users (id, phone) values ('50000000-0000-0000-0000-000000000001', '923001234567');
 do $$ begin
-  if exists (select 1 from public.profiles where id = '50000000-0000-0000-0000-000000000001') then
-    raise exception 'Profile created before the phone was confirmed';
+  if not exists (select 1 from public.profiles where id = '50000000-0000-0000-0000-000000000001'
+                 and phone_e164 is null and phone_verified_at is null) then
+    raise exception 'Unconfirmed phone was copied, or no bare profile at sign-up';
   end if;
 end $$;
 
@@ -33,12 +34,13 @@ do $$ begin
   end if;
 end $$;
 
--- Email-only and non-Pakistani accounts get no profile.
+-- Email-only and non-Pakistani accounts get a profile without a phone (since 20261231120000).
 insert into auth.users (id, email) values ('50000000-0000-0000-0000-000000000002', 'admin@example.test');
 insert into auth.users (id, phone, phone_confirmed_at) values ('50000000-0000-0000-0000-000000000003', '447911123456', now());
 do $$ begin
-  if exists (select 1 from public.profiles where id in ('50000000-0000-0000-0000-000000000002', '50000000-0000-0000-0000-000000000003')) then
-    raise exception 'Profile created for an account without a Pakistani mobile';
+  if (select count(*) from public.profiles where id in ('50000000-0000-0000-0000-000000000002', '50000000-0000-0000-0000-000000000003')
+        and phone_e164 is null and phone_verified_at is null) <> 2 then
+    raise exception 'Account without a Pakistani mobile got a phone, or no profile';
   end if;
 end $$;
 

@@ -27,7 +27,7 @@ export type AccountSession =
       cityId: number | null;
       citySlug: string | null;
       needsOnboarding: boolean;
-      /** Has a `profiles` row, i.e. a verified phone: may publish listings. */
+      /** A confirmed phone is on the profile (profiles themselves exist from sign-up). */
       phoneVerified: boolean;
     };
 
@@ -47,6 +47,7 @@ function emit(next: AccountSession) {
 
 type ProfileRow = {
   display_name: string;
+  phone_verified_at: string | null;
   username: string | null;
   city_id: number | null;
   cities: { slug: string } | null;
@@ -63,7 +64,7 @@ async function load(): Promise<void> {
     if (!user) return emit(SIGNED_OUT);
     const { data } = await supabase
       .from("profiles")
-      .select("display_name, username, city_id, cities(slug)")
+      .select("display_name, phone_verified_at, username, city_id, cities(slug)")
       .eq("id", user.id)
       .maybeSingle();
     if (seq !== loadSeq) return;
@@ -89,7 +90,7 @@ async function load(): Promise<void> {
       cityId: details.cityId,
       citySlug,
       needsOnboarding: details.needsOnboarding,
-      phoneVerified: Boolean(profile),
+      phoneVerified: Boolean(profile?.phone_verified_at),
     });
   } catch {
     if (seq === loadSeq) emit(SIGNED_OUT);

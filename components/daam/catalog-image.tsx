@@ -11,6 +11,11 @@ import { isCutout } from "@/lib/store/cutout";
  */
 export function CatalogImage(props: ImageProps) {
   const { src, alt, unoptimized, ...rest } = props;
+  // Sellers' photos (Supabase public bucket) are already re-encoded WebP ≤1600px on upload, and
+  // the bucket host isn't an optimiser remote pattern: load them as they are.
+  if (typeof src === "string" && src.includes("/storage/v1/object/public/listing-images/")) {
+    return <Image {...rest} src={src} alt={alt} unoptimized />;
+  }
   // Background-free card cut-outs are already small (≤800px WebP, ~20–40 KB with transparency),
   // so they load straight from R2: the Vercel image optimiser quota (402) no longer blocks them.
   if (typeof src === "string" && isCutout(src)) {

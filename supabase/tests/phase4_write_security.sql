@@ -11,7 +11,9 @@ insert into public.profiles (id, display_name, phone_e164, role) values
   ('20000000-0000-0000-0000-000000000002', 'Buyer fixture', 'fixture-buyer', 'user'),
   ('20000000-0000-0000-0000-000000000003', 'Other fixture', 'fixture-other', 'user'),
   ('20000000-0000-0000-0000-000000000004', 'Moderator fixture', 'fixture-moderator', 'moderator'),
-  ('20000000-0000-0000-0000-000000000005', 'Admin fixture', 'fixture-admin', 'admin');
+  ('20000000-0000-0000-0000-000000000005', 'Admin fixture', 'fixture-admin', 'admin')
+  -- Since 20261231120000 the auth.users insert above already made a bare profile.
+  on conflict (id) do update set display_name = excluded.display_name, phone_e164 = excluded.phone_e164, role = excluded.role;
 insert into public.listings (id, short_id, slug, seller_id, title, price_pkr, condition, status) values
   ('30000000-0000-0000-0000-000000000001', 'policy01', 'policy-active', '20000000-0000-0000-0000-000000000001', 'Policy fixture', 1000, 'used', 'active'),
   ('30000000-0000-0000-0000-000000000002', 'policy02', 'policy-draft', '20000000-0000-0000-0000-000000000001', 'Draft fixture', 1000, 'used', 'draft');

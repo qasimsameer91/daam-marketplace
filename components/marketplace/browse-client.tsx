@@ -2,9 +2,9 @@
 import { useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsBoolean, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
-import { SearchX, SlidersHorizontal, X } from "lucide-react";
+import { SearchX, SlidersHorizontal, TriangleAlert, X } from "lucide-react";
 import {
-  listings,
+  listings as sampleListings,
   models as mockModels,
   brands as mockBrands,
   cities,
@@ -13,6 +13,8 @@ import {
 } from "@/lib/mock/marketplace";
 import type { Catalog } from "@/lib/data/catalog";
 import { filterListings, type BrowseFilters } from "@/lib/domain/browse";
+import { mergeRealFirst, realBeforeSample } from "@/lib/listings/public-listing-map";
+import type { MockListing } from "@/lib/mock/marketplace";
 import { countBrandListings } from "@/lib/domain/brand-counts";
 import { PTA_STATUSES, NETWORK_LOCKS } from "@/lib/domain/pta";
 import { PHONE_CONDITIONS } from "@/lib/domain/condition";
@@ -81,11 +83,14 @@ function FilterControls({
   update,
   scope,
   catalog,
+  items,
 }: {
   filters: BrowseFilters;
   update: Update;
   scope: BrowseScope;
   catalog: Catalog | null;
+  /** Real listings first, then the samples. */
+  items: MockListing[];
 }) {
   const { brands, models } = catalog ?? { brands: mockBrands, models: mockModels };
   const locale = useLocale();
@@ -119,9 +124,9 @@ function FilterControls({
           <option key={o.value} value={o.value}>
             {o.label} (
             {key === "brand"
-              ? countBrandListings(listings, o.value, { filters, now: mockNow, aliases: models })
+              ? countBrandListings(items, o.value, { filters, now: mockNow, aliases: models })
               : filterListings(
-                  listings,
+                  items,
                   {
                     ...filters,
                     [key]: numberKeys.includes(key as (typeof numberKeys)[number])
@@ -205,7 +210,7 @@ function FilterControls({
               .filter(
                 (area) =>
                   !filters.city ||
-                  listings.some((l) => l.citySlug === filters.city && l.areaSlug === area),
+                  items.some((l) => l.citySlug === filters.city && l.areaSlug === area),
               )
               .map((value) => ({ value, label: value })),
       )}
@@ -261,9 +266,18 @@ export function BrowseClient({
   scope = {},
   catalog = null,
   centerSearch = false,
+  realListings = [],
+  realFailed = false,
+  live = false,
 }: {
   scope?: BrowseScope;
   catalog?: Catalog | null;
+  /** Approved Supabase listings (server-read, public fields only). Empty in demo mode. */
+  realListings?: MockListing[];
+  /** Real listings couldn't be read: say so instead of silently showing only samples. */
+  realFailed?: boolean;
+  /** Supabase is configured: the marketplace is live, so the "not live yet" note is wrong. */
+  live?: boolean;
   /** Search tab: present the search bar as a centred hero row. */
   centerSearch?: boolean;
 }) {
@@ -277,9 +291,11 @@ export function BrowseClient({
     ...scope,
     sort: query.sort || (query.q ? "relevant" : "newest"),
   };
-  const results = filterListings(listings, filters, mockNow, models);
+  const items = mergeRealFirst(realListings, sampleListings);
+  // Real listings always rank above the samples; the chosen sort applies within each group.
+  const results = realBeforeSample(filterListings(items, filters, mockNow, models));
   const listed = new Map<string, number>();
-  for (const l of listings) listed.set(l.model, (listed.get(l.model) ?? 0) + 1);
+  for (const l of items) listed.set(l.model, (listed.get(l.model) ?? 0) + 1);
   const suggestModels = models.map((m) => ({ ...m, count: listed.get(m.slug) ?? 0 }));
   const update: Update = (values) => {
     void setQuery(values);
@@ -291,7 +307,13 @@ export function BrowseClient({
     <div className="grid gap-8 lg:grid-cols-[224px_minmax(0,1fr)]">
       <aside className="mk-filters hidden self-start rounded-card border border-border bg-surface p-5 lg:block">
         <h2 className="mb-5 border-b border-border pb-5 font-semibold">{t("filters")}</h2>
-        <FilterControls filters={filters} update={update} scope={scope} catalog={catalog} />
+        <FilterControls
+          filters={filters}
+          update={update}
+          scope={scope}
+          catalog={catalog}
+          items={items}
+        />
       </aside>
       <div className="min-w-0">
         <div
@@ -324,10 +346,16 @@ export function BrowseClient({
             <DrawerContent className="max-h-[85dvh]">
               <DrawerHeader>
                 <DrawerTitle>{t("filters")}</DrawerTitle>
-                <DrawerDescription>{t("demo")}</DrawerDescription>
+                <DrawerDescription>{live ? t("samplesNote") : t("demo")}</DrawerDescription>
               </DrawerHeader>
               <div className="overflow-y-auto px-4 pb-6">
-                <FilterControls filters={filters} update={update} scope={scope} catalog={catalog} />
+                <FilterControls
+                  filters={filters}
+                  update={update}
+                  scope={scope}
+                  catalog={catalog}
+                  items={items}
+                />
               </div>
               <DrawerClose asChild>
                 <Button className="m-4 shrink-0">{common("close")}</Button>
@@ -350,6 +378,15 @@ export function BrowseClient({
             </select>
           </label>
         </div>
+        {realFailed ? (
+          <p
+            role="status"
+            className="mt-5 flex items-start gap-2 rounded-xl border border-border bg-warning/15 px-4 py-3 text-sm text-warning-ink"
+          >
+            <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
+            {t("realFailed")}
+          </p>
+        ) : null}
         <div className="my-5 flex flex-wrap items-center gap-2">
           <p role="status" aria-live="polite" className="me-auto text-sm text-muted-foreground">
             {t("results", { count: results.length })}
@@ -424,7 +461,9 @@ export function BrowseClient({
                     priority={index < 4}
                     listing={{
                       ...listing,
-                      city: t(`cities.${listing.citySlug as (typeof cities)[number]}`),
+                      city: (cities as readonly string[]).includes(listing.citySlug)
+                        ? t(`cities.${listing.citySlug as (typeof cities)[number]}`)
+                        : listing.city,
                     }}
                     now={mockNow}
                   />

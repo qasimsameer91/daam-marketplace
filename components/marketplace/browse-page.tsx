@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { BrowseClient, type BrowseScope } from "./browse-client";
 import { ListingCardSkeleton } from "@/components/daam/listing-card-skeleton";
 import { getCatalog } from "@/lib/data/catalog";
 import { getSeedBrowseCatalog } from "@/lib/catalog/seed-catalog";
 import { browseStagger } from "@/lib/browse/motion";
+import { getRealListings, realListingsConfigured } from "@/lib/data/public-listings";
 
 async function BrowseResults({
   scope,
@@ -19,8 +20,22 @@ async function BrowseResults({
   await connection();
   // Supabase catalog when configured; otherwise the full seed catalog so every brand's
   // whole model line shows in the filters (not just models that have a mock listing).
-  const catalog = (await getCatalog()) ?? (await getSeedBrowseCatalog());
-  return <BrowseClient scope={scope} catalog={catalog} centerSearch={centerSearch} />;
+  const [catalog, locale] = await Promise.all([
+    getCatalog().then((c) => c ?? getSeedBrowseCatalog()),
+    getLocale(),
+  ]);
+  // Real approved listings (anon read, RLS) rank first; the samples stay, labelled "Sample".
+  const real = await getRealListings(locale);
+  return (
+    <BrowseClient
+      scope={scope}
+      catalog={catalog}
+      centerSearch={centerSearch}
+      realListings={real.listings}
+      realFailed={real.failed}
+      live={realListingsConfigured()}
+    />
+  );
 }
 
 export async function BrowsePage({

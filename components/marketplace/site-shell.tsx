@@ -54,7 +54,6 @@ export function SiteHeader() {
   const sectionLinks = [
     ["/store/laptops", sec("laptops")],
     ["/store/pc", sec("pc")],
-    ["/store/cases", sec("cases")],
   ] as const;
   return (
     <>

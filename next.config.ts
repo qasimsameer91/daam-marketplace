@@ -4,6 +4,19 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // Daam no longer sells phone cases (owner, 31 Dec 2026). The old case pages (studio, leather
+  // list and leather product pages) go to the store, keeping the locale. Paths without a locale go
+  // to /store, and the locale middleware then adds one.
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|ur)/store/cases/:path*",
+        destination: "/:locale/store",
+        permanent: true,
+      },
+      { source: "/store/cases/:path*", destination: "/store", permanent: true },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   images: {

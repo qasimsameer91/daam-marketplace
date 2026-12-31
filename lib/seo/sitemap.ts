@@ -21,7 +21,6 @@ export const CATALOGUE_UPDATED = {
   phones: "2026-12-29",
   laptops: "2026-12-29",
   pc: "2026-12-29",
-  cases: "2026-12-29",
 } as const;
 
 /** Content pages that exist in both locales and are meant to be found (no forms, no account). */
@@ -47,7 +46,7 @@ export type SitemapPage = {
   priority: number;
 };
 
-/** Every Daam Store page: phones, laptops, PC parts and the custom case studio. */
+/** Every Daam Store page: phones, laptops and PC parts. */
 export function storePages(): SitemapPage[] {
   const pages: SitemapPage[] = [
     {
@@ -73,12 +72,6 @@ export function storePages(): SitemapPage[] {
       lastModified: CATALOGUE_UPDATED.pc,
       changeFrequency: "daily",
       priority: 0.8,
-    },
-    {
-      path: "/store/cases",
-      lastModified: CATALOGUE_UPDATED.cases,
-      changeFrequency: "weekly",
-      priority: 0.6,
     },
   ];
   for (const phone of daamListings) {

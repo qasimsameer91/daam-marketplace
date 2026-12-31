@@ -1,11 +1,4 @@
-import {
-  BadgeCheck,
-  ChevronRight,
-  PackageCheck,
-  Palette,
-  ShieldCheck,
-  Smartphone,
-} from "lucide-react";
+import { BadgeCheck, ChevronRight, PackageCheck, ShieldCheck, Smartphone } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -65,7 +58,6 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
   const locale = await getLocale();
   const appLocale = isAppLocale(locale) ? locale : "en";
   const t = await getTranslations("DaamStore");
-  const tCase = await getTranslations("CaseStudio");
   const ap = await getTranslations("Ap");
   const brandName = brands.find((b) => b.slug === phone.brand)?.name ?? phone.brand;
   const priceUnknown = phone.comingSoon === true && phone.pricePkr === 0;
@@ -186,15 +178,6 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
               colors={colors}
               variants={variants}
             />
-
-            <Link
-              href={`/store/cases?model=${phone.slug}`}
-              prefetch={false}
-              className="inline-flex min-h-11 items-center gap-2 self-start text-[14px] font-semibold underline underline-offset-4 hover:text-foreground"
-            >
-              <Palette aria-hidden className="size-4" />
-              {tCase("entryLink")}
-            </Link>
 
             <ul className="flex flex-col gap-3 border-t border-border pt-5">
               {highlights.map(({ icon: Icon, label }) => (

@@ -1,10 +1,13 @@
-import { ExternalLink, MessageSquareText, Phone } from "lucide-react";
+import { ArrowRight, ExternalLink, MessageSquareText, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { NetworkLockBadge } from "@/components/daam/network-lock-badge";
 import { PtaBadge } from "@/components/daam/pta-badge";
 import { FaqList } from "@/components/marketplace/faq-list";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/i18n/navigation";
+import { newsHref } from "@/lib/news/categories";
 import { PageSection, StaticPage } from "@/components/marketplace/static-page";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PTA_FAQ_KEYS, faqItems } from "@/lib/content/faq";
@@ -83,6 +86,20 @@ export default async function PtaGuidePage() {
             </li>
           ))}
         </ol>
+      </PageSection>
+
+      <PageSection id="register" title={t("articleTitle")}>
+        <p className="text-muted-foreground">{t("articleBody")}</p>
+        <Button
+          asChild
+          variant="secondary"
+          className="h-auto min-h-11 w-fit py-2 whitespace-normal"
+        >
+          <Link href={newsHref("pta-registration-step-by-step")}>
+            {t("articleCta")}
+            <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+          </Link>
+        </Button>
       </PageSection>
 
       <PageSection id="official" title={t("officialTitle")}>

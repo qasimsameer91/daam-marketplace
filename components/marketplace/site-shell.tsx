@@ -49,6 +49,7 @@ export function SiteHeader() {
     ["/sell", t("sell")],
     ["/brands", t("allBrands")],
     ["/pta-guide", t("pages.pta-guide")],
+    ["/news", t("pages.news")],
   ] as const;
   // Store sections; the desktop strip under the header shows them, the mobile menu lists them.
   const sectionLinks = [
@@ -324,6 +325,7 @@ export function SiteFooter() {
               {(
                 [
                   "pta-guide",
+                  "news",
                   "safety",
                   "about",
                   "contact",

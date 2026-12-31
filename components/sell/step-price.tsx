@@ -4,6 +4,7 @@ import { Lock, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DaamMeterLive } from "@/components/daam/daam-meter-live";
+import { UseMyLocation } from "@/components/daam/use-my-location";
 import { DoctorSellLink } from "@/components/phone-doctor/doctor-sell-link";
 import { Input } from "@/components/ui/input";
 import {
@@ -49,6 +50,12 @@ export function StepPrice() {
   const band = validPrice ? bandForPrice(price, range) : "unknown";
   const areas = catalog.areas.filter((a) => a.citySlug === citySlug);
   const name = (x: { nameEn: string; nameUr: string }) => (locale === "ur" ? x.nameUr : x.nameEn);
+  const [showCityList, setShowCityList] = useState(false);
+  const selectedCity = catalog.cities.find((c) => c.slug === citySlug);
+  const selectedArea = areas.find((a) => a.slug === areaSlug);
+  const selectedPlace = selectedCity
+    ? [selectedCity, selectedArea].flatMap((x) => (x ? [name(x)] : [])).join(" · ")
+    : null;
   const disclosure = !!condition && requiresDisclosure(condition);
 
   const addChip = (text: string) => {
@@ -114,39 +121,61 @@ export function StepPrice() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <span id="city-label" className="text-sm font-semibold">
-            {t("cityTitle")}
-          </span>
-          <Select
-            value={citySlug || undefined}
-            onValueChange={(v) => {
-              setField("citySlug", v);
-              setField("areaSlug", null);
-            }}
-          >
-            <SelectTrigger
-              id="field-citySlug"
-              aria-labelledby="city-label"
-              aria-invalid={!!formState.errors.citySlug || undefined}
-              aria-describedby={formState.errors.citySlug ? errorId("citySlug") : undefined}
-              className="w-full"
-            >
-              <SelectValue placeholder={t("cityPlaceholder")} />
-            </SelectTrigger>
-            <SelectContent>
-              {catalog.cities.map((c) => (
-                <SelectItem key={c.slug} value={c.slug}>
-                  {name(c)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <FieldError name="citySlug" />
-        </div>
+      <div className="flex flex-col gap-1.5">
+        <span id="city-label" className="text-sm font-semibold">
+          {t("cityTitle")}
+        </span>
+        <UseMyLocation
+          id={showCityList ? undefined : "field-citySlug"}
+          cities={catalog.cities}
+          areas={catalog.areas}
+          selectedLabel={selectedPlace}
+          invalid={!!formState.errors.citySlug && !showCityList}
+          describedBy={formState.errors.citySlug ? errorId("citySlug") : undefined}
+          onLocated={(city, area) => {
+            setField("citySlug", city);
+            setField("areaSlug", area);
+          }}
+          onFailed={() => setShowCityList(true)}
+        />
+        {showCityList ? null : <FieldError name="citySlug" />}
+      </div>
 
-        {areas.length > 0 ? (
+      <div className="grid gap-4 sm:grid-cols-2">
+        {showCityList ? (
+          <div className="flex flex-col gap-1.5">
+            <span id="city-list-label" className="text-sm font-semibold">
+              {t("cityListTitle")}
+            </span>
+            <Select
+              value={citySlug || undefined}
+              onValueChange={(v) => {
+                setField("citySlug", v);
+                setField("areaSlug", null);
+              }}
+            >
+              <SelectTrigger
+                id="field-citySlug"
+                aria-labelledby="city-list-label"
+                aria-invalid={!!formState.errors.citySlug || undefined}
+                aria-describedby={formState.errors.citySlug ? errorId("citySlug") : undefined}
+                className="w-full"
+              >
+                <SelectValue placeholder={t("cityPlaceholder")} />
+              </SelectTrigger>
+              <SelectContent>
+                {catalog.cities.map((c) => (
+                  <SelectItem key={c.slug} value={c.slug}>
+                    {name(c)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <FieldError name="citySlug" />
+          </div>
+        ) : null}
+
+        {citySlug && areas.length > 0 ? (
           <div className="flex flex-col gap-1.5">
             <span id="area-label" className="text-sm font-semibold">
               {t("areaTitle")}

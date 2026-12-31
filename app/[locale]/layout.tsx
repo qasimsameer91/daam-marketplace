@@ -112,8 +112,24 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: share.twitter,
     robots: { index: true, follow: true },
+    // Search engine ownership tags. Public codes from Google Search Console / Bing Webmaster
+    // (not secrets), set as Vercel env vars so a new code needs no code change.
+    ...searchVerification(),
     // Pinterest website claim for pinterest.com/pakfonpk (public verification code, not a secret).
     other: { "p:domain_verify": "ea90ea19003ab85f307f4c35a409d162" },
+  };
+}
+
+/** Google / Bing site-verification meta tags, only when their env var is set. */
+function searchVerification(): Pick<Metadata, "verification"> {
+  const google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return {};
+  return {
+    verification: {
+      ...(google ? { google } : {}),
+      ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+    },
   };
 }
 

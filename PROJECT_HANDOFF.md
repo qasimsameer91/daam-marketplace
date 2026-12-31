@@ -602,3 +602,26 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 - `lib/auth/user-redirect.ts`: `/[locale]/store/checkout` is gated like the member pages; signed-out → `/[locale]/signup?next=/store/checkout&for=checkout`. `safeUserNext` allows `/store/checkout`. `MemberAuth` opens on the email-code form with "Create your account to check out" when `for=checkout`; after the code and name + city it returns to checkout (cart is localStorage, untouched). Checkout pre-fills email and name from the account.
 - Verified live: en/ur checkout → 307 to sign-up; page renders in WebKit 393px. Tests: 957 pass (new gate + component tests). Preview can't show the gate (`NEXT_PUBLIC_AUTH_MODE=real` is production-only).
 - **Owner check needed:** whether Supabase SMTP (e.g. Resend) is set. Without it Supabase's built-in mailer only reaches the project team's own addresses, so other buyers get no code. Test with a non-team email.
+
+## 2026-12-31 — agent-calligraphy (Claude Opus 5.5, worktree `feat/case-calligraphy` off `integrate/round3`)
+
+**Changes:** Urdu/Arabic + English calligraphy name, in gold or silver foil, on the custom case (`/store/cases`, Text step).
+
+- `lib/store/case-calligraphy.ts`: typed manifest of 10 styles: Nastaliq (Noto Nastaliq Urdu), Gulzar, Naskh (Amiri), Ruqah (Aref Ruqaa), Kufic (Reem Kufi), Lateef, Script (Great Vibes), Copperplate (Pinyon Script), Serif monogram (Playfair Display), Minimal (Geist). Every family name checked against next/font's Google font list. Urdu glyph coverage checked on the font files: all six Arabic-script fonts have ٹ ڈ ڑ ں ے ھ etc. Aref Ruqaa lacks ۂ ۃ, so names using those letters skip it. No font dropped. Also in this file: script detection (Arabic-script letters → Arabic-script styles; mixed → Arabic-script styles; empty → page language), style filtering, letter limit (20, or the material's limit if lower; vowel marks don't count), name cleaning (no emoji/symbols), width fit (never squeezed or overflowing; `tooLong` when it has to shrink below 60% of the asked size or below legible), foil colours, `parseCalligraphyChoice` for untrusted input, and `CALLIGRAPHY_SWATCHES` (empty) + `calligraphySwatchKey()` → `cases/calligraphy/<NN>-<style>/swatch-<gold|silver>.png` on the R2 base.
+- `components/store/case-render.ts`: `paintFoilName` (metallic gradient, stamped light/dark letter edges, specular streak, soft shadow). It is drawn over the material texture and under the lighting plate. Arabic-script names are drawn with `direction = "rtl"`. `renderCase` now returns `{ calligraphyTooLong }`; `CasePreview` takes `onRender`.
+- `components/store/case-calligraphy-fonts.ts`: next/font/google calls (preload off). The studio imports this file with `import()` only when "Calligraphy name" is turned on. Verified in the build output: the 16 KB font CSS and the ~0.9 KB gz JS chunk are only fetched by that import, and font files download only when a name is drawn.
+- `hooks/use-calligraphy-fonts.ts`: loads the module on demand and redraws the canvas when a font finishes loading (`document.fonts` `loadingdone`).
+- `components/store/case-calligraphy-picker.tsx`: style tiles show the live name in each font on foil (Muse swatch image used when listed). Also: gold/silver radio chips, loading skeleton, error + retry, empty state, too-long warning (icon + text, `bg-warning`).
+- `case-studio.tsx`: "Calligraphy name (gold / silver foil)" toggle in the Text step. The toggle is hidden on wood (laser-engraved only), where a note explains why. When calligraphy is on, the plain font, ink and print/emboss choices are hidden; size and position stay. The summary shows "Name · Calligraphy · <style> · <foil>". The choice is kept as `callChoice: CaseCalligraphyChoice`.
+- en + ur strings under `CaseStudio.calligraphy`. No prices, products or data changed. No new dependency.
+
+**Checks run (this agent, verified):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` → 137 files / 1161 tests ✓ (new: `lib/store/case-calligraphy.test.ts`, `components/store/case-calligraphy-picker.test.tsx`). `pnpm build` ✓. Production server driven with headless Chrome: en 1440px (Ayesha in Script gold, عائشہ in Nastaliq gold, Kufic silver, Naskh gold on PU leather, a 16-letter name in Large shows the warning) and ur 360px (محمد علی, no horizontal overflow, no console errors). The real fonts render, Urdu is shaped right to left.
+
+**Open / owner decisions:**
+
+- Custom-case ordering is still off (no cart line exists for custom cases), so the calligraphy choice is only in the studio state and summary for now. When ordering opens, add `callChoice` to the case line and validate it server-side with `parseCalligraphyChoice`.
+- Calligraphy is offered on every material except wood (laser engraving only). That includes carbon, which can be printed. Confirm the supplier can foil-stamp or metallic-print on silicone, clear and carbon.
+- Swatches: fill `CALLIGRAPHY_SWATCHES` when Muse delivers board job "daam-case-system" JOB 1 PART A. The keys come from `calligraphySwatchKey`.
+- Foil is a drawn effect (gradient + edges), not a Muse texture.
+
+**Uncommitted work:** none. **Next:** wire the swatches when they land; carry `callChoice` into the order once custom-case prices are set.

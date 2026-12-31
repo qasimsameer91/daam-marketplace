@@ -1,3 +1,5 @@
+import { parseCartPair, type CartCasePair } from "@/lib/store/case-couple";
+
 /** Daam Store cart, kept in this browser only (no account needed). */
 export interface CartItem {
   /** Line id: the phone id, plus the chosen variant and colour when the phone has them. */
@@ -13,6 +15,8 @@ export interface CartItem {
   colorHex?: string | null;
   /** Chosen RAM/storage ("8GB / 256GB"). Older cart lines have none. */
   variant?: string;
+  /** Couple case set: one line holding two case configurations (lib/store/case-couple.ts). */
+  pair?: CartCasePair;
 }
 
 export const CART_KEY = "daam-cart-v2";
@@ -33,10 +37,14 @@ export function readCart(): CartItem[] {
   }
 }
 
-/** Keep a line's colour/variant only when they're well-formed (older lines have none). */
+/** Keep a line's colour/variant/pair only when they're well-formed (older lines have none). */
 function cleanOptions(item: CartItem): CartItem {
-  const { color, colorHex, variant, ...rest } = item;
+  const { color, colorHex, variant, pair, ...rest } = item;
   const out: CartItem = { ...rest };
+  if (pair !== undefined) {
+    const ok = parseCartPair(pair);
+    if (ok) out.pair = ok;
+  }
   if (typeof color === "string" && color.trim()) out.color = color.trim().slice(0, 60);
   if (typeof colorHex === "string" && /^#[0-9a-f]{6}$/i.test(colorHex)) out.colorHex = colorHex;
   if (typeof variant === "string" && variant.trim()) out.variant = variant.trim().slice(0, 40);

@@ -4,7 +4,9 @@ import { DAAM_PC_PARTS } from "@/lib/mock/daam-pc-parts";
 import { daamListings } from "@/lib/mock/marketplace";
 import { pageAlternates } from "./alternates";
 import { buildRobots } from "./robots";
-import { buildSitemap, sitemapPages, storePages } from "./sitemap";
+import { buildSitemap, newsPages, sitemapPages, storePages } from "./sitemap";
+
+vi.mock("server-only", () => ({}));
 
 const ORIGIN = "https://daam.example";
 
@@ -64,6 +66,30 @@ describe("sitemap", () => {
       expect(p.priority).toBeGreaterThan(0);
       expect(p.priority).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe("news in the sitemap", () => {
+  it("lists the index, non-empty categories and every guide in both locales", () => {
+    const paths = newsPages().map((p) => p.path);
+    expect(paths).toContain("/news");
+    expect(paths).toContain("/news/pta-registration-step-by-step");
+    expect(paths).toContain("/news/used-phone-buying-checklist");
+    expect(paths).toContain("/news/warranty-vs-non-warranty-phones-pakistan");
+    expect(paths).toContain("/news/category/pta");
+    const urls = buildSitemap().map((e) => e.url);
+    expect(urls).toContain(`${ORIGIN}/en/news/used-phone-buying-checklist`);
+    expect(urls).toContain(`${ORIGIN}/ur/news/used-phone-buying-checklist`);
+    expect(urls).toContain(`${ORIGIN}/ur/news`);
+  });
+
+  it("gives undated guides no lastModified", () => {
+    for (const p of newsPages()) {
+      if (p.lastModified) expect(p.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    expect(
+      newsPages().find((p) => p.path === "/news/used-phone-buying-checklist")?.lastModified,
+    ).toBeUndefined();
   });
 });
 

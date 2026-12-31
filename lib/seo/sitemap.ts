@@ -3,6 +3,8 @@ import { routing } from "@/lib/i18n/routing";
 import { DAAM_LAPTOPS } from "@/lib/mock/daam-laptops";
 import { DAAM_PC_PARTS } from "@/lib/mock/daam-pc-parts";
 import { brands, daamListings } from "@/lib/mock/marketplace";
+import { newsCategoryHref, newsHref } from "@/lib/news/categories";
+import { newsArticles, nonEmptyNewsCategories } from "@/lib/news/content";
 import { laptopHref } from "@/lib/store/laptops";
 import { partHref } from "@/lib/store/pc-parts";
 import { absoluteUrl } from "@/lib/site";
@@ -112,6 +114,26 @@ export function storePages(): SitemapPage[] {
   return pages;
 }
 
+/**
+ * Guides & News: the index, categories that have guides (empty ones are noindex) and every guide.
+ * A guide's lastModified is its `published` date when the owner has set one; otherwise none.
+ */
+export function newsPages(): SitemapPage[] {
+  const pages: SitemapPage[] = [{ path: "/news", changeFrequency: "weekly", priority: 0.6 }];
+  for (const category of nonEmptyNewsCategories()) {
+    pages.push({ path: newsCategoryHref(category), changeFrequency: "weekly", priority: 0.4 });
+  }
+  for (const article of newsArticles("en")) {
+    pages.push({
+      path: newsHref(article.slug),
+      changeFrequency: "monthly",
+      priority: 0.6,
+      ...(article.published ? { lastModified: article.published } : {}),
+    });
+  }
+  return pages;
+}
+
 /** All pages of the sitemap, de-duplicated by path (first one wins). */
 export function sitemapPages(): SitemapPage[] {
   const seen = new Set<string>();
@@ -123,7 +145,7 @@ export function sitemapPages(): SitemapPage[] {
       changeFrequency: "daily" as const,
       priority: 0.7,
     }));
-  for (const page of [...STATIC_PAGES, ...brandPages, ...storePages()]) {
+  for (const page of [...STATIC_PAGES, ...newsPages(), ...brandPages, ...storePages()]) {
     if (seen.has(page.path)) continue;
     seen.add(page.path);
     out.push(page);

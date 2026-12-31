@@ -3,6 +3,7 @@ import { LayoutDashboard, ListChecks, Users, Flag, Megaphone, Settings } from "l
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link, usePathname } from "@/lib/i18n/navigation";
+import { getAuthMode } from "@/lib/auth/auth-mode";
 import { cn } from "@/lib/utils";
 import { AdminSignOutButton } from "./auth/admin-sign-out-button";
 
@@ -19,6 +20,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const t = useTranslations("Admin");
   const path = usePathname();
   const isActive = (href: string) => (href === "/admin" ? path === href : path.startsWith(href));
+  // Real sign-in: the console reads and changes real data. The preview wording stays only for
+  // a demo build (no real auth), where nothing here is live.
+  const live = getAuthMode() === "real";
   return (
     <div className="ap ap-account mx-auto w-full max-w-[1380px] px-4 py-8 md:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -31,15 +35,17 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="flex flex-wrap items-center gap-3">
           <span
             className={cn(
-              "inline-flex items-center gap-2 rounded-full bg-warning/20 px-3 py-1 text-xs font-medium text-warning-ink",
+              "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium",
+              live ? "bg-success/20 text-success-ink" : "bg-warning/20 text-warning-ink",
             )}
           >
-            {t("previewBadge")}
+            <span aria-hidden className="size-1.5 rounded-full bg-current" />
+            {live ? t("liveBadge") : t("previewBadge")}
           </span>
           <AdminSignOutButton />
         </div>
       </div>
-      <p className="ap-acc-note mt-4">{t("previewNotice")}</p>
+      <p className="ap-acc-note mt-4">{live ? t("realNotice") : t("previewNotice")}</p>
       <div className="mt-6 grid gap-8 lg:grid-cols-[210px_minmax(0,1fr)]">
         <aside className="ap-acc-side min-w-0 self-start p-1">
           <nav

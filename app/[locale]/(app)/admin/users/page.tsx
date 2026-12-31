@@ -1,87 +1,94 @@
-import { BadgeCheck, Store } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { BadgeCheck, Phone, PhoneOff } from "lucide-react";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { AdminState } from "@/components/admin/admin-state";
 import { StatusChip } from "@/components/admin/status-chip";
-import { adminUsers } from "@/lib/mock/admin";
+import { SuspendToggle } from "@/components/admin/suspend-toggle";
+import { getAdminViewer, readMembers, type AdminMember } from "@/lib/data/admin";
 
 export default async function AdminUsersPage() {
-  const [t, m] = await Promise.all([getTranslations("Admin"), getTranslations("Market")]);
+  const [t, format] = await Promise.all([getTranslations("Admin"), getFormatter()]);
+  const viewer = await getAdminViewer();
+  if (viewer.state !== "ok") return <AdminState state={viewer.state} />;
+  if (!viewer.isAdmin) {
+    return (
+      <p className="rounded-card border border-border bg-muted/40 p-6 text-sm text-muted-foreground">
+        {t("members.adminsOnly")}
+      </p>
+    );
+  }
+  let members: AdminMember[];
+  try {
+    members = await readMembers(viewer.client);
+  } catch {
+    return <AdminState state="load_error" />;
+  }
   return (
     <div className="flex flex-col gap-6">
       <div>
         <h2 className="text-xl font-semibold">{t("users.title")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("users.intro")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t("members.intro")}</p>
       </div>
-
-      {adminUsers.length === 0 ? (
+      {members.length === 0 ? (
         <p className="rounded-card border border-border bg-muted/40 p-6 text-sm text-muted-foreground">
           {t("users.empty")}
         </p>
       ) : (
-        <>
-          <div className="hidden overflow-x-auto rounded-card border border-border md:block">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead className="border-b border-border bg-muted/40 text-xs text-muted-foreground uppercase">
-                <tr>
-                  <th className="px-4 py-3 text-start font-medium">{t("users.col.user")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("users.col.role")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("users.col.listings")}</th>
-                  <th className="px-4 py-3 text-start font-medium">{t("users.col.status")}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {adminUsers.map((u) => (
-                  <tr key={u.username}>
-                    <td className="px-4 py-3">
-                      <p className="inline-flex items-center gap-1.5 font-medium">
-                        {u.displayName}
-                        {u.idVerified ? (
-                          <BadgeCheck aria-hidden className="size-4 text-info" />
-                        ) : null}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {m(`cities.${u.citySlug as "lahore"}`)}
-                      </p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-chip bg-muted px-2.5 py-1 text-xs font-medium">
-                        {u.role === "shop" ? <Store aria-hidden className="size-3.5" /> : null}
-                        {t(`userRole.${u.role}`)}
+        <ul className="flex flex-col gap-3">
+          {members.map((m) => {
+            const name = m.displayName.trim() || t("members.noName");
+            const staff = m.role !== "user";
+            return (
+              <li
+                key={m.id}
+                className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="min-w-0">
+                  <p className="flex flex-wrap items-center gap-2 font-medium">
+                    <bdi className="truncate">{name}</bdi>
+                    {staff ? (
+                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                        <BadgeCheck aria-hidden className="size-3.5" />
+                        {t(`members.role.${m.role}`)}
                       </span>
-                    </td>
-                    <td className="px-4 py-3 font-mono tabular-nums">{u.listingsCount}</td>
-                    <td className="px-4 py-3">
-                      <StatusChip kind={u.status} label={t(`userStatus.${u.status}`)} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <ul className="flex flex-col gap-3 md:hidden">
-            {adminUsers.map((u) => (
-              <li key={u.username} className="rounded-card border border-border bg-surface p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="inline-flex items-center gap-1.5 font-medium">
-                      {u.displayName}
-                      {u.idVerified ? (
-                        <BadgeCheck aria-hidden className="size-4 text-info" />
-                      ) : null}
+                    ) : null}
+                  </p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1">
+                      {m.phoneConfirmed ? (
+                        <Phone aria-hidden className="size-3.5" />
+                      ) : (
+                        <PhoneOff aria-hidden className="size-3.5" />
+                      )}
+                      {m.phoneConfirmed ? t("members.phoneYes") : t("members.phoneNo")}
+                    </span>
+                    <span>{t("members.liveListings", { count: m.liveListings })}</span>
+                    {m.createdAt ? (
+                      <span>
+                        {t("members.joined", {
+                          date: format.dateTime(new Date(m.createdAt), { dateStyle: "medium" }),
+                        })}
+                      </span>
+                    ) : null}
+                  </p>
+                  {m.isSuspended && m.suspendedReason ? (
+                    <p className="mt-1 text-xs text-warning-ink">
+                      <bdi>{m.suspendedReason}</bdi>
                     </p>
-                    <p className="text-xs text-muted-foreground">
-                      {m(`cities.${u.citySlug as "lahore"}`)} · {t(`userRole.${u.role}`)}
-                    </p>
-                  </div>
-                  <StatusChip kind={u.status} label={t(`userStatus.${u.status}`)} />
+                  ) : null}
                 </div>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {t("users.col.listings")}: <span className="font-mono">{u.listingsCount}</span>
-                </p>
+                <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+                  <StatusChip
+                    kind={m.isSuspended ? "suspended" : "active"}
+                    label={t(`userStatus.${m.isSuspended ? "suspended" : "active"}`)}
+                  />
+                  {staff || m.id === viewer.userId ? null : (
+                    <SuspendToggle userId={m.id} name={name} suspended={m.isSuspended} />
+                  )}
+                </div>
               </li>
-            ))}
-          </ul>
-        </>
+            );
+          })}
+        </ul>
       )}
     </div>
   );

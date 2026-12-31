@@ -1594,13 +1594,17 @@
     "overview": {
       "statsTitle": "Key numbers",
       "liveListings": "Live listings",
-      "pendingReview": "Pending review",
+      "pendingReview": "Waiting for review",
       "openReports": "Open reports",
       "flagged": "Flagged",
       "verifiedShops": "Verified shops",
       "totalUsers": "Users",
       "recentModeration": "Recent moderation",
-      "viewAll": "View all"
+      "viewAll": "View all",
+      "onHold": "On hold (IMEI check)",
+      "members": "Members",
+      "suspended": "Suspended members",
+      "auditNote": "Counts come straight from the database. Moderation actions are recorded in the audit log."
     },
     "moderationStatus": {
       "pending": "Pending",
@@ -1620,7 +1624,8 @@
       "open": "Open",
       "reviewing": "Reviewing",
       "resolved": "Resolved",
-      "dismissed": "Dismissed"
+      "dismissed": "Dismissed",
+      "actioned": "Action taken"
     },
     "userRole": {
       "member": "Member",
@@ -1636,7 +1641,7 @@
     "listings": {
       "title": "Listing moderation",
       "intro": "Review submitted listings. In this preview, actions don't change any real listing.",
-      "empty": "No listings in the queue.",
+      "empty": "Nothing is waiting for review.",
       "filter": {
         "all": "All",
         "pending": "Pending",
@@ -1649,7 +1654,20 @@
         "status": "Status",
         "action": "Action",
         "view": "View"
-      }
+      },
+      "realIntro": "Listings sellers submitted, oldest first. Approve to publish now; reject with a reason the seller will see.",
+      "status": {
+        "pending_review": "Waiting for review",
+        "on_hold": "On hold"
+      },
+      "unnamedSeller": "Member (no name yet)",
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "holdReasons": "Held because",
+      "hold": {
+        "duplicate_imei": "the IMEI is on another live listing",
+        "stolen_imei": "the IMEI matches a stolen-phone report"
+      },
+      "viewNote": "The public page only opens once the listing is approved."
     },
     "users": {
       "title": "Users",
@@ -1664,8 +1682,17 @@
     },
     "reports": {
       "title": "Reports",
-      "intro": "Safety and scam reports from buyers and sellers.",
-      "empty": "No reports."
+      "intro": "Reports from members, open ones first.",
+      "empty": "No reports yet.",
+      "decision": "Decision",
+      "note": "Note",
+      "save": "Save decision",
+      "saved": "Report updated.",
+      "target": {
+        "listing": "Reported listing is no longer visible",
+        "user": "Reported member",
+        "message": "Reported message"
+      }
     },
     "settings": {
       "title": "Settings",
@@ -1682,7 +1709,69 @@
       "maintenanceMode": "Maintenance mode",
       "maintenanceModeHint": "Shows a maintenance page to visitors.",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "realIntro": "Marketplace rules from app_settings. Changes apply right away and are written to the audit log.",
+      "save": "Save settings",
+      "saved": "Settings saved.",
+      "keys": {
+        "phone_required_to_post": "Confirmed phone needed to post",
+        "phone_required_to_postHint": "Off: members signed in with Google or email can post without a phone (chat-only contact). SMS verification isn't available yet.",
+        "premoderation_enabled": "Review listings before they go live",
+        "premoderation_enabledHint": "On: new listings wait in Listings until approved.",
+        "allow_cpid_listings": "Allow CPID (patched) listings",
+        "allow_cpid_listingsHint": "Off: patched phones can't be posted and are hidden from browse.",
+        "max_free_listings_individual": "Live listings per member",
+        "max_free_listings_individualHint": "How many listings an individual can have live or waiting",
+        "listing_expiry_days": "Listing lifetime in days",
+        "listing_expiry_daysHint": "An approved listing stays up this long"
+      }
+    },
+    "realNotice": "Live data. Every approve, reject, suspension, report decision and settings change is saved and written to the audit log under your account.",
+    "liveBadge": "Live",
+    "review": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "confirmReject": "Reject listing",
+      "cancel": "Cancel",
+      "reasonLabel": "Reason (the seller sees this)",
+      "reasonPlaceholder": "e.g. Photos are not of this phone",
+      "approved": "Approved: {title}",
+      "rejected": "Rejected: {title}",
+      "error": {
+        "reason": "Write a short reason first.",
+        "invalid": "Check the form and try again.",
+        "forbidden": "Your account isn't allowed to do this.",
+        "not_waiting": "This listing isn't waiting for review any more. Refresh the page.",
+        "failed": "That didn't save. Try again."
+      }
+    },
+    "members": {
+      "intro": "Every member account, newest first. Phone numbers are never shown here, only whether one is confirmed.",
+      "adminsOnly": "Only admins can open this page.",
+      "noName": "No name yet",
+      "role": {
+        "user": "Member",
+        "support": "Support",
+        "moderator": "Moderator",
+        "admin": "Admin",
+        "super_admin": "Super admin"
+      },
+      "phoneYes": "Phone confirmed",
+      "phoneNo": "No phone yet",
+      "liveListings": "{count, plural, one {# live or pending listing} other {# live or pending listings}}",
+      "joined": "Joined {date}",
+      "suspend": "Suspend",
+      "confirmSuspend": "Suspend member",
+      "restore": "Lift suspension",
+      "reasonLabel": "Reason for suspending",
+      "suspendedToast": "{name} is suspended.",
+      "restoredToast": "{name} can use Pakfon again."
+    },
+    "state": {
+      "noRoleTitle": "Your admin role isn't in the database yet",
+      "noRoleBody": "You're signed in as the Pakfon admin, but the database doesn't list this account as staff, so real listings, members and reports can't be shown or changed. The pending database update (member profiles) fixes this.",
+      "errorTitle": "Admin data couldn't be loaded",
+      "errorBody": "Check your connection and refresh the page."
     }
   },
   "Shops": {

@@ -1,5 +1,13 @@
 # Daam project handoff
 
+## 2026-12-31 — Muse: Pakfon rebrand + SEO (owner approved "haan kar do")
+
+- Display brand Daam -> Pakfon everywhere user-visible (messages en/ur, wordmark `[ PAKFON ]`, titles `| Pakfon`, Pakfon Store, Pakfon Meter). Lowercase "daam"/"صحیح دام" kept where it means price. Internal identifiers unchanged (components/daam, DaamStore i18n namespace, daam-photos host, Supabase/R2/env names, routes).
+- SEO: `lib/brand.ts`, `lib/seo/metadata.ts` (`pageMetadata`: canonical + hreflang en/ur/x-default + OG/Twitter on pakfon.com) applied to home, /phones, /phones/[brand], /brands, /store (facet query = noindex), /store/brands, /listing/[slugId], /store/[slugId], /pta-guide, /about, /help. Root layout: metadataBase, applicationName, OG siteName/locale, Organization+WebSite JSON-LD (`organizationWebsiteJsonLd`, SearchAction /phones?q=). BreadcrumbList on listing + store product. `app/manifest.ts` Pakfon. `lib/site.ts` default origin https://pakfon.com. next.config: daam-marketplace.vercel.app + www.pakfon.com 308 -> pakfon.com; security headers (nosniff, referrer, frame, permissions).
+- Checks (my runs): typecheck ✓, vitest 959/959 ✓, eslint changed files ✓, `next build` ✓, prerendered /en + /ur + /en/phones head verified (Pakfon title, canonical pakfon.com, OG, Organization schema).
+- NOT deployed from Muse VM: no GitHub credential here (gh not logged in, push rejected), Vercel file-upload deploy blocked by 213MB repo / connector arg limits (missing_files). Commit is local in Muse clone; patch posted to QZM board topic `pakfon-seo` for Claude to apply on main + push (Vercel auto-deploys), then verify live + GSC re-request /en.
+- Open: Pakfon icon final choice (favicon/OG image still old/none), remaining pages canonical (terms/privacy/contact/for-shops/safety/shops/laptops/pc/cases), ItemList schema, image alt/sitemap, forum/news build.
+
 ## 2026-12-30 (11:00) — Claude (Opus 5.5): PC parts margin set by owner
 
 - Owner chose the "close to market" option with his own numbers: market price under Rs 1 lakh keeps the fixed tiers; Rs 1–3 lakh +13%; Rs 3–5 lakh +18%; above Rs 5 lakh +25% (rounded up to Rs 100). `data/pc-parts/config.json` `percent_tiers`; `scripts/price-watch/price_watch.py` `daam_price` (+ `test_price_watch.py`). Repriced offline: 145 of 315 items changed. The daily price watch keeps using it.

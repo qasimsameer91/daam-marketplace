@@ -17,7 +17,7 @@ import { Link } from "@/lib/i18n/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("CaseStudio");
-  return { title: `${t("title")} | Daam Store`, description: t("intro") };
+  return { title: `${t("title")} | Pakfon Store`, description: t("intro") };
 }
 
 export default async function CustomCasesPage({

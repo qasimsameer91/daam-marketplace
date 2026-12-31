@@ -404,7 +404,7 @@ export function BrowseClient({
             action={<Button onClick={() => update(null)}>{t("clear")}</Button>}
           />
         ) : (
-          // CSS-only motion ("Daam browse motion"): the first 8 cards cascade in, the rest
+          // CSS-only motion ("Pakfon browse motion"): the first 8 cards cascade in, the rest
           // rise as they scroll into view. A filter or sort change remounts the grid (key), so
           // the new results cascade in again; while typing, only newly matching cards animate.
           <div

@@ -27,7 +27,7 @@ import { laptopImage } from "@/lib/store/section-images";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("LaptopFinder");
-  return { title: `${t("metaTitle")} | Daam Store`, description: t("metaDescription") };
+  return { title: `${t("metaTitle")} | Pakfon Store`, description: t("metaDescription") };
 }
 
 type T = Awaited<ReturnType<typeof getTranslations<"LaptopFinder">>>;
@@ -65,7 +65,7 @@ const finderHref = (input: LaptopFinderInput) =>
   `/store/laptops/finder?${laptopFinderSearch(input)}`;
 
 /**
- * Laptop finder: budget + use (+ screen, brand, light) → 3 to 5 in-stock Daam Store laptops,
+ * Laptop finder: budget + use (+ screen, brand, light) → 3 to 5 in-stock Pakfon Store laptops,
  * each with one plain reason. The answers live in the URL, so a result can be shared.
  */
 export default async function LaptopFinderPage({

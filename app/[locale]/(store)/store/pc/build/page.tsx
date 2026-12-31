@@ -30,7 +30,7 @@ import { partImage } from "@/lib/store/section-images";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PcBuild");
-  return { title: `${t("metaTitle")} | Daam Store`, description: t("metaDescription") };
+  return { title: `${t("metaTitle")} | Pakfon Store`, description: t("metaDescription") };
 }
 
 function lines(parts: BuildParts): PcBuildLine[] {

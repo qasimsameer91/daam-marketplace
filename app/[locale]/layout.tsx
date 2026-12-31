@@ -17,13 +17,17 @@ import "@/components/landing/landing.css";
 import "@/components/landing/fix-store.css";
 import "@/components/landing/fix-market.css";
 import { Suspense } from "react";
+import { JsonLd } from "@/components/seo/json-ld";
+import { BRAND } from "@/lib/brand";
+import { organizationWebsiteJsonLd } from "@/lib/seo/json-ld";
+import { siteUrl } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
 
-// Display face for headings, prices and the [ DAAM ] wordmark (the .dc.html design pack).
+// Display face for headings, prices and the [ PAKFON ] wordmark (the .dc.html design pack).
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
@@ -82,9 +86,29 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
+  const locale = await rootLocale();
+  // No canonical/OG url here: child pages set their own via pageMetadata(), and
+  // a layout canonical would be inherited by every page. Home sets its own too.
   return {
+    metadataBase: new URL(siteUrl()),
     title: t("title"),
     description: t("description"),
+    applicationName: BRAND.name,
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/brand/pakfon-icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/brand/pakfon-apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
+    openGraph: {
+      type: "website",
+      siteName: BRAND.name,
+      locale: locale === "ur" ? "ur_PK" : "en_PK",
+      alternateLocale: [locale === "ur" ? "en_PK" : "ur_PK"],
+    },
+    twitter: { card: "summary" },
+    robots: { index: true, follow: true },
   };
 }
 
@@ -120,6 +144,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         <script>{await getThemeScript()}</script>
       </head>
       <body className="flex min-h-full flex-col">
+        <JsonLd data={organizationWebsiteJsonLd(locale, siteUrl())} />
         <NextIntlClientProvider messages={pickClientMessages(await getMessages())}>
           <AppProviders dir={dir}>{children}</AppProviders>
           <Suspense>

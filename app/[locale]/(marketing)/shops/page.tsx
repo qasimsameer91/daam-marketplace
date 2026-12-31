@@ -11,7 +11,7 @@ import { stripArrow } from "@/components/marketplace/strip-arrow";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Shops");
-  return { title: `${t("title")} | Daam` };
+  return { title: `${t("title")} | Pakfon` };
 }
 
 /** Storefront tile tints (spec palette). */

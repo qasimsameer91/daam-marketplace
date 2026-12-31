@@ -11,16 +11,16 @@ import "./store-home.css";
 interface Props {
   phones: LandingPhone[];
   brands: { slug: string; name: string; image?: string }[];
-  /** Muse's full-bleed scenes for the four "why Daam" tabs, in tab order. */
+  /** Muse's full-bleed scenes for the four "why Pakfon" tabs, in tab order. */
   highlightImages?: string[];
   /** The store's own sections (tiles and the full catalogue), placed right after the brands. */
   children?: ReactNode;
 }
 
 /**
- * Daam Store home, built for buying: the title with the row of models, one still hero picture
+ * Pakfon Store home, built for buying: the title with the row of models, one still hero picture
  * and headline, the brands, then the store's tiles and catalogue. Nothing here needs an
- * animation library or WebGL. The lineup and "why Daam" picture sections sit under the
+ * animation library or WebGL. The lineup and "why Pakfon" picture sections sit under the
  * catalogue and load only when the shopper scrolls near them.
  */
 export async function StoreHome({ phones, brands, highlightImages, children }: Props) {

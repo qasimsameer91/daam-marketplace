@@ -22,7 +22,7 @@ export interface LeatherPurchaseFit {
   colours: string[];
   price: number;
   available: boolean;
-  /** Daam Store page of this phone, when the store sells it. */
+  /** Pakfon Store page of this phone, when the store sells it. */
   phoneHref: string | null;
 }
 

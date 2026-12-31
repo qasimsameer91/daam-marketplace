@@ -45,7 +45,7 @@ interface StoreSearchProps {
 }
 
 /**
- * Daam Store search: a combobox with instant phone suggestions (photo, name, price), recent
+ * Pakfon Store search: a combobox with instant phone suggestions (photo, name, price), recent
  * searches and popular brand chips. Arrow keys move, Enter picks, Escape closes then clears.
  */
 export function StoreSearch({

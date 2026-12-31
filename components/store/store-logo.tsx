@@ -2,7 +2,7 @@ import { DaamSignatureMark } from "@/components/motion/daam-signature/daam-signa
 import { cn } from "@/lib/utils";
 
 /**
- * Daam Store wordmark: the Daam bracket mark with a lime STORE tag.
+ * Pakfon Store wordmark: the Pakfon bracket mark with a lime STORE tag.
  * `signature`: the brackets snap in with the lime shine (page open) and the STORE tag
  * slides in after them. CSS only; static under reduced motion.
  */

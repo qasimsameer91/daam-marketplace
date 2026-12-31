@@ -19,7 +19,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/shop/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const shop = findShop(slug);
-  return shop ? { title: `${shop.name} · ${shop.marketName} | Daam` } : {};
+  return shop ? { title: `${shop.name} · ${shop.marketName} | Pakfon` } : {};
 }
 
 export default async function ShopPage({ params }: PageProps<"/[locale]/shop/[slug]">) {

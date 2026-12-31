@@ -23,12 +23,12 @@ async function readTab(searchParams: PageProps["searchParams"]): Promise<"find" 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const ns = (await readTab(searchParams)) === "worth" ? "PhoneDoctor" : "PhoneFinder";
   const t = await getTranslations(ns);
-  return { title: `${t("metaTitle")} | Daam`, description: t("metaDescription") };
+  return { title: `${t("metaTitle")} | Pakfon`, description: t("metaDescription") };
 }
 
 /**
- * Phone Doctor. Tab "find" (default): which phone to buy for a budget, from the Daam Store.
- * Tab "worth": a rough value ESTIMATE for the owner's own phone. Never an offer from Daam.
+ * Phone Doctor. Tab "find" (default): which phone to buy for a budget, from the Pakfon Store.
+ * Tab "worth": a rough value ESTIMATE for the owner's own phone. Never an offer from Pakfon.
  */
 export default async function PhoneDoctorPage({ searchParams }: PageProps) {
   const tab = await readTab(searchParams);

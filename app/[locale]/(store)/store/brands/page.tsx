@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/metadata";
+
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { Link } from "@/lib/i18n/navigation";
 import { brandTileImage } from "@/lib/landing/data";
@@ -7,8 +9,12 @@ import { brands, daamListings } from "@/lib/mock/marketplace";
 import { storeReveal } from "@/lib/store/motion";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("DaamStore");
-  return { title: `${t("brandsTitle")} | ${t("storeName")}` };
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("DaamStore")]);
+  return pageMetadata({
+    locale,
+    path: "/store/brands",
+    title: `${t("brandsTitle")} | ${t("storeName")}`,
+  });
 }
 
 /**
@@ -48,7 +54,7 @@ export default async function StoreBrandsPage() {
                       {image ? (
                         <CatalogImage
                           src={image}
-                          alt=""
+                          alt={`${b.name} mobile price in Pakistan`}
                           fill
                           loading="lazy"
                           sizes="120px"

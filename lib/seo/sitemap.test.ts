@@ -49,6 +49,13 @@ describe("sitemap", () => {
     expect(urls).toContain(`${ORIGIN}/en/store/pc/${part.slug}`);
     expect(urls).toContain(`${ORIGIN}/ur/store/pc/${part.slug}`);
     expect(urls).toContain(`${ORIGIN}/en`);
+    expect(urls).toContain(`${ORIGIN}/en/brands`);
+    expect(urls).toContain(`${ORIGIN}/en/phones/samsung`);
+    expect(urls).toContain(`${ORIGIN}/ur/phones/apple`);
+    expect(urls).not.toContain(`${ORIGIN}/en/phones/other`);
+    const withImages = entries.filter((e) => e.images?.length);
+    expect(withImages.length).toBeGreaterThan(100);
+    expect(withImages.every((e) => e.images!.every((i) => i.startsWith("https://")))).toBe(true);
   });
 
   it("gives every store page a valid date and priority", () => {
@@ -80,6 +87,8 @@ describe("robots", () => {
     expect(rule.allow).toBe("/");
     expect(rule.disallow).toContain("/ur/store/checkout");
     expect(rule.disallow).toContain("/api/");
+    expect(rule.disallow).toContain("/admin");
+    expect(rule.disallow).toContain("/login");
     expect(r.sitemap).toBe(`${ORIGIN}/sitemap.xml`);
   });
 

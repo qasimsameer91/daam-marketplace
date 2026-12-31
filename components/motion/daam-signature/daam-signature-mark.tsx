@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 export type SignaturePlay = "once" | "loop" | "static";
 
 /**
- * The Daam signature mark: `[ DAAM ]`. The brackets snap in from the sides, the word settles and
- * a lime shine sweeps behind it (≈850 ms). CSS only (globals.css "Daam signature"), so it works
+ * The Pakfon signature mark: `[ PAKFON ]`. The brackets snap in from the sides, the word settles and
+ * a lime shine sweeps behind it (≈850 ms). CSS only (globals.css "Pakfon signature"), so it works
  * in server components and costs no JS.
  *  - `once`: page open / logo intro
  *  - `loop`: loading indicator (1.6 s loop)
@@ -29,7 +29,7 @@ export function DaamSignatureMark({
       <span className="daam-mark-bracket daam-mark-l tracking-[-0.04em]">[</span>
       <span className="daam-mark-word px-[2px] text-[0.5em] tracking-[0.12em]">
         <span className="daam-mark-shine" />
-        DAAM
+        PAKFON
       </span>
       <span className="daam-mark-bracket daam-mark-r tracking-[-0.04em]">]</span>
     </span>

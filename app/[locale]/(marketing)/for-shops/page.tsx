@@ -13,7 +13,7 @@ const VERIFY = ["v1", "v2", "v3", "v4"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages.forShops");
-  return { title: `${t("title")} | Daam`, description: t("intro") };
+  return { title: `${t("title")} | Pakfon`, description: t("intro") };
 }
 
 /** Shop plans (plan §18). Prices are hypotheses, so no prices are shown: every plan is "Coming soon". */

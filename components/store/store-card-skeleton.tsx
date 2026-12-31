@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /**
- * Loading placeholder shaped like a Daam Store grid card (photo, name, price, two buttons), so
+ * Loading placeholder shaped like a Pakfon Store grid card (photo, name, price, two buttons), so
  * nothing shifts when the grid arrives. The shimmer is the shared skeleton one (paused under
  * reduced motion).
  */

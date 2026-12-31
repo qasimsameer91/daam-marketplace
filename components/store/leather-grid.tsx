@@ -27,7 +27,7 @@ import {
   type SectionSort,
 } from "@/lib/store/section-filters";
 
-/** One case style as the grid needs it. `prices` has the Daam price per phone model key. */
+/** One case style as the grid needs it. `prices` has the Pakfon price per phone model key. */
 export interface LeatherGridItem extends StoreCardItem {
   slug: string;
   style: LeatherStyle;

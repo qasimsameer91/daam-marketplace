@@ -65,3 +65,53 @@ export function faqPageJsonLd(items: { question: string; answer: string }[]) {
     })),
   };
 }
+
+/** Organization + WebSite for the root layout (once per page). No logo/sameAs until real files/profiles exist. */
+export function organizationWebsiteJsonLd(locale: string, site: string) {
+  const ur = locale === "ur";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${site}/#organization`,
+        name: "Pakfon",
+        url: `${site}/${ur ? "ur" : "en"}`,
+        slogan: "Sahi phone. Sahi daam.",
+        description:
+          "Buy and sell used, refurbished and new phones in Pakistan with PTA status, real condition and a fair price shown upfront.",
+        areaServed: { "@type": "Country", name: "Pakistan" },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${site}/#website${ur ? "-ur" : ""}`,
+        url: `${site}/${ur ? "ur" : "en"}`,
+        name: "Pakfon",
+        inLanguage: ur ? "ur-PK" : "en-PK",
+        publisher: { "@id": `${site}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${site}/${ur ? "ur" : "en"}/phones?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  };
+}
+
+/** BreadcrumbList from visible crumbs (absolute URLs). */
+export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}

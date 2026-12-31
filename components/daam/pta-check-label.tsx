@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 interface PtaCheckLabelProps {
   source: PtaCheckSource;
   checkedAt: Date | string | null;
-  /** Pass the request time; "Checked by Daam" expires after 30 days. */
+  /** Pass the request time; "Checked by Pakfon" expires after 30 days. */
   now: Date;
   className?: string;
 }
 
 /**
- * "Seller says" vs "PTA status checked by Daam on 12 Nov 2026" (plan §6.3.4–5).
+ * "Seller says" vs "PTA status checked by Pakfon on 12 Nov 2026" (plan §6.3.4–5).
  * Never claims a check that a moderator hasn't done on PTA DVS.
  */
 export function PtaCheckLabel({ source, checkedAt, now, className }: PtaCheckLabelProps) {

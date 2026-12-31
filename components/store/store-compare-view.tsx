@@ -83,7 +83,7 @@ export interface SectionCompareConfig {
 }
 
 /**
- * Daam Store compare: up to three phones (or laptops, or PC parts of one type) side by side.
+ * Pakfon Store compare: up to three phones (or laptops, or PC parts of one type) side by side.
  * The URL (`?ids=`) is what is shown; the browser's compare list follows it. On phones the
  * table scrolls sideways and the spec names stay put.
  */

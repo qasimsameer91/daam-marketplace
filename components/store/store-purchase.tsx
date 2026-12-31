@@ -18,7 +18,7 @@ const ltr = (chunks: ReactNode) => (
 const bold = (chunks: ReactNode) => <bdi className="font-semibold text-ink">{chunks}</bdi>;
 
 /**
- * Price, colour + memory pickers and the buy buttons for one Daam Store phone. The store has one
+ * Price, colour + memory pickers and the buy buttons for one Pakfon Store phone. The store has one
  * price per phone, for one variant (`priced`); picking another variant says its price is coming
  * soon and turns the buy buttons off. A variant that is its own store listing opens that page.
  */

@@ -25,7 +25,7 @@ import { buildFacetGroups } from "@/lib/store/section-filters";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("LeatherCases");
-  return { title: `${t("title")} | Daam Store`, description: t("metaDesc") };
+  return { title: `${t("title")} | Pakfon Store`, description: t("metaDesc") };
 }
 
 export default async function LeatherCasesPage() {

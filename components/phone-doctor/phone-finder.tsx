@@ -29,7 +29,7 @@ export interface PhoneFinderProps {
   brands: FinderBrand[];
 }
 
-/** "Which phone should I buy?": budget + what matters → 3–5 Daam Store picks, scored on the server. */
+/** "Which phone should I buy?": budget + what matters → 3–5 Pakfon Store picks, scored on the server. */
 export function PhoneFinder({ brands }: PhoneFinderProps) {
   const t = useTranslations("PhoneFinder");
   const [budget, setBudget] = useState(80_000);

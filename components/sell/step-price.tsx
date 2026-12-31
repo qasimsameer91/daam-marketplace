@@ -25,7 +25,7 @@ import { useSellData, useSellForm, useSetField } from "./sell-form-context";
 const CHIP_KEYS = ["pta", "noRepairs", "box", "original", "case", "warranty"] as const;
 const NO_AREA = "__none";
 
-/** Screen 6 (plan §8): price with live Daam Meter, city → area, description chips, contact toggles. */
+/** Screen 6 (plan §8): price with live Pakfon Meter, city → area, description chips, contact toggles. */
 export function StepPrice() {
   const t = useTranslations("Sell.price");
   const locale = useLocale();

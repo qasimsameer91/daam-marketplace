@@ -76,7 +76,7 @@ describe("PhoneVerifyPanel", () => {
       target: { value: "03001234567" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Send code" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("another Daam account");
+    expect(await screen.findByRole("alert")).toHaveTextContent("another Pakfon account");
     expect(onVerified).not.toHaveBeenCalled();
   });
 });

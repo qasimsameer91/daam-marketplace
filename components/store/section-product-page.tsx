@@ -128,7 +128,7 @@ export async function SectionProductPage({
   images?: readonly string[];
   /** Draws the section icon (Laptop icon or PartIcon) at the given size class. */
   renderIcon: (className: string) => ReactNode;
-  /** Breadcrumb after "Daam Store": section, then brand or category. */
+  /** Breadcrumb after "Pakfon Store": section, then brand or category. */
   crumbs: { label: string; href: string }[];
   tiles: SectionTile[];
   specRows: [string, string][];

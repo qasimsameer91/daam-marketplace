@@ -21,7 +21,7 @@ import { findPart, partHref } from "@/lib/store/pc-parts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SectionCompare");
-  return { title: `${t("titlePcAll")} | Daam Store`, robots: { index: false, follow: false } };
+  return { title: `${t("titlePcAll")} | Pakfon Store`, robots: { index: false, follow: false } };
 }
 
 export default async function PcPartComparePage({

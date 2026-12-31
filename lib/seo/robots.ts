@@ -33,7 +33,11 @@ export function buildRobots(
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", ...locales.flatMap((l) => PRIVATE_PATHS.map((p) => `/${l}${p}`))],
+      disallow: [
+        "/api/",
+        ...PRIVATE_PATHS,
+        ...locales.flatMap((l) => PRIVATE_PATHS.map((p) => `/${l}${p}`)),
+      ],
     },
     sitemap,
   };

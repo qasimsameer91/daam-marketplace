@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/daam/empty-state";
 import type { MockReview } from "@/lib/mock/people";
 import { StarRating } from "./star-rating";
 
-/** Reviews from confirmed Daam sales only (plan §11). Comments are plain text. */
+/** Reviews from confirmed Pakfon sales only (plan §11). Comments are plain text. */
 export function ReviewList({ reviews }: { reviews: MockReview[] }) {
   const t = useTranslations("Profile");
   const format = useFormatter();

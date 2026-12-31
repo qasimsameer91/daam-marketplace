@@ -6,7 +6,7 @@ import { brands } from "@/lib/mock/marketplace";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages.reportStolen");
-  return { title: `${t("title")} | Daam`, description: t("intro") };
+  return { title: `${t("title")} | Pakfon`, description: t("intro") };
 }
 
 export default async function ReportStolenPage() {

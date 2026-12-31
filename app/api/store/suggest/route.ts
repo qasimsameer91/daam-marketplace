@@ -3,7 +3,7 @@ import { daamListings } from "@/lib/mock/marketplace";
 import { cardSpecsFor } from "@/lib/store/card-specs";
 import { suggestPhones, type StoreSuggestion } from "@/lib/store/suggest";
 
-// Daam Store phones only (never marketplace listings). Public catalogue data, no personal data.
+// Pakfon Store phones only (never marketplace listings). Public catalogue data, no personal data.
 const STORE_INDEX: StoreSuggestion[] = daamListings.map((l) => ({
   id: l.id,
   name: l.modelName,

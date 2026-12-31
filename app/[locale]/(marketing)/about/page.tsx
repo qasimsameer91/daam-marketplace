@@ -1,11 +1,18 @@
 import { BadgeCheck, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/metadata";
+
 import { PageSection, StaticPage } from "@/components/marketplace/static-page";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Pages.about");
-  return { title: `${t("title")} | Daam`, description: t("intro") };
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Pages.about")]);
+  return pageMetadata({
+    locale,
+    path: "/about",
+    title: `${t("title")} | Pakfon`,
+    description: t("intro"),
+  });
 }
 
 export default async function AboutPage() {

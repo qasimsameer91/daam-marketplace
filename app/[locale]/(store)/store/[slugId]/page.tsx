@@ -20,7 +20,8 @@ import { formatPKR } from "@/lib/domain/pricing";
 import { Link } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/routing";
 import { brands, daamListings, findStorePhone, moreFromStore } from "@/lib/mock/marketplace";
-import { productOfferJsonLd } from "@/lib/seo/json-ld";
+import { breadcrumbJsonLd, productOfferJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { storeColumn, storeStagger } from "@/lib/store/motion";
 import { DAAM_STORE_SPECS, type StoreSpecs } from "@/lib/mock/daam-store-specs";
 import { DAAM_STORE_VARIANTS } from "@/lib/mock/daam-store-variants";
@@ -48,12 +49,27 @@ const SPEC_GROUPS: {
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/store/[slugId]">): Promise<Metadata> {
-  const { slugId } = await params;
+  const [{ slugId }, locale, t] = await Promise.all([
+    params,
+    getLocale(),
+    getTranslations("DaamStore"),
+  ]);
   const phone = findStorePhone(slugId);
   if (!phone) return {};
-  const t = await getTranslations("DaamStore");
   const price = phone.comingSoon && phone.pricePkr === 0 ? "" : ` · ${formatPKR(phone.pricePkr)}`;
-  return { title: `${phone.modelName}${price} | ${t("storeName")}` };
+  return pageMetadata({
+    locale,
+    path: phone.href,
+    title:
+      locale === "ur"
+        ? `${phone.modelName} پاکستان میں قیمت${price} | ${t("storeName")}`
+        : `${phone.modelName} Price in Pakistan${price} | ${t("storeName")}`,
+    description:
+      locale === "ur"
+        ? `${phone.modelName} پاکفون اسٹور پر — نئی سیل بند، پی ٹی اے منظور شدہ، روپے میں قیمت کے ساتھ۔`
+        : `${phone.modelName} at Pakfon Store — sealed, PTA approved, price in Rs.`,
+    image: phone.gallery?.[0] ?? phone.imageUrl ?? null,
+  });
 }
 
 export default async function StoreProductPage({ params }: PageProps<"/[locale]/store/[slugId]">) {
@@ -117,6 +133,13 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
       </div>
       <main className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 md:px-8 lg:px-10">
         <JsonLd
+          data={breadcrumbJsonLd([
+            { name: "Pakfon", url: absoluteUrl(appLocale, "/") },
+            { name: t("storeName"), url: absoluteUrl(appLocale, "/store") },
+            { name: phone.modelName, url: absoluteUrl(appLocale, phone.href) },
+          ])}
+        />
+        <JsonLd
           data={productOfferJsonLd({
             name: phone.modelName,
             brand: brandName,
@@ -140,7 +163,14 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
               </Link>
             </li>
             <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
-            <li className="inline-flex min-h-11 items-center">{brandName}</li>
+            <li>
+              <Link
+                href={`/phones/${phone.brand}`}
+                className="inline-flex min-h-11 items-center hover:text-foreground"
+              >
+                {brandName}
+              </Link>
+            </li>
           </ol>
         </nav>
 
@@ -185,6 +215,23 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
               colors={colors}
               variants={variants}
             />
+
+            <div className="flex flex-wrap gap-x-5 gap-y-1">
+              <Link
+                href="/pta-guide"
+                prefetch={false}
+                className="inline-flex min-h-11 items-center text-[14px] font-semibold underline underline-offset-4 hover:text-foreground"
+              >
+                {t("ptaApproved")} — PTA guide
+              </Link>
+              <Link
+                href={`/phones/${phone.brand}`}
+                prefetch={false}
+                className="inline-flex min-h-11 items-center text-[14px] font-semibold underline underline-offset-4 hover:text-foreground"
+              >
+                {brandName} phones
+              </Link>
+            </div>
 
             <Link
               href={`/store/cases?model=${phone.slug}`}

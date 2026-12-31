@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
         destination: "https://pakfon.com/:path*",
         permanent: true,
       },
+      // The bare domain opens the English site. A permanent redirect (instead of the locale
+      // middleware's temporary one) tells search engines that /en is the home page to index.
+      { source: "/", destination: "/en", permanent: true },
       // Pakfon no longer sells phone cases (owner, 31 Dec 2026, D-16). The old case pages (studio,
       // leather list and leather product pages) go to the store, keeping the locale. Paths without
       // a locale go to /store, and the locale middleware then adds one.

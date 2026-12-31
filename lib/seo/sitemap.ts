@@ -150,8 +150,8 @@ export function sitemapPages(): SitemapPage[] {
  * The sitemap: one `<url>` per page per locale (en + ur), each listing every locale (and
  * x-default) as an hreflang alternate, as Google asks for localized pages.
  */
-export function buildSitemap(): MetadataRoute.Sitemap {
-  return sitemapPages().flatMap((page) => {
+export function buildSitemap(pages: SitemapPage[] = sitemapPages()): MetadataRoute.Sitemap {
+  return pages.flatMap((page) => {
     const languages = languageAlternates(page.path);
     return routing.locales.map((locale): Entry => ({
       url: absoluteUrl(locale, page.path),

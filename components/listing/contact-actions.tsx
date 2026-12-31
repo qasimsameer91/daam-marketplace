@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { getAuthMode } from "@/lib/auth/auth-mode";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +39,8 @@ export function ContactActions({
   const tCommon = useTranslations("Common");
   const [open, setOpen] = useState(false);
   const bar = variant === "bar";
+  // Real sign-in on: this component only appears on sample listings, which have no seller.
+  const sampleOnly = getAuthMode() === "real";
 
   const actions = [
     { key: "chat", enabled: contact.chat, Icon: MessagesSquare, variant: "default" as const },
@@ -84,15 +87,21 @@ export function ContactActions({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t("loginTitle")}</DialogTitle>
-            <DialogDescription>{t("loginBody")}</DialogDescription>
+            <DialogTitle>{sampleOnly ? t("sampleContactTitle") : t("loginTitle")}</DialogTitle>
+            <DialogDescription>
+              {sampleOnly ? t("sampleContactBody") : t("loginBody")}
+            </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
               {tCommon("close")}
             </Button>
             <Button asChild>
-              <Link href="/login">{t("loginCta")}</Link>
+              {sampleOnly ? (
+                <Link href="/phones">{t("sampleContactCta")}</Link>
+              ) : (
+                <Link href="/login">{t("loginCta")}</Link>
+              )}
             </Button>
           </DialogFooter>
         </DialogContent>

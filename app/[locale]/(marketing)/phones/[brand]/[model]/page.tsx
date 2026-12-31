@@ -7,6 +7,7 @@ import { PriceTag } from "@/components/daam/price-tag";
 import { PtaBadge } from "@/components/daam/pta-badge";
 import { ConditionChip } from "@/components/daam/condition-chip";
 import { getCatalog } from "@/lib/data/catalog";
+import { isRealAuthMode } from "@/lib/auth/auth-mode";
 export default async function Page({ params }: PageProps<"/[locale]/phones/[brand]/[model]">) {
   const { brand, model } = await params;
   const catalog = await getCatalog();
@@ -18,6 +19,8 @@ export default async function Page({ params }: PageProps<"/[locale]/phones/[bran
   const groups = [...new Set(rows.map((l) => `${l.ptaStatus}:${l.condition}`))].map((key) =>
     rows.filter((l) => `${l.ptaStatus}:${l.condition}` === key),
   );
+  // The price guide is worked out from the sample listings, so real mode leaves it out.
+  if (isRealAuthMode()) return <BrowsePage title={entry.name} scope={{ brand, model }} />;
   return (
     <>
       <section className="mx-auto mt-8 w-full max-w-7xl px-4 md:px-6 lg:px-8">

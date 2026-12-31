@@ -82,7 +82,7 @@
     "perk2Body": "Sellers aur shops se photos aur voice notes ke sath baat karein.",
     "perk3Title": "Abhi shuruaat hai",
     "perk3Body": "Pakfon abhi preview mein hai aur listings sample hain. Pehle sellers aur shops ko khush-aamdeed.",
-    "perk3BodyLive": "Pakfon abhi shuru hua hai: sellers ki listings review ke baad live hoti hain, aur “Sample” wali listings sirf misaal hain. Pehle sellers aur shops ko khush-aamdeed."
+    "perk3BodyLive": "Pakfon abhi shuru hua hai: sellers ki listings review ke baad live hoti hain. Pehle sellers aur shops ko khush-aamdeed."
   },
   "AdminCampaigns": {
     "title": "Promotional banners",
@@ -170,8 +170,7 @@
     "offerAmount": "Offer amount (Rs)",
     "offerInvalid": "Enter an amount from Rs 1,000 to Rs 2,000,000.",
     "addOffer": "Add preview offer",
-    "sampleNotification": "Sample notification",
-    "noticeRealSession": "You're signed in with your real account. My listings and Messages are real; favourites, notifications and shop stats here are still sample data."
+    "sampleNotification": "Sample notification"
   },
   "Market": {
     "recent": "Recent searches",
@@ -272,7 +271,30 @@
       "islamabad": "Islamabad",
       "rawalpindi": "Rawalpindi",
       "faisalabad": "Faisalabad",
-      "multan": "Multan"
+      "multan": "Multan",
+      "gujranwala": "Gujranwala",
+      "sialkot": "Sialkot",
+      "peshawar": "Peshawar",
+      "quetta": "Quetta",
+      "hyderabad": "Hyderabad",
+      "sargodha": "Sargodha",
+      "bahawalpur": "Bahawalpur",
+      "sukkur": "Sukkur",
+      "abbottabad": "Abbottabad",
+      "mardan": "Mardan",
+      "sahiwal": "Sahiwal",
+      "gujrat": "Gujrat",
+      "jhelum": "Jhelum",
+      "mandi-bahauddin": "Mandi Bahauddin",
+      "sheikhupura": "Sheikhupura",
+      "rahim-yar-khan": "Rahim Yar Khan",
+      "okara": "Okara",
+      "kasur": "Kasur",
+      "dera-ghazi-khan": "Dera Ghazi Khan",
+      "larkana": "Larkana",
+      "mirpur-ajk": "Mirpur (AJK)",
+      "muzaffarabad": "Muzaffarabad",
+      "gilgit": "Gilgit"
     },
     "pages": {
       "listing": "Listing detail",
@@ -306,7 +328,7 @@
     "samplesNote": "Listings marked “Sample” are examples, not phones for sale. Real sellers' listings are shown first.",
     "realFailed": "Sellers' listings couldn't load right now, so only sample listings are shown. Please try again in a minute.",
     "sampleListingNote": "This is a sample listing: an example of how a listing looks. It isn't a real phone for sale, and chat here is a preview.",
-    "footerStatusLive": "Sellers' listings are checked by Pakfon before they go live; listings marked “Sample” are examples. Pakfon Store orders open when card payment goes live."
+    "footerStatusLive": "Marketplace phones are listed by their own sellers. Pakfon Store orders open when card payment goes live."
   },
   "Metadata": {
     "title": "Pakfon — Mobile Prices in Pakistan | New & Used Phones, PTA Approved",
@@ -854,7 +876,10 @@
     "reportNeedLogin": "Log in to send a report.",
     "reportFailed": "The report couldn't be sent. Please try again.",
     "reportBodyReal": "Tell us what's wrong with this listing. A Pakfon moderator reviews every report; the seller isn't told who reported it.",
-    "reportSubmitReal": "Send report"
+    "reportSubmitReal": "Send report",
+    "sampleContactTitle": "This is a sample listing",
+    "sampleContactBody": "Sample listings are examples, so there's no seller to contact. Sellers' own listings have a chat button.",
+    "sampleContactCta": "Browse phones"
   },
   "Spec": {
     "brand": "Brand",
@@ -1341,7 +1366,16 @@
       "pending": "Waiting for review",
       "favorites": "Favourites",
       "sampleData": "Sample data",
-      "sampleNote": "This dashboard shows a sample account. Numbers come from the sample listings above, not from real activity."
+      "sampleNote": "This dashboard shows a sample account. Numbers come from the sample listings above, not from real activity.",
+      "phoneConfirmed": "Phone number confirmed",
+      "phoneNotConfirmed": "Phone number not confirmed yet",
+      "verificationReal": "ID verification for sellers opens soon. It's free and can never be bought.",
+      "nextPendingCount": "{count, plural, one {# listing is waiting for review} other {# listings are waiting for review}}",
+      "errorTitle": "Your account couldn't be loaded",
+      "errorBody": "Check your connection and reload the page.",
+      "signedOutTitle": "Sign in to see your account",
+      "signedOutBody": "Your listings, favourites and messages are saved to your Pakfon account.",
+      "signIn": "Sign in"
     },
     "listings": {
       "title": "My listings",
@@ -1393,7 +1427,10 @@
       }
     },
     "favorites": {
-      "title": "Favourites"
+      "title": "Favourites",
+      "errorTitle": "Your favourites couldn't be loaded",
+      "errorBody": "Check your connection and reload the page.",
+      "unavailable": "No longer available"
     },
     "settings": {
       "title": "Settings",
@@ -1446,7 +1483,30 @@
       "quickLinks": "Quick links",
       "myOrders": "My orders",
       "help": "Help & support",
-      "logout": "Log out"
+      "logout": "Log out",
+      "real": {
+        "usernameOptional": "Username (optional)",
+        "usernameHelp": "3 to 30 lowercase letters, numbers, dots or underscores.",
+        "cityPlaceholder": "Choose your city",
+        "emailHelp": "The email you sign in with. Only you can see it.",
+        "noEmail": "No email on this account",
+        "phoneHelp": "Your number is never shown on listings. Buyers contact you by chat.",
+        "saved": "Your profile was saved.",
+        "securityBody": "On a shared phone or computer, sign out when you're done.",
+        "deleteBody": "To delete your account, contact Pakfon support. We remove your listings and your profile.",
+        "deleteCta": "Contact support",
+        "errors": {
+          "invalid": "Check the fields and try again.",
+          "invalid_name": "Enter a name of 2 to 40 characters.",
+          "invalid_username": "Use 3 to 30 lowercase letters, numbers, dots or underscores.",
+          "username_taken": "That username is taken. Try another one.",
+          "invalid_city": "Choose your city.",
+          "no_session": "Your sign-in has expired. Please sign in again.",
+          "failed": "Your profile couldn't be saved. Please try again."
+        },
+        "errorTitle": "Your settings couldn't be loaded",
+        "errorBody": "Check your connection and reload the page."
+      }
     },
     "verify": {
       "title": "Get verified",
@@ -1463,7 +1523,8 @@
       "privacy": "Private: seen only by reviewing admins through 5-minute links, and deleted 30 days after a decision. We keep only the last 4 digits of your CNIC.",
       "shopTitle": "Shop verification",
       "shopBody": "Owner CNIC and selfie, shop photos with the signboard visible, address and map pin, and a 10-minute video call.",
-      "shopCta": "Learn about shop verification"
+      "shopCta": "Learn about shop verification",
+      "realNote": "ID verification isn't open yet. Never send your CNIC to anyone in chat. This page will tell you when verification opens."
     },
     "shop": {
       "title": "Shop dashboard",
@@ -1507,7 +1568,9 @@
       },
       "tipFits": "{count, plural, one {Fits # of your listings} other {Fits # of your listings}}",
       "emptyTitle": "No listings yet",
-      "emptyBody": "List a phone and its views will show here."
+      "emptyBody": "List a phone and its views will show here.",
+      "realSoonTitle": "View counts are coming soon",
+      "realSoonBody": "Pakfon will show here how many people view each of your listings."
     }
   },
   "Messages": {
@@ -1581,8 +1644,11 @@
       "listing_rejected": "Your {title} needs changes before it can go live",
       "listing_expiring": "Your {title} expires in {days, plural, one {# day} other {# days}}",
       "review_received": "{name} left you a review",
-      "verification_result": "Your ID verification was approved"
-    }
+      "verification_result": "Your ID verification was approved",
+      "new_message_generic": "New message"
+    },
+    "errorTitle": "Your notifications couldn't be loaded",
+    "errorBody": "Check your connection and reload the page."
   },
   "Admin": {
     "eyebrow": "Admin console",

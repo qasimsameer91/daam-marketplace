@@ -1,21 +1,25 @@
 import { getTranslations } from "next-intl/server";
-import { FlaskConical, PlusCircle, Store } from "lucide-react";
+import { BarChart3, FlaskConical, PlusCircle, Store } from "lucide-react";
 import { EmptyState } from "@/components/daam/empty-state";
 import { ShopViewsDashboard } from "@/components/shop-stats/shop-views-dashboard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { isRealAuthMode } from "@/lib/auth/auth-mode";
 import { getCurrentSellerId } from "@/lib/data/current-seller";
 import { getSellerShopStats } from "@/lib/data/shop-stats";
 import { Link } from "@/lib/i18n/navigation";
 
 export default async function Page() {
-  const [t, overview, shell] = await Promise.all([
+  const [t, overview, shell, mine] = await Promise.all([
     getTranslations("Dashboard.shop"),
     getTranslations("Dashboard.overview"),
     getTranslations("Shell"),
+    getTranslations("Dashboard.listings"),
   ]);
+  // Real accounts: per-listing view counts aren't readable yet, so no (sample) numbers are shown.
+  const real = isRealAuthMode();
   // The seller id comes from the server-side session only; nothing in the URL can change it.
-  const sellerId = await getCurrentSellerId();
+  const sellerId = real ? null : await getCurrentSellerId();
   const stats = sellerId ? await getSellerShopStats(sellerId) : null;
 
   return (
@@ -33,7 +37,18 @@ export default async function Page() {
         <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
       </header>
 
-      {stats && stats.listings.length > 0 ? (
+      {real ? (
+        <EmptyState
+          icon={BarChart3}
+          title={t("realSoonTitle")}
+          description={t("realSoonBody")}
+          action={
+            <Button asChild variant="outline">
+              <Link href="/dashboard/listings">{mine("title")}</Link>
+            </Button>
+          }
+        />
+      ) : stats && stats.listings.length > 0 ? (
         <ShopViewsDashboard stats={stats} />
       ) : (
         <EmptyState

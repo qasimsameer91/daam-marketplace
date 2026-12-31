@@ -3,13 +3,14 @@ import { useEffect, useId, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { UseMyLocation } from "@/components/daam/use-my-location";
 import { Skeleton } from "@/components/ui/skeleton";
 import { refreshAccountSession } from "@/lib/auth/account-session";
 import { saveOnboarding } from "@/lib/auth/user-auth-actions";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { DISPLAY_NAME_MAX, DISPLAY_NAME_MIN, onboardingSchema } from "@/lib/validation/user-auth";
 
-type City = { id: number; name_en: string; name_ur: string };
+type City = { id: number; slug: string; name_en: string; name_ur: string };
 type CitiesState = { kind: "loading" } | { kind: "ready"; cities: City[] } | { kind: "error" };
 
 /** First sign-in step: the name buyers see, and the member's city. */
@@ -29,6 +30,7 @@ export function OnboardingForm({
   const [cityId, setCityId] = useState<string>(initialCityId ? String(initialCityId) : "");
   const [cities, setCities] = useState<CitiesState>({ kind: "loading" });
   const [error, setError] = useState("");
+  const [showCityList, setShowCityList] = useState(false);
   const [pending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function OnboardingForm({
       try {
         const { data, error: loadError } = await createBrowserSupabaseClient()
           .from("cities")
-          .select("id, name_en, name_ur")
+          .select("id, slug, name_en, name_ur")
           .order("sort_order")
           .order("id");
         if (alive)
@@ -109,7 +111,24 @@ export function OnboardingForm({
         <label htmlFor={`${id}-city`} className="block text-sm">
           {t("city")}
         </label>
-        {cities.kind === "loading" ? (
+        {cities.kind === "ready" && cities.cities.length > 0 ? (
+          <UseMyLocation
+            cities={cities.cities.map((c) => ({ slug: c.slug, nameEn: c.name_en }))}
+            areas={[]}
+            selectedLabel={(() => {
+              const c = cities.cities.find((x) => String(x.id) === cityId);
+              return c ? (locale === "ur" ? c.name_ur : c.name_en) : null;
+            })()}
+            onLocated={(slug) => {
+              const c = cities.cities.find((x) => x.slug === slug);
+              if (c) setCityId(String(c.id));
+            }}
+            onFailed={() => setShowCityList(true)}
+          />
+        ) : null}
+        {cities.kind === "ready" &&
+        cities.cities.length > 0 &&
+        !showCityList ? null : cities.kind === "loading" ? (
           <Skeleton
             role="status"
             className="h-11 w-full rounded-xl"

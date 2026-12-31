@@ -542,7 +542,8 @@
       "chat": "In-app chat",
       "whatsapp": "WhatsApp",
       "call": "Phone call",
-      "contactNote": "Your number is never shown on the page. Logged-in buyers can reveal it only if you allow it."
+      "contactNote": "Your number is never shown on the page. Logged-in buyers can reveal it only if you allow it.",
+      "cityListTitle": "Choose your city"
     },
     "preview": {
       "title": "Preview",
@@ -3678,5 +3679,19 @@
     "whyAltPta": "A phone standing upright under full 5G signal bars.",
     "whyAltPrice": "A phone beside a dark price tag marked Rs.",
     "whyAltBacked": "A phone beside a shield with a tick: sold and backed by Pakfon."
+  },
+  "Location": {
+    "use": "Use my location",
+    "again": "Use my location again",
+    "locating": "Finding your city…",
+    "hint": "We only use your city and area. Your exact location is never saved or shown.",
+    "found": "Location: {place}",
+    "fail": {
+      "denied": "Location is blocked in your browser. Pick your city from the list below.",
+      "unsupported": "This browser can't share location. Pick your city from the list below.",
+      "not_pakistan": "Your location looks outside Pakistan. Pick your city from the list below.",
+      "no_match": "We couldn't match your location to a city yet. Pick your city from the list below.",
+      "failed": "Couldn't get your location right now. Pick your city from the list below."
+    }
   }
 }

@@ -664,3 +664,26 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 - Pre-existing dev-only warning on `/[locale]/store/cases` ("URL data during prerendering", `searchParams` outside `<Suspense>`) — not caused by this change.
 
 **Next:** when Muse's couple designs land, add entries to `COUPLE_DESIGNS` (the row appears automatically).
+
+## 2026-12-31 — agent-remove-cases (Claude Opus 5.5, cloud subagent; worktree `feat/remove-cases` off `integrate/round3`)
+
+**Owner decision:** Daam does not sell phone cases at all (no custom printed cases, no leather/flip cases). Recorded as D-16 in the master plan's Decision Log.
+
+**Changes (4 commits, not pushed, no PR):**
+
+- Routes removed: `/[locale]/store/cases` (custom studio), `/store/cases/leather`, `/store/cases/leather/[slug]`.
+- Redirects (next.config `redirects`, permanent 308): `/:locale(en|ur)/store/cases/:path*` → `/:locale/store`; `/store/cases/:path*` → `/store` (the locale middleware then adds the locale). Test: `lib/seo/case-redirects.test.ts`.
+- Entries removed: store home model row tile, marketing home section door, site-shell store section link (desktop strip + mobile menu), "design a case" link on phone product pages, Phone Doctor hide rule for `/store/cases`, sitemap entry (+ `CATALOGUE_UPDATED.cases`). Search/suggest, compare, structured data and store extras had no case entries.
+- Cart: `readCart` drops lines whose id starts with `leather-`, `case-` or `custom-case-`, or whose href points at `/store/cases` (`isRetiredCaseLine`, tested in `lib/store/cart.test.ts`). The next cart change writes the cleaned cart back.
+- Deleted: `components/store/case-*`, `components/store/leather-*` (incl. `leather-home.css`), `lib/store/case-*`, `lib/store/leather-cases.ts`, `lib/mock/daam-leather-cases.ts`, `lib/mock/daam-leather-images.ts`, `lib/store/bg-removal.ts`, `lib/store/bg-removal-runtime.ts`, `hooks/use-bg-removal.ts` and all their tests. `SectionProductPage` lost its leather-only props (`buy`, `trust`, `badgeLabel`, `imageAlts`).
+- i18n (en + ur, still in sync, 2701 keys each): namespaces `CaseStudio`, `CaseHome`, `LeatherCases`, `CaseAngles`, `CaseRender` and key `Sections.cases` removed. `PartSell.kind.notAllowedBody` no longer says the Daam Store sells phone cases.
+- Dependency: `onnxruntime-web` removed from package.json, `protobufjs: false` removed from pnpm-workspace.yaml allowBuilds, lockfile updated by `pnpm install` (−105 lines, the same block its add commit created).
+- Images: the 11 leather entries in `lib/mock/daam-card-cutouts.ts` and the `cases/**` remotePattern in next.config were removed (nothing else used that path). Nothing was deleted from R2.
+
+**Kept on purpose:** "case"/"cover" copy that is not about selling cases: sell-a-phone ("Always used with a case", cover photo, accessories in box), PC build helper (PC case = chassis), the accessory ban for part listings, the phone colour "Leather Blue". `lib/store/card-image.ts` and the rest of the card cut-outs (phones, laptops, PC parts) are untouched. Branches `feat/case-*` untouched.
+
+**Checks run (this agent, verified):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` → 124 files / 1034 tests ✓ (one run of four had one `waitFor` timeout under load; three full re-runs all passed). `next build --webpack` with a temporary `postcss.config.mjs` and a temporary symlink to `@tailwindcss/postcss` (both removed, not committed) ✓. `next start` on that build: all five old case URLs (en, ur, no locale, leather slug) → 308 to the store with locale kept; `/en/store`, `/ur/store`, `/en` HTML and `/sitemap.xml` contain no `store/cases`.
+
+**Open:** `/home/claude/scripts/wire_cutouts.py` regenerates `daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json`; if it is rerun, the 11 `cases/leather` entries come back and the card-image remotePattern test will fail. Drop the leather rows from those JSON files (or filter `cases/` in the script) before rerunning. Case photos stay in R2 (`cases/`) unused.
+
+**Uncommitted work:** none. **Next:** coordinator merges `feat/remove-cases` and pushes.

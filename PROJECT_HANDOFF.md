@@ -687,3 +687,18 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 **Open:** `/home/claude/scripts/wire_cutouts.py` regenerates `daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json`; if it is rerun, the 11 `cases/leather` entries come back and the card-image remotePattern test will fail. Drop the leather rows from those JSON files (or filter `cases/` in the script) before rerunning. Case photos stay in R2 (`cases/`) unused.
 
 **Uncommitted work:** none. **Next:** coordinator merges `feat/remove-cases` and pushes.
+## 2026-12-31 — agent-app-api (Claude Opus 5.5, cloud subagent): read-only JSON API for the Android app (branch `feat/app-api`, not pushed)
+
+**Changes (4 commits):** versioned GET routes under `app/api/app/v1/` for the Expo app (separate repo `/home/claude/daam-app`):
+`store/phones` (+`[slugId]`), `store/laptops` (+`[slug]`), `store/pc-parts` (+`[slug]`), `listings` (+`[slugId]`), `brands`, `search/suggest`.
+
+- `lib/validation/app-api.ts`: Zod query + response schemas. Every route parses its response with them (unknown keys stripped), so only listed public fields can leave the server.
+- `lib/app-api/catalog.ts` (server-only): builds responses from the existing mock catalogue (`daamListings`, `listings` via `withDaamMeter`, `DAAM_STORE_SPECS/VARIANTS`, laptops, PC parts) and reuses `filterListings`, `rankPhones`, `sortPhones`, `storeFacets`, `cardImage()` (cut-outs in lists, original galleries in details), `ptaCheckLabel()`. Fields are picked one by one: no seller usernames/contact flags, no phone numbers, no full IMEI (only `imeiLast4` when on file), no PriceOye market prices. CPID listings are hidden while `adminSettings.allowCpidListings` is false (note: the web browse page does not apply this yet). Cases are not exposed.
+- `lib/app-api/http.ts`: `Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400` (listings 30/60/600), CORS `*` for GET/OPTIONS only (POST → 405), typed 400/404 errors.
+- `lib/app-api/snapshot.ts` + `scripts/app-api-snapshot.mjs`: writes the app's offline fixture (`node scripts/app-api-snapshot.mjs <out.json>`; loads TS through Vitest's bundled Vite, no new dependency).
+
+**Checks run (this agent, verified):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` ✓ (1158 tests, incl. new `app/api/app/v1/app-api.test.ts` 20 tests: filters/sort/paging/400s/404s/CORS + a privacy walk over every list page and every phone/listing/laptop/part detail asserting no phone-number keys or values and no 15-digit IMEI; `lib/app-api/snapshot.test.ts` 3 tests). `pnpm build` ✓ (10 new ƒ routes). `next start` smoke test with curl: 200 JSON + cache/CORS headers, 400 on `pageSize=999`, 405 on POST, 204 on OPTIONS; server stopped by PID.
+
+**Uncommitted work:** none (this entry is committed). **Not pushed.**
+
+**Open / owner decisions:** merge + deploy `feat/app-api` so the app's `production` build (`EXPO_PUBLIC_DAAM_DATA_SOURCE=api`) has live data; consider Upstash rate limiting on `/api/app/v1/*` (currently relies on CDN caching); when Supabase replaces the mocks, keep the response schemas as the contract.

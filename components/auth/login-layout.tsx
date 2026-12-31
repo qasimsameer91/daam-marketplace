@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { getAuthMode } from "@/lib/auth/auth-mode";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /** Two-column sign-in layout (form + dark perks panel) shared by /login, /signup and reset. */
@@ -8,7 +9,10 @@ export async function LoginLayout({ children }: { children: ReactNode }) {
   const perks = [
     { title: r("perk1Title"), body: r("perk1Body") },
     { title: r("perk2Title"), body: r("perk2Body") },
-    { title: r("perk3Title"), body: r("perk3Body") },
+    {
+      title: r("perk3Title"),
+      body: getAuthMode() === "real" ? r("perk3BodyLive") : r("perk3Body"),
+    },
   ];
   return (
     <main className="ap ap-login mx-auto grid w-full max-w-6xl grid-cols-1 items-stretch gap-6 px-4 py-6 md:grid-cols-2 md:px-6 md:py-10">

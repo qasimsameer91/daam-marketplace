@@ -81,7 +81,8 @@
     "perk2Title": "Direct chat",
     "perk2Body": "Sellers aur shops se photos aur voice notes ke sath baat karein.",
     "perk3Title": "Abhi shuruaat hai",
-    "perk3Body": "Pakfon abhi preview mein hai aur listings sample hain. Pehle sellers aur shops ko khush-aamdeed."
+    "perk3Body": "Pakfon abhi preview mein hai aur listings sample hain. Pehle sellers aur shops ko khush-aamdeed.",
+    "perk3BodyLive": "Pakfon abhi shuru hua hai: sellers ki listings review ke baad live hoti hain, aur “Sample” wali listings sirf misaal hain. Pehle sellers aur shops ko khush-aamdeed."
   },
   "AdminCampaigns": {
     "title": "Promotional banners",
@@ -170,7 +171,7 @@
     "offerInvalid": "Enter an amount from Rs 1,000 to Rs 2,000,000.",
     "addOffer": "Add preview offer",
     "sampleNotification": "Sample notification",
-    "noticeRealSession": "You're signed in with your real account. Listings, chats and numbers on these pages are still sample data while the rest of Pakfon is connected."
+    "noticeRealSession": "You're signed in with your real account. My listings and Messages are real; favourites, notifications and shop stats here are still sample data."
   },
   "Market": {
     "recent": "Recent searches",
@@ -304,7 +305,8 @@
     "footerStatus": "Marketplace listings are samples until selling opens. Pakfon Store orders open when card payment goes live.",
     "samplesNote": "Listings marked “Sample” are examples, not phones for sale. Real sellers' listings are shown first.",
     "realFailed": "Sellers' listings couldn't load right now, so only sample listings are shown. Please try again in a minute.",
-    "sampleListingNote": "This is a sample listing: an example of how a listing looks. It isn't a real phone for sale, and chat here is a preview."
+    "sampleListingNote": "This is a sample listing: an example of how a listing looks. It isn't a real phone for sale, and chat here is a preview.",
+    "footerStatusLive": "Sellers' listings are checked by Pakfon before they go live; listings marked “Sample” are examples. Pakfon Store orders open when card payment goes live."
   },
   "Metadata": {
     "title": "Pakfon — Mobile Prices in Pakistan | New & Used Phones, PTA Approved",
@@ -849,7 +851,9 @@
     "chatOwnCta": "Open Messages",
     "reportSaved": "Report sent. Our team will review it.",
     "reportNeedLogin": "Log in to send a report.",
-    "reportFailed": "The report couldn't be sent. Please try again."
+    "reportFailed": "The report couldn't be sent. Please try again.",
+    "reportBodyReal": "Tell us what's wrong with this listing. A Pakfon moderator reviews every report; the seller isn't told who reported it.",
+    "reportSubmitReal": "Send report"
   },
   "Spec": {
     "brand": "Brand",

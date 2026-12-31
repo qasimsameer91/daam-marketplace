@@ -79,7 +79,9 @@ export function ReportListingDialog({ listingId }: { listingId?: string } = {}) 
         <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
           <DialogHeader>
             <DialogTitle>{t("reportTitle")}</DialogTitle>
-            <DialogDescription>{t("reportBody")}</DialogDescription>
+            <DialogDescription>
+              {listingId ? t("reportBodyReal") : t("reportBody")}
+            </DialogDescription>
           </DialogHeader>
           <fieldset
             className="flex flex-col gap-1"
@@ -136,7 +138,7 @@ export function ReportListingDialog({ listingId }: { listingId?: string } = {}) 
           ) : null}
           <DialogFooter>
             <Button type="submit" disabled={pending} aria-busy={pending || undefined}>
-              {t("reportSubmit")}
+              {listingId ? t("reportSubmitReal") : t("reportSubmit")}
             </Button>
           </DialogFooter>
         </form>

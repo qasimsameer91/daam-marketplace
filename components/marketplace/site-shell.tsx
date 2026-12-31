@@ -1,4 +1,5 @@
 "use client";
+import { getAuthMode } from "@/lib/auth/auth-mode";
 import {
   Home,
   Search,
@@ -350,7 +351,9 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
           <span dir="ltr">PAKFON · {r("madeForPakistan")}</span>
-          <span className="max-w-lg">{t("footerStatus")}</span>
+          <span className="max-w-lg">
+            {getAuthMode() === "real" ? t("footerStatusLive") : t("footerStatus")}
+          </span>
         </div>
       </div>
     </footer>

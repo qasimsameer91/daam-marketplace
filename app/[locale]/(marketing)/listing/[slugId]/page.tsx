@@ -230,11 +230,15 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
       {real ? null : (
         <p className="mb-5 flex items-start gap-2 rounded-xl border border-border bg-sand/50 px-4 py-3 text-xs text-muted-foreground">
           <FlaskConical aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-          <span>
-            <span className="font-semibold text-ink">{card("sampleBadge")}</span>
-            {" · "}
-            {realListingsConfigured() ? market("sampleListingNote") : market("demo")}
-          </span>
+          {realListingsConfigured() ? (
+            <span>
+              <span className="font-semibold text-ink">{card("sampleBadge")}</span>
+              {" · "}
+              {market("sampleListingNote")}
+            </span>
+          ) : (
+            <span>{market("demo")}</span>
+          )}
         </p>
       )}
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">

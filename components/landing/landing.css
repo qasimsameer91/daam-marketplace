@@ -1917,3 +1917,12 @@
 .ap-news-body {
   overflow-wrap: anywhere;
 }
+
+/*
+ * shadcn <Button asChild><Link/></Button> inside the landing shell: `.ap a { color: inherit }` is
+ * unlayered, so it beat the button's own text colour (secondary = ink text on ink). Hand the colour
+ * back to the button's utilities. Plain links keep `.ap a`.
+ */
+.ap a[data-variant] {
+  color: revert-layer;
+}

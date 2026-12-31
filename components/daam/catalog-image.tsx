@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { catalogPhotoUrl, isCatalogPhoto } from "@/lib/catalog/catalog-photo";
+import { catalogPhotoUrl, isCatalogPhoto, isR2Png, r2PngWebp } from "@/lib/catalog/catalog-photo";
 import { isCutout } from "@/lib/store/cutout";
 
 /**
@@ -20,9 +20,10 @@ export function CatalogImage(props: ImageProps) {
   if (typeof src === "string" && /\/store\/(motion|why)\/[^?]+\.webp$/.test(src)) {
     return <Image {...rest} src={src} alt={alt} unoptimized />;
   }
-  // The 2026 studio PNGs have no pre-made smaller copies, so Next.js' optimiser resizes them.
-  if (typeof src === "string" && isCatalogPhoto(src) && src.endsWith(".png")) {
-    return <Image {...rest} src={src} alt={alt} />;
+  // Studio PNGs (phones, laptops, PC parts) have a pre-made ≤1200px WebP copy next to them on
+  // R2 (`<name>.w1200.webp`), loaded straight from R2 so the Vercel optimiser quota can't block it.
+  if (typeof src === "string" && isR2Png(src)) {
+    return <Image {...rest} src={r2PngWebp(src)} alt={alt} unoptimized />;
   }
   if (typeof src === "string" && isCatalogPhoto(src) && src.startsWith("https://")) {
     return (

@@ -51,7 +51,7 @@ describe("StoreProductCard photo", () => {
     expect(box?.querySelector("[data-cutout-surface]")).not.toBeNull();
     expect(alt?.className).toBe("store-photo-alt object-cover");
     expect(alt?.hasAttribute("data-cutout")).toBe(false);
-    expect(decodeURIComponent(alt?.getAttribute("src") ?? "")).toContain("02-side.png");
+    expect(decodeURIComponent(alt?.getAttribute("src") ?? "")).toContain("02-side.w1200.webp");
   });
 
   it("looks exactly as before without a cut-out", () => {

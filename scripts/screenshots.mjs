@@ -46,7 +46,7 @@ const shots = [
   { name: "05-listing-detail", path: `/listing/${listing.slugId}`, wait: "Seller says" },
   { name: "06-account", path: "/account", wait: "Sign-in coming soon" },
   { name: "07-settings", path: "/settings", wait: "Price alerts" },
-  { name: "08-home-urdu", path: "/", wait: "دام اسٹور سے", locale: "ur" },
+  { name: "08-home-urdu", path: "/", wait: "پاک فون اسٹور سے", locale: "ur" },
 ];
 
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;

@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { CASE_MODEL_EVENT } from "./case-studio";
 
 export interface CasePopularPhone {
@@ -34,9 +34,9 @@ export function CasePopular({ phones, label }: { phones: CasePopularPhone[]; lab
             onClick={(e) => onClick(e, p.slug)}
             className="ap-model min-h-11"
           >
-            <span className="ap-model-img">
+            <span className="ap-model-img overflow-hidden rounded-[14px]">
               {p.image ? (
-                <CatalogImage src={p.image} alt="" fill sizes="64px" className="object-contain" />
+                <CardPhoto src={p.image} alt="" sizes="64px" className="object-contain" />
               ) : null}
             </span>
             <span className="line-clamp-2 max-w-[96px]">{p.name}</span>

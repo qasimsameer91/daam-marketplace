@@ -8,6 +8,7 @@ import { CaseStudio, type CaseModel } from "@/components/store/case-studio";
 import { getLandingProps } from "@/lib/landing/data";
 import { daamListings } from "@/lib/mock/marketplace";
 import { DAAM_STORE_SPECS } from "@/lib/mock/daam-store-specs";
+import { cardImage } from "@/lib/store/card-image";
 import { CASE_HERO_IMAGES, caseTemplateFor } from "@/lib/store/case-images";
 import { parseMaterial } from "@/lib/store/case-materials";
 import { caseShape } from "@/lib/store/case-shape";
@@ -57,7 +58,7 @@ export default async function CustomCasesPage({
     })),
     [...trending, ...featuredSlugs],
     10,
-  ).map((p) => ({ slug: p.slug, name: p.name, image: p.image }));
+  ).map((p) => ({ slug: p.slug, name: p.name, image: cardImage(p.image) }));
 
   return (
     <div className="ap ap-store">

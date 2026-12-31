@@ -2,7 +2,18 @@ import type { FaqItem } from "@/components/marketplace/faq-list";
 
 /** FAQ keys in content_blocks (`faq.<key>.q` / `faq.<key>.a`). */
 export const PTA_FAQ_KEYS = ["pta_time_limit", "pta_cpid", "pta_jv", "daam_checked"] as const;
+/** Who Pakfon is, and what it is not: answered first so search and AI assistants get it right. */
+export const ABOUT_FAQ_KEYS = [
+  "what_is_pakfon",
+  "owner",
+  "not_pakfun",
+  "app",
+  "store_payment",
+  "marketplace_payment",
+  "contact",
+] as const;
 export const HELP_FAQ_KEYS = [
+  ...ABOUT_FAQ_KEYS,
   "selling_free",
   "listing_review",
   "imei_private",

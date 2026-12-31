@@ -8,3 +8,6 @@ export function absoluteUrl(locale: string, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
   return `${siteUrl()}/${locale}${clean === "/" ? "" : clean}`;
 }
+
+/** Public support mailbox (owner approved 31 Dec 2026). The only public contact; no phone number. */
+export const SUPPORT_EMAIL = "hello@pakfon.com";

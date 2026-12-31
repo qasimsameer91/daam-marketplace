@@ -34,17 +34,19 @@ for (const locale of ["en", "ur"] as const) {
     }
   });
 
-  test(`${locale} contact page is online-only, with no invented channels`, async ({ page }) => {
+  test(`${locale} contact page is online-only: the support email and no phone number`, async ({
+    page,
+  }) => {
     const copy = (locale === "en" ? en : ur).Pages.contact;
     await page.goto(`/${locale}/contact`);
     await expect(page.getByText(copy.onlineOnly, { exact: true })).toBeVisible();
     await expect(page.getByText(copy.payOnline, { exact: true })).toBeVisible();
-    await expect(page.getByText(copy.directStatus, { exact: true })).toBeVisible();
+    await expect(page.locator('a[href="mailto:hello@pakfon.com"]')).toBeVisible();
     await expect(page.locator("main form")).toHaveCount(0);
     const html = await page.content();
     expect(html).not.toMatch(/Preview only/i);
     expect(html).not.toMatch(/(\+92|\b0)3\d{2}[ -]?\d{7}/);
-    expect(html).not.toMatch(/mailto:/);
+    expect(html.match(/mailto:[^"]+/g) ?? []).toEqual(["mailto:hello@pakfon.com"]);
     await expectNoHorizontalOverflow(page);
   });
 

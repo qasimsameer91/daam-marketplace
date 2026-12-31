@@ -997,7 +997,8 @@
       "q3": "Is the price fair?",
       "q3Body": "The Pakfon Meter compares the price with similar phones.",
       "cityTitle": "Starting in Lahore",
-      "cityBody": "Listings are open across Pakistan. We are onboarding shops in Hafeez Centre and Hall Road first."
+      "cityBody": "Listings are open across Pakistan. We are onboarding shops in Hafeez Centre and Hall Road first.",
+      "factsTitle": "Pakfon in short"
     },
     "contact": {
       "title": "Contact us",
@@ -1029,9 +1030,8 @@
       "accountBody": "Your listings, saved phones and settings.",
       "safetyBody": "Read this before you buy or sell a phone.",
       "stolenBody": "Tell us about a stolen phone.",
-      "directTitle": "WhatsApp and email",
-      "directStatus": "Coming soon",
-      "directBody": "We will add our WhatsApp number and email address here as soon as they are ready."
+      "directTitle": "Email",
+      "directBody": "Email us for help with your account, a listing or anything else. WhatsApp is coming soon."
     },
     "help": {
       "title": "Help centre",

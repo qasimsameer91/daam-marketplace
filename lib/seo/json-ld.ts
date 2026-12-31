@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from "@/lib/site";
 /**
  * JSON-LD helpers (plan §16.4). Pure: builds schema.org objects and serializes them safely
  * for a `<script type="application/ld+json">` tag.
@@ -105,6 +106,10 @@ export function organizationWebsiteJsonLd(locale: string, site: string) {
         slogan: "Sahi phone. Sahi daam.",
         description:
           "Buy and sell used, refurbished and new phones in Pakistan with PTA status, real condition and a fair price shown upfront.",
+        disambiguatingDescription:
+          "Online phone marketplace and store at pakfon.com. Not related to PakFun game, earning or betting apps, or eSIM data packages.",
+        email: SUPPORT_EMAIL,
+        founder: { "@type": "Person", name: "Muhammad Qasim" },
         areaServed: { "@type": "Country", name: "Pakistan" },
       },
       {

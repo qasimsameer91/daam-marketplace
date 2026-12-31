@@ -1,10 +1,10 @@
 import {
   Banknote,
   ChevronRight,
-  Clock,
   Globe,
   Info,
   LifeBuoy,
+  Mail,
   MessageCircle,
   ShieldAlert,
   ShieldCheck,
@@ -16,6 +16,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PageSection, StaticPage } from "@/components/marketplace/static-page";
 import { Link } from "@/lib/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Pages.contact")]);
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Contact page. Pakfon is online-only (owner decision, 31 Dec 2026): no shop address, online
  * payment only, no cash on delivery. Direct channels (WhatsApp, email) are not set up yet, so the
- * page points to the site's own help flows and says plainly that direct contact is coming soon.
+ * page points to the site's own help flows and says plainly that the support email is the one direct contact.
  * Never put a phone number, address or email here until the owner provides one.
  */
 export default async function ContactPage() {
@@ -96,10 +97,14 @@ export default async function ContactPage() {
       </PageSection>
 
       <PageSection id="direct" title={t("directTitle")}>
-        <p className="inline-flex w-fit items-center gap-2 rounded-full bg-muted px-3 py-1 text-sm font-semibold">
-          <Clock aria-hidden className="size-4 shrink-0" />
-          {t("directStatus")}
-        </p>
+        <a
+          href={`mailto:${SUPPORT_EMAIL}`}
+          dir="ltr"
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-muted px-4 py-2 font-mono text-sm font-semibold underline-offset-4 hover:underline"
+        >
+          <Mail aria-hidden className="size-4 shrink-0" />
+          {SUPPORT_EMAIL}
+        </a>
         <p>{t("directBody")}</p>
       </PageSection>
     </StaticPage>

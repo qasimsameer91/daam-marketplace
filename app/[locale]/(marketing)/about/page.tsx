@@ -3,7 +3,13 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo/metadata";
 
+import { FaqList } from "@/components/marketplace/faq-list";
 import { PageSection, StaticPage } from "@/components/marketplace/static-page";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ABOUT_FAQ_KEYS, faqItems } from "@/lib/content/faq";
+import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
+import { isAppLocale } from "@/lib/i18n/routing";
+import { faqPageJsonLd } from "@/lib/seo/json-ld";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Pages.about")]);
@@ -16,7 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const t = await getTranslations("Pages.about");
+  const locale = await getLocale();
+  const [t, copy] = await Promise.all([
+    getTranslations("Pages.about"),
+    getSeedContentBlocks(isAppLocale(locale) ? locale : "en"),
+  ]);
+  const facts = faqItems(copy, ABOUT_FAQ_KEYS);
   const promises = [
     { q: "q1", body: "q1Body", Icon: ShieldCheck },
     { q: "q2", body: "q2Body", Icon: BadgeCheck },
@@ -25,6 +36,10 @@ export default async function AboutPage() {
 
   return (
     <StaticPage title={t("title")} intro={t("intro")}>
+      <JsonLd data={faqPageJsonLd(facts)} />
+      <PageSection id="facts" title={t("factsTitle")}>
+        <FaqList items={facts} />
+      </PageSection>
       <PageSection id="promise" title={t("promiseTitle")}>
         <ol className="grid gap-3 sm:grid-cols-3">
           {promises.map(({ q, body, Icon }) => (

@@ -1,5 +1,15 @@
 # Daam project handoff
 
+## 2026-12-30 (evening) — Claude (Opus 5.5, subagent "caserender"): background removal + photo-like case render (branch `feat/agent-caserender`)
+
+- **Owner asked:** "Remove background" for the buyer's photo in the custom case studio, and a render that looks like a real case photo.
+- **Background removal:** Photo step → "Background: Original / Remove background" switch (before/after; off by default, nothing loads until tapped). Runs in the browser: `onnxruntime-web` 1.31.1 (new dependency, MIT; wasm backend, 1 thread, works without WebGPU) + U²-Netp from R2 `models/u2netp.onnx`; the .wasm comes from jsDelivr for the installed version (no CSP on the site). First run downloads ≈7.4 MB (model 4.6 MB + wasm 2.8 MB brotli). Pure maths in `lib/store/bg-removal.ts` (320² ImageNet preprocess, min-max, feather, alpha, trim box); runtime `lib/store/bg-removal-runtime.ts` (dynamic import, session cached); hook `hooks/use-bg-removal.ts`; UI `components/store/case-bg-toggle.tsx`. Progress %, errors (load / run / no subject) keep the original photo with a short message + "Try again". Strings: `CaseRender`.
+- **Render:** `components/store/case-render.ts` (canvas) + `lib/store/case-render.ts` (settings/maths). Layers: design → Muse texture tile (grey tiles split around their average: multiply darker / screen lighter; soft-light for glossy + clear; wood as is) → pressed/raised/engraved names (inner-shadow emboss/deboss, the leather grain shows inside the letters) → lighting plate cropped to its own outline and stretched to the case box (luminance split around the plate's own average; clear uses ½) → template edges → soft drop shadow (canvas has a margin for it). Wood + carbon plates are the surface itself (their pattern/colour), tinted to the chosen colour. Plates carry their own edges, so the drawn rim/bumpers/stitch only show when a plate is missing. `CASE_RENDER_LAYERS` (lib/store/case-materials.ts) lists all 8 materials' R2 `cases/render/T-<id>.png` / `L-<id>.png`; a missing/failed layer falls back to the old drawn texture/light. Download exports the same canvas.
+- **Fix:** the studio's mobile grid grew to ~800px because the "See this material" row (round3) widened its auto column; now `grid-cols-[minmax(0,1fr)]`.
+- **Bundle:** /en/store/cases first-load JS 431.0 → 434.4 KB gzip (sum of the page's script tags, incl. the 38.6 KB nomodule polyfills); ORT is a separate 75 KB lazy chunk. Webpack also copies ORT's 14.8 MB .wasm into `.next/static/media` (never requested; the CDN copy is used).
+- **Checks (my runs):** `pnpm lint` ✓, `pnpm typecheck` ✓, vitest on bg-removal, bg-removal-runtime, case-render, case-materials, case-images, case-angles, case-shape, case-bg-toggle, case-angle-row, tokens ✓ (111). Local production build (`next build --webpack` with temporary `@tailwindcss/postcss`, reverted) on :3300, WebKit 390x844: synthetic portrait on a busy background → background removed in 3.2 s (first run, incl. downloads), every material screenshotted, download = PNG, Urdu RTL photo step, 360px reduced motion; no page errors. Screenshots: `/home/claude/r2/local/caserender/`.
+- **Not checked:** a real iPhone (WebKit engine only), real photos of people/pets (test photo is drawn), Vercel preview.
+
 ## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "offer"): "Make an offer" on marketplace listings (branch `feat/agent-offer`)
 
 - **Owner asked:** listing pages had Chat / WhatsApp / Show number but no way to bid. Added "Make an offer" (marketplace listings only; never Daam Store phones, sold-out or coming-soon items).
@@ -8,6 +18,7 @@
 - **Logic:** `lib/domain/offer.ts` (chips, validation, percent below). Strings: `Offer` (en + ur). `ContactActions` got an optional `offer` slot (bar only). No Supabase schema touched.
 - **Checks (my runs):** lint ✓, typecheck ✓, vitest on `lib/domain/offer.test.ts`, `lib/listings/offer-thread.test.ts`, `components/listing/make-offer.test.tsx`, `lib/design/tokens.test.ts`, `lib/auth/user-redirect.test.ts` ✓. Preview checked at 390px (see PR).
 - **Open:** real offers need Phase 8 messaging tables (message kind `offer`, `offer_pkr`, accept/decline by the seller, notifications).
+
 ## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "cards"): background-free photos on store grid cards (branch `feat/agent-cards`)
 
 - **Owner asked:** every photo on the store grid without its background; the product page keeps the same original photo.
@@ -16,12 +27,14 @@
 - **Map:** `/home/claude/scripts/wire_cutouts.py <repo>` regenerates `lib/mock/daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json` (https values only). Committed with the cut-outs that existed at the time; re-run when the workers finish.
 - **Not changed:** product pages, ListingGallery, photo viewer, compare table, store-home hero/blocks, custom-case "popular phones" row. Old cart lines (added before this) keep their original thumbnail.
 - **Checks:** see the PR body.
+
 ## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "angles"): case photos = product angles only (branch `feat/agent-angles`)
 
 - **Leather (all 13 styles, incl. detachable-flip and pu-flip-case):** `lib/mock/daam-leather-images.ts` now builds every set from Muse's R2 `cases/leather/<slug>/angles/` shots: back (hero), front, left, right, top, bottom, open (8 styles shot with a cover), quality close-up, name close-up. Old hero/detail/side shots dropped. Order + file names in `lib/store/case-angles.ts` (`caseAngleSet`, `caseAngleView`, `caseAngleViews`, `caseAngleUrl`). Leather product page alt text names each view (`SectionProductPage` got an optional `imageAlts` prop); the 08 shot is captioned "Detail close-up" on leather (not personalised).
 - **Custom case studio:** `CASE_MATERIAL_ANGLES` + `materialAngles()` in `lib/store/case-materials.ts`; new `components/store/case-angle-row.tsx` ("See this material": 8 captioned thumbs under the material description, full-screen viewer like the listing gallery). Note under it: the design and the name "Ayesha" are only an example. Swatches (01-macro) unchanged. Strings: `CaseAngles` (en + ur).
 - **Checks (my runs):** all 176 R2 URLs return 200; built URLs equal round3.json exactly (one-off test, not committed); lint ✓, typecheck ✓, targeted vitest ✓ (case-angles, case-materials, leather-cases, section-images, leather-grid, leather-purchase, tokens, case-angle-row). **Not checked:** Vercel preview (daily deployment limit hit).
 - **Open (for owner):** several leather shots show a "DAAM" stamp (big on booklet-flip-wallet's 08), which the supplier's cases won't have; card-slot-wrist-strap is a "back" case in the data but Muse shot a flip wallet (with open shot); some material sets mix two sample designs/colours across angles (matte-hard, clear, leather); glossy-hard 06-bottom looks like a clear case.
+
 ## 2026-12-30 — Claude (Opus 5.5, subagent "pcsell"): PC part listings PROPOSAL (branch `feat/agent-pcsell`)
 
 - **Owner asked (29 Dec):** people may list their own PC parts on the marketplace (new/used, condition rules); no earbuds/chargers/accessories; phone cases are Daam Store only. Built as a proposal PR: nothing live changes.
@@ -31,6 +44,7 @@
 - **Migration (file only, NOT applied):** `supabase/migrations/20261230120000_part_listings.sql` — enums `part_category`, `part_condition`; tables `part_listings`, `part_listing_images`; per-category CHECKs; RLS deny-by-default + column grants; owner transition trigger; audited `moderate_part_listing`; `can_mutate_listing_image` extended to part photos (phone logic unchanged). Test `supabase/tests/part_listings_security.sql` (added to `pnpm test:db`).
 - **Checks (my runs):** lint, typecheck, targeted vitest (new files) ✓. DB: throwaway local Postgres 16 with stub `auth`/`storage` schemas: all migrations applied, all 6 `supabase/tests/*.sql` pass; mutation check (loosened policy / dropped check) makes the new test fail. Not checked: real Supabase (CI `phase4-database` already fails on main at `phase4_write_security.sql`, storage `protect_delete`, before reaching the new test); Vercel preview (deployment rate limit); real-browser look.
 - **Not done / next:** saving part listings (server action + photo upload into `part_listings`) after the owner approves the migration; part detail pages; whether part listings share the 3-listing cap with phones.
+
 ## 2026-12-30 (evening) — Claude (Opus 5.5, subagent "motion"): store home motion v2 after the owner's iPhone review (branch `feat/agent-motion`, PR #46)
 
 - **Why it looked still:** the hero box and the tile cards used `overflow: hidden`, which makes them scroll containers; CSS `view()` timelines inside them attached to those boxes (which never scroll) and froze. Now `overflow: clip` (hidden kept as the fallback), so the timelines follow the page scroll. Checked with WebKit and Chromium by reading positions at each scroll step.

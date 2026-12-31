@@ -326,6 +326,54 @@ export function materialAngles(
   });
 }
 
+/** Photo layers that make the case preview look like a real photo (see `renderLayers`). */
+export interface CaseRenderLayerUrls {
+  /** T-<id>.png: a 1024×1024 seamless tile of the material's surface. */
+  texture?: string;
+  /** L-<id>.png: a 1200×2400 lighting plate with alpha (shadows dark, highlights light). */
+  lighting?: string;
+}
+
+/**
+ * Muse's render layers, by material (R2 cases/render/T-<id>.png and L-<id>.png, all eight
+ * materials). A material or layer left out here (or one that fails to load) keeps today's drawn
+ * texture and light, so this map is all that needs changing when the files change.
+ *
+ * The worker must send `Access-Control-Allow-Origin: *` (it does), or the canvas can't be
+ * downloaded; a layer that fails to load also falls back to the drawn one.
+ */
+export const CASE_RENDER_LAYERS: Readonly<Partial<Record<CaseMaterialId, CaseRenderLayerUrls>>> =
+  Object.fromEntries(
+    CASE_MATERIAL_IDS.map((id) => [
+      id,
+      {
+        texture: `https://daam-photos.qzm-daam.workers.dev/cases/render/T-${id}.png`,
+        lighting: `https://daam-photos.qzm-daam.workers.dev/cases/render/L-${id}.png`,
+      },
+    ]),
+  );
+
+/** Only https PNG / WebP / JPG links count as layers, so a typo can't break the preview. */
+function layerUrl(raw: string | undefined): string | null {
+  const url = raw?.trim();
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && /\.(png|webp|jpe?g)$/i.test(u.pathname) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The usable texture / lighting links for a material (null where there is none). */
+export function renderLayers(
+  id: CaseMaterialId,
+  layers: Readonly<Partial<Record<CaseMaterialId, CaseRenderLayerUrls>>> = CASE_RENDER_LAYERS,
+): { texture: string | null; lighting: string | null } {
+  const entry = Object.hasOwn(layers, id) ? layers[id] : undefined;
+  return { texture: layerUrl(entry?.texture), lighting: layerUrl(entry?.lighting) };
+}
+
 /** Text size choices: a multiplier of the size that fits the case. */
 export const CASE_TEXT_SIZES = { s: 0.72, m: 1, l: 1.3 } as const;
 export type CaseTextSize = keyof typeof CASE_TEXT_SIZES;

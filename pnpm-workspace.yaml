@@ -5,3 +5,4 @@ allowBuilds:
   "@swc/core": false
   esbuild: true
   supabase: true
+  protobufjs: false

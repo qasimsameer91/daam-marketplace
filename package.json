@@ -37,6 +37,7 @@
     "next": "16.4.5",
     "next-intl": "^4.14.9",
     "nuqs": "^2.10.2",
+    "onnxruntime-web": "1.31.1",
     "radix-ui": "^1.8.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",

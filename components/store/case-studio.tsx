@@ -33,10 +33,13 @@ import {
   type CaseTextStyle,
 } from "@/lib/store/case-materials";
 import { CASE_FONTS, CASE_TEXT_COLOURS, type CaseShape } from "@/lib/store/case-shape";
+import { useBgRemoval } from "@/hooks/use-bg-removal";
 import { cn } from "@/lib/utils";
 import { CaseAngleRow } from "./case-angle-row";
+import { CaseBgToggle } from "./case-bg-toggle";
 import { CaseMaterialSwatch } from "./case-material-swatch";
 import { CasePreview, type CaseFont, type CaseTemplate } from "./case-preview";
+import { hasRenderLayers, loadRenderLayers, type CaseRenderLayers } from "./case-render";
 
 export interface CaseModel {
   slug: string;
@@ -128,13 +131,16 @@ export function CaseStudio({
   const [loadedTemplate, setLoadedTemplate] = useState<(CaseTemplate & { url: string }) | null>(
     null,
   );
+  const [loadedLayers, setLoadedLayers] = useState<CaseRenderLayers | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const photoUrl = useRef<string | null>(null);
+  const bg = useBgRemoval(photo);
 
   const q = query.trim().toLowerCase();
   const matches = q ? models.filter((m) => m.name.toLowerCase().includes(q)).slice(0, 8) : [];
   const template = loadedTemplate && loadedTemplate.url === model.template ? loadedTemplate : null;
   const material = materialById(materialId);
+  const layers = loadedLayers?.materialId === material.id ? loadedLayers : null;
   const photoOk = material.design.photo;
   const colourLabel = t(`colours.${colourId}`);
   const shownText = [...text.trim()].slice(0, material.maxText).join("");
@@ -163,6 +169,18 @@ export function CaseStudio({
       live = false;
     };
   }, [model.template]);
+
+  // Muse's texture / lighting layers for this material, when listed; the drawn ones until then.
+  useEffect(() => {
+    if (!hasRenderLayers(materialId)) return;
+    let live = true;
+    void loadRenderLayers(materialId).then((l) => {
+      if (live) setLoadedLayers(l);
+    });
+    return () => {
+      live = false;
+    };
+  }, [materialId]);
 
   /** Keep the choice in the address (?model=…&material=…) so it can be shared or reloaded. */
   function setParam(key: "model" | "material", value: string) {
@@ -303,7 +321,8 @@ export function CaseStudio({
     : `${model.shape.fromSpecs ? t("sizeFromSpecs") : t("sizeTypical")} ${t("cameraNote")}`;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+    // One column on phones that can't grow past the screen (the angle-photo row scrolls inside).
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
       {/* PREVIEW: pinned under the header on phones so it stays in view while editing. */}
       <div className="sticky top-16 z-20 self-start rounded-[28px] bg-paper p-3 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.35)] lg:top-24 lg:p-8 lg:shadow-none">
         <div className="flex items-center gap-4 lg:flex-col lg:gap-5">
@@ -312,10 +331,11 @@ export function CaseStudio({
               canvasRef={canvasRef}
               shape={model.shape}
               template={template}
+              layers={layers}
               design={{
                 material,
                 colour: CASE_MATERIAL_COLOURS[colourId],
-                photo,
+                photo: bg.shown,
                 zoom,
                 offX,
                 offY,
@@ -538,6 +558,14 @@ export function CaseStudio({
                 </p>
               ) : null}
               <p className="text-[12px] text-muted-foreground">{t("photoPrivate")}</p>
+              {photo ? (
+                <CaseBgToggle
+                  mode={bg.mode}
+                  status={bg.status}
+                  done={bg.cutout !== null}
+                  onChoose={bg.choose}
+                />
+              ) : null}
               {photo ? (
                 <div className="grid gap-x-4 gap-y-1 sm:grid-cols-3">
                   {range("cs-zoom", t("zoom"), zoom, setZoom, 1, 3, 0.01)}

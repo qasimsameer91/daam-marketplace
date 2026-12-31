@@ -334,7 +334,7 @@
   },
   "Metadata": {
     "title": "Pakfon — Mobile Prices in Pakistan | New & Used Phones, PTA Approved",
-    "description": "Pakfon: buy and sell used, refurbished and new phones in Pakistan with PTA status, real condition and a fair price shown upfront."
+    "description": "Pakfon: buy and sell second hand, refurbished and new mobiles in Pakistan with PTA status and a fair price. Pakfon Store: phones, laptops and PC parts."
   },
   "Home": {
     "brand": "Pakfon",
@@ -2653,7 +2653,8 @@
   },
   "StoreLaptops": {
     "title": "Laptops",
-    "intro": "New laptops from HP, Lenovo, Dell, Acer, ASUS, Apple and more.",
+    "intro": "New laptops from HP, Lenovo, Dell, Acer, ASUS, Apple and more, with the laptop price in Pakistan in rupees and full specs.",
+    "seoTitle": "Laptop Price in Pakistan: New Laptops",
     "inStockCount": "{count, plural, one {# laptop in stock} other {# laptops in stock}}",
     "brands": "Brands",
     "all": "All brands",
@@ -2836,7 +2837,8 @@
   },
   "StorePc": {
     "title": "PC parts",
-    "intro": "Graphics cards, processors, RAM, SSDs, motherboards, power supplies and monitors. New and sealed, from top brands.",
+    "intro": "PC parts in Pakistan with prices in rupees: graphics cards, processors, RAM, SSDs, motherboards, power supplies and monitors. New and sealed, from top brands, for a gaming PC build or an upgrade.",
+    "seoTitle": "PC Parts Price in Pakistan: Graphics Cards, Processors, RAM",
     "categories": "Categories",
     "brands": "Brands",
     "allBrands": "All brands",

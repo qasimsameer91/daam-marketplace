@@ -10,12 +10,12 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/phones",
     title:
       locale === "ur"
-        ? "پاکستان میں استعمال شدہ فون برائے فروخت — پی ٹی اے منظور شدہ | پاکفون"
-        : "Used Phones for Sale in Pakistan — PTA Approved | Pakfon",
+        ? "پاکستان میں سیکنڈ ہینڈ موبائل برائے فروخت — پی ٹی اے اور قیمت | پاکفون"
+        : "Second Hand Mobiles for Sale in Pakistan — Used Phone Prices, PTA | Pakfon",
     description:
       locale === "ur"
-        ? "پاکفون پر پاکستان میں استعمال شدہ اور ری فربشڈ فون دیکھیں، پی ٹی اے اسٹیٹس، اصل حالت اور روپے میں قیمت کے ساتھ۔"
-        : "Browse used and refurbished phones for sale in Pakistan on Pakfon, with PTA status, real condition and prices in Rs shown upfront.",
+        ? "پاکفون پر پاکستان میں سیکنڈ ہینڈ اور ری فربشڈ موبائل دیکھیں: پی ٹی اے اور نان پی ٹی اے فون، اصل حالت اور روپے میں قیمت پہلے سے۔"
+        : "Second hand and refurbished mobiles for sale in Pakistan on Pakfon: PTA approved and non PTA phones, real condition and the used mobile price in Rs shown upfront.",
   });
 }
 

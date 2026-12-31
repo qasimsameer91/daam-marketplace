@@ -8,6 +8,7 @@ export const ABOUT_FAQ_KEYS = [
   "owner",
   "not_pakfun",
   "app",
+  "store_what",
   "store_payment",
   "marketplace_payment",
   "contact",

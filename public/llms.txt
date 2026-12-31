@@ -1,6 +1,6 @@
 # Pakfon
 
-> Pakfon (pakfon.com) is an online marketplace and store for mobile phones in Pakistan. People buy and sell used, refurbished and new phones, with PTA status, condition and price shown upfront. Tagline: "Sahi phone. Sahi daam."
+> Pakfon (pakfon.com) is an online phone marketplace and store in Pakistan. In the marketplace, people buy and sell their own used (second hand), refurbished and new mobiles, with PTA status, condition and price shown upfront. Pakfon Store lists phones, laptops and PC parts. Tagline: "Sahi phone. Sahi daam."
 
 Key facts:
 
@@ -10,7 +10,7 @@ Key facts:
 - App: the Pakfon Android app is coming soon. Until then, use pakfon.com in a mobile browser. Any "Pakfon APK" on another website is not Pakfon's.
 - Pakfon is NOT related to "PakFun" game, earning or betting apps, to eSIM data packages that use a similar name, or to older companies that used the Pakfon name. Pakfon never asks anyone to deposit money in an app.
 - Marketplace: phones are sold by their own sellers. Buyers meet in a safe public place, check the phone and its IMEI, then pay the seller. Pakfon advises never to send advance payments.
-- Pakfon Store: orders are not open yet. When they open, payment is by card only. There is no cash on delivery.
+- Pakfon Store: phones, laptops and PC parts (graphics cards, processors, RAM, SSDs, motherboards, power supplies, monitors), each with specs and a price in Pakistani rupees. Orders open when card payment goes live. Payment is by card only. There is no cash on delivery.
 - Selling is free for individuals (up to 3 active listings).
 - PTA: Pakfon explains PTA status through the official DIRBS system and IMEI checks by SMS to 8484. CPID, JV and "server approved" phones are not PTA approved.
 

@@ -105,7 +105,7 @@ export function organizationWebsiteJsonLd(locale: string, site: string) {
         url: `${site}/${ur ? "ur" : "en"}`,
         slogan: "Sahi phone. Sahi daam.",
         description:
-          "Buy and sell used, refurbished and new phones in Pakistan with PTA status, real condition and a fair price shown upfront.",
+          "Phone marketplace and store in Pakistan: buy and sell used, refurbished and new phones with PTA status, real condition and a fair price shown upfront, plus Pakfon Store for phones, laptops and PC parts.",
         disambiguatingDescription:
           "Online phone marketplace and store at pakfon.com. Not related to PakFun game, earning or betting apps, or eSIM data packages.",
         email: SUPPORT_EMAIL,

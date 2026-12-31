@@ -7,6 +7,7 @@ import { formatPKR } from "@/lib/domain/pricing";
 import { isAppLocale } from "@/lib/i18n/routing";
 import { DAAM_LAPTOPS } from "@/lib/mock/daam-laptops";
 import { productOfferJsonLd } from "@/lib/seo/json-ld";
+import { storeOfferState } from "@/lib/store/checkout";
 import { BRAND_NAMES, findLaptop, laptopHref } from "@/lib/store/laptops";
 import { laptopCardSpecs } from "@/lib/store/section-facets";
 import { laptopOverviewTiles } from "@/lib/store/section-overview";
@@ -93,7 +94,7 @@ export default async function LaptopPage({ params }: PageProps<"/[locale]/store/
         image: photos[0] ?? null,
         pricePkr: l.price,
         condition: "brand_new",
-        sold: !l.available,
+        offer: storeOfferState(l.available),
       })}
     />
   );

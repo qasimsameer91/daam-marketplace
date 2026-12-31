@@ -34,25 +34,18 @@ for (const locale of ["en", "ur"] as const) {
     }
   });
 
-  test(`${locale} contact preview validates locally without sending a message`, async ({
-    page,
-  }) => {
+  test(`${locale} contact page is online-only, with no invented channels`, async ({ page }) => {
     const copy = (locale === "en" ? en : ur).Pages.contact;
-    const writes: string[] = [];
-    page.on("request", (request) => {
-      if (!["GET", "HEAD", "OPTIONS"].includes(request.method())) writes.push(request.url());
-    });
     await page.goto(`/${locale}/contact`);
-    await expect(page.getByText(copy.previewNote, { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: copy.send, exact: true }).click();
-    await expect(page.getByText(copy.required, { exact: true }).first()).toBeVisible();
-    await page.getByLabel(copy.name, { exact: true }).fill("Preview visitor");
-    await page.getByRole("combobox", { name: copy.topic, exact: true }).click();
-    await page.getByRole("option", { name: copy.topics.other, exact: true }).click();
-    await page.getByLabel(copy.message, { exact: true }).fill("Local preview message");
-    await page.getByRole("button", { name: copy.send, exact: true }).click();
-    await expect(page.getByText(copy.sent, { exact: true })).toBeVisible();
-    expect(writes).toEqual([]);
+    await expect(page.getByText(copy.onlineOnly, { exact: true })).toBeVisible();
+    await expect(page.getByText(copy.payOnline, { exact: true })).toBeVisible();
+    await expect(page.getByText(copy.directStatus, { exact: true })).toBeVisible();
+    await expect(page.locator("main form")).toHaveCount(0);
+    const html = await page.content();
+    expect(html).not.toMatch(/Preview only/i);
+    expect(html).not.toMatch(/(\+92|\b0)3\d{2}[ -]?\d{7}/);
+    expect(html).not.toMatch(/mailto:/);
+    await expectNoHorizontalOverflow(page);
   });
 
   test(`${locale} listing detail shows facts, masked IMEI and no phone number`, async ({

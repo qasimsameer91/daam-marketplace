@@ -4,6 +4,7 @@ import {
   MAX_QTY,
   cartSummary,
   insertCartItem,
+  isRetiredCaseLine,
   lineTotal,
   readCart,
   removeFromCart,
@@ -57,6 +58,45 @@ describe("store cart", () => {
     expect(insertCartItem(list, item("c", 3), 99).map((i) => i.id)).toEqual(["a", "b", "c"]);
     expect(insertCartItem(list, item("c", 3), -4).map((i) => i.id)).toEqual(["c", "a", "b"]);
     expect(insertCartItem(list, item("a", 1, 2), 1).map((i) => i.id)).toEqual(["b", "a"]);
+  });
+
+  it("drops case lines left in carts saved before cases were removed", () => {
+    window.localStorage.setItem(
+      CART_KEY,
+      JSON.stringify([
+        item("daam-1", 1000),
+        {
+          ...item("leather-booklet-flip-wallet|m:iphone-15|c:black", 2500),
+          href: "/store/cases/leather/booklet-flip-wallet?model=iphone-15",
+        },
+        { ...item("leather-slim-magsafe-leather", 3000), href: "/store/cases/leather/x" },
+        item("case-glossy|m:iphone-15", 1500),
+        item("custom-case-iphone-15", 1800),
+        { ...item("old-line", 900), href: "/ur/store/cases?model=iphone-15" },
+        item("laptop-dell-latitude-5430", 90000),
+        item("pc-rtx-5060", 95000),
+      ]),
+    );
+    expect(readCart().map((i) => i.id)).toEqual([
+      "daam-1",
+      "laptop-dell-latitude-5430",
+      "pc-rtx-5060",
+    ]);
+    // Changing the cart writes it back without the case lines.
+    setQty("daam-1", 2);
+    expect(JSON.parse(window.localStorage.getItem(CART_KEY)!)).toHaveLength(3);
+  });
+
+  it("spots retired case lines by id or by a link to the old case pages", () => {
+    expect(isRetiredCaseLine({ id: "leather-x" })).toBe(true);
+    expect(isRetiredCaseLine({ id: "case-x" })).toBe(true);
+    expect(isRetiredCaseLine({ id: "custom-case-x" })).toBe(true);
+    expect(isRetiredCaseLine({ id: "daam-1", href: "/en/store/cases" })).toBe(true);
+    expect(isRetiredCaseLine({ id: "daam-1", href: "/store/cases#studio" })).toBe(true);
+    expect(isRetiredCaseLine({ id: "daam-1", href: "/store/daam-1" })).toBe(false);
+    expect(isRetiredCaseLine({ id: "daam-1", href: "/store/casesx" })).toBe(false);
+    expect(isRetiredCaseLine({ id: "pc-case-fan" })).toBe(false);
+    expect(isRetiredCaseLine({ id: "showcase-1" })).toBe(false);
   });
 
   it("keeps a line's colour and variant, and old lines without them still work", () => {

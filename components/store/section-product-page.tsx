@@ -25,13 +25,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CardSpecLine } from "@/components/store/card-spec-line";
 import { OverviewBand } from "@/components/store/store-overview";
 import { StoreBuyBox } from "@/components/store/store-buy-box";
 import { formatPKR } from "@/lib/domain/pricing";
+import { cardImage } from "@/lib/store/card-image";
 import { Link } from "@/lib/i18n/navigation";
 import { storeColumn, storeStagger } from "@/lib/store/motion";
 import {
@@ -88,7 +89,7 @@ export interface SectionSimilarItem {
   name: string;
   price: number;
   specs: string[];
-  /** Hero photo, or null for the icon tile. */
+  /** Original hero photo, or null for the icon tile (the row shows its card cut-out). */
   image: string | null;
 }
 
@@ -113,9 +114,6 @@ export async function SectionProductPage({
   similarTitle,
   similar,
   jsonLd,
-  buy,
-  trust: trustOverride,
-  badgeLabel,
 }: {
   name: string;
   brand: string;
@@ -136,12 +134,6 @@ export async function SectionProductPage({
   similarTitle: string;
   similar: SectionSimilarItem[];
   jsonLd: object;
-  /** Replaces the price + buy buttons (leather cases pick a phone model and colour first). */
-  buy?: ReactNode;
-  /** Replaces the three default trust lines. */
-  trust?: { icon: LucideIcon; label: string }[];
-  /** Replaces "Brand new · Sealed box" on the in-stock badge. */
-  badgeLabel?: string;
 }) {
   const t = await getTranslations("SectionProduct");
   const store = await getTranslations("DaamStore");
@@ -154,7 +146,7 @@ export async function SectionProductPage({
     return t(`subs.${s.key}`);
   };
 
-  const trust = trustOverride ?? [
+  const trust = [
     { icon: PackageCheck, label: t("trust.sealed") },
     { icon: BadgeCheck, label: t("trust.warranty") },
     { icon: ShieldCheck, label: t("trust.daam") },
@@ -231,7 +223,7 @@ export async function SectionProductPage({
               {available ? (
                 <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-lime px-2 py-[3px] text-[12px] font-bold text-ink">
                   <PackageCheck aria-hidden className="size-[14px]" />
-                  {badgeLabel ?? t("badgeNew")}
+                  {t("badgeNew")}
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 border-[1.5px] border-border bg-white px-2 py-[3px] text-[12px] font-bold text-ink">
@@ -247,31 +239,27 @@ export async function SectionProductPage({
             <h1 className="font-display text-[clamp(28px,3.6vw,46px)] leading-[0.98] font-extrabold tracking-[-1.2px] rtl:leading-[1.3]">
               {name}
             </h1>
-            {buy ?? (
-              <>
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-signature-price
-                    className="store-price-swing daam-shine-host inline-block self-start bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
-                  >
-                    {formatPKR(price)}
-                  </span>
-                  {!available ? (
-                    <p role="status" className="text-[13px] text-muted-foreground">
-                      {t("outOfStockNote")}
-                    </p>
-                  ) : null}
-                </div>
-                <StoreBuyBox
-                  item={{ id: cartId, name, price, image: images[0] ?? null, href }}
-                  available={available}
-                  comingSoon={false}
-                />
-                {available ? (
-                  <p className="text-[13px] text-muted-foreground">{t("confirmNote")}</p>
-                ) : null}
-              </>
-            )}
+            <div className="flex flex-col gap-1">
+              <span
+                data-signature-price
+                className="store-price-swing daam-shine-host inline-block self-start bg-lime px-3 py-[5px] font-mono text-[28px] font-bold text-ink"
+              >
+                {formatPKR(price)}
+              </span>
+              {!available ? (
+                <p role="status" className="text-[13px] text-muted-foreground">
+                  {t("outOfStockNote")}
+                </p>
+              ) : null}
+            </div>
+            <StoreBuyBox
+              item={{ id: cartId, name, price, image: cardImage(images[0]), href }}
+              available={available}
+              comingSoon={false}
+            />
+            {available ? (
+              <p className="text-[13px] text-muted-foreground">{t("confirmNote")}</p>
+            ) : null}
 
             <ul className="flex flex-col gap-3 border-t border-border pt-5">
               {trust.map(({ icon: Icon, label }) => (
@@ -330,37 +318,39 @@ export async function SectionProductPage({
               {similarTitle}
             </h2>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {similar.map((p, i) => (
-                <Link
-                  key={p.id}
-                  href={p.href}
-                  prefetch={false}
-                  style={storeColumn(i)}
-                  className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className="relative grid aspect-[4/3] place-items-center overflow-hidden border-b border-border bg-sand text-ink/40">
-                    {p.image ? (
-                      <CatalogImage
-                        src={p.image}
-                        alt={p.name}
-                        fill
-                        loading="lazy"
-                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                        className="store-photo object-cover"
-                      />
-                    ) : (
-                      renderIcon("size-12")
-                    )}
-                  </div>
-                  <div className="p-3">
-                    <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
-                    <CardSpecLine values={p.specs} className="mt-0.5" />
-                    <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold text-ink">
-                      {formatPKR(p.price)}
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {similar.map((p, i) => {
+                const photo = cardImage(p.image);
+                return (
+                  <Link
+                    key={p.id}
+                    href={p.href}
+                    prefetch={false}
+                    style={storeColumn(i)}
+                    className="store-scroll-in store-lift flex flex-col border border-border bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="relative grid aspect-[4/3] place-items-center overflow-hidden border-b border-border bg-sand text-ink/40">
+                      {photo ? (
+                        <CardPhoto
+                          src={photo}
+                          alt={p.name}
+                          loading="lazy"
+                          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                          className="store-photo object-cover"
+                        />
+                      ) : (
+                        renderIcon("size-12")
+                      )}
+                    </div>
+                    <div className="p-3">
+                      <div className="truncate font-display text-[15px] font-bold">{p.name}</div>
+                      <CardSpecLine values={p.specs} className="mt-0.5" />
+                      <span className="mt-1 inline-block bg-lime px-[6px] py-[2px] font-mono text-[14px] font-bold text-ink">
+                        {formatPKR(p.price)}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         ) : null}

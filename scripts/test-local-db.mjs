@@ -11,6 +11,7 @@ for (const name of [
   "campaign_security.sql",
   "profile_signup.sql",
   "profile_member_metadata.sql",
+  "part_listings_security.sql",
 ]) {
   process.stdout.write(`Running ${name} against ${container} (fixtures roll back)\n`);
   const result = spawnSync(

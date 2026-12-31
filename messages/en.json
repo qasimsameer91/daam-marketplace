@@ -4,7 +4,7 @@
     "editorPreviewNotice": "Development component preview. Editing fields changes only this preview; uploads and saving are disabled. The real admin page requires an authenticated administrator.",
     "announcement": "An easier way to find your next phone · Buy and sell across Pakistan",
     "postListing": "Post a listing",
-    "menu": "Explore daam.",
+    "menu": "Explore Pakfon.",
     "favorites": "Saved phones",
     "notifications": "Notifications",
     "footerTitle": "Your next phone. A little closer.",
@@ -23,7 +23,7 @@
     "brandBody": "Start with what matters most to you.",
     "allBrands": "All categories",
     "curated": "Curated for you",
-    "fresh": "Fresh on daam.",
+    "fresh": "Fresh on Pakfon.",
     "freshBody": "Clear details. More possibilities.",
     "sampleListing": "Sample · illustrative artwork",
     "sellerEyebrow": "Your phone. Your next chapter.",
@@ -182,7 +182,7 @@
     "mobileNav": "Main navigation",
     "theme": "Change theme",
     "searchPlaceholder": "Try iPhone 14 Pro, 13 pm, s23u…",
-    "demo": "Frontend preview · Sample listings and illustrative images · No live sales yet",
+    "demo": "Sample listings and illustrative images. Buying and selling here isn't live yet.",
     "eyebrow": "A better way to buy & sell phones",
     "heroStart": "Sahi phone.",
     "heroEnd": "Sahi daam.",
@@ -299,7 +299,9 @@
     "newMobiles": "New mobiles",
     "signOut": "Sign out",
     "suggestModels": "Models",
-    "suggestCount": "{count, plural, one {# phone} other {# phones}}"
+    "suggestCount": "{count, plural, one {# phone} other {# phones}}",
+    "brandsIntro": "Pick a brand to see its phones and prices.",
+    "footerStatus": "Marketplace listings are samples until selling opens. Pakfon Store orders open when card payment goes live."
   },
   "Metadata": {
     "title": "Pakfon — Mobile Prices in Pakistan | New & Used Phones, PTA Approved",
@@ -999,7 +1001,7 @@
     },
     "contact": {
       "title": "Contact us",
-      "intro": "Preview the contact form for questions, feedback or listing problems.",
+      "intro": "Pakfon is an online-only business. Here is how to get help today.",
       "previewNote": "Preview only. No email or message will be sent, and these details are not saved.",
       "name": "Your name",
       "email": "Email (optional)",
@@ -1016,7 +1018,20 @@
       "send": "Check message preview",
       "sent": "Preview complete. No message was sent.",
       "required": "Please fill in this field",
-      "reportNote": "To report a scam or a stolen phone, use the report button on the listing or the stolen-phone form."
+      "reportNote": "To report a scam or a stolen phone, use the report button on the listing or the stolen-phone form.",
+      "howTitle": "How Pakfon works",
+      "onlineOnly": "Online only. We have no physical shop, so there is no address to visit.",
+      "payOnline": "Online payment only. When Pakfon Store orders open, you pay online. There is no cash on delivery.",
+      "marketplace": "Phones in the marketplace are sold by their own sellers. Message the seller from the listing.",
+      "reachTitle": "Get help",
+      "helpBody": "Answers to the questions people ask most.",
+      "accountTitle": "Your account",
+      "accountBody": "Your listings, saved phones and settings.",
+      "safetyBody": "Read this before you buy or sell a phone.",
+      "stolenBody": "Tell us about a stolen phone.",
+      "directTitle": "WhatsApp and email",
+      "directStatus": "Coming soon",
+      "directBody": "We will add our WhatsApp number and email address here as soon as they are ready."
     },
     "help": {
       "title": "Help centre",
@@ -1977,7 +1992,9 @@
           "invalid": "Keep notes under 300 letters."
         }
       }
-    }
+    },
+    "resultsSummary": "{inStock, plural, one {# in stock} other {# in stock}} · {total, plural, one {# phone} other {# phones}}",
+    "ordersSoon": "Orders open soon: card payment isn't live yet. You can add it to your cart now; nothing is charged."
   },
   "Brands": {
     "taglines": {
@@ -3285,5 +3302,244 @@
     "emptyCta": "See all guides",
     "rss": "RSS feed",
     "rssDescription": "Plain guides from Pakfon on PTA, buying used phones and warranty in Pakistan."
+  },
+  "Offer": {
+    "button": "Make an offer",
+    "title": "Make an offer",
+    "description": "Suggest your price for the {model}. The seller can accept or decline it in chat.",
+    "asking": "Asking price",
+    "amountLabel": "Your offer (Rs)",
+    "amountPlaceholder": "e.g. 150000",
+    "amountHint": "Whole rupees, like 150000, 1,50,000 or 1.5 lac.",
+    "chipsLabel": "Quick picks",
+    "chip": "{percent}% less",
+    "percentBelow": "{percent}% below the asking price",
+    "atAsking": "Same as the asking price",
+    "fixedPrice": "The seller marked this price as fixed, so they may decline offers.",
+    "previewNote": "Preview: your offer opens in a sample chat. It is not sent to anyone and the seller is not notified.",
+    "send": "Send offer",
+    "sending": "Opening chat…",
+    "cancel": "Cancel",
+    "chatOff": "The seller turned off chat, so offers are off too.",
+    "checkingSignIn": "Checking sign-in…",
+    "loginTitle": "Sign in to send your offer",
+    "loginBody": "Your offer of {amount} is kept in this browser tab. Sign in and it opens in the chat with the seller.",
+    "loginCta": "Sign in",
+    "close": "Close",
+    "errors": {
+      "empty": "Enter your offer in rupees.",
+      "format": "Enter whole rupees, like 150000 or 1.5 lac.",
+      "range": "Enter an amount from {min} to {max}.",
+      "above_asking": "Your offer is above the asking price of {price}. Offer {price} or less."
+    },
+    "chat": {
+      "yourOffer": "Your offer",
+      "waiting": "Waiting for the seller to accept or decline.",
+      "previewOnly": "Preview only: this offer was not sent and nobody was notified.",
+      "asking": "Asking {price}",
+      "listingThread": "Preview chat about this listing",
+      "emptyTitle": "Start the conversation",
+      "emptyBody": "Say hello or make an offer. Preview only: nothing is sent to the seller."
+    }
+  },
+  "PartSell": {
+    "kind": {
+      "title": "What are you selling?",
+      "sub": "Pick one to start. You can change it later.",
+      "legend": "What are you selling?",
+      "phone": "Phone",
+      "phoneBody": "Used, refurbished or new mobile phones.",
+      "part": "PC part",
+      "partBody": "Graphics cards, processors, RAM, SSDs, motherboards, power supplies and monitors.",
+      "notAllowedTitle": "Not on the marketplace",
+      "notAllowedBody": "Earbuds, chargers, cables, cases, covers and power banks can't be listed. Only phones and PC parts.",
+      "continue": "Continue",
+      "change": "Change what you're selling",
+      "required": "Choose phone or PC part to continue."
+    },
+    "title": "Sell a PC part",
+    "intro": "Four short steps. Honest answers sell faster.",
+    "previewNote": "Preview: part listings are not open yet. Nothing you enter here is posted.",
+    "stepCount": "{n} / {total}",
+    "steps": {
+      "part": "Your part",
+      "condition": "Condition",
+      "photos": "Photos",
+      "price": "Price & city"
+    },
+    "aside": "Sell your PC part to someone nearby.",
+    "asideBody": "Tell buyers exactly what it is and how it was used. Graphics cards and power supplies ask about mining and warranty, because that's what buyers check first.",
+    "category": {
+      "legend": "What kind of part?",
+      "gpu": "Graphics card",
+      "cpu": "Processor",
+      "ram": "RAM",
+      "ssd": "SSD",
+      "motherboard": "Motherboard",
+      "psu": "Power supply",
+      "monitor": "Monitor"
+    },
+    "brand": {
+      "label": "Brand",
+      "placeholder": "e.g. MSI, AMD, Corsair"
+    },
+    "model": {
+      "label": "Model",
+      "placeholder": "e.g. RTX 3060 Ventus 2X 12GB",
+      "hint": "Write the exact model from the box or the sticker on the part."
+    },
+    "condition": {
+      "legend": "Condition",
+      "new_sealed": "New, sealed",
+      "new_sealedBody": "Never opened. The seal is intact.",
+      "open_box": "Open box",
+      "open_boxBody": "Box opened, unused or barely used, everything in the box.",
+      "used_like_new": "Used, like new",
+      "used_like_newBody": "No marks you can see. Works perfectly.",
+      "used_good": "Used, good",
+      "used_goodBody": "Light marks or dust. Works perfectly.",
+      "used_fair": "Used, fair",
+      "used_fairBody": "Clear wear, or a small fault. Say what it is in the description."
+    },
+    "mining": {
+      "legend": "Was it used for mining?",
+      "hint": "Buyers ask this first. Your answer is shown on the listing.",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "warranty": {
+      "label": "Warranty left (months)",
+      "hint": "Write 0 if there is no warranty left."
+    },
+    "capacity": {
+      "legend": "Capacity",
+      "other": "Other size (GB)",
+      "hint": "1 TB = 1024 GB"
+    },
+    "screen": {
+      "label": "Screen size (inches)",
+      "placeholder": "e.g. 27"
+    },
+    "deadPixels": {
+      "legend": "Any dead pixels?",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "photos": {
+      "tipsTitle": "Photos buyers look for",
+      "front": "The whole part, front and back",
+      "label": "The label or sticker with the model",
+      "ports": "Pins, ports and connectors up close",
+      "box": "Box, bill or warranty card, if you have them",
+      "test": "A screen showing it working (e.g. GPU-Z, CPU-Z, CrystalDiskInfo)"
+    },
+    "price": {
+      "label": "Price",
+      "placeholder": "e.g. 65000 or 65k",
+      "negotiable": "Price is negotiable",
+      "city": "City",
+      "cityPlaceholder": "Choose your city",
+      "description": "Description (optional)",
+      "descriptionHint": "Mention any fault, what's in the box, and the bill or warranty card."
+    },
+    "preview": {
+      "title": "Preview",
+      "lead": "This is how buyers will see your part.",
+      "edit": "Edit",
+      "category": "Part",
+      "brandModel": "Brand and model",
+      "condition": "Condition",
+      "details": "Details",
+      "photos": "Photos",
+      "price": "Price",
+      "city": "City",
+      "description": "Description",
+      "none": "None",
+      "photoCount": "{count, plural, one {# photo} other {# photos}}",
+      "finish": "Finish preview"
+    },
+    "success": {
+      "title": "Preview finished",
+      "body": "PC part listings open soon. Nothing was posted and no one can see this yet.",
+      "another": "Start again"
+    },
+    "toPreview": "Preview",
+    "errors": {
+      "category_required": "Choose the kind of part",
+      "part_brand_required": "Enter the brand",
+      "part_model_required": "Enter the model",
+      "part_text_max": "That's too long",
+      "accessory_not_allowed": "Accessories like earbuds, chargers, cables, cases, covers and power banks can't be listed on Pakfon. Only PC parts and phones.",
+      "part_condition_required": "Choose the condition",
+      "mining_required": "Say whether it was used for mining",
+      "sealed_cannot_be_mined": "A sealed part can't have been used for mining. Choose another condition, or answer No.",
+      "warranty_required": "Enter the months of warranty left (0 if none)",
+      "warranty_range": "Enter whole months from 0 to 120",
+      "capacity_required": "Choose or enter the capacity",
+      "capacity_range": "Enter a real capacity in GB",
+      "screen_size_required": "Enter the screen size",
+      "screen_size_range": "Enter a size from 10 to 65 inches",
+      "dead_pixels_required": "Say whether it has dead pixels",
+      "photos_min": "Add at least 3 photos",
+      "photos_max": "You can add up to 10 photos",
+      "price_invalid": "Enter the price in rupees, e.g. 65000",
+      "price_range": "Price must be between Rs 1,000 and Rs 2,000,000",
+      "city_required": "Choose your city",
+      "description_max": "Keep the description under 2,000 characters",
+      "fallback": "Please check this field"
+    },
+    "card": {
+      "sample": "Sample",
+      "illustrative": "Part icon",
+      "mined": "Used for mining",
+      "notMined": "Not mined",
+      "warranty": "{months, plural, one {# month warranty} other {# months warranty}}",
+      "noWarranty": "No warranty",
+      "deadPixels": "Dead pixels",
+      "noDeadPixels": "No dead pixels"
+    },
+    "browse": {
+      "metaTitle": "Used PC parts",
+      "title": "PC parts.",
+      "grey": "From people near you.",
+      "sub": "Graphics cards, processors, RAM, SSDs and more, listed by their owners.",
+      "demo": "Preview · Sample listings · No live sales yet",
+      "count": "{count, plural, =0 {No parts} one {# part} other {# parts}}",
+      "show": "Show {count}",
+      "hint": "Filter by part, condition, city and price",
+      "groups": {
+        "category": "Part",
+        "condition": "Condition",
+        "city": "City",
+        "price": "Price"
+      },
+      "bands": {
+        "under_25k": "Under Rs 25k",
+        "25k_75k": "Rs 25k–75k",
+        "75k_150k": "Rs 75k–150k",
+        "over_150k": "Over Rs 150k"
+      },
+      "sortLabel": "Sort",
+      "sorts": {
+        "newest": "Newest",
+        "low": "Lowest price",
+        "high": "Highest price"
+      },
+      "emptyTitle": "No parts match",
+      "emptyBody": "Try fewer filters, or check back soon.",
+      "clear": "Clear filters",
+      "sell": "Sell a PC part",
+      "store": "Want a new part at a Pakfon price? Shop PC parts",
+      "loading": "Loading parts",
+      "errorTitle": "Parts couldn't load",
+      "errorBody": "Something went wrong on our side. Please try again.",
+      "retry": "Try again"
+    }
+  },
+  "StoreMotion": {
+    "whyAltSealed": "A sealed white phone box with a lime seal on its corner.",
+    "whyAltPta": "A phone standing upright under full 5G signal bars.",
+    "whyAltPrice": "A phone beside a dark price tag marked Rs.",
+    "whyAltBacked": "A phone beside a shield with a tick: sold and backed by Pakfon."
   }
 }

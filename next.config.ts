@@ -5,10 +5,10 @@ const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  // Pakfon is the canonical host: the old Vercel alias and www 308 to pakfon.com
-  // so Google indexes one copy of the site, not duplicates.
   async redirects() {
     return [
+      // Pakfon is the canonical host: the old Vercel alias and www 308 to pakfon.com
+      // so Google indexes one copy of the site, not duplicates.
       {
         source: "/:path*",
         has: [{ type: "host", value: "daam-marketplace.vercel.app" }],
@@ -21,6 +21,15 @@ const nextConfig: NextConfig = {
         destination: "https://pakfon.com/:path*",
         permanent: true,
       },
+      // Pakfon no longer sells phone cases (owner, 31 Dec 2026, D-16). The old case pages (studio,
+      // leather list and leather product pages) go to the store, keeping the locale. Paths without
+      // a locale go to /store, and the locale middleware then adds one.
+      {
+        source: "/:locale(en|ur)/store/cases/:path*",
+        destination: "/:locale/store",
+        permanent: true,
+      },
+      { source: "/store/cases/:path*", destination: "/store", permanent: true },
     ];
   },
   async headers() {
@@ -55,9 +64,13 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       new URL("https://daam-photos.qzm-daam.workers.dev/landing-3d/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/phones/new2026/**"),
+      // Background-free card cut-outs (`<name>.cut.webp`, lib/store/card-image.ts). Laptop and PC
+      // cut-outs are already covered by their folders below.
+      new URL("https://daam-photos.qzm-daam.workers.dev/phones/**/*.cut.webp"),
       new URL("https://daam-photos.qzm-daam.workers.dev/laptops/**"),
       new URL("https://daam-photos.qzm-daam.workers.dev/pc/**"),
-      new URL("https://daam-photos.qzm-daam.workers.dev/cases/**"),
+      // Store home motion: hero/tile phone cut-outs (store/motion/) and "why Pakfon" pictures (store/why/).
+      new URL("https://daam-photos.qzm-daam.workers.dev/store/**"),
     ],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,

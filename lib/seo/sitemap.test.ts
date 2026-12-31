@@ -16,9 +16,11 @@ afterEach(() => vi.unstubAllEnvs());
 describe("sitemap", () => {
   it("has every store section and product page", () => {
     const paths = new Set(storePages().map((p) => p.path));
-    for (const p of ["/store", "/store/laptops", "/store/pc", "/store/cases"]) {
+    for (const p of ["/store", "/store/laptops", "/store/pc"]) {
       expect(paths.has(p)).toBe(true);
     }
+    // Daam does not sell phone cases (owner, 31 Dec 2026): no case pages in the sitemap.
+    expect([...paths].some((p) => p.startsWith("/store/cases"))).toBe(false);
     for (const l of DAAM_LAPTOPS) expect(paths.has(`/store/laptops/${l.slug}`)).toBe(true);
     for (const p of DAAM_PC_PARTS) expect(paths.has(`/store/pc/${p.slug}`)).toBe(true);
     for (const p of daamListings) expect(paths.has(p.href)).toBe(true);

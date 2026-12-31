@@ -1,5 +1,4 @@
 "use client";
-import { CatalogImage } from "@/components/daam/catalog-image";
 import { useCardMotion } from "@/hooks/use-card-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -7,12 +6,14 @@ import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link, useRouter } from "@/lib/i18n/navigation";
+import { storeCounts } from "@/lib/store/store-counts";
 import { cn } from "@/lib/utils";
 import { addToCart as addItem } from "@/lib/store/cart";
 import { storeStagger } from "@/lib/store/motion";
 import { useStoreCart } from "@/hooks/use-store-cart";
 import { useAddToCartSignature } from "@/hooks/use-add-to-cart-signature";
 import { StoreSearch } from "@/components/store/store-search";
+import { CardPhoto } from "@/components/store/card-photo";
 import { CardSpecLine } from "@/components/store/card-spec-line";
 import { StoreProductCard } from "@/components/store/store-product-card";
 import type { CardSpecs } from "@/lib/store/card-specs";
@@ -45,7 +46,10 @@ export interface StorePhone {
   available: boolean;
   /** Not stocked yet: "Will be available soon" instead of "Not available"; price 0 = not announced. */
   comingSoon: boolean;
-  /** Studio hero photo (lossless WebP, served as-is), or null for the placeholder. */
+  /**
+   * Card photo: `cardImage()` of the studio hero (background-free cut-out when one exists), or
+   * null for the placeholder. Also used for search suggestions and the cart line.
+   */
   image: string | null;
   /** Second studio angle (camera close-up), shown on hover or a long press. */
   image2?: string | null;
@@ -146,6 +150,9 @@ export function DaamStore({
     return sortPhones(sort === "default" ? rankPhones(list, query) : list, sort);
   }, [phones, query, brand, sort, filters]);
 
+  // Same counting as the page header (lib/store/store-counts.ts): in stock out of every phone.
+  const filteredCounts = useMemo(() => storeCounts(filtered), [filtered]);
+
   // "Hot right now": the most viewed in-stock phones this week, topped up with premium sets
   // while there is little view data.
   const hot = useMemo(() => pickHotPhones(phones, trending, 8), [phones, trending]);
@@ -245,7 +252,12 @@ export function DaamStore({
       </div>
 
       {/* FILTERS: price, RAM, storage, 5G (pill row on laptop, sideways row + sheet on phones) */}
-      <StoreFilterBar filters={filters} count={filtered.length} onChange={setFilters} />
+      <StoreFilterBar
+        filters={filters}
+        count={filtered.length}
+        resultsLabel={t("resultsSummary", { ...filteredCounts })}
+        onChange={setFilters}
+      />
 
       {/* HOT STRIP */}
       {showHot && hot.length > 0 ? (
@@ -264,10 +276,9 @@ export function DaamStore({
               >
                 <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b border-border bg-sand text-[26px] text-ink/40">
                   {p.image ? (
-                    <CatalogImage
+                    <CardPhoto
                       src={p.image}
                       alt={p.name}
-                      fill
                       sizes="180px"
                       className="store-photo object-cover"
                     />
@@ -293,7 +304,7 @@ export function DaamStore({
         {brand === "all"
           ? t("topModels")
           : (brandsPresent.find((b) => b.slug === brand)?.name ?? t("topModels"))}{" "}
-        <span className="text-slate">({t("results", { count: filtered.length })})</span>
+        <span className="text-slate">({t("resultsSummary", { ...filteredCounts })})</span>
       </h2>
 
       {filtered.length === 0 ? (

@@ -25,6 +25,8 @@ interface StoreFiltersProps {
   filters: StoreFilters;
   /** Phones shown with the current filters, search and brand. */
   count: number;
+  /** Results line shown in the bar; defaults to "# phones" from `count`. */
+  resultsLabel?: string;
   onChange: (next: StoreFilters) => void;
 }
 
@@ -33,7 +35,7 @@ interface StoreFiltersProps {
  * (Filters, Reset, 5G, price bands) and the full set in a bottom sheet. Pills apply at once;
  * the parent keeps the state in the URL.
  */
-export function StoreFilterBar({ filters, count, onChange }: StoreFiltersProps) {
+export function StoreFilterBar({ filters, count, resultsLabel, onChange }: StoreFiltersProps) {
   const t = useTranslations("DaamStore");
 
   const sizeLabel = (gb: number, top: boolean) => (
@@ -86,7 +88,7 @@ export function StoreFilterBar({ filters, count, onChange }: StoreFiltersProps) 
       ]}
       quickPills={[fiveGPill, ...pricePills]}
       active={activeFilterCount(filters)}
-      resultsLabel={t("results", { count })}
+      resultsLabel={resultsLabel ?? t("results", { count })}
       showLabel={t("filterShow", { count })}
       hint={t("filtersHint")}
       onReset={() => onChange(NO_FILTERS)}

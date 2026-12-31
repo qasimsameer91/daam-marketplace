@@ -36,5 +36,20 @@ describe("catalogPhotoUrl", () => {
   it("uses the full original for wide slots and leaves other images alone", () => {
     expect(catalogPhotoUrl(src, 1920)).toBe(src);
     expect(catalogPhotoUrl("/phone-preview.svg", 480)).toBe("/phone-preview.svg");
+    const cut = `${CATALOG_PHOTO_BASE}apple/iphone-17/01-hero.cut.webp`;
+    expect(catalogPhotoUrl(cut, 256)).toBe(cut);
+  });
+});
+
+import { isR2Png, r2PngWebp } from "./catalog-photo";
+describe("r2PngWebp", () => {
+  it("maps studio PNGs on R2 to their WebP copy", () => {
+    const png = "https://daam-photos.qzm-daam.workers.dev/laptops/hp/x/01-hero.png";
+    expect(isR2Png(png)).toBe(true);
+    expect(r2PngWebp(png)).toBe(
+      "https://daam-photos.qzm-daam.workers.dev/laptops/hp/x/01-hero.w1200.webp",
+    );
+    expect(isR2Png("https://daam-photos.qzm-daam.workers.dev/store/why/W1.png")).toBe(false);
+    expect(isR2Png("https://example.com/a.png")).toBe(false);
   });
 });

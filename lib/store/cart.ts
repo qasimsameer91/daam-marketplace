@@ -26,11 +26,23 @@ export function readCart(): CartItem[] {
     const raw = window.localStorage.getItem(CART_KEY);
     const items = raw ? (JSON.parse(raw) as CartItem[]) : [];
     return Array.isArray(items)
-      ? items.filter((i) => i && typeof i.id === "string").map(cleanOptions)
+      ? items
+          .filter((i) => i && typeof i.id === "string" && !isRetiredCaseLine(i))
+          .map(cleanOptions)
       : [];
   } catch {
     return [];
   }
+}
+
+/**
+ * Daam no longer sells phone cases (owner, 31 Dec 2026). Carts saved before that may still hold
+ * leather or custom case lines (`leather-…`, `case-…`, `custom-case-…`, or a link to the old
+ * /store/cases pages); reading the cart drops them without a message.
+ */
+export function isRetiredCaseLine(item: Pick<CartItem, "id"> & { href?: unknown }): boolean {
+  if (/^(leather|case|custom-case)-/.test(item.id)) return true;
+  return typeof item.href === "string" && /^(\/(en|ur))?\/store\/cases(\/|\?|#|$)/.test(item.href);
 }
 
 /** Keep a line's colour/variant only when they're well-formed (older lines have none). */

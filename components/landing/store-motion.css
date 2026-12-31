@@ -1,0 +1,303 @@
+/* Daam Store home motion (/store).
+   Hero: a column of straight phone backs down each side, part off the screen edge; each slides
+   in from its own side as its own position comes up the screen (one after another), stays, and
+   goes back out when scrolling up. Tiles: phones rise from below the card's bottom edge into
+   place as the card moves up the screen (a camera pan). Only transform and opacity move.
+   Where CSS scroll-driven animations exist they do it; elsewhere store-motion-env.ts sets
+   --sm-p (0–1) from the scroll position. Ranges match lib/landing/store-motion.ts.
+   Reduced motion (OS setting or the site's data-reduced-motion toggle): all in place. */
+
+.sm-hero,
+.sm-tile-art {
+  --sm-dir: 1;
+}
+[dir="rtl"] :is(.sm-hero, .sm-tile-art) {
+  --sm-dir: -1;
+}
+
+/* ---------- Hero frame: copy in the middle, a column of phones down each side ---------- */
+.ap-store-home .ap-hero.sm-hero {
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr;
+  min-height: clamp(700px, 90svh, 880px);
+  isolation: isolate;
+  /* clip, not hidden: a hidden box is a scroll container, which would become the phones'
+     view-timeline scroller and freeze their motion. Browsers without clip keep hidden. */
+  overflow: hidden;
+  overflow: clip;
+}
+.sm-hero .ap-hero-copy {
+  z-index: 2;
+  max-width: 560px;
+  padding: 64px 0;
+  text-align: center;
+}
+.sm-hero .ap-hero-copy .ap-grey {
+  display: block;
+}
+.sm-hero .ap-lead {
+  margin-inline: auto;
+}
+.sm-hero .ap-ctas {
+  justify-content: center;
+}
+
+.sm-hero-phones {
+  /* --sm-rows (phones in the longer column) is set by store-motion-hero.tsx. */
+  --sm-gap: 16px;
+  /* Phones lie on their side, so a slot is as tall as a phone is wide. */
+  --sm-max-h: 180px;
+  --sm-hang: 56%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sm-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding-block: 2%;
+}
+/* The columns sit half a row apart (start a quarter row up, end a quarter row down; offsets,
+   not transforms, so the scroll timelines see the real position), so the phones come in one
+   at a time, alternating sides, rather than in pairs. */
+.sm-col[data-side="start"] {
+  --sx: -1;
+  inset-inline-start: 0;
+  align-items: flex-start;
+  top: calc(-25% / var(--sm-rows, 3));
+  bottom: calc(25% / var(--sm-rows, 3));
+}
+.sm-col[data-side="end"] {
+  --sx: 1;
+  inset-inline-end: 0;
+  align-items: flex-end;
+  top: calc(25% / var(--sm-rows, 3));
+  bottom: calc(-25% / var(--sm-rows, 3));
+}
+.sm-ph {
+  flex: none;
+  height: min(calc(100% / var(--sm-rows, 3) - var(--sm-gap)), var(--sm-max-h));
+}
+.sm-ph-in {
+  height: 100%;
+}
+.sm-ph-img {
+  position: relative;
+  height: 100%;
+  /* Part of each lying phone hangs off the hero's (screen's) edge. */
+  translate: calc(var(--sx) * var(--sm-dir) * var(--sm-hang)) 0;
+}
+.sm-ph-img img {
+  filter: drop-shadow(0 18px 18px rgb(29 29 31 / 0.16));
+}
+
+/* Phones and tablets: the copy narrows so the visible two-thirds of each phone never reach it. */
+@media (max-width: 1023px) {
+  .ap-store-home .ap-hero.sm-hero {
+    min-height: clamp(580px, 150vw, 820px);
+  }
+  .sm-hero .ap-hero-copy {
+    max-width: none;
+    width: 100%;
+    padding: 48px 16vw;
+  }
+  .sm-hero .ap-h2 {
+    font-size: clamp(28px, 7.4vw, 44px);
+  }
+  .sm-ph[data-desktop-only] {
+    display: none;
+  }
+  /* The inline --sm-rows on .sm-hero-phones counts desktop rows; phones use the mobile count. */
+  .sm-col {
+    --sm-rows: var(--sm-rows-mobile, 3);
+  }
+  .sm-hero-phones {
+    --sm-gap: 12px;
+    /* A lying phone is ≈ 2.25 × as wide as tall: 23vw tall → ≈ 52vw wide; with 69% off-screen
+       about 16vw shows, which is the copy's side padding. */
+    --sm-max-h: 23vw;
+    --sm-hang: 69%;
+  }
+}
+
+/* ---------- Hero motion: each phone slides in from its own side, by its own position ---------- */
+/* Swings in from its edge: starts further out, turned and a little smaller, overshoots a touch
+   towards the copy, then settles. Transform and opacity only. */
+@keyframes sm-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--sx) * var(--sm-dir) * 130%))
+      rotate(calc(var(--sx) * var(--sm-dir) * 14deg)) scale(0.88);
+  }
+  55% {
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(calc(var(--sx) * var(--sm-dir) * -5%))
+      rotate(calc(var(--sx) * var(--sm-dir) * -2deg)) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Once in, each phone floats very gently, out of step with its neighbours. */
+@keyframes sm-float {
+  from {
+    transform: translateY(-5px) rotate(calc(var(--sx) * -0.6deg));
+  }
+  to {
+    transform: translateY(5px) rotate(calc(var(--sx) * 0.6deg));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sm-ph-img img:not([data-reduced-motion="true"] *) {
+    animation: sm-float 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+  .sm-ph:nth-child(2) .sm-ph-img img {
+    animation-delay: -1.7s;
+  }
+  .sm-ph:nth-child(3) .sm-ph-img img {
+    animation-delay: -3.1s;
+  }
+  .sm-ph:nth-child(4) .sm-ph-img img {
+    animation-delay: -4.4s;
+  }
+  .sm-col[data-side="end"] .sm-ph-img img {
+    animation-duration: 6.1s;
+  }
+}
+@supports (animation-timeline: view()) {
+  .sm-ph {
+    view-timeline: --sm-ph block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sm-ph-in:not([data-reduced-motion="true"] *) {
+      animation: sm-slide-in linear both;
+      animation-timeline: --sm-ph;
+      /* HERO_PHONE_RANGE */
+      animation-range: cover 15% cover 42%;
+    }
+  }
+}
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* --sm-p on each .sm-ph (store-motion-env.ts); without it the phone sits in place. */
+    .sm-ph-in:not([data-reduced-motion="true"] *) {
+      opacity: var(--sm-p, 1);
+      transform: translateX(calc(var(--sx) * var(--sm-dir) * 130% * (1 - var(--sm-p, 1))))
+        rotate(calc(var(--sx) * var(--sm-dir) * 14deg * (1 - var(--sm-p, 1))))
+        scale(calc(1 - 0.12 * (1 - var(--sm-p, 1))));
+    }
+  }
+}
+
+/* ---------- Tiles: phones rising into "Best prices" and "Which phone?" ---------- */
+/* Same reason as the hero: the card must clip without becoming a scroll container. */
+.ap-tile:has(> .sm-tile-art) {
+  overflow: hidden;
+  overflow: clip;
+}
+.sm-tile-art {
+  position: absolute;
+  inset: 46% 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.sm-tp {
+  position: absolute;
+  inset-inline-start: var(--x);
+  width: var(--w);
+}
+.sm-tp-img {
+  position: relative;
+  width: 100%;
+}
+.sm-tp-img img {
+  filter: drop-shadow(0 24px 24px rgb(29 29 31 / 0.18));
+}
+/* Best prices: iPhone from the start side ends higher; the Galaxy from the end side, lower. */
+.sm-tile-art[data-kind="budget"] .sm-tp {
+  bottom: var(--b);
+}
+.sm-tile-art[data-kind="budget"] .sm-tp-1 {
+  --sx: -1;
+  --x: 13%;
+  --w: 36%;
+  --b: -25%;
+  z-index: 2;
+}
+.sm-tile-art[data-kind="budget"] .sm-tp-2 {
+  --sx: 1;
+  --x: 48%;
+  --w: 38%;
+  --b: -56%;
+  z-index: 1;
+}
+/* Which phone?: one big upright screen, its top just under the "Ask Phone Doctor" link. */
+.sm-tile-art[data-kind="finder"] .sm-tp-1 {
+  --sx: 0;
+  --x: 19%;
+  --w: 62%;
+  top: 14px;
+}
+@media (max-width: 760px) {
+  /* fix-store.css puts the picture in the bottom --tile-img of the tile on phones. */
+  #store-content .ap-store-tiles .sm-tile-art,
+  .ap-store-tiles .sm-tile-art {
+    inset: auto 0 0;
+    height: var(--tile-img, 260px);
+  }
+  .sm-tile-art[data-kind="budget"] .sm-tp-1 {
+    --x: 15%;
+    --w: 33%;
+    --b: -7%;
+  }
+  .sm-tile-art[data-kind="budget"] .sm-tp-2 {
+    --x: 48%;
+    --w: 35%;
+    --b: -38%;
+  }
+  .sm-tile-art[data-kind="finder"] .sm-tp-1 {
+    --x: 12%;
+    --w: 76%;
+    top: 6px;
+  }
+}
+
+/* Start fully below the card's bottom edge (the card clips it), rise into place. */
+@keyframes sm-rise {
+  from {
+    transform: translate(calc(var(--sx) * var(--sm-dir) * 10%), 104%);
+  }
+}
+@supports (animation-timeline: view()) {
+  .sm-tile-art {
+    view-timeline: --sm-tile block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sm-tp-in:not([data-reduced-motion="true"] *) {
+      animation: sm-rise linear both;
+      animation-timeline: --sm-tile;
+      /* TILE_RISE_RANGE */
+      animation-range: cover 10% cover 55%;
+    }
+  }
+}
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* --sm-p on .sm-tile-art (store-motion-env.ts); without it the phones sit in place. */
+    .sm-tp-in:not([data-reduced-motion="true"] *) {
+      transform: translate(
+        calc(var(--sx) * var(--sm-dir) * 10% * (1 - var(--sm-p, 1))),
+        calc(104% * (1 - var(--sm-p, 1)))
+      );
+    }
+  }
+}

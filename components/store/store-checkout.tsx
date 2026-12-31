@@ -3,7 +3,7 @@
 import { ArrowLeft, CreditCard, Lock, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent } from "react";
-import { CatalogImage } from "@/components/daam/catalog-image";
+import { CardPhoto } from "@/components/store/card-photo";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useStoreCart } from "@/hooks/use-store-cart";
@@ -212,13 +212,7 @@ export function StoreCheckout() {
             <li key={item.id} className="flex items-center gap-3">
               <span className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-white">
                 {item.image ? (
-                  <CatalogImage
-                    src={item.image}
-                    alt=""
-                    fill
-                    sizes="56px"
-                    className="object-cover"
-                  />
+                  <CardPhoto src={item.image} alt="" sizes="56px" className="object-cover" />
                 ) : null}
               </span>
               <span className="min-w-0 flex-1">

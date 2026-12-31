@@ -55,7 +55,6 @@ export function SiteHeader() {
   const sectionLinks = [
     ["/store/laptops", sec("laptops")],
     ["/store/pc", sec("pc")],
-    ["/store/cases", sec("cases")],
   ] as const;
   return (
     <>
@@ -351,7 +350,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
           <span dir="ltr">PAKFON · {r("madeForPakistan")}</span>
-          <span className="max-w-lg">{t("demo")}</span>
+          <span className="max-w-lg">{t("footerStatus")}</span>
         </div>
       </div>
     </footer>

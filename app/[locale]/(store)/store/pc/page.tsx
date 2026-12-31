@@ -25,6 +25,7 @@ import {
 } from "@/lib/store/section-facets";
 import { buildFacetGroups } from "@/lib/store/section-filters";
 import { partImage } from "@/lib/store/section-images";
+import { cardImage } from "@/lib/store/card-image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("StorePc");
@@ -46,7 +47,7 @@ export default async function PcPartsPage({ searchParams }: PageProps<"/[locale]
     priceLabel: formatPKR(p.price),
     available: p.available,
     comingSoon: false,
-    image: partImage(p.slug),
+    image: cardImage(partImage(p.slug)),
     specs: partCardSpecs(p),
     facets: partFacets(p),
   }));

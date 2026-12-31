@@ -1,5 +1,83 @@
 # Daam project handoff
 
+## 2026-12-31 11:25 PKT — Claude (main session): case system wave cancelled
+
+- Owner (11:19): "case wala seen rehne hi do, isko cancel kar do". Calligraphy + couple removed again from `integrate/round3` (tree restored to bb0a95c = PR #47 caserender merged; handoff kept). Branches `feat/case-calligraphy`, `feat/case-couple`, `feat/case-gift` kept unmerged; nothing deleted. Muse jobs on board `daam-case-system` cancelled.
+- Asked owner whether the existing custom case page (and PR #47 render) should also come off the site — not done without his answer.
+
+## 2026-12-31 11:15 PKT — Claude (main session): case system wave 1 combined (superseded above)
+
+- Merged into `integrate/round3`: PR #47 caserender (bb0a95c), `feat/case-calligraphy`, `feat/case-couple`; fixed one type error after the merge (couple stage design lacked `calligraphy: null`, ea16edb).
+- NOT merged: `feat/case-gift` — owner said gift mode is not wanted (Dec 31). Branch kept, nothing deleted. Muse told to skip JOB 1 PART C.
+- Checks run by me on ea16edb: lint clean, typecheck clean, full vitest 140 files / 1202 tests pass before the fix, store tests 539 pass after the fix. Vercel preview dpl_2dnhWXBYQwUQ9qFqtNjGyPYApkim READY; headless Chromium 390px en/ur on /store/cases and ?mode=couple: no overflow, no page errors.
+- Board topic `daam-case-system`: JOB 1 (calligraphy samples, couple designs) and JOB 2 (40 designs, top-20 case mockups, collage frames, 3D GLBs) posted; correction: couple artwork 3120x2600. Waiting for Qasim's approval in Muse chat.
+- Open for owner: custom case prices per material (`CUSTOM_CASE_PRICES` empty, so add-to-cart stays off for single and couple); which materials can take metallic foil; calligraphy style names; go-live OK for integrate/round3.
+- Next: wire Muse assets when delivered; Voice QR (needs DB approval), collage, 3D (needs three.js approval).
+
+## 2026-12-30 (evening) — Claude (Opus 5.5, subagent "caserender"): background removal + photo-like case render (branch `feat/agent-caserender`)
+
+- **Owner asked:** "Remove background" for the buyer's photo in the custom case studio, and a render that looks like a real case photo.
+- **Background removal:** Photo step → "Background: Original / Remove background" switch (before/after; off by default, nothing loads until tapped). Runs in the browser: `onnxruntime-web` 1.31.1 (new dependency, MIT; wasm backend, 1 thread, works without WebGPU) + U²-Netp from R2 `models/u2netp.onnx`; the .wasm comes from jsDelivr for the installed version (no CSP on the site). First run downloads ≈7.4 MB (model 4.6 MB + wasm 2.8 MB brotli). Pure maths in `lib/store/bg-removal.ts` (320² ImageNet preprocess, min-max, feather, alpha, trim box); runtime `lib/store/bg-removal-runtime.ts` (dynamic import, session cached); hook `hooks/use-bg-removal.ts`; UI `components/store/case-bg-toggle.tsx`. Progress %, errors (load / run / no subject) keep the original photo with a short message + "Try again". Strings: `CaseRender`.
+- **Render:** `components/store/case-render.ts` (canvas) + `lib/store/case-render.ts` (settings/maths). Layers: design → Muse texture tile (grey tiles split around their average: multiply darker / screen lighter; soft-light for glossy + clear; wood as is) → pressed/raised/engraved names (inner-shadow emboss/deboss, the leather grain shows inside the letters) → lighting plate cropped to its own outline and stretched to the case box (luminance split around the plate's own average; clear uses ½) → template edges → soft drop shadow (canvas has a margin for it). Wood + carbon plates are the surface itself (their pattern/colour), tinted to the chosen colour. Plates carry their own edges, so the drawn rim/bumpers/stitch only show when a plate is missing. `CASE_RENDER_LAYERS` (lib/store/case-materials.ts) lists all 8 materials' R2 `cases/render/T-<id>.png` / `L-<id>.png`; a missing/failed layer falls back to the old drawn texture/light. Download exports the same canvas.
+- **Fix:** the studio's mobile grid grew to ~800px because the "See this material" row (round3) widened its auto column; now `grid-cols-[minmax(0,1fr)]`.
+- **Bundle:** /en/store/cases first-load JS 431.0 → 434.4 KB gzip (sum of the page's script tags, incl. the 38.6 KB nomodule polyfills); ORT is a separate 75 KB lazy chunk. Webpack also copies ORT's 14.8 MB .wasm into `.next/static/media` (never requested; the CDN copy is used).
+- **Checks (my runs):** `pnpm lint` ✓, `pnpm typecheck` ✓, vitest on bg-removal, bg-removal-runtime, case-render, case-materials, case-images, case-angles, case-shape, case-bg-toggle, case-angle-row, tokens ✓ (111). Local production build (`next build --webpack` with temporary `@tailwindcss/postcss`, reverted) on :3300, WebKit 390x844: synthetic portrait on a busy background → background removed in 3.2 s (first run, incl. downloads), every material screenshotted, download = PNG, Urdu RTL photo step, 360px reduced motion; no page errors. Screenshots: `/home/claude/r2/local/caserender/`.
+- **Not checked:** a real iPhone (WebKit engine only), real photos of people/pets (test photo is drawn), Vercel preview.
+
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "offer"): "Make an offer" on marketplace listings (branch `feat/agent-offer`)
+
+- **Owner asked:** listing pages had Chat / WhatsApp / Show number but no way to bid. Added "Make an offer" (marketplace listings only; never Daam Store phones, sold-out or coming-soon items).
+- **Listing page:** outline "Make an offer" button under the contact buttons (desktop) and as a full-width row on top of the mobile sticky contact bar (page bottom padding raised to fit). Disabled with a reason when the seller turned chat off. Dialog: asking price, amount field (`parsePKR`, integer PKR, Rs 1,000–2,000,000, never above asking), quick chips 95% / 90% rounded to Rs 500, live "x% below the asking price", fixed-price note when not negotiable, honest preview note, inline errors.
+- **Send:** stores `{thread, amount, at}` in this tab's sessionStorage (`daam-pending-offer-v1`, 30 min) and opens `/messages/l-<shortId>`, a preview chat for that listing (`lib/listings/offer-thread.ts`); the chat adds the offer once with the existing "preview only, not sent" toast, and the bubble says it is waiting for the seller and nobody was notified. Real sign-in on + signed out: a sign-in prompt linking to `/login?next=/messages/l-<shortId>` (the offer waits in the tab). Demo mode: straight to the preview chat.
+- **Logic:** `lib/domain/offer.ts` (chips, validation, percent below). Strings: `Offer` (en + ur). `ContactActions` got an optional `offer` slot (bar only). No Supabase schema touched.
+- **Checks (my runs):** lint ✓, typecheck ✓, vitest on `lib/domain/offer.test.ts`, `lib/listings/offer-thread.test.ts`, `components/listing/make-offer.test.tsx`, `lib/design/tokens.test.ts`, `lib/auth/user-redirect.test.ts` ✓. Preview checked at 390px (see PR).
+- **Open:** real offers need Phase 8 messaging tables (message kind `offer`, `offer_pkr`, accept/decline by the seller, notifications).
+
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "cards"): background-free photos on store grid cards (branch `feat/agent-cards`)
+
+- **Owner asked:** every photo on the store grid without its background; the product page keeps the same original photo.
+- **How:** `cardImage()` (lib/store/card-image.ts) is resolved on the server where card data is built (store, laptops, PC, leather, laptop finder, box-packed, `/api/store/suggest`, product-page "similar / more from store" rows, cart "Hot right now", buy-box cart lines). Client components get the resolved URL and style it with `isCutout()` from the new tiny `lib/store/cutout.ts`, so the cut-out map (≈2,100 URLs when complete) never ships in client JS. New `components/store/card-photo.tsx` (`CardPhoto`): cut-out → white surface over the grey slot, `object-contain`, 8% padding; anything else → exactly the old markup. Used by StoreProductCard (main photo only; hover photo stays original), phone hot strip, search suggestions, similar/more rows, cart + checkout lines, cart hot row. Laptops home model row gets the cut-out too.
+- **Images:** `CatalogImage` sends `.cut.webp` through Next's optimiser (no w480/w960 copies exist); `catalogPhotoUrl` leaves cut-outs alone; `next.config.ts` adds `phones/**/*.cut.webp` (laptops/pc/cases already allowed).
+- **Map:** `/home/claude/scripts/wire_cutouts.py <repo>` regenerates `lib/mock/daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json` (https values only). Committed with the cut-outs that existed at the time; re-run when the workers finish.
+- **Not changed:** product pages, ListingGallery, photo viewer, compare table, store-home hero/blocks, custom-case "popular phones" row. Old cart lines (added before this) keep their original thumbnail.
+- **Checks:** see the PR body.
+
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "angles"): case photos = product angles only (branch `feat/agent-angles`)
+
+- **Leather (all 13 styles, incl. detachable-flip and pu-flip-case):** `lib/mock/daam-leather-images.ts` now builds every set from Muse's R2 `cases/leather/<slug>/angles/` shots: back (hero), front, left, right, top, bottom, open (8 styles shot with a cover), quality close-up, name close-up. Old hero/detail/side shots dropped. Order + file names in `lib/store/case-angles.ts` (`caseAngleSet`, `caseAngleView`, `caseAngleViews`, `caseAngleUrl`). Leather product page alt text names each view (`SectionProductPage` got an optional `imageAlts` prop); the 08 shot is captioned "Detail close-up" on leather (not personalised).
+- **Custom case studio:** `CASE_MATERIAL_ANGLES` + `materialAngles()` in `lib/store/case-materials.ts`; new `components/store/case-angle-row.tsx` ("See this material": 8 captioned thumbs under the material description, full-screen viewer like the listing gallery). Note under it: the design and the name "Ayesha" are only an example. Swatches (01-macro) unchanged. Strings: `CaseAngles` (en + ur).
+- **Checks (my runs):** all 176 R2 URLs return 200; built URLs equal round3.json exactly (one-off test, not committed); lint ✓, typecheck ✓, targeted vitest ✓ (case-angles, case-materials, leather-cases, section-images, leather-grid, leather-purchase, tokens, case-angle-row). **Not checked:** Vercel preview (daily deployment limit hit).
+- **Open (for owner):** several leather shots show a "DAAM" stamp (big on booklet-flip-wallet's 08), which the supplier's cases won't have; card-slot-wrist-strap is a "back" case in the data but Muse shot a flip wallet (with open shot); some material sets mix two sample designs/colours across angles (matte-hard, clear, leather); glossy-hard 06-bottom looks like a clear case.
+
+## 2026-12-30 — Claude (Opus 5.5, subagent "pcsell"): PC part listings PROPOSAL (branch `feat/agent-pcsell`)
+
+- **Owner asked (29 Dec):** people may list their own PC parts on the marketplace (new/used, condition rules); no earbuds/chargers/accessories; phone cases are Daam Store only. Built as a proposal PR: nothing live changes.
+- **Flag:** `NEXT_PUBLIC_PART_LISTINGS=on` (exactly) — `lib/flags/part-listings.ts`. Off (default): `/sell` renders `SellWizard` exactly as before, `/parts` is a 404.
+- **Rules (`lib/domain/part-listing.ts`, pure):** categories = the store's `PartCategory` list; conditions `new_sealed / open_box / used_like_new / used_good / used_fair`; GPU + PSU need "used for mining?" + "warranty left (months, 0–120)"; sealed can't be mined; RAM (2–512 GB) / SSD (64 GB–32 TB) need capacity; monitors need size (10–65″, one decimal) + dead pixels yes/no; accessory blocklist on brand/model (earbuds, chargers, cables, cases, covers, power banks; text after "with / incl. / +" is ignored so "RM850x with cables" passes); price = integer PKR within the phone limits. Zod: `lib/validation/part-listing.ts`. Browse filters: `lib/domain/part-browse.ts`. Kind helper: `lib/listings/listing-kind.ts`.
+- **UI (flag on):** `components/sell/sell-entry.tsx` → `sell-kind-picker.tsx` ("What are you selling? Phone / PC part" + not-allowed note) → phone wizard unchanged, or `part-sell-wizard.tsx` (part → condition → the shared photo step with part tips → price & city → preview card → "Preview finished, nothing was posted"). `StepPhotos` got an optional `tips` prop (default unchanged). `/parts` page (`components/marketplace/parts-browse.tsx`, `FacetFilterBar`, `components/daam/part-listing-card.tsx` on the `mk-card` look), 10 sample rows in `lib/mock/part-listings.ts` marked "Sample" + page note, noindex. Strings: `PartSell` (en + ur).
+- **Migration (file only, NOT applied):** `supabase/migrations/20261230120000_part_listings.sql` — enums `part_category`, `part_condition`; tables `part_listings`, `part_listing_images`; per-category CHECKs; RLS deny-by-default + column grants; owner transition trigger; audited `moderate_part_listing`; `can_mutate_listing_image` extended to part photos (phone logic unchanged). Test `supabase/tests/part_listings_security.sql` (added to `pnpm test:db`).
+- **Checks (my runs):** lint, typecheck, targeted vitest (new files) ✓. DB: throwaway local Postgres 16 with stub `auth`/`storage` schemas: all migrations applied, all 6 `supabase/tests/*.sql` pass; mutation check (loosened policy / dropped check) makes the new test fail. Not checked: real Supabase (CI `phase4-database` already fails on main at `phase4_write_security.sql`, storage `protect_delete`, before reaching the new test); Vercel preview (deployment rate limit); real-browser look.
+- **Not done / next:** saving part listings (server action + photo upload into `part_listings`) after the owner approves the migration; part detail pages; whether part listings share the 3-listing cap with phones.
+
+## 2026-12-30 (evening) — Claude (Opus 5.5, subagent "motion"): store home motion v2 after the owner's iPhone review (branch `feat/agent-motion`, PR #46)
+
+- **Why it looked still:** the hero box and the tile cards used `overflow: hidden`, which makes them scroll containers; CSS `view()` timelines inside them attached to those boxes (which never scroll) and froze. Now `overflow: clip` (hidden kept as the fallback), so the timelines follow the page scroll. Checked with WebKit and Chromium by reading positions at each scroll step.
+- **Hero:** straight backs only, 0°: A01, S1, S4, S2, S3, A03, A04, A08 (`HERO_PHONES`, alternating start/end columns, colours mixed). A column down each side, a third of each phone off the edge, columns half a row apart. Desktop shows 8 (4 rows); phones/tablets 6 (3 rows; desktop-only pictures only load on wide screens). Each phone slides in from its side by its own scroll position (`cover 15%–42%`), one after another, stays, reverses on scroll up.
+- **Best prices:** straight B01/B02 start below the card's bottom edge and rise into place as the card crosses the screen (`cover 10%–55%` of the picture area); iPhone ends higher.
+- **Which phone?:** Muse's F1 (straight front, 1129x2400), 76% of the card width on phones, top just under "Ask Phone Doctor", rising the same way.
+- Fallback without CSS scroll timelines: `driveScrollProgress` sets `--sm-p` per box from its position on every scroll frame (same maths, `rangeProgress` in `lib/landing/store-motion.ts`). Forced-fallback WebKit run gave the same numbers as the CSS path.
+- **Checks (my runs):** eslint ✓, tsc ✓, `vitest run lib/landing/store-motion.test.ts components/landing/store-motion.test.tsx` ✓ (15). Local production build (`next build --webpack` with temporary `@tailwindcss/postcss`, reverted) on :3200: WebKit + Chromium, en + ur, 360/390/1440px, reduced motion (all in place), no sideways overflow. Video: `/home/claude/r2/local/motion-v2.mp4` (WebKit frames, 390x844).
+
+## 2026-12-30 (afternoon) — Claude (Opus 5.5, subagent "motion"): store home motion (branch `feat/agent-motion`)
+
+- **Owner asked (drawn on /en/store screenshots):** phones scattered round the hero that glide in and drift away on scroll; B01/B02 rising into "Best prices"; C01 rising into "Which phone?"; W1–W4 for the "Why buy from Daam" tabs.
+- **Hero** (`components/landing/store-home.tsx` + `store-motion-hero.tsx`): the single centre phone is gone; copy is centred; A01–A08 sit round it (desktop: 4 per side, part off the hero's edges; under 1024px: 5 phones in a band above and below the copy, the other 3 hidden and never downloaded). Each glides in from its edge (500ms, `cubic-bezier(0.2,0,0,1)`, 30ms stagger) once its picture has loaded; on scroll they drift outward and fade over the first 80vh (`animation-timeline: scroll(root)`, rAF + `--sm-p` fallback). A01/A02 preloaded, the rest lazy.
+- **Tiles** (`store-motion-tile.tsx`, wired in `app/[locale]/(store)/store/page.tsx`): "Best prices" = B01 iPhone (from the start side, ends higher) + B02 Galaxy (from the end side); "Which phone?" = C01 straight up the middle. Scroll-linked (`view-timeline`, entry range); fallback = one 500ms rise via IntersectionObserver. "Top phones" keeps its photo.
+- **Why tabs:** W1–W4 (`WHY_IMAGES` in `lib/landing/store-motion.ts`) with alt text (`StoreMotion` namespace, en + ur); inactive tab pictures are `aria-hidden`. /landing keeps Muse's old highlight scenes.
+- Reduced motion (OS or `data-reduced-motion`): everything shown in place, nothing moves. Only transform/opacity animate. `next.config.ts` allows `daam-photos…/store/**`. Old `.ap-hero-pic` CSS removed from `store-home.css`.
+- **Checks (my runs):** `pnpm lint` ✓, `pnpm typecheck` ✓, `vitest run lib/landing/store-motion.test.ts components/landing/store-motion.test.tsx lib/design/tokens.test.ts` ✓. Layout + motion checked on a static HTML copy of the hero/tiles (real CSS files, local copies of the R2 pictures) in Chromium and WebKit, LTR + RTL, 360/390/768/1024/1280/1440px, reduced motion and the no-scroll-timeline fallback: no sideways overflow, no phone over the copy. **Not checked:** the Vercel preview (daily deployment limit hit), real fonts/real page.
+- **Next:** check the preview at 390px and 1440px (en + ur) when Vercel allows deployments again.
+
 ## 2026-12-31 — Muse: Pakfon rebrand + SEO (owner approved "haan kar do")
 
 - Display brand Daam -> Pakfon everywhere user-visible (messages en/ur, wordmark `[ PAKFON ]`, titles `| Pakfon`, Pakfon Store, Pakfon Meter). Lowercase "daam"/"صحیح دام" kept where it means price. Internal identifiers unchanged (components/daam, DaamStore i18n namespace, daam-photos host, Supabase/R2/env names, routes).
@@ -546,3 +624,114 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 - `lib/auth/user-redirect.ts`: `/[locale]/store/checkout` is gated like the member pages; signed-out → `/[locale]/signup?next=/store/checkout&for=checkout`. `safeUserNext` allows `/store/checkout`. `MemberAuth` opens on the email-code form with "Create your account to check out" when `for=checkout`; after the code and name + city it returns to checkout (cart is localStorage, untouched). Checkout pre-fills email and name from the account.
 - Verified live: en/ur checkout → 307 to sign-up; page renders in WebKit 393px. Tests: 957 pass (new gate + component tests). Preview can't show the gate (`NEXT_PUBLIC_AUTH_MODE=real` is production-only).
 - **Owner check needed:** whether Supabase SMTP (e.g. Resend) is set. Without it Supabase's built-in mailer only reaches the project team's own addresses, so other buyers get no code. Test with a non-team email.
+
+## 2026-12-31 — agent-calligraphy (Claude Opus 5.5, worktree `feat/case-calligraphy` off `integrate/round3`)
+
+**Changes:** Urdu/Arabic + English calligraphy name, in gold or silver foil, on the custom case (`/store/cases`, Text step).
+
+- `lib/store/case-calligraphy.ts`: typed manifest of 10 styles: Nastaliq (Noto Nastaliq Urdu), Gulzar, Naskh (Amiri), Ruqah (Aref Ruqaa), Kufic (Reem Kufi), Lateef, Script (Great Vibes), Copperplate (Pinyon Script), Serif monogram (Playfair Display), Minimal (Geist). Every family name checked against next/font's Google font list. Urdu glyph coverage checked on the font files: all six Arabic-script fonts have ٹ ڈ ڑ ں ے ھ etc. Aref Ruqaa lacks ۂ ۃ, so names using those letters skip it. No font dropped. Also in this file: script detection (Arabic-script letters → Arabic-script styles; mixed → Arabic-script styles; empty → page language), style filtering, letter limit (20, or the material's limit if lower; vowel marks don't count), name cleaning (no emoji/symbols), width fit (never squeezed or overflowing; `tooLong` when it has to shrink below 60% of the asked size or below legible), foil colours, `parseCalligraphyChoice` for untrusted input, and `CALLIGRAPHY_SWATCHES` (empty) + `calligraphySwatchKey()` → `cases/calligraphy/<NN>-<style>/swatch-<gold|silver>.png` on the R2 base.
+- `components/store/case-render.ts`: `paintFoilName` (metallic gradient, stamped light/dark letter edges, specular streak, soft shadow). It is drawn over the material texture and under the lighting plate. Arabic-script names are drawn with `direction = "rtl"`. `renderCase` now returns `{ calligraphyTooLong }`; `CasePreview` takes `onRender`.
+- `components/store/case-calligraphy-fonts.ts`: next/font/google calls (preload off). The studio imports this file with `import()` only when "Calligraphy name" is turned on. Verified in the build output: the 16 KB font CSS and the ~0.9 KB gz JS chunk are only fetched by that import, and font files download only when a name is drawn.
+- `hooks/use-calligraphy-fonts.ts`: loads the module on demand and redraws the canvas when a font finishes loading (`document.fonts` `loadingdone`).
+- `components/store/case-calligraphy-picker.tsx`: style tiles show the live name in each font on foil (Muse swatch image used when listed). Also: gold/silver radio chips, loading skeleton, error + retry, empty state, too-long warning (icon + text, `bg-warning`).
+- `case-studio.tsx`: "Calligraphy name (gold / silver foil)" toggle in the Text step. The toggle is hidden on wood (laser-engraved only), where a note explains why. When calligraphy is on, the plain font, ink and print/emboss choices are hidden; size and position stay. The summary shows "Name · Calligraphy · <style> · <foil>". The choice is kept as `callChoice: CaseCalligraphyChoice`.
+- en + ur strings under `CaseStudio.calligraphy`. No prices, products or data changed. No new dependency.
+
+**Checks run (this agent, verified):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` → 137 files / 1161 tests ✓ (new: `lib/store/case-calligraphy.test.ts`, `components/store/case-calligraphy-picker.test.tsx`). `pnpm build` ✓. Production server driven with headless Chrome: en 1440px (Ayesha in Script gold, عائشہ in Nastaliq gold, Kufic silver, Naskh gold on PU leather, a 16-letter name in Large shows the warning) and ur 360px (محمد علی, no horizontal overflow, no console errors). The real fonts render, Urdu is shaped right to left.
+
+**Open / owner decisions:**
+
+- Custom-case ordering is still off (no cart line exists for custom cases), so the calligraphy choice is only in the studio state and summary for now. When ordering opens, add `callChoice` to the case line and validate it server-side with `parseCalligraphyChoice`.
+- Calligraphy is offered on every material except wood (laser engraving only). That includes carbon, which can be printed. Confirm the supplier can foil-stamp or metallic-print on silicone, clear and carbon.
+- Swatches: fill `CALLIGRAPHY_SWATCHES` when Muse delivers board job "daam-case-system" JOB 1 PART A. The keys come from `calligraphySwatchKey`.
+- Foil is a drawn effect (gradient + edges), not a Muse texture.
+
+**Uncommitted work:** none. **Next:** wire the swatches when they land; carry `callChoice` into the order once custom-case prices are set.
+
+## 2026-12-31 — agent-couple (Claude Opus 5.5, cloud subagent): couple / matching cases (branch `feat/case-couple`, from `integrate/round3`)
+
+**Changes (3 feature commits + this entry; pushed, no PR):**
+
+- Case studio has a **Single case / Couple set** switch (`components/store/case-studio-modes.tsx`, `?mode=couple`, plus `?left=` / `?right=` phone slugs). Only the chosen studio is mounted (switching modes resets the other one's design). `components/store/case-studio.tsx` itself is unchanged, to keep merges with the gift / calligraphy branches simple.
+- `components/store/case-couple-studio.tsx`: pick two phones (they can be different), a material per case (default "same for both"; only photo-printable materials: glossy, matte, silicone, clear, shockproof), then one picture (upload with the existing background-removal switch, or a ready couple design). Zoom / move sliders. Mobile tabs: Phones / Material / Picture.
+- `components/store/case-couple-stage.tsx`: both cases rendered with the existing photo-like `renderCase` (Muse layers, templates, camera holes per model) at one shared mm scale, bottoms level, a fixed 6 mm gap. "Apart / Together" slides them (transform only, 500 ms, `cubic-bezier(0.2,0,0,1)`); reduced motion (OS or `data-reduced-motion`) fades out and back in instead. The stage is always left→right (`dir="ltr"`) because the picture's left half is the left phone, in Urdu too. On phones the pair scales to ~27svh.
+- `lib/store/case-couple.ts` (pure, tested): spread layout, `splitArtwork` (cover-fit across left case + gap + right case, each half in its own case's shape), `clampPlacement`, `holeBounds` (a template's real camera hole), `coupleCameraWarnings`, `pairPrice` (sum, no discount), cart pair parser + line id, `parseStudioMode`.
+- **Camera warning:** there was no existing camera-overlap warning in the codebase, so one was built: when "Remove background" has a cut-out, the subject box is checked against each case's own camera (template hole, else `CaseShape.camera`) and a warning names the model. Without a cut-out a general hint is shown.
+- `lib/store/case-couple-designs.ts`: typed manifest for Muse's ready designs (`COUPLE_DESIGNS = []`, R2 `cases/couple/<NN>-<slug>.png`); the "Ready couple designs" row is hidden while empty.
+- `lib/store/case-price.ts`: `CUSTOM_CASE_PRICES = {}` + `customCasePrice()`. **No prices were invented**: custom cases have no price yet, so the couple "Add pair to cart" button stays disabled with "Orders open as soon as custom case prices are set", same as the single studio.
+- Cart: `CartItem.pair` (validated on read). Cart and checkout show a pair as one line "Couple set: A + B" with both materials (`hooks/use-case-pair-label.ts`). Price of the line = the two cases' prices added.
+- i18n: new `CaseCouple` namespace in en + ur.
+
+**Checks run (independently, in the worktree):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` ✓ (138 files, 1176 tests; new: `lib/store/case-couple.test.ts`, `lib/store/case-couple-designs.test.ts`, `components/store/case-couple-studio.test.tsx`). Local dev server + headless Chromium at 360px (en, ur) and 1440px with an uploaded test picture: picture continues across both cases, Apart/Together works, no horizontal overflow (scrollWidth − clientWidth = 0).
+
+**Open / owner decisions:**
+
+- Set custom case prices (one integer PKR per material in `lib/store/case-price.ts`) to turn ordering on; a couple set will then cost the sum of its two cases.
+- Muse brief mismatch: "3000×2600 wide with two 1500×2600 halves and a 120px gap" doesn't add up (1500 + 120 + 1500 = 3120). The studio cover-fits whatever width arrives, so either works; Muse should confirm which.
+- Print files: the cart keeps only the phones, materials and design id ("upload" or the ready design id); the buyer's photo stays in the browser. Generating two print files at order time needs an upload step (later phase).
+- Pre-existing dev-only warning on `/[locale]/store/cases` ("URL data during prerendering", `searchParams` outside `<Suspense>`) — not caused by this change.
+
+**Next:** when Muse's couple designs land, add entries to `COUPLE_DESIGNS` (the row appears automatically).
+
+## 2026-12-31 — agent-remove-cases (Claude Opus 5.5, cloud subagent; worktree `feat/remove-cases` off `integrate/round3`)
+
+**Owner decision:** Daam does not sell phone cases at all (no custom printed cases, no leather/flip cases). Recorded as D-16 in the master plan's Decision Log.
+
+**Changes (4 commits, not pushed, no PR):**
+
+- Routes removed: `/[locale]/store/cases` (custom studio), `/store/cases/leather`, `/store/cases/leather/[slug]`.
+- Redirects (next.config `redirects`, permanent 308): `/:locale(en|ur)/store/cases/:path*` → `/:locale/store`; `/store/cases/:path*` → `/store` (the locale middleware then adds the locale). Test: `lib/seo/case-redirects.test.ts`.
+- Entries removed: store home model row tile, marketing home section door, site-shell store section link (desktop strip + mobile menu), "design a case" link on phone product pages, Phone Doctor hide rule for `/store/cases`, sitemap entry (+ `CATALOGUE_UPDATED.cases`). Search/suggest, compare, structured data and store extras had no case entries.
+- Cart: `readCart` drops lines whose id starts with `leather-`, `case-` or `custom-case-`, or whose href points at `/store/cases` (`isRetiredCaseLine`, tested in `lib/store/cart.test.ts`). The next cart change writes the cleaned cart back.
+- Deleted: `components/store/case-*`, `components/store/leather-*` (incl. `leather-home.css`), `lib/store/case-*`, `lib/store/leather-cases.ts`, `lib/mock/daam-leather-cases.ts`, `lib/mock/daam-leather-images.ts`, `lib/store/bg-removal.ts`, `lib/store/bg-removal-runtime.ts`, `hooks/use-bg-removal.ts` and all their tests. `SectionProductPage` lost its leather-only props (`buy`, `trust`, `badgeLabel`, `imageAlts`).
+- i18n (en + ur, still in sync, 2701 keys each): namespaces `CaseStudio`, `CaseHome`, `LeatherCases`, `CaseAngles`, `CaseRender` and key `Sections.cases` removed. `PartSell.kind.notAllowedBody` no longer says the Daam Store sells phone cases.
+- Dependency: `onnxruntime-web` removed from package.json, `protobufjs: false` removed from pnpm-workspace.yaml allowBuilds, lockfile updated by `pnpm install` (−105 lines, the same block its add commit created).
+- Images: the 11 leather entries in `lib/mock/daam-card-cutouts.ts` and the `cases/**` remotePattern in next.config were removed (nothing else used that path). Nothing was deleted from R2.
+
+**Kept on purpose:** "case"/"cover" copy that is not about selling cases: sell-a-phone ("Always used with a case", cover photo, accessories in box), PC build helper (PC case = chassis), the accessory ban for part listings, the phone colour "Leather Blue". `lib/store/card-image.ts` and the rest of the card cut-outs (phones, laptops, PC parts) are untouched. Branches `feat/case-*` untouched.
+
+**Checks run (this agent, verified):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` → 124 files / 1034 tests ✓ (one run of four had one `waitFor` timeout under load; three full re-runs all passed). `next build --webpack` with a temporary `postcss.config.mjs` and a temporary symlink to `@tailwindcss/postcss` (both removed, not committed) ✓. `next start` on that build: all five old case URLs (en, ur, no locale, leather slug) → 308 to the store with locale kept; `/en/store`, `/ur/store`, `/en` HTML and `/sitemap.xml` contain no `store/cases`.
+
+**Open:** `/home/claude/scripts/wire_cutouts.py` regenerates `daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json`; if it is rerun, the 11 `cases/leather` entries come back and the card-image remotePattern test will fail. Drop the leather rows from those JSON files (or filter `cases/` in the script) before rerunning. Case photos stay in R2 (`cases/`) unused.
+
+**Uncommitted work:** none. **Next:** coordinator merges `feat/remove-cases` and pushes.
+
+## 2026-12-31 — agent-app-api (Claude Opus 5.5, cloud subagent): read-only JSON API for the Android app (branch `feat/app-api`, not pushed)
+
+**Changes (4 commits):** versioned GET routes under `app/api/app/v1/` for the Expo app (separate repo `/home/claude/daam-app`):
+`store/phones` (+`[slugId]`), `store/laptops` (+`[slug]`), `store/pc-parts` (+`[slug]`), `listings` (+`[slugId]`), `brands`, `search/suggest`.
+
+- `lib/validation/app-api.ts`: Zod query + response schemas. Every route parses its response with them (unknown keys stripped), so only listed public fields can leave the server.
+- `lib/app-api/catalog.ts` (server-only): builds responses from the existing mock catalogue (`daamListings`, `listings` via `withDaamMeter`, `DAAM_STORE_SPECS/VARIANTS`, laptops, PC parts) and reuses `filterListings`, `rankPhones`, `sortPhones`, `storeFacets`, `cardImage()` (cut-outs in lists, original galleries in details), `ptaCheckLabel()`. Fields are picked one by one: no seller usernames/contact flags, no phone numbers, no full IMEI (only `imeiLast4` when on file), no PriceOye market prices. CPID listings are hidden while `adminSettings.allowCpidListings` is false (note: the web browse page does not apply this yet). Cases are not exposed.
+- `lib/app-api/http.ts`: `Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=86400` (listings 30/60/600), CORS `*` for GET/OPTIONS only (POST → 405), typed 400/404 errors.
+- `lib/app-api/snapshot.ts` + `scripts/app-api-snapshot.mjs`: writes the app's offline fixture (`node scripts/app-api-snapshot.mjs <out.json>`; loads TS through Vitest's bundled Vite, no new dependency).
+
+**Checks run (this agent, verified):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` ✓ (1158 tests, incl. new `app/api/app/v1/app-api.test.ts` 20 tests: filters/sort/paging/400s/404s/CORS + a privacy walk over every list page and every phone/listing/laptop/part detail asserting no phone-number keys or values and no 15-digit IMEI; `lib/app-api/snapshot.test.ts` 3 tests). `pnpm build` ✓ (10 new ƒ routes). `next start` smoke test with curl: 200 JSON + cache/CORS headers, 400 on `pageSize=999`, 405 on POST, 204 on OPTIONS; server stopped by PID.
+
+**Uncommitted work:** none (this entry is committed). **Not pushed.**
+
+**Open / owner decisions:** merge + deploy `feat/app-api` so the app's `production` build (`EXPO_PUBLIC_DAAM_DATA_SOURCE=api`) has live data; consider Upstash rate limiting on `/api/app/v1/*` (currently relies on CDN caching); when Supabase replaces the mocks, keep the response schemas as the contract.
+
+## 2026-12-31 — agent-merge-pakfon (Claude Opus 5.5, cloud subagent): main's Pakfon rebrand merged into `integrate/round3`, og:image, honest contact/store copy
+
+**Changes (8 commits on `integrate/round3`, not pushed):**
+
+- **Merge `origin/main` (5b05357)** → `5ab4816`. Conflicts: `store/[slugId]/page.tsx` keeps main's PTA-guide + brand links, drops the case-studio link; `store-home.tsx` keeps integrate's motion hero (no `highlightImages`) with Pakfon wording; the 4 case/leather files main had edited stay deleted (D-16). `next.config.ts` had two `redirects()` (main's host 308s + integrate's case redirects) → merged into one (host rules first); `lib/seo/case-redirects.test.ts` now skips host-only rules. Main's string edits had brought back `CaseHome`, `CaseStudio`, `LeatherCases` and `Sections.cases` in messages → removed again. en/ur key sets identical (2704 each).
+- **Brand leftovers in integrate-only code** (`eda33e2`): `PartSell.errors.accessory_not_allowed`, `PartSell.browse.store` ("a Pakfon price"), `StoreMotion.whyAltSealed/whyAltBacked` (en + ur; the ur copy had Latin "Daam"), `/parts` title, mock shop description, part-sell test. Main's conventions kept: lowercase "daam"/Urdu "دام" where it means price, tagline unchanged, "Pakfon Meter" (main renamed Daam Meter).
+- **og:image** (`54344c3`): `public/og-image.png` 1200×630 from `scripts/generate-og-image.py` (Pillow; colours read from `app/globals.css` night/night-text/lime; Bricolage Grotesque + Inter when found, else DejaVu). `lib/seo/metadata.ts`: `OG_IMAGE`, `defaultOgImage()`, `defaultShareImages()`; root layout and `pageMetadata()` both emit og:image (+width/height/alt) and `twitter:card=summary_large_image`, because a page's own `openGraph` replaces the layout's. Test: `lib/seo/metadata.test.ts`.
+- **Contact** (`9a1ef36`): the preview form is gone (`components/marketplace/contact-form.tsx` deleted; `Pages.contact` no longer sent to the client). New copy: online only, no shop address, online payment only, no cash on delivery, marketplace phones sold by their sellers; links to Help, account (`/dashboard`), Safety, stolen-phone report; "WhatsApp and email: Coming soon". No number, address or email anywhere (none exist in code). e2e test updated.
+- **Structured data** (`b391058`): `productOfferJsonLd` takes `offer: OfferState`. Pakfon Store phones/laptops/PC parts emit **no Offer** while `NEXT_PUBLIC_CARD_GATEWAY` is unset (`storeOfferState()` in `lib/store/checkout.ts`), then InStock/OutOfStock. Sample marketplace listings (`isDemo`) emit no Offer. Price 0 never becomes an Offer. Buy box shows "Orders open soon: card payment isn't live yet…" while the gateway is off.
+- **Counts** (`78c26fa`): `lib/store/store-counts.ts` is the one source. Catalogue (`daamListings`): 1,704 store phones, 454 in stock (not `unavailable`), 1,250 not available (185 of them coming soon). Header "454 phones in stock"; results line/filter bar "454 in stock · 1,704 phones".
+- **Copy** (`cccf176`): brands page drops "Frontend preview · … No live sales yet" for a plain intro; footer says marketplace listings are samples and store orders open with card payment. `Market.demo` (still on listing page + browse drawer) reworded without "Frontend preview".
+- **PTA/safety content blocks** (`5ec1f24`): Daam→Pakfon in `supabase/seed/content_blocks.csv` and the matching rows of `supabase/seed.sql` (8 rows). The "Checked by Pakfon" label itself still shows only for `pta_check_source = 'daam_checked'` (`ptaCheckLabel`).
+
+**Checks run (this agent, verified):** `pnpm install` (lockfile unchanged), `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` → 128 files / 1068 tests ✓. `next build --webpack` with a temporary `postcss.config.mjs` (deleted, not committed) ✓. `next start` + headless Chromium at 360px on /en, /ur, /en/store, /en/contact, /ur/contact, /en/brands, /en/pta-guide, /en/store/laptops, /en/store/pc, a store phone (en + ur) and a listing: no brand "Daam" in visible text, no "Preview only", no horizontal overflow, og:image present (default card, or the product photo on product pages), no InStock JSON-LD, no page errors. Old case URLs 308 to the store; Host `daam-marketplace.vercel.app` 308 → pakfon.com. Server stopped by PID.
+
+**Open / owner decisions:**
+
+- Main's Urdu rebrand turned `DaamStore`/landing "deals: بہترین دام" (best price) into "بہترین پاکفون"; left as main has it — likely should be "بہترین دام" again.
+- Main's store product page has two hard-coded English link labels ("— PTA guide", "{brand} phones"), not via next-intl.
+- If production Supabase has `content_blocks` rows, they still say Daam (the site reads the CSV today). `supabase/seed.sql` is stale against the CSVs in other tables (regenerating it with `scripts/generate_seed.py` changes ~380 lines); not touched.
+- When the card gateway goes live, set `NEXT_PUBLIC_CARD_GATEWAY`: Offers and the buy-box note switch automatically.
+
+**Uncommitted work:** none. **Next:** coordinator pushes `integrate/round3`.

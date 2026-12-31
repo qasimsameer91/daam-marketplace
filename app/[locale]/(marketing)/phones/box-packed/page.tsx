@@ -7,6 +7,7 @@ import { formatPKR } from "@/lib/domain/pricing";
 import { Link, redirect } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { getTrendingSlugs } from "@/lib/store/trending";
+import { cardImage } from "@/lib/store/card-image";
 import { ApShell } from "@/components/landing/ap-shell";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,7 +42,7 @@ export default async function BoxPackedPage({
     brand: l.brand,
     available: !l.unavailable,
     comingSoon: l.comingSoon === true,
-    image: l.imageUrl,
+    image: cardImage(l.imageUrl),
     image2: l.gallery?.[1] ?? null,
   }));
 

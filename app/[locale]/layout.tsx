@@ -20,6 +20,7 @@ import { Suspense } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BRAND } from "@/lib/brand";
 import { organizationWebsiteJsonLd } from "@/lib/seo/json-ld";
+import { defaultShareImages } from "@/lib/seo/metadata";
 import { siteUrl } from "@/lib/site";
 
 const inter = Inter({
@@ -87,6 +88,7 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   const locale = await rootLocale();
+  const share = defaultShareImages();
   // No canonical/OG url here: child pages set their own via pageMetadata(), and
   // a layout canonical would be inherited by every page. Home sets its own too.
   return {
@@ -106,8 +108,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: BRAND.name,
       locale: locale === "ur" ? "ur_PK" : "en_PK",
       alternateLocale: [locale === "ur" ? "en_PK" : "ur_PK"],
+      ...share.openGraph,
     },
-    twitter: { card: "summary" },
+    twitter: share.twitter,
     robots: { index: true, follow: true },
   };
 }

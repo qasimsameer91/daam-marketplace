@@ -13,8 +13,6 @@ const HIDDEN = [
   /^\/store\/cart/,
   // Checkout: keep the card form and Pay button clear.
   /^\/store\/checkout/,
-  // Case studio: its controls fill the bottom of the screen.
-  /^\/store\/cases/,
   // Laptops and PC parts have their own finders (laptop finder, PC build helper).
   /^\/store\/laptops/,
   /^\/store\/pc/,

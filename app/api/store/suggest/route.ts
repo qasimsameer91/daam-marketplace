@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { daamListings } from "@/lib/mock/marketplace";
+import { cardImage } from "@/lib/store/card-image";
 import { cardSpecsFor } from "@/lib/store/card-specs";
 import { suggestPhones, type StoreSuggestion } from "@/lib/store/suggest";
 
@@ -9,7 +10,7 @@ const STORE_INDEX: StoreSuggestion[] = daamListings.map((l) => ({
   name: l.modelName,
   href: l.href,
   price: l.pricePkr,
-  image: l.imageUrl,
+  image: cardImage(l.imageUrl),
   available: !l.unavailable,
   comingSoon: l.comingSoon === true,
   specs: cardSpecsFor(l.modelName),

@@ -33,7 +33,7 @@ export default async function Page() {
     <ApShell className="ap-store">
       <main className="ap-wrap ap-store-list">
         <h1 className="ap-store-title ap-rise">{t("allBrands")}</h1>
-        <p className="ap-store-count ap-rise">{t("demo")}</p>
+        <p className="ap-store-count ap-rise">{t("brandsIntro")}</p>
         {shown.length === 0 ? (
           <EmptyState
             icon={Smartphone}

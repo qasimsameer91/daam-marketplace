@@ -62,3 +62,15 @@ export function cardGateway(): string | null {
 export function cardGatewayReady(): boolean {
   return cardGateway() !== null;
 }
+
+/**
+ * Offer state for a Pakfon Store product's structured data. Until card payment is connected no
+ * order can be completed, so no Offer is claimed; after that, in stock or out of stock.
+ */
+export function storeOfferState(
+  available: boolean,
+  gatewayReady: boolean = cardGatewayReady(),
+): "in_stock" | "out_of_stock" | "not_orderable" {
+  if (!gatewayReady) return "not_orderable";
+  return available ? "in_stock" : "out_of_stock";
+}

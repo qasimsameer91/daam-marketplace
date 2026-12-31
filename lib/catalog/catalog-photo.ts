@@ -22,6 +22,25 @@ export const CATALOG_WIDTHS = [480, 960] as const;
  */
 export function catalogPhotoUrl(src: string, width: number): string {
   if (!src.startsWith(CATALOG_PHOTO_BASE) || !src.endsWith(".webp")) return src;
+  // Card cut-outs (`.cut.webp`) have no w480/w960 copies.
+  if (src.endsWith(".cut.webp")) return src;
   const size = CATALOG_WIDTHS.find((w) => width <= w);
   return size ? `${CATALOG_PHOTO_BASE}w${size}/${src.slice(CATALOG_PHOTO_BASE.length)}` : src;
+}
+
+const R2_HOST = "https://daam-photos.qzm-daam.workers.dev/";
+
+/** A studio PNG on R2 (not a store-home motion picture, which has its own WebP files). */
+export function isR2Png(src: string | null | undefined): boolean {
+  return (
+    typeof src === "string" &&
+    src.startsWith(R2_HOST) &&
+    /\.png$/i.test(src) &&
+    !src.startsWith(`${R2_HOST}store/`)
+  );
+}
+
+/** The ≤1200px WebP copy stored next to every studio PNG on R2: `<name>.w1200.webp`. */
+export function r2PngWebp(src: string): string {
+  return src.replace(/\.png$/i, ".w1200.webp");
 }

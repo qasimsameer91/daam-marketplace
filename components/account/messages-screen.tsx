@@ -14,10 +14,13 @@ import {
   Ban,
   Check,
   CheckCheck,
+  HandCoins,
+  Hourglass,
 } from "lucide-react";
 import { toast } from "sonner";
 import { usePreviewAccount, type PreviewMessage } from "./preview-provider";
 import { previewThreads } from "@/lib/mock/account";
+import { resolvePreviewThread, takePendingOffer } from "@/lib/listings/offer-thread";
 import { listings } from "@/lib/mock/marketplace";
 import { formatPKR, parsePKR, PRICE_MIN_PKR, PRICE_MAX_PKR } from "@/lib/domain/pricing";
 import { Button } from "@/components/ui/button";
@@ -48,6 +51,7 @@ function Waveform({ mine }: { mine?: boolean }) {
 export function MessagesScreen({ threadId, safety }: { threadId?: string; safety: string }) {
   const t = useTranslations("Messages");
   const shell = useTranslations("Shell");
+  const o = useTranslations("Offer");
   const { messages, setMessages, blocked, setBlocked, ready } = usePreviewAccount();
   const [text, setText] = useState("");
   const [amount, setAmount] = useState("");
@@ -59,7 +63,7 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
   const recTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const logEnd = useRef<HTMLDivElement>(null);
 
-  const thread = previewThreads.find((th) => th.id === threadId);
+  const thread = resolvePreviewThread(threadId);
   const listing = listings.find((l) => l.id === thread?.listingId);
   const isBlocked = !!thread && blocked.includes(thread.id);
   const threadMessages = messages.filter((m) => m.thread === thread?.id);
@@ -67,6 +71,21 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
   useEffect(() => {
     logEnd.current?.scrollIntoView({ block: "end" });
   }, [threadMessages.length, recording]);
+
+  // "Make an offer" on a listing page: the offer waits in sessionStorage and is added here once.
+  const threadKey = thread?.id;
+  useEffect(() => {
+    if (!ready || !threadKey) return;
+    const pending = resolvePreviewThread(threadKey);
+    if (!pending || blocked.includes(threadKey)) return;
+    const offer = takePendingOffer(pending);
+    if (offer === null) return;
+    setMessages((old) => [
+      ...old,
+      { id: `preview-offer-${Date.now()}`, thread: threadKey, text: "", mine: true, offer },
+    ]);
+    toast.info(shell("messageLocal"));
+  }, [ready, threadKey, blocked, setMessages, shell]);
 
   const stopRec = () => {
     if (recTimer.current) clearInterval(recTimer.current);
@@ -134,7 +153,7 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
 
       <main className="grid min-w-0 gap-5 md:grid-cols-[280px_minmax(0,1fr)]">
         <nav aria-label={t("title")} className={cn("space-y-3", thread && "hidden md:block")}>
-          {previewThreads.map((th) => (
+          {[...(thread?.fromListing ? [thread] : []), ...previewThreads].map((th) => (
             <Link
               key={th.id}
               href={`/messages/${th.id}`}
@@ -190,17 +209,28 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
                       <span className="size-1.5 rounded-full bg-live" />
                       {t("online")}
                     </span>
-                  ) : (
+                  ) : thread.lastSeenMinutes === null ? null : (
                     <span>
                       {thread.lastSeenMinutes < 60
                         ? t("lastSeenMinutes", { count: thread.lastSeenMinutes })
                         : t("lastSeenHours", { count: Math.round(thread.lastSeenMinutes / 60) })}
                     </span>
                   )}
-                  <span className="opacity-40">·</span>
-                  <Link href={listing.href} className="truncate underline underline-offset-2">
+                  {thread.lastSeenMinutes === null ? null : <span className="opacity-40">·</span>}
+                  <Link
+                    href={listing.href}
+                    className="min-w-0 truncate underline underline-offset-2"
+                  >
                     {listing.modelName}
                   </Link>
+                  {thread.fromListing ? (
+                    <>
+                      <span className="opacity-40">·</span>
+                      <span className="shrink-0 whitespace-nowrap">
+                        {o("chat.asking", { price: formatPKR(listing.pricePkr) })}
+                      </span>
+                    </>
+                  ) : null}
                 </p>
               </div>
               <Button
@@ -239,34 +269,45 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
                 <ShieldCheck aria-hidden className="size-3.5 shrink-0" /> {safety}
               </p>
 
-              {/* received */}
-              <div className="w-fit max-w-[85%] border border-border bg-white p-3 text-sm">
-                {shell("sampleMessage")}
-              </div>
-
-              {/* seller's offer */}
-              <div className="w-fit max-w-[85%] space-y-2 border border-border bg-white p-3">
-                <p className="text-sm font-semibold">{t("offer")}</p>
-                <p dir="ltr" className="font-display text-xl font-bold">
-                  {formatPKR(thread.offer)}
-                </p>
-                {decision ? (
-                  <p role="status" className="text-sm">
-                    {decision === "accepted"
-                      ? shell("offerAcceptedLocal")
-                      : shell("offerDeclinedLocal")}
-                  </p>
-                ) : (
-                  <div className="flex flex-wrap gap-2">
-                    <Button size="sm" onClick={() => setDecision("accepted")}>
-                      {t("accept")}
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => setDecision("declined")}>
-                      {t("decline")}
-                    </Button>
+              {thread.fromListing ? (
+                threadMessages.length === 0 ? (
+                  <div className="mx-auto my-6 max-w-xs text-center text-sm">
+                    <p className="font-semibold">{o("chat.emptyTitle")}</p>
+                    <p className="mt-1 text-muted-foreground">{o("chat.emptyBody")}</p>
                   </div>
-                )}
-              </div>
+                ) : null
+              ) : (
+                // received (sample threads)
+                <div className="w-fit max-w-[85%] border border-border bg-white p-3 text-sm">
+                  {shell("sampleMessage")}
+                </div>
+              )}
+
+              {/* seller's offer (sample threads only) */}
+              {thread.offer !== null ? (
+                <div className="w-fit max-w-[85%] space-y-2 border border-border bg-white p-3">
+                  <p className="text-sm font-semibold">{t("offer")}</p>
+                  <p dir="ltr" className="font-display text-xl font-bold">
+                    {formatPKR(thread.offer)}
+                  </p>
+                  {decision ? (
+                    <p role="status" className="text-sm">
+                      {decision === "accepted"
+                        ? shell("offerAcceptedLocal")
+                        : shell("offerDeclinedLocal")}
+                    </p>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      <Button size="sm" onClick={() => setDecision("accepted")}>
+                        {t("accept")}
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={() => setDecision("declined")}>
+                        {t("decline")}
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              ) : null}
 
               {/* my messages */}
               {threadMessages.map((m) => (
@@ -283,15 +324,27 @@ export function MessagesScreen({ threadId, safety }: { threadId?: string; safety
                       </span>
                     </span>
                   ) : m.offer ? (
-                    <span className="font-display font-bold" dir="ltr">
-                      {t("offer")}: {formatPKR(m.offer)}
+                    <span className="flex flex-col gap-1.5">
+                      <span className="flex items-center gap-1.5 text-xs text-paper/80">
+                        <HandCoins aria-hidden className="size-4 shrink-0" />
+                        {o("chat.yourOffer")}
+                      </span>
+                      <bdi dir="ltr" className="font-mono text-lg font-bold">
+                        {formatPKR(m.offer)}
+                      </bdi>
+                      <span className="flex items-start gap-1.5 text-xs text-paper/80">
+                        <Hourglass aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+                        {o("chat.waiting")}
+                      </span>
+                      <span className="text-xs text-paper/70">{o("chat.previewOnly")}</span>
                     </span>
                   ) : (
                     m.text
                   )}
                 </div>
               ))}
-              {threadMessages.length > 0 ? (
+              {/* No "sent/seen" tick in a listing preview thread: nothing is sent there. */}
+              {threadMessages.length > 0 && !thread.fromListing ? (
                 <p className="ms-auto flex items-center gap-1 pe-1 text-[11px] text-muted-foreground">
                   {thread.online ? (
                     <CheckCheck aria-hidden className="size-3.5 text-live" />

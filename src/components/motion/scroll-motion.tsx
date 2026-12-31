@@ -49,19 +49,22 @@ export function useScrollMotion(): ScrollMotion | null {
 /** --ease-standard: cubic-bezier(0.16, 1, 0.3, 1) */
 export const EASE_STANDARD = Easing.bezier(0.16, 1, 0.3, 1);
 
-/** `.store-press`: scale 0.97 while pressed (120 ms). */
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+/** `.store-press`: scale 0.97 while pressed (120 ms). One element, so layout styles apply as given. */
 export function PressScale({
   style,
   children,
   scaleTo = 0.97,
   ...rest
-}: PressableProps & { style?: StyleProp<ViewStyle>; children?: ReactNode; scaleTo?: number }) {
+}: Omit<PressableProps, "style" | "children"> & { style?: StyleProp<ViewStyle>; children?: ReactNode; scaleTo?: number }) {
   const reduced = useReducedMotion();
   const s = useSharedValue(1);
   const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
-    <Pressable
+    <AnimatedPressable
       {...rest}
+      style={[style, a]}
       onPressIn={(e) => {
         if (!reduced) s.value = withTiming(scaleTo, { duration: 120, easing: EASE_STANDARD });
         rest.onPressIn?.(e);
@@ -71,8 +74,8 @@ export function PressScale({
         rest.onPressOut?.(e);
       }}
     >
-      <Animated.View style={[style, a]}>{children}</Animated.View>
-    </Pressable>
+      {children}
+    </AnimatedPressable>
   );
 }
 

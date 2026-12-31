@@ -63,12 +63,12 @@ export default function MarketPhones() {
             style={styles.chip}
           >
             <SlidersHorizontal size={18} color={colors.ink} strokeWidth={2} />
-            <T s={16} lh={24} w={600}>
+            <T s={15} lh={22.5} w={600}>
               {t("w.Market.filters")}
             </T>
           </PressScale>
           <Pressable onPress={() => setOpen(true)} style={styles.chip} accessibilityRole="button" accessibilityLabel={t("w.Market.sort")}>
-            <T s={16} lh={24}>
+            <T s={14} lh={21}>
               {sorts.find((s) => s.v === sort)?.label}
             </T>
             <ChevronDown size={16} color={colors.ink} strokeWidth={2.4} />
@@ -86,11 +86,11 @@ export default function MarketPhones() {
               : items.map((l, i) =>
                   i < 8 ? (
                     <StoreIn key={l.id} index={i}>
-                      <MarketListingCard l={l} width={cardW} soft />
+                      <MarketListingCard l={l} width={cardW} soft browse />
                     </StoreIn>
                   ) : (
                     <ScrollIn key={l.id} col={i % 4}>
-                      <MarketListingCard l={l} width={cardW} soft />
+                      <MarketListingCard l={l} width={cardW} soft browse />
                     </ScrollIn>
                   ),
                 )}

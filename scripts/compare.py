@@ -50,8 +50,8 @@ def main(names):
             d.text((8, 8), f"WEBSITE  {name}  y={y0}", fill=(255, 255, 255))
             d.text((390 + GAP + 8, 8), f"APP  {name}  y={y0}", fill=(216, 245, 0))
             for k, im in enumerate((w, a)):
-                part = im.crop((0, y0, 390, min(im.height, y0 + SEG)))
-                if part.height > 0:
+                if y0 < im.height:
+                    part = im.crop((0, y0, 390, min(im.height, y0 + SEG)))
                     canvas.paste(part, (k * (390 + GAP), HEAD))
             canvas.save(os.path.join(OUT, f"{name}-{i + 1:02d}.png"))
         print(f"{name}: {n} images (web {w.height}px, app {a.height}px)")

@@ -7,6 +7,7 @@ import {
   Camera,
   ChevronRight,
   Cpu,
+  GitCompareArrows,
   Package,
   PackageCheck,
   ShieldCheck,
@@ -309,6 +310,12 @@ function PhoneBody({ p }: { p: StorePhoneDetail }) {
             </T>
           </View>
         )}
+        <PressScale onPress={() => openWeb(`/store/compare?add=${encodeURIComponent(p.slugId)}`)} accessibilityRole="link" style={styles.compare}>
+          <GitCompareArrows size={16} color={colors.plum} strokeWidth={2} />
+          <T s={14} lh={21} w={600} c="plum">
+            {t("w.StoreCompare.toggleAdd")}
+          </T>
+        </PressScale>
         <View style={styles.hls}>
           {highlights.map(([Icon, label]) => (
             <View key={label} style={styles.hl}>
@@ -372,8 +379,16 @@ function PhoneBody({ p }: { p: StorePhoneDetail }) {
             [t("w.DaamStore.specBrand"), p.brandName],
             [t("w.DaamStore.specModel"), p.name],
             [t("w.DaamStore.specCondition"), t("w.DaamStore.conditionNew")],
-            [t("w.DaamStore.specPta"), t(PTA_STATUS_META[p.ptaStatus].labelKey)],
-            [t("w.DaamStore.specNetwork"), t(NETWORK_LOCK_META[p.networkLock].labelKey)],
+            [
+              t("w.DaamStore.specPta"),
+              p.ptaStatus === "pta_approved" ? t("w.DaamStore.ptaApproved") : t(PTA_STATUS_META[p.ptaStatus].labelKey),
+            ],
+            [
+              t("w.DaamStore.specNetwork"),
+              p.networkLock === "factory_unlocked"
+                ? t("w.DaamStore.factoryUnlocked")
+                : t(NETWORK_LOCK_META[p.networkLock].labelKey),
+            ],
           ] as const
         ).map(([k, v], i) => (
           <SpecRow key={k} k={k} v={v} first={i === 0} />
@@ -491,6 +506,7 @@ const styles = StyleSheet.create({
   buyLime: { backgroundColor: colors.lime },
   buyDone: { backgroundColor: colors.success },
   buyOff: { borderWidth: 1, borderColor: colors.line, borderStyle: "dashed" },
+  compare: { alignSelf: "flex-start", minHeight: 44, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 980 },
   hls: { borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 20, gap: 12 },
   hl: { flexDirection: "row", alignItems: "center", gap: 12 },
   overview: { marginTop: 64 },

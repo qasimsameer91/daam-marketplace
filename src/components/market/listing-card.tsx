@@ -24,13 +24,26 @@ function isNewish(l: ListingSummary) {
  * with the New/Used tag and the save star, name, storage, price, PTA and battery pills, city and
  * condition. `soft`: the browse/listing pages' grey card with white chips.
  */
-export function MarketListingCard({ l, width, soft = false }: { l: ListingSummary; width: number; soft?: boolean }) {
+export function MarketListingCard({
+  l,
+  width,
+  soft = false,
+  browse = false,
+}: {
+  l: ListingSummary;
+  width: number;
+  soft?: boolean;
+  /** The browse page's card (website `ListingCard`): 4:3 photo, no New/Used tag, grade label. */
+  browse?: boolean;
+}) {
   const { t } = useI18n();
   const fav = useFavourites();
   const saved = fav.has("listing", l.slugId);
   const approved = l.ptaStatus === "pta_approved";
   const cpid = l.ptaStatus === "cpid_patched";
-  const cond = isNewish(l)
+  const cond = browse
+    ? t(`w.Condition.${l.condition}`)
+    : isNewish(l)
     ? t("w.DaamHome.condNew")
     : l.condition === "like_new"
       ? t("w.DaamHome.condVeryGood")
@@ -43,7 +56,7 @@ export function MarketListingCard({ l, width, soft = false }: { l: ListingSummar
       accessibilityLabel={`${l.title} ${l.variantLabel}`}
       style={[styles.card, { width, backgroundColor: soft ? colors.pearl : colors.paper }]}
     >
-      <View style={[styles.ph, { height: width }]}>
+      <View style={[styles.ph, { height: browse ? (width * 3) / 4 : width }]}>
         {l.image ? (
           <Image source={l.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
         ) : (
@@ -58,11 +71,13 @@ export function MarketListingCard({ l, width, soft = false }: { l: ListingSummar
             </T>
           </>
         )}
-        <View style={styles.tag}>
-          <T s={11} lh={14.85} w={600}>
-            {isNewish(l) ? t("w.DaamHome.badgeNew") : t("w.DaamHome.badgeUsed")}
-          </T>
-        </View>
+        {browse ? null : (
+          <View style={styles.tag}>
+            <T s={11} lh={14.85} w={600}>
+              {isNewish(l) ? t("w.DaamHome.badgeNew") : t("w.DaamHome.badgeUsed")}
+            </T>
+          </View>
+        )}
         <Pressable
           onPress={() =>
             fav.toggle({ kind: "listing", id: l.slugId, name: l.title, pricePkr: l.pricePkr, image: l.image })
@@ -79,13 +94,13 @@ export function MarketListingCard({ l, width, soft = false }: { l: ListingSummar
         </Pressable>
       </View>
       <View style={styles.body}>
-        <T s={19} lh={28.5} w={700} ls={-0.4}>
+        <T s={browse ? 20 : 19} lh={28} w={700} ls={-0.4}>
           {l.title}
         </T>
         <T s={13} lh={19.5} w={600} c="slate" style={styles.mt2}>
-          {l.variantLabel.replace(/^(\d+)GB$/, "$1 GB")}
+          {browse ? l.variantLabel : l.variantLabel.replace(/^(\d+)GB$/, "$1 GB")}
         </T>
-        <T s={17} lh={25.5} w={600} ls={-0.17} style={styles.mt12}>
+        <T s={17} lh={25.5} w={600} ls={-0.17} style={browse ? styles.mt11 : styles.mt12}>
           {formatPKR(l.pricePkr)}
         </T>
         <View style={styles.pills}>
@@ -101,7 +116,7 @@ export function MarketListingCard({ l, width, soft = false }: { l: ListingSummar
           </View>
         </View>
         <View style={styles.meta}>
-          <T s={12.5} lh={18.75} w={600} c="slate" style={styles.metaCell}>
+          <T s={12.5} lh={18.75} w={600} c="slate" style={styles.metaCell} numberOfLines={browse ? 1 : undefined}>
             ◉ {cityLabel(l.city)}
           </T>
           <T s={12.5} lh={18.75} w={600} c="slate" style={styles.sep}>
@@ -151,6 +166,7 @@ const styles = StyleSheet.create({
   saveOn: { backgroundColor: colors.lime },
   body: { paddingHorizontal: 15, paddingTop: 14, paddingBottom: 16 },
   mt2: { marginTop: 2 },
+  mt11: { marginTop: 11 },
   mt12: { marginTop: 12 },
   pills: { marginTop: 10, flexDirection: "row", flexWrap: "wrap", gap: 6 },
   pill: { borderRadius: 980, paddingHorizontal: 10, paddingVertical: 3 },

@@ -34,7 +34,7 @@ export default function CartScreen() {
   return (
     <ScreenScroll header={<StoreHeader />}>
       <View style={styles.main}>
-        <T s={34} lh={40} w={600} ls={-0.68} h accessibilityRole="header" style={styles.h1}>
+        <T s={34} lh={51} w={600} ls={-0.68} h accessibilityRole="header" style={styles.h1}>
           {t("w.DaamStore.cartTitle")}
           {items.length > 0 ? (
             <T s={15} lh={20} w={600} c="slate">
@@ -51,11 +51,11 @@ export default function CartScreen() {
             <T s={22} lh={28} w={800} ls={-0.4} align="center">
               {t("w.DaamStore.cartEmpty")}
             </T>
-            <T s={14} lh={21} align="center" style={styles.hint}>
+            <T s={14} lh={21} ls={-0.352} align="center" style={styles.hint}>
               {t("w.DaamStore.cartEmptyHint")}
             </T>
             <PressScale onPress={() => router.navigate("/")} accessibilityRole="link" style={styles.browse}>
-              <T s={16} lh={24} w={700}>
+              <T s={16} lh={24} w={700} ls={-0.352}>
                 {t("w.DaamStore.continueShopping")}
               </T>
             </PressScale>

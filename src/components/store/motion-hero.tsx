@@ -17,6 +17,7 @@ import { useI18n } from "@/hooks/use-i18n";
 import { useOpenWeb } from "@/hooks/use-open-web";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { HERO_PHONE_RANGE, HERO_PHONES, lyingSrc, rangeProgress, type MotionPhone } from "@/lib/store-config";
+import { physicalEdge } from "@/lib/rtl";
 import { colors } from "@/lib/theme";
 
 /**
@@ -156,7 +157,8 @@ function HeroPhone({
     <View
       ref={ref}
       collapsable={false}
-      style={[styles.slot, { top, height: slotH, width: w }, side === "start" ? { start: -HANG * w } : { end: -HANG * w }]}
+      // Explicit left/right: the start column is on the right in Urdu (same on web and native).
+      style={[styles.slot, { top, height: slotH, width: w }, { [physicalEdge((side === "start") !== rtl ? "left" : "right")]: -HANG * w }]}
     >
       <Animated.View style={[styles.fill, slide]}>
         <Animated.View style={[styles.fill, styles.shadow, floatStyle]}>

@@ -15,7 +15,7 @@ import {
   Tags,
 } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
-import { FlatList, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
+import { Dimensions, FlatList, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
 import { MarketListingCard } from "@/components/market/listing-card";
 import { PressScale, StoreIn } from "@/components/motion/scroll-motion";
@@ -42,7 +42,9 @@ const CAMPAIGNS = ["hero-soch.png", "hero-purana.png", "hero-naya.png"].map((f) 
 export default function MarketHome() {
   const { t } = useI18n();
   const openWeb = useOpenWeb();
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
+  // 112svh: the screen's height (not the window's, which grows in tall screenshots).
+  const height = Dimensions.get("screen").height;
   const [q, setQ] = useState("");
   const fresh = useQuery({ queryKey: ["market", "fresh"], queryFn: () => api.listings({ pageSize: 8 }) });
   const cardW = (width - 2 * WRAP - 12) / 2;
@@ -80,7 +82,7 @@ export default function MarketHome() {
 
   return (
     <ScreenScroll header={<MarketHeader />}>
-      <ApHead title={t("w.DaamHome.mTitle")} items={doors} />
+      <ApHead title={t("w.DaamHome.mTitle")} items={doors} nowrap />
 
       {/* scene with search */}
       <View style={styles.wrap}>

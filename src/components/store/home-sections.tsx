@@ -22,6 +22,7 @@ import {
   rangeProgress,
   type MotionPhone,
 } from "@/lib/store-config";
+import { physicalEdge } from "@/lib/rtl";
 import { colors, WRAP } from "@/lib/theme";
 
 /** `.ap-h2`: 32/34.24, weight 600, -0.64 px. */
@@ -83,7 +84,7 @@ export interface HeadItem {
 }
 
 /** `.ap-head`: the big page title and the sideways row of model/door icons under it. */
-export function ApHead({ title, items }: { title: string; items: HeadItem[] }) {
+export function ApHead({ title, items, nowrap = false }: { title: string; items: HeadItem[]; nowrap?: boolean }) {
   return (
     <View style={styles.head}>
       <T s={48} lh={50.4} w={600} ls={-0.72} h balance accessibilityRole="header" style={styles.headTitle}>
@@ -91,9 +92,17 @@ export function ApHead({ title, items }: { title: string; items: HeadItem[] }) {
       </T>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.models}>
         {items.map((it) => (
-          <Pressable key={it.key} onPress={it.go} accessibilityRole="link" style={styles.model}>
+          <Pressable key={it.key} onPress={it.go} accessibilityRole="link" style={nowrap ? styles.modelAuto : styles.model}>
             {it.art}
-            <T s={13} lh={19.5} w={500} ls={-0.352} align="center" numberOfLines={2} style={styles.modelLabel}>
+            <T
+              s={13}
+              lh={19.5}
+              w={500}
+              ls={-0.352}
+              align="center"
+              numberOfLines={nowrap ? 1 : 2}
+              style={nowrap ? styles.modelLabelAuto : styles.modelLabel}
+            >
               {it.label}
             </T>
           </Pressable>
@@ -272,7 +281,7 @@ function RisingPhone({
     <Animated.View
       style={[
         styles.risePhone,
-        { start: p.x * cardW, width: w, height: h, zIndex: p.z },
+        { [physicalEdge(dir < 0 ? "right" : "left")]: p.x * cardW, width: w, height: h, zIndex: p.z },
         p.bottom !== undefined ? { bottom: p.bottom } : { top: p.top },
         a,
       ]}
@@ -398,6 +407,8 @@ const styles = StyleSheet.create({
   modelImg: { width: 64, height: 64 },
   modelIcon: { backgroundColor: colors.pearl, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   modelLabel: { marginTop: 10, width: 76 },
+  modelAuto: { minWidth: 76, alignItems: "center" },
+  modelLabelAuto: { marginTop: 10 },
   band: { backgroundColor: colors.pearl, paddingVertical: 64, marginTop: 64 },
   brandGrid: { marginTop: 36, flexDirection: "row", flexWrap: "wrap", gap: 10 },
   brandTile: {

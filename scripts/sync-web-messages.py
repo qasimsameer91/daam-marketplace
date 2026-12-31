@@ -15,7 +15,7 @@ NAMESPACES = [
     "Landing", "DaamStore", "StoreMotion", "StoreLaptops", "StorePc", "Sections", "SectionFilters",
     "SectionProduct", "LaptopsHome", "PcHome", "Redesign", "Shell", "Market", "Home", "Common",
     "Pta", "Condition", "Battery", "DaamMeter", "Verified", "Price", "ListingCard", "Listing",
-    "Spec", "DaamHome", "BoxPacked", "Brands", "Ap", "Empty", "Offer",
+    "Spec", "DaamHome", "BoxPacked", "Brands", "Ap", "Empty", "Offer", "StoreCompare",
 ]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

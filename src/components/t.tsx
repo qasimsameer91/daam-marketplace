@@ -35,7 +35,7 @@ export interface TProps extends TextProps {
 export function T({ s, lh, w = 400, ls, c = "ink", align, h, balance, upper, style, children, ...rest }: TProps) {
   const { locale } = useI18n();
   const urdu = locale === "ur" && ARABIC.test(textOf(children));
-  const family = urdu ? (h ? (w >= 700 ? fonts.nastaliqBold : fonts.nastaliq) : naskhFor(w)) : interFor(w);
+  const family = urdu ? (h ? (w >= 600 ? fonts.nastaliqBold : fonts.nastaliq) : naskhFor(w)) : interFor(w);
   const lineHeight = urdu ? Math.round(s * (h ? 1.75 : 1.6) * 10) / 10 : (lh ?? Math.round(s * 1.5 * 10) / 10);
   const web = Platform.OS === "web" && balance ? ({ textWrap: "balance" } as unknown as TextStyle) : null;
   return (

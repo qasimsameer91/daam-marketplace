@@ -3526,5 +3526,93 @@
     "bgErrorRun": "Couldn't remove the background. Your original photo is used.",
     "bgErrorNoSubject": "Couldn't find a person or pet to keep. Your original photo is used.",
     "bgRetry": "Try again"
+  },
+  "StoreGift": {
+    "sectionTitle": "Gift",
+    "toggle": "This is a gift",
+    "toggleHint": "We add a printed card with your message. Free.",
+    "caseHighlight": "Cases make a lovely gift",
+    "occasion": "Occasion",
+    "occasions": {
+      "eid": "Eid Mubarak",
+      "birthday": "Happy Birthday",
+      "shaadi": "Shaadi Mubarak",
+      "just-for-you": "Just for you"
+    },
+    "recipient": "Recipient's name",
+    "recipientHint": "Shown on the card.",
+    "message": "Card message",
+    "messageHint": "Urdu or English. Plain text only.",
+    "counter": "{count}/{max}",
+    "counterLabel": "{count} of {max} characters used",
+    "hidePrices": "Hide prices in the parcel",
+    "hidePricesHint": "No invoice or price tag goes in the box. Your own receipt comes by email.",
+    "wrapLine": "Gift packing",
+    "wrapFree": "Free",
+    "optional": "optional",
+    "err": {
+      "message": {
+        "tooLong": "Keep the message to 200 characters.",
+        "tooManyLines": "Use 8 lines at most."
+      },
+      "recipient": {
+        "tooLong": "Keep the name to 40 characters."
+      }
+    },
+    "seeOrder": "See your order and gift card",
+    "badge": "Gift",
+    "studioHint": "Ordering it as a present? Turn on gift mode at checkout for a free printed card with your message.",
+    "card": {
+      "titles": {
+        "en": {
+          "eid": "Eid Mubarak",
+          "birthday": "Happy Birthday",
+          "shaadi": "Shaadi Mubarak",
+          "just-for-you": "Just for you"
+        },
+        "ur": {
+          "eid": "عید مبارک",
+          "birthday": "سالگرہ مبارک",
+          "shaadi": "شادی مبارک",
+          "just-for-you": "صرف آپ کے لیے"
+        }
+      },
+      "for": {
+        "en": "For {name}",
+        "ur": "{name} کے لیے"
+      },
+      "footer": {
+        "en": "Daam · Sahi phone. Sahi daam.",
+        "ur": "دام · صحیح فون۔ صحیح دام۔"
+      }
+    },
+    "orderPage": {
+      "metaTitle": "Your order",
+      "title": "Your order",
+      "loading": "Loading your order",
+      "statusNotOpen": "Not placed yet. Card payment opens soon, so nothing was sent or charged.",
+      "statusWaiting": "Waiting for card payment.",
+      "items": "Items",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "deliverTo": "Delivery to {city}",
+      "emptyTitle": "No order to show",
+      "emptyBody": "Your order shows here after you press Pay at checkout, in this browser tab.",
+      "errorTitle": "We couldn't read your order",
+      "errorBody": "Please go back to checkout and press Pay again.",
+      "backToCheckout": "Back to checkout",
+      "backToStore": "Back to the store",
+      "occasionLabel": "Occasion",
+      "recipientLabel": "For",
+      "messageLabel": "Card message",
+      "noMessage": "No message",
+      "noRecipient": "No name",
+      "pricesHidden": "Prices stay out of the parcel",
+      "pricesShown": "Prices go in the parcel",
+      "cardPreview": "Gift card preview",
+      "download": "Download gift card",
+      "downloadError": "Couldn't make the card file. Please try again.",
+      "printNote": "A6 card (105 × 148 mm), ready for the printer."
+    }
   }
 }

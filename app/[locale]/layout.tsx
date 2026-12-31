@@ -113,7 +113,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: share.twitter,
     robots: { index: true, follow: true },
     // Pinterest website claim for pinterest.com/pakfonpk (public verification code, not a secret).
-    other: { "p:domain_verify": "ea90d4c2e9a03ce3f53a34b02a9a9e61" },
+    other: { "p:domain_verify": "ea90ea19003ab85f307f4c35a409d162" },
   };
 }
 

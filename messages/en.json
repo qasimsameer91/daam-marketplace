@@ -287,7 +287,8 @@
       "privacy": "Privacy",
       "policies": "Listing policy",
       "for-shops": "For shops",
-      "report-stolen": "Report a stolen phone"
+      "report-stolen": "Report a stolen phone",
+      "news": "Guides & News"
     },
     "login": "Log in",
     "skipToContent": "Skip to content",
@@ -969,7 +970,10 @@
       "dvs": "PTA Device Verification System (dvs.pta.gov.pk)",
       "sms": "SMS the IMEI to 8484",
       "ussd": "Dial *8484#",
-      "faqTitle": "Common questions"
+      "faqTitle": "Common questions",
+      "articleTitle": "Registering a phone yourself",
+      "articleBody": "Step by step through the official DIRBS portal, and why CPID, JV and \"server approved\" are not PTA approval.",
+      "articleCta": "Read: PTA registration step by step"
     },
     "safety": {
       "title": "Safety",
@@ -3251,5 +3255,35 @@
       "unbranded": "Unbranded",
       "similar": "More leather cases"
     }
+  },
+  "News": {
+    "title": "Guides & News",
+    "intro": "Plain guides on PTA, buying used phones and warranty, so you can check a phone before you pay.",
+    "metaTitle": "Phone Guides & News for Pakistan — PTA, Used Phones, Warranty",
+    "categoriesLabel": "Categories",
+    "all": "All",
+    "categories": {
+      "guides": "Guides",
+      "pta": "PTA",
+      "buying-advice": "Buying advice"
+    },
+    "categoryIntro": "Pakfon guides about {category}.",
+    "categoryMetaTitle": "{category} guides — Guides & News",
+    "count": "{count, plural, one {# guide} other {# guides}}",
+    "read": "Read the guide",
+    "published": "Published {date}",
+    "englishOnly": "This guide is in English only for now.",
+    "sources": "Sources",
+    "related": "Related guides",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "ptaGuideTitle": "PTA guide",
+    "ptaGuideBody": "Quick reference for PTA status, network lock and official PTA channels.",
+    "ptaGuideCta": "Open the PTA guide",
+    "emptyTitle": "No guides here yet",
+    "emptyBody": "We haven't written a guide for this topic yet. The other guides are ready to read.",
+    "emptyCta": "See all guides",
+    "rss": "RSS feed",
+    "rssDescription": "Plain guides from Pakfon on PTA, buying used phones and warranty in Pakistan."
   }
 }

@@ -1904,3 +1904,16 @@
 [data-reduced-motion="true"] .ap-shop-card:hover {
   transform: none;
 }
+
+/* ===== Guides & News: article title is long, so smaller than the store title ===== */
+.ap-store-title.ap-news-title {
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ap-static-intro.ap-news-intro {
+  max-width: 60ch;
+}
+.ap-news-body {
+  overflow-wrap: anywhere;
+}

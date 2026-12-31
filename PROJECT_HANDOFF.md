@@ -78,6 +78,14 @@
 - **Checks (my runs):** `pnpm lint` ✓, `pnpm typecheck` ✓, `vitest run lib/landing/store-motion.test.ts components/landing/store-motion.test.tsx lib/design/tokens.test.ts` ✓. Layout + motion checked on a static HTML copy of the hero/tiles (real CSS files, local copies of the R2 pictures) in Chromium and WebKit, LTR + RTL, 360/390/768/1024/1280/1440px, reduced motion and the no-scroll-timeline fallback: no sideways overflow, no phone over the copy. **Not checked:** the Vercel preview (daily deployment limit hit), real fonts/real page.
 - **Next:** check the preview at 390px and 1440px (en + ur) when Vercel allows deployments again.
 
+## 2026-12-31 — Muse: Pakfon rebrand + SEO (owner approved "haan kar do")
+
+- Display brand Daam -> Pakfon everywhere user-visible (messages en/ur, wordmark `[ PAKFON ]`, titles `| Pakfon`, Pakfon Store, Pakfon Meter). Lowercase "daam"/"صحیح دام" kept where it means price. Internal identifiers unchanged (components/daam, DaamStore i18n namespace, daam-photos host, Supabase/R2/env names, routes).
+- SEO: `lib/brand.ts`, `lib/seo/metadata.ts` (`pageMetadata`: canonical + hreflang en/ur/x-default + OG/Twitter on pakfon.com) applied to home, /phones, /phones/[brand], /brands, /store (facet query = noindex), /store/brands, /listing/[slugId], /store/[slugId], /pta-guide, /about, /help. Root layout: metadataBase, applicationName, OG siteName/locale, Organization+WebSite JSON-LD (`organizationWebsiteJsonLd`, SearchAction /phones?q=). BreadcrumbList on listing + store product. `app/manifest.ts` Pakfon. `lib/site.ts` default origin https://pakfon.com. next.config: daam-marketplace.vercel.app + www.pakfon.com 308 -> pakfon.com; security headers (nosniff, referrer, frame, permissions).
+- Checks (my runs): typecheck ✓, vitest 959/959 ✓, eslint changed files ✓, `next build` ✓, prerendered /en + /ur + /en/phones head verified (Pakfon title, canonical pakfon.com, OG, Organization schema).
+- NOT deployed from Muse VM: no GitHub credential here (gh not logged in, push rejected), Vercel file-upload deploy blocked by 213MB repo / connector arg limits (missing_files). Commit is local in Muse clone; patch posted to QZM board topic `pakfon-seo` for Claude to apply on main + push (Vercel auto-deploys), then verify live + GSC re-request /en.
+- Open: Pakfon icon final choice (favicon/OG image still old/none), remaining pages canonical (terms/privacy/contact/for-shops/safety/shops/laptops/pc/cases), ItemList schema, image alt/sitemap, forum/news build.
+
 ## 2026-12-30 (11:00) — Claude (Opus 5.5): PC parts margin set by owner
 
 - Owner chose the "close to market" option with his own numbers: market price under Rs 1 lakh keeps the fixed tiers; Rs 1–3 lakh +13%; Rs 3–5 lakh +18%; above Rs 5 lakh +25% (rounded up to Rs 100). `data/pc-parts/config.json` `percent_tiers`; `scripts/price-watch/price_watch.py` `daam_price` (+ `test_price_watch.py`). Repriced offline: 145 of 315 items changed. The daily price watch keeps using it.
@@ -687,6 +695,7 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 **Open:** `/home/claude/scripts/wire_cutouts.py` regenerates `daam-card-cutouts.ts` from `/home/claude/r2/cut/done-*.json`; if it is rerun, the 11 `cases/leather` entries come back and the card-image remotePattern test will fail. Drop the leather rows from those JSON files (or filter `cases/` in the script) before rerunning. Case photos stay in R2 (`cases/`) unused.
 
 **Uncommitted work:** none. **Next:** coordinator merges `feat/remove-cases` and pushes.
+
 ## 2026-12-31 — agent-app-api (Claude Opus 5.5, cloud subagent): read-only JSON API for the Android app (branch `feat/app-api`, not pushed)
 
 **Changes (4 commits):** versioned GET routes under `app/api/app/v1/` for the Expo app (separate repo `/home/claude/daam-app`):

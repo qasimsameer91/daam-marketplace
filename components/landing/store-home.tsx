@@ -19,10 +19,10 @@ interface Props {
 }
 
 /**
- * Daam Store home, built for buying: the title with the row of models, the headline with phones
+ * Pakfon Store home, built for buying: the title with the row of models, the headline with phones
  * scattered round it (they glide in and drift away on scroll, store-motion-hero.tsx), the
  * brands, then the store's tiles and catalogue. No animation library or WebGL. The lineup and
- * "why Daam" picture sections sit under the catalogue and load only when the shopper scrolls
+ * "why Pakfon" picture sections sit under the catalogue and load only when the shopper scrolls
  * near them.
  */
 export async function StoreHome({ phones, brands, children }: Props) {

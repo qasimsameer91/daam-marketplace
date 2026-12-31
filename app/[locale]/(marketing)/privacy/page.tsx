@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/marketplace/legal-page";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages.privacy");
-  return { title: `${t("title")} | Daam` };
+  return { title: `${t("title")} | Pakfon` };
 }
 
 export default function PrivacyPage() {

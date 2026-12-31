@@ -102,7 +102,7 @@ export function HeroCarousel() {
               alt={s.alt}
               width={1440}
               height={720}
-              priority={i === 0}
+              loading="lazy"
               sizes="(min-width:1440px) 1440px, 100vw"
               className="browse-slide-photo block h-full w-full object-cover object-center"
             />

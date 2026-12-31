@@ -155,21 +155,21 @@ describe("PhoneDoctor (AI check off)", () => {
     expect(screen.getByText("From your own answers (no AI check)")).toBeInTheDocument();
     expect(screen.queryByText("Checked by AI from your photos")).toBeNull();
     expect(screen.getByText("−18%")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Sell it on Daam/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Sell it on Pakfon/ })).toHaveAttribute(
       "href",
       "/sell?model=galaxy-s23&storage=256",
     );
   });
 
-  it("says when Daam has no price for a model and offers selling instead", () => {
+  it("says when Pakfon has no price for a model and offers selling instead", () => {
     renderDoctor();
     fireEvent.change(screen.getByLabelText("Search your phone model"), {
       target: { value: "pixel" },
     });
     fireEvent.click(screen.getByRole("button", { name: /Pixel 7/ }));
-    expect(screen.getByText(/Daam doesn't have a price for this model yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Pakfon doesn't have a price for this model yet/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Next/ })).toBeDisabled();
-    expect(screen.getByRole("link", { name: "Sell it on Daam" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Sell it on Pakfon" })).toHaveAttribute(
       "href",
       "/sell?model=pixel-7",
     );

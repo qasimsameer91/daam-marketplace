@@ -18,7 +18,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/u/[username]">): Promise<Metadata> {
   const { username } = await params;
   const profile = findProfile(decodeURIComponent(username));
-  return profile ? { title: `${profile.displayName} | Daam` } : {};
+  return profile ? { title: `${profile.displayName} | Pakfon` } : {};
 }
 
 export default async function ProfilePage({ params }: PageProps<"/[locale]/u/[username]">) {

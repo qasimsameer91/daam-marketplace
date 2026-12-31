@@ -26,7 +26,7 @@ interface DaamMeterProps {
   className?: string;
 }
 
-/** The Daam Meter chip: is this price fair? Icon + label, never colour alone. */
+/** The Pakfon Meter chip: is this price fair? Icon + label, never colour alone. */
 export function DaamMeter({
   band,
   size = "sm",

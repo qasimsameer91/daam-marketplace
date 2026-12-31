@@ -8,7 +8,7 @@ const PROHIBITED = ["p1", "p2", "p3", "p4", "p5", "p6"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages.listingPolicy");
-  return { title: `${t("title")} | Daam`, description: t("intro") };
+  return { title: `${t("title")} | Pakfon`, description: t("intro") };
 }
 
 export default async function ListingPolicyPage() {

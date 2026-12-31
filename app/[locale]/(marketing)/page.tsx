@@ -11,7 +11,10 @@ import {
   Tag,
   Tags,
 } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/metadata";
+
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { MarketListingCard, type MarketCard } from "@/components/daam/market-listing-card";
 import { ApShell } from "@/components/landing/ap-shell";
@@ -30,9 +33,14 @@ const CITY_LABEL: Record<string, string> = {
   rawalpindi: "Rawalpindi",
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Metadata")]);
+  return pageMetadata({ locale, path: "/", title: t("title"), description: t("description") });
+}
+
 /**
  * Marketplace home in the landing page's flow: title and a row of doors, a full-bleed scene with
- * search, fresh listings in a band, the dark Three.js Phone Doctor scene, two scene cards, Daam's
+ * search, fresh listings in a band, the dark Three.js Phone Doctor scene, two scene cards, Pakfon's
  * own campaigns, brand tiles and a closing call. Every link and listing works as before.
  */
 export default async function HomePage() {
@@ -239,7 +247,7 @@ export default async function HomePage() {
           </ul>
         </section>
 
-        {/* DAAM'S OWN CAMPAIGNS (set in admin) */}
+        {/* PAKFON'S OWN CAMPAIGNS (set in admin) */}
         <section className="ap-wrap ap-campaign" aria-labelledby="ap-m-camp">
           <h2 id="ap-m-camp" className="ap-h2 ap-rise">
             {t("mCampaign")}
@@ -267,7 +275,7 @@ export default async function HomePage() {
                       <span className="ap-brand-img">
                         <CatalogImage
                           src={b.image}
-                          alt=""
+                          alt={`${b.name} mobile price in Pakistan`}
                           fill
                           sizes="120px"
                           className="object-contain"

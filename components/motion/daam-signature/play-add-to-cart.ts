@@ -99,7 +99,7 @@ function makeClone(photo: Element | null, start: Box): HTMLElement {
 }
 
 /**
- * The Daam add-to-cart signature. Call from the add-to-cart tap with the tapped button and the
+ * The Pakfon add-to-cart signature. Call from the add-to-cart tap with the tapped button and the
  * function that writes the cart. The cart is written first and always; the motion is decoration:
  *  1. the phone photo is copied, turns slightly and flies along a curve into the visible cart icon
  *  2. on landing the cart badge bounces (useCartBump) and a shine sweeps across the price tag

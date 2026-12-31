@@ -5,7 +5,7 @@ import { StoreComparePill } from "@/components/store/store-compare-pill";
 import { StoreFooter, StoreMobileNav, StoreTopBar } from "@/components/store/store-shell";
 import { brands, daamListings } from "@/lib/mock/marketplace";
 
-/** Daam Store: its own header, menu and bottom bar — none of the marketplace chrome. */
+/** Pakfon Store: its own header, menu and bottom bar — none of the marketplace chrome. */
 export default function StoreLayout({ children }: { children: ReactNode }) {
   const counts = new Map<string, number>();
   for (const l of daamListings) {

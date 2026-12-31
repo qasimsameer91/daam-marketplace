@@ -48,7 +48,7 @@ export function HeroPhone() {
         </div>
       </div>
       <div className="hero-stage-index">
-        <span /> DAAM / 01
+        <span /> PAKFON / 01
       </div>
     </div>
   );

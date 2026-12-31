@@ -28,7 +28,7 @@ export interface StoreCardItem {
 }
 
 /**
- * The Daam Store product card, shared by every section: photo, name, spec line, lime price,
+ * The Pakfon Store product card, shared by every section: photo, name, spec line, lime price,
  * Add to cart and Buy now. Out-of-stock items say so and can't be bought.
  */
 export function StoreProductCard({

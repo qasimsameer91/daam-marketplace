@@ -34,7 +34,8 @@ import {
   type MockListing,
 } from "@/lib/mock/marketplace";
 import { findProfile, findShop } from "@/lib/mock/people";
-import { productOfferJsonLd } from "@/lib/seo/json-ld";
+import { breadcrumbJsonLd, productOfferJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/site";
 import { LISTING_VIEW_BEACON_ENABLED } from "@/lib/stats/listing-beacon";
 import { Suspense } from "react";
@@ -60,15 +61,23 @@ function cityLabel(t: Awaited<ReturnType<typeof getTranslations<"Market">>>, lis
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/listing/[slugId]">): Promise<Metadata> {
-  const { slugId } = await params;
+  const [{ slugId }, locale] = await Promise.all([params, getLocale()]);
   const listing = findListingBySlugId(slugId);
   if (!listing) return {};
-  return {
-    title:
-      listing.comingSoon && listing.pricePkr === 0
-        ? `${listing.modelName} ${listing.variantLabel} | Daam`
-        : `${listing.modelName} ${listing.variantLabel} · ${formatPKR(listing.pricePkr)} | Daam`,
-  };
+  const title =
+    listing.comingSoon && listing.pricePkr === 0
+      ? `${listing.modelName} ${listing.variantLabel} | Pakfon`
+      : `${listing.modelName} ${listing.variantLabel} · ${formatPKR(listing.pricePkr)} | Pakfon`;
+  return pageMetadata({
+    locale,
+    path: listing.href,
+    title,
+    description:
+      locale === "ur"
+        ? `${listing.modelName} ${listing.variantLabel} پاکستان میں برائے فروخت — پی ٹی اے اسٹیٹس اور اصل حالت پاکفون پر دیکھیں۔`
+        : `${listing.modelName} ${listing.variantLabel} for sale in Pakistan — see PTA status and real condition on Pakfon.`,
+    image: listing.gallery?.[0] ?? listing.imageUrl ?? null,
+  });
 }
 
 export default async function ListingPage({ params }: PageProps<"/[locale]/listing/[slugId]">) {
@@ -76,7 +85,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   const listing = findListingBySlugId(slugId);
   const locale = await getLocale();
   if (!listing) {
-    // Old links to Daam Store phones now live under /store.
+    // Old links to Pakfon Store phones now live under /store.
     const storePhone = findStorePhone(slugId);
     if (storePhone) redirect({ href: storePhone.href, locale });
     notFound();
@@ -124,6 +133,14 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
       className={`ap ap-pdp ap-listing mx-auto w-full max-w-7xl px-4 pt-6 md:px-6 md:pb-16 lg:px-8 ${offersOn ? "pb-52" : "pb-36"}`}
     >
       {LISTING_VIEW_BEACON_ENABLED ? <ListingViewBeacon shortId={listing.shortId} /> : null}
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Pakfon", url: absoluteUrl(appLocale, "/") },
+          { name: market("allPhones"), url: absoluteUrl(appLocale, "/phones") },
+          { name: brandName, url: absoluteUrl(appLocale, `/phones/${listing.brand}`) },
+          { name: title, url: absoluteUrl(appLocale, listing.href) },
+        ])}
+      />
       <JsonLd
         data={productOfferJsonLd({
           name: `${listing.modelName} ${listing.variantLabel}`,

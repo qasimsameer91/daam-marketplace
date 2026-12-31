@@ -2,10 +2,14 @@ import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import { describe, expect, it } from "vitest";
 import nextConfig from "@/next.config";
 
-/** Where next.config's redirects send `path` (first match wins), or null when none match. */
+/**
+ * Where next.config's redirects send `path` on the canonical host (first match wins), or null when
+ * none match. Host-only rules (`has: host`, the old Vercel alias and www → pakfon.com) are skipped.
+ */
 async function redirectFor(path: string): Promise<{ to: string; permanent: boolean } | null> {
   const rules = (await nextConfig.redirects?.()) ?? [];
   for (const rule of rules) {
+    if (rule.has?.some((h) => h.type === "host")) continue;
     const params = getPathMatch(rule.source, { strict: true, removeUnnamedParams: true })(path);
     if (!params) continue;
     const to = rule.destination.replace(/:([a-zA-Z]+)/g, (_, k: string) => String(params[k]));
@@ -14,7 +18,7 @@ async function redirectFor(path: string): Promise<{ to: string; permanent: boole
   return null;
 }
 
-// Daam no longer sells phone cases (owner, 31 Dec 2026); the old case pages go to the store.
+// Pakfon no longer sells phone cases (owner, 31 Dec 2026); the old case pages go to the store.
 describe("old case page redirects", () => {
   it.each([
     ["/en/store/cases", "/en/store"],

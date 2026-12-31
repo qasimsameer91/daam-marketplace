@@ -1,6 +1,7 @@
 import { ExternalLink, MessageSquareText, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { NetworkLockBadge } from "@/components/daam/network-lock-badge";
 import { PtaBadge } from "@/components/daam/pta-badge";
 import { FaqList } from "@/components/marketplace/faq-list";
@@ -15,8 +16,13 @@ import { faqPageJsonLd } from "@/lib/seo/json-ld";
 const STEPS = [1, 2, 3, 4, 5] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Pages.ptaGuide");
-  return { title: `${t("title")} | Daam`, description: t("intro") };
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Pages.ptaGuide")]);
+  return pageMetadata({
+    locale,
+    path: "/pta-guide",
+    title: `${t("title")} | Pakfon`,
+    description: t("intro"),
+  });
 }
 
 export default async function PtaGuidePage() {

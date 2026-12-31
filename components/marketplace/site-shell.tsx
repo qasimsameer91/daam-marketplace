@@ -68,13 +68,20 @@ export function SiteHeader() {
         <div className="mx-auto flex min-h-14 max-w-[1380px] items-center gap-4 px-5 md:px-8 lg:px-10">
           <Link
             href="/"
-            aria-label={`DAAM ${t("home")}`}
+            aria-label={`PAKFON ${t("home")}`}
             dir="ltr"
-            className="inline-flex shrink-0 items-center gap-[2px] font-display text-[1.9rem] leading-none font-extrabold tracking-[-0.04em]"
+            className="inline-flex shrink-0 items-center gap-2 font-display text-lg leading-none font-extrabold tracking-[0.12em]"
           >
-            <span>[</span>
-            <span className="px-[2px] text-[0.5em] tracking-[0.12em]">DAAM</span>
-            <span>]</span>
+            {/* Approved Pakfon P symbol — do not redesign. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/pakfon-icon-192.png"
+              alt=""
+              width={36}
+              height={36}
+              className="size-9 rounded-[8px]"
+            />
+            <span>PAKFON</span>
           </Link>
           <nav
             aria-label={t("explore")}
@@ -269,11 +276,17 @@ export function SiteFooter() {
             <Link
               href="/"
               dir="ltr"
-              className="mk-foot-logo inline-flex items-center gap-[2px] font-display font-extrabold tracking-[-0.04em]"
+              className="mk-foot-logo inline-flex items-center gap-2 font-display text-lg font-extrabold tracking-[0.12em]"
             >
-              <span>[</span>
-              <span className="px-[2px] text-[0.5em] tracking-[0.12em]">DAAM</span>
-              <span>]</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/pakfon-icon-192.png"
+                alt=""
+                width={36}
+                height={36}
+                className="size-9 rounded-[8px]"
+              />
+              <span>PAKFON</span>
             </Link>
             <p className="mt-5 max-w-sm text-xl leading-relaxed tracking-tight">
               {r("footerTitle")}
@@ -334,7 +347,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
-          <span dir="ltr">[ DAAM ] · {r("madeForPakistan")}</span>
+          <span dir="ltr">PAKFON · {r("madeForPakistan")}</span>
           <span className="max-w-lg">{t("demo")}</span>
         </div>
       </div>

@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import { useDaamMotion } from "@/hooks/use-daam-motion";
 import { DaamMeter } from "./daam-meter";
 
-/** Daam Meter that pops when the band changes (sell wizard live price, plan §14). */
+/** Pakfon Meter that pops when the band changes (sell wizard live price, plan §14). */
 export function DaamMeterLive(props: ComponentProps<typeof DaamMeter>) {
   const { variants } = useDaamMotion();
   return (

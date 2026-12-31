@@ -15,7 +15,7 @@ import { findLaptop, laptopHref } from "@/lib/store/laptops";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SectionCompare");
-  return { title: `${t("titleLaptops")} | Daam Store`, robots: { index: false, follow: false } };
+  return { title: `${t("titleLaptops")} | Pakfon Store`, robots: { index: false, follow: false } };
 }
 
 export default async function LaptopComparePage({

@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { DaamSignatureLoader } from "@/components/motion/daam-signature/daam-signature-mark";
 import { StoreCardSkeleton } from "@/components/store/store-card-skeleton";
 
-/** Store loading: the looping Daam signature mark over the card skeletons. */
+/** Store loading: the looping Pakfon signature mark over the card skeletons. */
 export default function StoreLoading() {
   const t = useTranslations("Common");
   return (

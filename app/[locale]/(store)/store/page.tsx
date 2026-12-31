@@ -1,6 +1,8 @@
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/metadata";
+
 import { CatalogImage } from "@/components/daam/catalog-image";
 import { DaamStore, type StorePhone } from "@/components/daam/daam-store";
 import { StoreHome } from "@/components/landing/store-home";
@@ -15,9 +17,25 @@ import { getTrendingSlugs } from "@/lib/store/trending";
 import { storeFacets } from "@/lib/store/facets";
 import { activeFilterCount, parseFilters, parseSort } from "@/lib/store/filters";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("DaamStore");
-  return { title: `${t("storeName")} · ${t("title")} | Daam` };
+export async function generateMetadata({
+  searchParams,
+}: PageProps<"/[locale]/store">): Promise<Metadata> {
+  const [locale, t, sp] = await Promise.all([
+    getLocale(),
+    getTranslations("DaamStore"),
+    searchParams,
+  ]);
+  const faceted = Object.keys(sp ?? {}).length > 0;
+  return pageMetadata({
+    locale,
+    path: "/store",
+    title: `${t("storeName")} · ${t("title")} | Pakfon`,
+    description:
+      locale === "ur"
+        ? "پاکفون اسٹور: پاکستان میں نئے سیل بند موبائل، پی ٹی اے منظور شدہ، روپے میں قیمت کے ساتھ۔"
+        : "Pakfon Store: new sealed mobiles in Pakistan, PTA approved, with prices in Rs.",
+    noindex: faceted,
+  });
 }
 
 export default async function StoreHomePage({ searchParams }: PageProps<"/[locale]/store">) {

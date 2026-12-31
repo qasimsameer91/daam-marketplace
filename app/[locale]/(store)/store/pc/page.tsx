@@ -29,7 +29,7 @@ import { cardImage } from "@/lib/store/card-image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("StorePc");
-  return { title: `${t("title")} | Daam Store`, description: t("intro") };
+  return { title: `${t("title")} | Pakfon Store`, description: t("intro") };
 }
 
 export default async function PcPartsPage({ searchParams }: PageProps<"/[locale]/store/pc">) {

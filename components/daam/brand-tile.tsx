@@ -47,7 +47,7 @@ export function BrandTile({
       className={cn(
         "group relative flex min-h-36 flex-col items-start justify-between gap-2 overflow-hidden rounded-card border border-border/60 p-5 text-start outline-none",
         identity.color,
-        // Lift on mouse/trackpad hover: "Daam browse motion" in globals.css.
+        // Lift on mouse/trackpad hover: "Pakfon browse motion" in globals.css.
         "browse-lift hover:shadow-lift focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
@@ -57,7 +57,7 @@ export function BrandTile({
           <span className="relative block h-8 w-20">
             <Image
               src={logoUrl}
-              alt=""
+              alt={`${name} logo`}
               fill
               sizes="80px"
               className="object-contain object-left rtl:object-right"

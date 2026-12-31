@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "items": [
   {
    "slug": "sapphire-pulse-amd-radeon-rx-6400",
@@ -4238,7 +4238,7 @@
      "DIMM (desktop)"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 15499,
    "offers": [
     {
@@ -7097,7 +7097,7 @@
    "brand": "MSI",
    "category": "motherboard",
    "series": null,
-   "price": 107999,
+   "price": 109300,
    "specs": [
     [
      "socket",
@@ -7121,7 +7121,7 @@
     ]
    ],
    "available": true,
-   "market_price": 96999,
+   "market_price": 98300,
    "offers": [
     {
      "shop": "RB Tech & Games",
@@ -8943,7 +8943,7 @@
    "brand": "Lian Li",
    "category": "psu",
    "series": null,
-   "price": 50000,
+   "price": 51000,
    "specs": [
     [
      "wattage",
@@ -8967,7 +8967,7 @@
     ]
    ],
    "available": true,
-   "market_price": 45000,
+   "market_price": 46000,
    "offers": [
     {
      "shop": "Czone",

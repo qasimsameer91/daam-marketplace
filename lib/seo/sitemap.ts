@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/lib/i18n/routing";
 import { DAAM_LAPTOPS } from "@/lib/mock/daam-laptops";
 import { DAAM_PC_PARTS } from "@/lib/mock/daam-pc-parts";
-import { daamListings } from "@/lib/mock/marketplace";
+import { brands, daamListings } from "@/lib/mock/marketplace";
 import { laptopHref } from "@/lib/store/laptops";
 import { partHref } from "@/lib/store/pc-parts";
 import { absoluteUrl } from "@/lib/site";
@@ -27,8 +27,9 @@ export const CATALOGUE_UPDATED = {
 const STATIC_PAGES: { path: string; priority: number; changeFrequency: ChangeFrequency }[] = [
   { path: "/", priority: 1, changeFrequency: "daily" },
   { path: "/phones", priority: 0.8, changeFrequency: "daily" },
+  { path: "/brands", priority: 0.7, changeFrequency: "weekly" },
   { path: "/phone-doctor", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/pta-guide", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/pta-guide", priority: 0.8, changeFrequency: "monthly" },
   { path: "/safety", priority: 0.5, changeFrequency: "monthly" },
   { path: "/for-shops", priority: 0.5, changeFrequency: "monthly" },
   { path: "/about", priority: 0.4, changeFrequency: "monthly" },
@@ -41,6 +42,8 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: ChangeFre
 /** One locale-free page of the site, before it is expanded into one entry per locale. */
 export type SitemapPage = {
   path: string;
+  /** Absolute image URLs for image search (one hero image per product page). */
+  images?: string[];
   lastModified?: string;
   changeFrequency: ChangeFrequency;
   priority: number;
@@ -80,6 +83,7 @@ export function storePages(): SitemapPage[] {
       lastModified: CATALOGUE_UPDATED.phones,
       changeFrequency: "weekly",
       priority: phone.unavailable ? 0.3 : 0.7,
+      ...(phone.imageUrl ? { images: [phone.imageUrl] } : {}),
     });
   }
   for (const laptop of DAAM_LAPTOPS) {
@@ -105,7 +109,14 @@ export function storePages(): SitemapPage[] {
 export function sitemapPages(): SitemapPage[] {
   const seen = new Set<string>();
   const out: SitemapPage[] = [];
-  for (const page of [...STATIC_PAGES, ...storePages()]) {
+  const brandPages: SitemapPage[] = brands
+    .filter((b) => b.slug !== "other")
+    .map((b) => ({
+      path: `/phones/${b.slug}`,
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    }));
+  for (const page of [...STATIC_PAGES, ...brandPages, ...storePages()]) {
     if (seen.has(page.path)) continue;
     seen.add(page.path);
     out.push(page);
@@ -126,6 +137,7 @@ export function buildSitemap(): MetadataRoute.Sitemap {
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       alternates: { languages },
+      ...(page.images?.length ? { images: page.images } : {}),
     }));
   });
 }

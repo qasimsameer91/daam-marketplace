@@ -4,7 +4,7 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 /**
- * Daam buttons (plan §13.4): primary = lime with ink text, secondary = ink, ghost, outline, destructive.
+ * Pakfon buttons (plan §13.4): primary = lime with ink text, secondary = ink, ghost, outline, destructive.
  * Default height is 44px (thumb-friendly tap target). Press feedback is a transform only.
  */
 const buttonVariants = cva(

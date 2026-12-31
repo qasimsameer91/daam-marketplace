@@ -16,7 +16,7 @@ interface PtaSectionProps {
 }
 
 /**
- * PTA & network block on the listing page: combined badge, "Seller says" / "Checked by Daam",
+ * PTA & network block on the listing page: combined badge, "Seller says" / "Checked by Pakfon",
  * and a native disclosure with the explainer copy (works without JavaScript).
  */
 export function PtaSection({

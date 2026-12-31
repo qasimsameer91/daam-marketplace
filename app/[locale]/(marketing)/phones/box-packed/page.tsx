@@ -12,7 +12,7 @@ import { ApShell } from "@/components/landing/ap-shell";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DaamStore");
-  return { title: `${t("title")} | Daam` };
+  return { title: `${t("title")} | Pakfon` };
 }
 
 export default async function BoxPackedPage({
@@ -20,7 +20,7 @@ export default async function BoxPackedPage({
 }: PageProps<"/[locale]/phones/box-packed">) {
   const { source } = await searchParams;
   const active: "daam" | "sellers" = source === "sellers" ? "sellers" : "daam";
-  // New mobiles live in the Daam Store; this page keeps only sellers' box-packed listings.
+  // New mobiles live in the Pakfon Store; this page keeps only sellers' box-packed listings.
   if (active === "daam") redirect({ href: "/store", locale: await getLocale() });
   const [t, market, store, trending] = await Promise.all([
     getTranslations("BoxPacked"),
@@ -29,7 +29,7 @@ export default async function BoxPackedPage({
     getTrendingSlugs(),
   ]);
 
-  // From Daam = Daam's own sealed catalogue (secure store); From sellers = box-packed listings.
+  // From Pakfon = Pakfon's own sealed catalogue (secure store); From sellers = box-packed listings.
   const fromSellers = listings.filter((l) => l.box && l.condition === "like_new" && !l.soldByDaam);
 
   const storePhones: StorePhone[] = daamListings.map((l) => ({
@@ -57,7 +57,7 @@ export default async function BoxPackedPage({
   return (
     <ApShell className="ap-boxpacked">
       <main className="ap-wrap ap-store-list">
-        {/* TABS: Daam store vs seller listings */}
+        {/* TABS: Pakfon store vs seller listings */}
         <div className="ap-seg mb-10">
           {tabs.map((tab) => (
             <Link

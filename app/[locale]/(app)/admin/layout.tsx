@@ -10,7 +10,7 @@ import { redirect } from "@/lib/i18n/navigation";
 /**
  * Staff-only. `proxy.ts` already blocks non-staff requests; this repeats the check where the
  * console renders, so nothing from the admin tree is sent unless the signed-in user is the claimed
- * Daam admin or the database says they are a moderator, admin or super admin.
+ * Pakfon admin or the database says they are a moderator, admin or super admin.
  */
 async function AdminGate({ children }: { children: ReactNode }) {
   const access = await getStaffAccess();

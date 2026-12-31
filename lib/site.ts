@@ -1,6 +1,6 @@
 /** Public site origin for canonical URLs and JSON-LD (no trailing slash). */
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://pakfon.com").replace(/\/+$/, "");
 }
 
 /** Absolute URL for a locale-prefixed path, e.g. absoluteUrl("en", "/listing/x"). */

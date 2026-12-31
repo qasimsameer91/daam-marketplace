@@ -3,7 +3,7 @@ import { DaamSignatureMark } from "@/components/motion/daam-signature/daam-signa
 import { Skeleton } from "@/components/ui/skeleton";
 
 /**
- * Product page placeholder: the looping Daam signature mark, then the gallery on one side and the
+ * Product page placeholder: the looping Pakfon signature mark, then the gallery on one side and the
  * buy panel on the other (shimmer).
  */
 export default function StoreProductLoading() {

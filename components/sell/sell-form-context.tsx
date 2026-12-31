@@ -11,7 +11,7 @@ export interface SellData {
   catalog: SellCatalog;
   /** content_blocks copy for PTA status / network lock explainers. */
   copy: Record<string, string>;
-  /** Mock Daam Meter ranges by model slug (Phase 7 computes these live). */
+  /** Mock Pakfon Meter ranges by model slug (Phase 7 computes these live). */
   daamRanges: Record<string, DaamRange>;
 }
 

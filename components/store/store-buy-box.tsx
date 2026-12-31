@@ -10,8 +10,8 @@ import { addToCart, type CartItem } from "@/lib/store/cart";
 import { cn } from "@/lib/utils";
 
 /**
- * Buy / Add-to-cart for one Daam Store phone. Buy now adds it and opens checkout (no flight:
- * the page changes straight away). Add to cart plays the Daam signature; the product page wraps
+ * Buy / Add-to-cart for one Pakfon Store phone. Buy now adds it and opens checkout (no flight:
+ * the page changes straight away). Add to cart plays the Pakfon signature; the product page wraps
  * the gallery and this box in `data-signature-card`.
  */
 export function StoreBuyBox({
@@ -82,7 +82,7 @@ export function StoreBuyBox({
         <button
           type="button"
           onClick={(e) =>
-            // Daam signature: the gallery photo flies into the cart, the price shines.
+            // Pakfon signature: the gallery photo flies into the cart, the price shines.
             signature(e.currentTarget, () => {
               addToCart(item);
               toast.success(t("addedToCart"));

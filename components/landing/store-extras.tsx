@@ -32,7 +32,7 @@ export interface StoreExtrasProps {
 
 /**
  * The store home's picture sections, shown under the catalogue and loaded only when the shopper
- * scrolls near them (store-extras-lazy.tsx): the five-phone lineup and the "why Daam" tabs.
+ * scrolls near them (store-extras-lazy.tsx): the five-phone lineup and the "why Pakfon" tabs.
  * No animation library: plain markup, with a CSS fade that stops for reduced motion.
  */
 export default function StoreExtras({ lineup, highlights, scenes, text }: StoreExtrasProps) {

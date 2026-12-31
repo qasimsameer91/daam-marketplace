@@ -26,15 +26,15 @@ interface Props {
   phones: LandingPhone[];
   stats: { inStock: number; brands: number };
   brands: { slug: string; name: string; image?: string }[];
-  /** Muse's full-bleed scenes for the four "why Daam" tabs, in tab order. */
+  /** Muse's full-bleed scenes for the four "why Pakfon" tabs, in tab order. */
   highlightImages?: string[];
 }
 
 /**
- * Daam landing page in Apple's flow: a quiet nav and ribbon, a big title with the row of models,
+ * Pakfon landing page in Apple's flow: a quiet nav and ribbon, a big title with the row of models,
  * a hero card with floating 3D phones, the lineup cards, a dark flagship scene lit by a Three.js
- * beam, the "why Daam" highlights, brands and a closing call. Buttons stay in Daam's own colours.
- * The Daam Store home has its own lighter page (store-home.tsx) without the scenes.
+ * beam, the "why Pakfon" highlights, brands and a closing call. Buttons stay in Pakfon's own colours.
+ * The Pakfon Store home has its own lighter page (store-home.tsx) without the scenes.
  */
 export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
   const shopHref = "/store";
@@ -82,7 +82,7 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
       <nav className="ap-nav" aria-label={t("navLabel")}>
         <div className="ap-wrap ap-nav-in">
           <Link href="/" prefetch={false} className="ap-logo">
-            [ DAAM ]
+            [ PAKFON ]
           </Link>
           <div className="ap-nav-links">
             <Link href="/store" prefetch={false}>
@@ -366,7 +366,7 @@ export function DaamLanding({ phones, stats, brands, highlightImages }: Props) {
 
       <footer className="ap-foot">
         <div className="ap-wrap ap-foot-in">
-          <span>[ DAAM ] · {t("footer")}</span>
+          <span>[ PAKFON ] · {t("footer")}</span>
           <Link href="/" prefetch={false}>
             {t("footerLink")}
           </Link>

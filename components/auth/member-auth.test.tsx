@@ -90,7 +90,7 @@ afterEach(cleanup);
 describe("MemberAuth", () => {
   it("offers Google, email + password and an email code — no phone field", () => {
     renderAuth();
-    expect(screen.getByRole("heading", { name: "Sign in to Daam" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sign in to Pakfon" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
     expect(screen.getByLabelText("Email")).toHaveAttribute("autocomplete", "email");
     expect(screen.getByLabelText("Password")).toHaveAttribute("type", "password");
@@ -153,7 +153,7 @@ describe("MemberAuth", () => {
       data: { status: "check_email" },
     });
     renderAuth("signup");
-    expect(screen.getByRole("heading", { name: "Create your Daam account" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Create your Pakfon account" })).toBeInTheDocument();
     expect(screen.getByLabelText("Password")).toHaveAttribute("autocomplete", "new-password");
     type("Email", "new@example.test");
     type("Password", "long-enough");
@@ -219,7 +219,7 @@ describe("MemberAuth", () => {
     expect(screen.queryByRole("button", { name: "Continue with Google" })).not.toBeInTheDocument();
     type("Email", "a@example.test");
     fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
-    expect(await screen.findByText(/If there's a Daam account for/)).toBeInTheDocument();
+    expect(await screen.findByText(/If there's a Pakfon account for/)).toBeInTheDocument();
     expect(actions.requestMemberPasswordReset).toHaveBeenCalledWith({
       email: "a@example.test",
       locale: "en",
@@ -235,7 +235,7 @@ describe("MemberAuth", () => {
   it("asks a new member for name + city, pre-filled from Google", async () => {
     session = { ...signedIn, displayName: "", suggestedName: "Ayesha Khan", needsOnboarding: true };
     renderAuth();
-    expect(screen.getByRole("heading", { name: "Welcome to Daam" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Welcome to Pakfon" })).toBeInTheDocument();
     await act(async () => {});
     expect(screen.getByLabelText("Your name")).toHaveValue("Ayesha Khan");
   });

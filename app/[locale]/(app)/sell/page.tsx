@@ -16,7 +16,7 @@ import { mockDaamRanges } from "@/lib/mock/marketplace";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Sell");
-  return { title: `${t("title")} | Daam`, robots: { index: false } };
+  return { title: `${t("title")} | Pakfon`, robots: { index: false } };
 }
 
 export default async function SellPage() {

@@ -12,7 +12,7 @@ import { duration, ease, staggerDelay } from "@/lib/motion";
 
 const BANDS = DAAM_BANDS.filter((b) => b !== "unknown");
 
-/** Card reveal stagger (max 8 × 30ms), the publish "stamp", and the live Daam Meter. */
+/** Card reveal stagger (max 8 × 30ms), the publish "stamp", and the live Pakfon Meter. */
 export function MotionDemo() {
   const t = useTranslations("DevDesign.motion");
   const { reduced, variants } = useDaamMotion();

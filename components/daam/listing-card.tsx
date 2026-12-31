@@ -34,7 +34,7 @@ export interface ListingCardData {
   isFavorited?: boolean;
   /** Discontinued / out-of-stock: shown with a "Not available" tag and dimmed. */
   unavailable?: boolean;
-  /** Daam's own box-packed stock — no chat/bid social proof shown. */
+  /** Pakfon's own box-packed stock — no chat/bid social proof shown. */
   soldByDaam?: boolean;
 }
 
@@ -82,7 +82,7 @@ export function ListingCard({
       style={style}
       className={cn(
         "mk-card group relative flex flex-col bg-white",
-        // Lift + slow photo zoom on mouse/trackpad hover: "Daam browse motion" in globals.css.
+        // Lift + slow photo zoom on mouse/trackpad hover: "Pakfon browse motion" in globals.css.
         "browse-lift hover:shadow-lift reduced-motion:hover:shadow-none",
         listing.unavailable && "opacity-70",
         className,

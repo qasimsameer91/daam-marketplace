@@ -9,7 +9,7 @@ import { brands, daamListings } from "@/lib/mock/marketplace";
  */
 export const RENDER_BASE = "https://daam-photos.qzm-daam.workers.dev/landing-3d/";
 /** Which Muse renders exist per phone: "full" = 3/4 front, 3/4 back, side, lineup and pair; "card" = lineup and pair only. */
-/** Muse's brand tiles (800x800, transparent), one per Daam Store brand. */
+/** Muse's brand tiles (800x800, transparent), one per Pakfon Store brand. */
 const BRAND_TILES = new Set([
   "apple",
   "asus",
@@ -75,7 +75,7 @@ function shortName(model: string, brand?: string): string {
   return s.replace(/^xiaomi\s+(?=redmi|poco)/i, "").replace(/\biphone\b/i, "iPhone");
 }
 
-/** Five Daam Store phones across budgets, with their studio photos as they are. */
+/** Five Pakfon Store phones across budgets, with their studio photos as they are. */
 const FEATURED = [
   /galaxy s24 ultra/i,
   /iphone 17 pro max/i,
@@ -84,12 +84,12 @@ const FEATURED = [
   /infinix note 60/i,
 ];
 
-/** Muse's four "why Daam" scenes (1600x1000, full-bleed). */
+/** Muse's four "why Pakfon" scenes (1600x1000, full-bleed). */
 const HIGHLIGHT_IMAGES = ["sealed", "pta", "price", "backed"].map(
   (n) => `${RENDER_BASE}highlights/${n}.png`,
 );
 
-/** Everything the Apple-style landing needs, shared by /landing and the Daam Store home. */
+/** Everything the Apple-style landing needs, shared by /landing and the Pakfon Store home. */
 export function getLandingProps() {
   const stocked = daamListings.filter(
     (l) => !l.unavailable && !l.comingSoon && l.pricePkr > 0 && (l.gallery?.length ?? 0) >= 2,

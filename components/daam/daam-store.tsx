@@ -32,7 +32,7 @@ import {
   type StoreSort,
 } from "@/lib/store/filters";
 
-/** Serializable shape the server page passes down. No seller/contact data on Daam stock. */
+/** Serializable shape the server page passes down. No seller/contact data on Pakfon stock. */
 export interface StorePhone {
   id: string;
   /** Stable store slug (used by the view counter). */
@@ -70,7 +70,7 @@ interface DaamStoreProps {
 
 const PAGE = 24;
 /**
- * Daam's own "New mobiles" store — a secure, buy-direct experience (no chat, no bidding).
+ * Pakfon's own "New mobiles" store — a secure, buy-direct experience (no chat, no bidding).
  * Search, brand categories, a hot strip, then a Buy / Add-to-cart grid.
  */
 export function DaamStore({
@@ -165,7 +165,7 @@ export function DaamStore({
     if (!silent) toast.success(t("addedToCart"));
   }
 
-  // Add-to-cart tap: the Daam signature (photo flies into the cart, price shines, soft tick).
+  // Add-to-cart tap: the Pakfon signature (photo flies into the cart, price shines, soft tick).
   function addWithSignature(p: StorePhone, button: HTMLElement) {
     signature(button, () => addToCart(p));
   }

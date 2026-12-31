@@ -5,7 +5,7 @@ import { getLandingProps } from "@/lib/landing/data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Landing");
-  return { title: `${t("metaTitle")} | Daam`, description: t("metaDescription") };
+  return { title: `${t("metaTitle")} | Pakfon`, description: t("metaDescription") };
 }
 
 export default function LandingPage() {

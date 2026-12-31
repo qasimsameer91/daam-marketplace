@@ -4,6 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 export const STORAGE_KEYS = {
   favourites: "daam.favourites.v1",
   locale: "daam.locale.v1",
+  cart: "pakfon.cart.v1",
 } as const;
 
 export async function readJSON<T>(key: string, fallback: T): Promise<T> {

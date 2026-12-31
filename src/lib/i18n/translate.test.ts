@@ -63,3 +63,21 @@ describe("translate", () => {
     expect(interpolate("{a} and {b}", { a: 1 })).toBe("1 and {b}");
   });
 });
+
+describe("ICU plurals (website copy)", () => {
+  it("picks =0 / one / other and formats #", () => {
+    const tpl = "{count, plural, =0 {No phones} one {Show # phone} other {Show # phones}}";
+    expect(interpolate(tpl, { count: 0 })).toBe("No phones");
+    expect(interpolate(tpl, { count: 1 })).toBe("Show 1 phone");
+    expect(interpolate(tpl, { count: 1704 })).toBe("Show 1,704 phones");
+  });
+  it("keeps text around the plural and other placeholders", () => {
+    expect(interpolate("Cart, {count, plural, =0 {empty} other {# items}} for {name}", { count: 3, name: "A" })).toBe(
+      "Cart, 3 items for A",
+    );
+  });
+  it("reads the website copy under w.*", () => {
+    expect(translate("en", "w.DaamStore.inStockCount", { count: 454 })).toBe("454 phones in stock");
+    expect(translate("en", "w.Landing.title")).toBe("Pakfon Store");
+  });
+});

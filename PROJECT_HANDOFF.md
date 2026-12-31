@@ -1,5 +1,11 @@
 # Daam project handoff
 
+## 2026-12-31 (night, in progress) — Claude (Opus 5.5, subagent "go-live"): real listings, chat, admin (branch `feat/go-live`)
+
+- **Where I stopped:** commits a–d done (DB migrations as files, real listings on browse/home, sell phone rule, real chat, real admin). Working on (e): preview/"not live" wording only where the page is now real (footer status, dashboard notice, login perk, real-listing report dialog). Then full checks (lint, typecheck, vitest, `next build --webpack`, headless smoke 360/1440 en/ur, demo mode unchanged) and the final handoff entry.
+- **Owner must approve before anything works live:** 3 migrations in `supabase/migrations/20261231120000_*`, `…121000_real_messaging.sql`, `…122000_admin_review_actions.sql` (NOT applied). Without them nobody has a profile (prod: 0 profiles, 1 auth user), so chat/report/post and admin actions fail closed with honest messages.
+- **Next step for whoever continues:** finish (e), run the checks listed above, write the final entry here. Local DB test harness: `/home/claude/r2/golive-db/reset.sh <repo>` (Postgres 16 on /tmp/pggolive:55433), then `psql … -f supabase/tests/<file>.sql`.
+
 ## 2026-12-31 (evening) — Claude (Opus 5.5, subagent "agent-news"): Guides & News, static content (branch `feat/news-guides`, not pushed)
 
 - **Owner approved:** Guides & News as static files, no database, no forum. Continued a stopped earlier attempt (its commits kept: content import + review, front-matter parser, safe markdown subset renderer, loader, Article JSON-LD, RSS, pages, sitemap, nav).

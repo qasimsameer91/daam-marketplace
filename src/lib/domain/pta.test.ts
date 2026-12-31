@@ -46,7 +46,7 @@ describe("PTA labels", () => {
 
   it("labels the source: 'Seller says' unless Daam checked it", () => {
     expect(translate("en", ptaCheckLabelKey("seller_says"))).toBe("Seller says");
-    expect(translate("en", ptaCheckLabelKey("daam_checked"))).toBe("Checked by Daam");
+    expect(translate("en", ptaCheckLabelKey("daam_checked"))).toBe("Checked by Pakfon");
   });
 
   it("CPID, JV and approval are never conflated", () => {

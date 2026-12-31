@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Daam",
-    "slug": "daam",
-    "scheme": "daam",
+    "name": "Pakfon",
+    "slug": "pakfon",
+    "scheme": "pakfon",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,10 +10,10 @@
     "backgroundColor": "#FFFFFF",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "pk.daam.app"
+      "bundleIdentifier": "com.pakfon.app"
     },
     "android": {
-      "package": "pk.daam.app",
+      "package": "com.pakfon.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#1D1D1F",

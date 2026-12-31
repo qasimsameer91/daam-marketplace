@@ -13,7 +13,7 @@ the Daam website instead), push notifications ("Price alerts — coming soon").
 
 | Package id | App name | Version |
 | --- | --- | --- |
-| `pk.daam.app` (placeholder: change in `app.json` **before** the first Play upload, it can never change after) | Daam | 1.0.0 |
+| `com.pakfon.app` (can never change after the first Play upload) | Pakfon | 1.0.0 |
 
 ---
 

@@ -1,15 +1,15 @@
 {
   "app": {
-    "name": "Daam",
+    "name": "Pakfon",
     "tagline": "Sahi phone. Sahi daam.",
-    "sampleData": "Sample data · live prices on the Daam website",
+    "sampleData": "Sample data · live prices on the Pakfon website",
     "retry": "Try again",
     "back": "Back",
     "close": "Close",
     "seeAll": "See all",
     "loadMore": "Load more",
     "loading": "Loading",
-    "openWebsite": "Open on daam website"
+    "openWebsite": "Open on Pakfon website"
   },
   "tabs": {
     "home": "Home",
@@ -20,8 +20,8 @@
   },
   "home": {
     "searchPlaceholder": "Search iPhone 15, Galaxy S24, Redmi…",
-    "storeTitle": "From Daam Store",
-    "storeSub": "Box packed, PTA approved, sold by Daam",
+    "storeTitle": "From Pakfon Store",
+    "storeSub": "Box packed, PTA approved, sold by Pakfon",
     "marketTitle": "Marketplace",
     "marketSub": "Used phones from shops and people near you",
     "brandsTitle": "Shop by brand",
@@ -29,7 +29,7 @@
     "pcTitle": "PC parts"
   },
   "store": {
-    "title": "Daam Store",
+    "title": "Pakfon Store",
     "sections": {
       "phones": "Phones",
       "laptops": "Laptops",
@@ -44,13 +44,13 @@
     "boxPackedNew": "Box packed · Brand new",
     "hlSealed": "Sealed box, never opened",
     "hlPta": "PTA approved stock",
-    "hlSoldByDaam": "Sold and shipped by Daam",
-    "buyOnWeb": "Buy on daam website",
-    "buyNote": "Checkout is on the Daam website for now.",
+    "hlSoldByDaam": "Sold and shipped by Pakfon",
+    "buyOnWeb": "Buy on Pakfon website",
+    "buyNote": "Checkout is on the Pakfon website for now.",
     "colors": "Colours",
     "variants": "Variants",
     "specsTitle": "Specifications",
-    "noSpecs": "Full specifications are on the Daam website.",
+    "noSpecs": "Full specifications are on the Pakfon website.",
     "categories": {
       "gpu": "Graphics cards",
       "cpu": "Processors",
@@ -92,8 +92,8 @@
     "title": "Marketplace",
     "results": "{count} listings",
     "demo": "Demo listing",
-    "contactOnWeb": "Contact on daam website",
-    "contactNote": "To protect sellers, phone numbers are shown only on the Daam website after you sign in.",
+    "contactOnWeb": "Contact on Pakfon website",
+    "contactNote": "To protect sellers, phone numbers are shown only on the Pakfon website after you sign in.",
     "sellerShop": "Verified shop",
     "sellerId": "ID checked seller",
     "sellerIndividual": "Individual seller",
@@ -128,7 +128,7 @@
   "search": {
     "title": "Search",
     "placeholder": "Search phones, brands, models",
-    "store": "Daam Store",
+    "store": "Pakfon Store",
     "listings": "Marketplace",
     "brands": "Brands",
     "noResults": "No results for “{query}”",
@@ -145,7 +145,7 @@
     "browse": "Browse the store",
     "remove": "Remove from saved",
     "count": "{count} saved",
-    "deviceOnly": "Saved on this device. Syncing with your Daam account comes later."
+    "deviceOnly": "Saved on this device. Syncing with your Pakfon account comes later."
   },
   "account": {
     "title": "Account",
@@ -166,7 +166,7 @@
       "email": "Enter a valid email address.",
       "code": "Enter the code from the email.",
       "failed": "That didn't work. Check the code and try again.",
-      "network": "Can't reach Daam right now. Check your internet and try again."
+      "network": "Can't reach Pakfon right now. Check your internet and try again."
     },
     "settings": "Settings",
     "favouritesNote": "Saved phones stay on this device."
@@ -177,15 +177,15 @@
     "english": "English",
     "urdu": "اردو (Urdu)",
     "restartTitle": "Restart to finish",
-    "restartBody": "Close and reopen Daam to switch the layout direction.",
+    "restartBody": "Close and reopen Pakfon to switch the layout direction.",
     "priceAlerts": "Price alerts",
     "comingSoon": "Coming soon",
-    "about": "About Daam",
-    "aboutBody": "Daam is Pakistan's marketplace for used, refurbished and new phones, plus the Daam Store.",
+    "about": "About Pakfon",
+    "aboutBody": "Pakfon is Pakistan's marketplace for used, refurbished and new phones, plus the Pakfon Store.",
     "version": "Version {version}",
     "privacy": "Privacy policy",
     "deleteAccount": "Delete account",
-    "website": "Daam website"
+    "website": "Pakfon website"
   },
   "states": {
     "errorTitle": "Something went wrong",
@@ -217,8 +217,8 @@
     },
     "check": {
       "sellerSays": "Seller says",
-      "daamChecked": "Checked by Daam",
-      "daamCheckedOn": "PTA status checked by Daam on {date}"
+      "daamChecked": "Checked by Pakfon",
+      "daamCheckedOn": "PTA status checked by Pakfon on {date}"
     }
   },
   "condition": {

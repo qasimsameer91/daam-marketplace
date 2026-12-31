@@ -186,7 +186,7 @@ export const shops: MockShop[] = [
     ratingAvg: 0,
     ratingCount: 0,
     memberSince: "2026-10-25T00:00:00Z",
-    description: "New shop on Daam. Budget and mid-range phones for everyday use.",
+    description: "New shop on Pakfon. Budget and mid-range phones for everyday use.",
     hours: [{ days: ["mon", "tue", "wed", "thu", "fri", "sat"], open: "12:00", close: "21:00" }],
   },
 ];

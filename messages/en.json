@@ -3125,7 +3125,7 @@
       "part_brand_required": "Enter the brand",
       "part_model_required": "Enter the model",
       "part_text_max": "That's too long",
-      "accessory_not_allowed": "Accessories like earbuds, chargers, cables, cases, covers and power banks can't be listed on Daam. Only PC parts and phones.",
+      "accessory_not_allowed": "Accessories like earbuds, chargers, cables, cases, covers and power banks can't be listed on Pakfon. Only PC parts and phones.",
       "part_condition_required": "Choose the condition",
       "mining_required": "Say whether it was used for mining",
       "sealed_cannot_be_mined": "A sealed part can't have been used for mining. Choose another condition, or answer No.",
@@ -3185,7 +3185,7 @@
       "emptyBody": "Try fewer filters, or check back soon.",
       "clear": "Clear filters",
       "sell": "Sell a PC part",
-      "store": "Want a new part at a Daam price? Shop PC parts",
+      "store": "Want a new part at a Pakfon price? Shop PC parts",
       "loading": "Loading parts",
       "errorTitle": "Parts couldn't load",
       "errorBody": "Something went wrong on our side. Please try again.",
@@ -3193,9 +3193,9 @@
     }
   },
   "StoreMotion": {
-    "whyAltSealed": "A sealed white phone box with a lime Daam seal on its corner.",
+    "whyAltSealed": "A sealed white phone box with a lime seal on its corner.",
     "whyAltPta": "A phone standing upright under full 5G signal bars.",
     "whyAltPrice": "A phone beside a dark price tag marked Rs.",
-    "whyAltBacked": "A phone beside a shield with a tick: sold and backed by Daam."
+    "whyAltBacked": "A phone beside a shield with a tick: sold and backed by Pakfon."
   }
 }

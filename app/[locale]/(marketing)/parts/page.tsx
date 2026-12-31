@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!isPartListingsOn()) return {};
   const t = await getTranslations("PartSell.browse");
   // Sample data only until real part listings exist: keep it out of search engines.
-  return { title: `${t("metaTitle")} | Daam`, robots: { index: false } };
+  return { title: `${t("metaTitle")} | Pakfon`, robots: { index: false } };
 }
 
 /**

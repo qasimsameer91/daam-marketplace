@@ -94,7 +94,7 @@ describe("PartSellWizard", () => {
     fireEvent.change(screen.getByLabelText("Brand"), { target: { value: "Samsung" } });
     fireEvent.change(screen.getByLabelText("Model"), { target: { value: "Galaxy Buds 2" } });
     fireEvent.click(screen.getByRole("button", { name: /next/i }));
-    expect(await screen.findByText(/can't be listed on Daam/)).toBeInTheDocument();
+    expect(await screen.findByText(/can't be listed on Pakfon/)).toBeInTheDocument();
     // Still on step 1.
     expect(screen.getByLabelText("Model")).toBeInTheDocument();
   });

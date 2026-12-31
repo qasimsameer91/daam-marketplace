@@ -68,3 +68,5 @@ Consider a non-warranty phone only if the saving is meaningful, the seller is tr
 - Keep the invoice and warranty documents safe after buying.
 
 On Pakfon, compare listings carefully and ask the seller clear questions about warranty, PTA status, invoice, and box contents before making a deal. A few minutes of checking before you pay can protect your money for a long time.
+
+Sources: Pakistan Telecommunication Authority (PTA) and DIRBS for device registration; the warranty card and invoice from the brand or its authorised distributor for warranty terms.

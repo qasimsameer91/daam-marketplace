@@ -97,6 +97,7 @@ function designFor(material: CaseMaterial, photo: CasePhoto | null): CaseDesign 
     textSize: "m",
     textStyle: material.textStyles[0]!,
     textY: 0.78,
+    calligraphy: null,
   };
 }
 

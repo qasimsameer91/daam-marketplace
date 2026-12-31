@@ -11,6 +11,7 @@ import {
   pairLineId,
   pairPrice,
   parseCartPair,
+  parseStudioMode,
   rectInCrop,
   splitArtwork,
   type CartCasePair,
@@ -265,5 +266,14 @@ describe("cart pair", () => {
   it("gives each pair its own line id", () => {
     expect(pairLineId(pair, "a1")).toBe("case-pair:iphone-15.glossy-hard+galaxy-s24.matte-hard:a1");
     expect(pairLineId(pair, "a1")).not.toBe(pairLineId(pair, "a2"));
+  });
+});
+
+describe("parseStudioMode", () => {
+  it("opens the couple studio only for ?mode=couple", () => {
+    expect(parseStudioMode("couple")).toBe("couple");
+    expect(parseStudioMode(undefined)).toBe("single");
+    expect(parseStudioMode(["couple"])).toBe("single");
+    expect(parseStudioMode("x")).toBe("single");
   });
 });

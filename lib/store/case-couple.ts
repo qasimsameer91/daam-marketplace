@@ -13,6 +13,14 @@
 
 import { CASE_MATERIAL_IDS, type CaseMaterialId } from "@/lib/store/case-materials";
 
+/** Which studio the case page shows. */
+export type CaseStudioMode = "single" | "couple";
+
+/** `?mode=couple` opens the couple studio; anything else the single one. */
+export function parseStudioMode(raw: string | string[] | undefined): CaseStudioMode {
+  return raw === "couple" ? "couple" : "single";
+}
+
 /** Gap between the two printed backs when the phones sit side by side, in millimetres. */
 export const COUPLE_GAP_MM = 6;
 
@@ -278,4 +286,9 @@ export function parseCartPair(raw: unknown): CartCasePair | null {
 export function pairLineId(pair: CartCasePair, nonce: string): string {
   const side = (c: CartCase) => `${c.model}.${c.material}`;
   return `case-pair:${side(pair.left)}+${side(pair.right)}:${nonce}`;
+}
+
+/** A short random nonce for `pairLineId` (call it when adding to the cart, not while rendering). */
+export function newPairNonce(): string {
+  return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }

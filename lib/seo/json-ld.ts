@@ -115,3 +115,37 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
     })),
   };
 }
+
+/**
+ * Article for a Guides & News page. Author and publisher are the Pakfon organization (no
+ * invented people). `datePublished` is included only when the guide has a real date.
+ */
+export function articleJsonLd(input: {
+  headline: string;
+  description: string;
+  url: string;
+  site: string;
+  locale: string;
+  section: string;
+  published?: string;
+}) {
+  const org = {
+    "@type": "Organization",
+    "@id": `${input.site}/#organization`,
+    name: "Pakfon",
+    url: input.site,
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    url: input.url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": input.url },
+    inLanguage: input.locale === "ur" ? "ur-PK" : "en-PK",
+    articleSection: input.section,
+    author: org,
+    publisher: org,
+    ...(input.published ? { datePublished: input.published } : {}),
+  };
+}

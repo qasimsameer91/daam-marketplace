@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faqPageJsonLd, productOfferJsonLd, serializeJsonLd } from "./json-ld";
+import { articleJsonLd, faqPageJsonLd, productOfferJsonLd, serializeJsonLd } from "./json-ld";
 
 describe("serializeJsonLd", () => {
   it("cannot close the script tag or inject HTML", () => {
@@ -54,6 +54,32 @@ describe("schema builders", () => {
       "@type": "Question",
       name: "Q?",
       acceptedAnswer: { "@type": "Answer", text: "A." },
+    });
+  });
+});
+
+describe("articleJsonLd", () => {
+  const base = {
+    headline: "PTA </script> guide",
+    description: "D",
+    url: "https://pakfon.com/ur/news/x",
+    site: "https://pakfon.com",
+    locale: "ur",
+    section: "PTA",
+  };
+
+  it("uses the Pakfon organization and omits datePublished without a date", () => {
+    const ld = articleJsonLd(base);
+    expect(ld.author).toMatchObject({ "@type": "Organization", name: "Pakfon" });
+    expect(ld.publisher).toEqual(ld.author);
+    expect(ld.inLanguage).toBe("ur-PK");
+    expect("datePublished" in ld).toBe(false);
+    expect(serializeJsonLd(ld)).not.toContain("</script>");
+  });
+
+  it("includes datePublished when the guide has one", () => {
+    expect(articleJsonLd({ ...base, published: "2027-01-05" })).toMatchObject({
+      datePublished: "2027-01-05",
     });
   });
 });

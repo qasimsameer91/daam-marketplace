@@ -1,5 +1,14 @@
 # Daam project handoff
 
+## 2026-12-31 11:15 PKT — Claude (main session): case system wave 1 combined
+
+- Merged into `integrate/round3`: PR #47 caserender (bb0a95c), `feat/case-calligraphy`, `feat/case-couple`; fixed one type error after the merge (couple stage design lacked `calligraphy: null`, ea16edb).
+- NOT merged: `feat/case-gift` — owner said gift mode is not wanted (Dec 31). Branch kept, nothing deleted. Muse told to skip JOB 1 PART C.
+- Checks run by me on ea16edb: lint clean, typecheck clean, full vitest 140 files / 1202 tests pass before the fix, store tests 539 pass after the fix. Vercel preview dpl_2dnhWXBYQwUQ9qFqtNjGyPYApkim READY; headless Chromium 390px en/ur on /store/cases and ?mode=couple: no overflow, no page errors.
+- Board topic `daam-case-system`: JOB 1 (calligraphy samples, couple designs) and JOB 2 (40 designs, top-20 case mockups, collage frames, 3D GLBs) posted; correction: couple artwork 3120x2600. Waiting for Qasim's approval in Muse chat.
+- Open for owner: custom case prices per material (`CUSTOM_CASE_PRICES` empty, so add-to-cart stays off for single and couple); which materials can take metallic foil; calligraphy style names; go-live OK for integrate/round3.
+- Next: wire Muse assets when delivered; Voice QR (needs DB approval), collage, 3D (needs three.js approval).
+
 ## 2026-12-30 (evening) — Claude (Opus 5.5, subagent "caserender"): background removal + photo-like case render (branch `feat/agent-caserender`)
 
 - **Owner asked:** "Remove background" for the buyer's photo in the custom case studio, and a render that looks like a real case photo.
@@ -625,6 +634,7 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 - Foil is a drawn effect (gradient + edges), not a Muse texture.
 
 **Uncommitted work:** none. **Next:** wire the swatches when they land; carry `callChoice` into the order once custom-case prices are set.
+
 ## 2026-12-31 — agent-couple (Claude Opus 5.5, cloud subagent): couple / matching cases (branch `feat/case-couple`, from `integrate/round3`)
 
 **Changes (3 feature commits + this entry; pushed, no PR):**

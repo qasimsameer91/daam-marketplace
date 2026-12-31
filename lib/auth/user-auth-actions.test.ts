@@ -18,9 +18,10 @@ const auth = {
   updateUser: vi.fn(),
 };
 const from = vi.fn();
+const rpc = vi.fn();
 const adminFrom = vi.fn();
 vi.mock("@/lib/supabase/server", () => ({
-  createServerSupabaseClient: vi.fn(async () => ({ auth, from })),
+  createServerSupabaseClient: vi.fn(async () => ({ auth, from, rpc })),
 }));
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminSupabaseClient: vi.fn(() => ({ from: adminFrom })),
@@ -144,14 +145,36 @@ describe("saveOnboarding", () => {
 });
 
 describe("getSellerPhoneStatus", () => {
-  it("reports a member with a profile as verified", async () => {
+  const withPhone = {
+    display_name: "Ayesha",
+    city_id: 3,
+    phone_e164: "+920000000000",
+    phone_verified_at: "2026-12-30T00:00:00Z",
+  };
+  const noPhone = { ...withPhone, phone_e164: null, phone_verified_at: null };
+
+  it("reports a member with a confirmed phone as verified", async () => {
     realMode();
     auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
-    tables({ profiles: query({ data: { display_name: "Ayesha", city_id: 3 }, error: null }) });
+    tables({ profiles: query({ data: withPhone, error: null }) });
     expect(await getSellerPhoneStatus()).toEqual({
       ok: true,
       data: { verified: true, phoneVerifyOn: false, needsDetails: false },
     });
+  });
+
+  it("a phone-less profile (from sign-up) may post only when the admin turned the rule off", async () => {
+    realMode();
+    auth.getUser.mockResolvedValue({ data: { user: member }, error: null });
+    tables({ profiles: query({ data: noPhone, error: null }) });
+    rpc.mockResolvedValue({ data: [{ phone_required: true }], error: null });
+    expect(await getSellerPhoneStatus()).toMatchObject({ ok: true, data: { verified: false } });
+    rpc.mockResolvedValue({ data: [{ phone_required: false }], error: null });
+    expect(await getSellerPhoneStatus()).toMatchObject({ ok: true, data: { verified: true } });
+    // Rule unreadable (e.g. migration not applied yet): the phone stays required.
+    rpc.mockResolvedValue({ data: null, error: { message: "missing function" } });
+    expect(await getSellerPhoneStatus()).toMatchObject({ ok: true, data: { verified: false } });
+    expect(rpc).toHaveBeenCalledWith("posting_rules");
   });
 
   it("reports an email/Google member without a phone, and the phone flag", async () => {

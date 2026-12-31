@@ -90,13 +90,29 @@ export async function saveOnboarding(input: {
 }
 
 export type SellerPhoneStatus = {
-  /** A `profiles` row exists (verified Pakistani mobile): the member may publish. */
+  /**
+   * The member may publish: a confirmed Pakistani mobile on their profile, or an admin switched
+   * `phone_required_to_post` off (then they post chat-only). Same rule as `createListingCore`.
+   */
   verified: boolean;
   /** `NEXT_PUBLIC_PHONE_VERIFY=on`: the wizard can ask for an SMS code. */
   phoneVerifyOn: boolean;
   /** Name or city still missing (the profile copies them). */
   needsDetails: boolean;
 };
+
+/** `phone_required_to_post` through posting_rules(); unreadable (e.g. not migrated) → required. */
+async function phoneRequiredToPost(
+  client: Awaited<ReturnType<typeof createServerSupabaseClient>>,
+): Promise<boolean> {
+  try {
+    const { data, error } = await client.rpc("posting_rules");
+    if (error || !data?.[0]) return true;
+    return data[0].phone_required !== false;
+  } catch {
+    return true;
+  }
+}
 
 /** What the sell wizard needs to know before uploading anything. */
 export async function getSellerPhoneStatus(): Promise<UserAuthResult<SellerPhoneStatus>> {
@@ -110,15 +126,20 @@ export async function getSellerPhoneStatus(): Promise<UserAuthResult<SellerPhone
     if (userError || !user) return fail("no_session");
     const { data: profile, error } = await client
       .from("profiles")
-      .select("display_name, city_id")
+      .select("display_name, city_id, phone_e164, phone_verified_at, is_suspended")
       .eq("id", user.id)
       .maybeSingle();
     if (error) return fail("failed");
-    let verified = Boolean(profile);
-    if (!verified && user.phone_confirmed_at) {
+    let hasPhone = Boolean(profile?.phone_e164 && profile.phone_verified_at);
+    let exists = Boolean(profile);
+    if (!exists && user.phone_confirmed_at) {
       const made = await ensureMemberProfile(client, user);
-      verified = made === "exists" || made === "created";
+      exists = made === "exists" || made === "created";
+      hasPhone = exists;
     }
+    // Profiles exist from sign-up (migration 20261231120000); a phone-less one may still post
+    // when the admin turned the phone rule off. Suspended members are refused at save time.
+    const verified = hasPhone || (exists && !(await phoneRequiredToPost(client)));
     return {
       ok: true,
       data: {

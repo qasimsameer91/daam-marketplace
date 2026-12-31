@@ -20,6 +20,10 @@ export async function generateMetadata({
       locale === "ur"
         ? `${name} فون پاکستان میں برائے فروخت — قیمتیں اور پی ٹی اے اسٹیٹس | پاکفون`
         : `${name} Phones for Sale in Pakistan — Prices & PTA Status | Pakfon`,
+    description:
+      locale === "ur"
+        ? `پاکفون پر پاکستان میں ${name} کے سیکنڈ ہینڈ اور نئے موبائل: پی ٹی اے اسٹیٹس، اصل حالت اور روپوں میں قیمت پہلے سے۔`
+        : `Second hand and new ${name} mobiles for sale in Pakistan on Pakfon, with PTA status, real condition and the price in rupees shown upfront.`,
   });
 }
 

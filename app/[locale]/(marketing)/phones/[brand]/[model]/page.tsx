@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { models, listings } from "@/lib/mock/marketplace";
 import { BrowsePage } from "@/components/marketplace/browse-page";
 import { PriceTag } from "@/components/daam/price-tag";
@@ -8,6 +10,29 @@ import { PtaBadge } from "@/components/daam/pta-badge";
 import { ConditionChip } from "@/components/daam/condition-chip";
 import { getCatalog } from "@/lib/data/catalog";
 import { isRealAuthMode } from "@/lib/auth/auth-mode";
+
+/** Each model page gets its own title and description ("<model> price in Pakistan"). */
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/phones/[brand]/[model]">): Promise<Metadata> {
+  const [{ brand, model }, locale] = await Promise.all([params, getLocale()]);
+  const catalog = await getCatalog();
+  const entry = (catalog?.models ?? models).find((m) => m.slug === model && m.brand === brand);
+  const name = entry?.name ?? model;
+  return pageMetadata({
+    locale,
+    path: `/phones/${brand}/${model}`,
+    title:
+      locale === "ur"
+        ? `${name} کی قیمت پاکستان میں — استعمال شدہ اور نیا، پی ٹی اے | پاکفون`
+        : `${name} Price in Pakistan — Used & New, PTA | Pakfon`,
+    description:
+      locale === "ur"
+        ? `پاکفون پر ${name} کی پاکستان میں قیمت: استعمال شدہ اور نئے فون، پی ٹی اے اور نان پی ٹی اے، اصل حالت اور روپوں میں قیمت کے ساتھ۔`
+        : `${name} price in Pakistan on Pakfon: used and new phones, PTA approved and non PTA, with real condition and the price in rupees shown upfront.`,
+  });
+}
+
 export default async function Page({ params }: PageProps<"/[locale]/phones/[brand]/[model]">) {
   const { brand, model } = await params;
   const catalog = await getCatalog();

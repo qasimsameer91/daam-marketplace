@@ -22,6 +22,8 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: `/phones/${brand}/${model}`,
+    // A model missing from the catalog renders the 404 page: keep it out of the index.
+    noindex: !entry,
     title:
       locale === "ur"
         ? `${name} کی قیمت پاکستان میں — استعمال شدہ اور نیا، پی ٹی اے | پاکفون`

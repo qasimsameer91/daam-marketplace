@@ -39,8 +39,8 @@ const phone = snap.storePhones.find((p) => p.available && p.image && snap.storeP
 const listing = snap.listings.find((l) => l.ptaStatus === "non_pta") ?? snap.listings[0];
 
 const shots = [
-  { name: "01-home", path: "/", wait: "From Daam Store" },
-  { name: "02-store", path: "/store", wait: "Daam Store" },
+  { name: "01-home", path: "/", wait: "From Pakfon Store" },
+  { name: "02-store", path: "/store", wait: "Pakfon Store" },
   { name: "03-phone-detail", path: `/phone/${phone.slugId}`, wait: phone.name },
   { name: "04-marketplace", path: "/market", wait: "listings" },
   { name: "05-listing-detail", path: `/listing/${listing.slugId}`, wait: "Seller says" },

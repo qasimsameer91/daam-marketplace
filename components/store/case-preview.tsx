@@ -7,10 +7,18 @@ import {
   renderCase,
   type CaseDesign,
   type CaseRenderLayers,
+  type CaseRenderResult,
   type CaseTemplate,
 } from "./case-render";
 
-export type { CaseDesign, CaseFont, CasePhoto, CaseTemplate } from "./case-render";
+export type {
+  CaseCalligraphyDraw,
+  CaseDesign,
+  CaseFont,
+  CasePhoto,
+  CaseRenderResult,
+  CaseTemplate,
+} from "./case-render";
 
 /** Logical drawing width of the case in CSS pixels; the canvas is shown smaller on phones. */
 const DRAW_W = 280;
@@ -24,6 +32,7 @@ export function CasePreview({
   label,
   canvasRef,
   className,
+  onRender,
 }: {
   shape: CaseShape;
   /** Loaded blank-case picture for this model, or null to draw the case. */
@@ -34,6 +43,8 @@ export function CasePreview({
   label: string;
   canvasRef: RefObject<HTMLCanvasElement | null>;
   className?: string;
+  /** Told after each redraw what the render found (e.g. a calligraphy name too long to fit). */
+  onRender?: (result: CaseRenderResult) => void;
 }) {
   const {
     material,
@@ -49,12 +60,13 @@ export function CasePreview({
     textSize,
     textStyle,
     textY,
+    calligraphy,
   } = design;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    renderCase(canvas, {
+    const result = renderCase(canvas, {
       W: DRAW_W,
       dpr: Math.min(window.devicePixelRatio || 1, 3),
       shape,
@@ -74,8 +86,10 @@ export function CasePreview({
         textSize,
         textStyle,
         textY,
+        calligraphy,
       },
     });
+    onRender?.(result);
   }, [
     canvasRef,
     shape,
@@ -94,6 +108,8 @@ export function CasePreview({
     textSize,
     textStyle,
     textY,
+    calligraphy,
+    onRender,
   ]);
 
   return (

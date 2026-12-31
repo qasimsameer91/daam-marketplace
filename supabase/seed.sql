@@ -3480,7 +3480,7 @@ SELECT v.key, v.value::jsonb FROM (VALUES
   ('scam_price_ratio', '0.5'),
   ('listing_expiry_days', '30'),
   ('daam_min_comparables', '5'),
-  ('phone_required_to_post', 'true')
+  ('phone_required_to_post', 'false')
 ) AS v(key, value);
 
 DO $$ BEGIN

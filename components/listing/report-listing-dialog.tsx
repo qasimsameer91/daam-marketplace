@@ -2,7 +2,7 @@
 
 import { Flag } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, useTransition, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,28 +16,34 @@ import {
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import { Link } from "@/lib/i18n/navigation";
+import { reportListing } from "@/lib/listings/report-actions";
+import { REPORT_REASONS, type ReportReason } from "@/lib/validation/report";
 
-/** Mirrors the `report_reason` enum (plan §17.1). */
-export const REPORT_REASONS = [
-  "fake_listing",
-  "wrong_pta_status",
-  "stolen_device",
-  "scam_or_fraud",
-  "misleading_price",
-  "duplicate",
-  "offensive",
-  "prohibited_item",
-  "other",
-] as const;
-export type ReportReason = (typeof REPORT_REASONS)[number];
+export { REPORT_REASONS, type ReportReason } from "@/lib/validation/report";
 
-/** Report form UI. Phase 3 only shows a confirmation; Phase 6 writes a `reports` row. */
-export function ReportListingDialog() {
+/**
+ * Report form. With `listingId` (a real listing) it writes a `reports` row through the
+ * `reportListing` server action; without it (sample listings) it stays the preview that only
+ * shows a confirmation.
+ */
+export function ReportListingDialog({ listingId }: { listingId?: string } = {}) {
   const t = useTranslations("Listing");
   const id = useId();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<ReportReason | "">("");
+  const [details, setDetails] = useState("");
   const [error, setError] = useState(false);
+  const [failure, setFailure] = useState<"signed_out" | "failed" | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  const reset = () => {
+    setOpen(false);
+    setReason("");
+    setDetails("");
+    setError(false);
+    setFailure(null);
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -45,10 +51,20 @@ export function ReportListingDialog() {
       setError(true);
       return;
     }
-    setOpen(false);
-    setReason("");
-    setError(false);
-    toast.info(t("reportSent"));
+    if (!listingId) {
+      reset();
+      toast.info(t("reportSent"));
+      return;
+    }
+    startTransition(async () => {
+      const result = await reportListing({ listingId, reason, details }).catch(() => null);
+      if (result?.ok) {
+        reset();
+        toast.success(t("reportSaved"));
+        return;
+      }
+      setFailure(result?.ok === false && result.error === "signed_out" ? "signed_out" : "failed");
+    });
   };
 
   return (
@@ -96,10 +112,32 @@ export function ReportListingDialog() {
             <label htmlFor={`${id}-details`} className="text-sm font-medium">
               {t("reportDetails")}
             </label>
-            <Textarea id={`${id}-details`} rows={3} maxLength={1000} />
+            <Textarea
+              id={`${id}-details`}
+              rows={3}
+              maxLength={1000}
+              value={details}
+              onChange={(e) => setDetails(e.target.value)}
+            />
           </div>
+          {failure ? (
+            <p role="alert" className="text-sm text-destructive-text">
+              {failure === "signed_out" ? (
+                <>
+                  {t("reportNeedLogin")}{" "}
+                  <Link href="/login" className="underline underline-offset-2">
+                    {t("logInCta")}
+                  </Link>
+                </>
+              ) : (
+                t("reportFailed")
+              )}
+            </p>
+          ) : null}
           <DialogFooter>
-            <Button type="submit">{t("reportSubmit")}</Button>
+            <Button type="submit" disabled={pending} aria-busy={pending || undefined}>
+              {t("reportSubmit")}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

@@ -1,4 +1,13 @@
-import { ChevronRight, Clock, Eye, Fingerprint, MapPin } from "lucide-react";
+import {
+  ChevronRight,
+  Clock,
+  Eye,
+  Fingerprint,
+  FlaskConical,
+  MapPin,
+  UserRound,
+} from "lucide-react";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -15,9 +24,12 @@ import { MakeOffer } from "@/components/listing/make-offer";
 import { PtaSection } from "@/components/listing/pta-section";
 import { ReportListingDialog } from "@/components/listing/report-listing-dialog";
 import { SellerCard } from "@/components/listing/seller-card";
+import { StartChat } from "@/components/listing/start-chat";
 import { SpecTable } from "@/components/listing/spec-table";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSeedContentBlocks } from "@/lib/content/seed-content-blocks";
+import { getRealListingByShortId, realListingsConfigured } from "@/lib/data/public-listings";
+import type { RealListing } from "@/lib/listings/public-listing-map";
 import { canTakeOffers } from "@/lib/domain/offer";
 import { formatPKR } from "@/lib/domain/pricing";
 import { requiresCpidBanner } from "@/lib/domain/pta";
@@ -58,11 +70,29 @@ function cityLabel(t: Awaited<ReturnType<typeof getTranslations<"Market">>>, lis
   return known ? t(`cities.${known}`) : listing.city;
 }
 
+/** A sample listing (lib/mock) first, else a real approved listing by its short id. */
+async function resolveListing(
+  slugId: string,
+  locale: string,
+): Promise<MockListing | RealListing | undefined> {
+  const sample = findListingBySlugId(slugId);
+  if (sample) return sample;
+  if (!realListingsConfigured()) return undefined;
+  const shortId = slugId.slice(slugId.lastIndexOf("-") + 1);
+  const real = await getRealListingByShortId(shortId, locale);
+  // The slug part is cosmetic, but only the listing's own URL is served (no duplicate pages).
+  return real && real.href === `/listing/${slugId}` ? real : undefined;
+}
+
+function isReal(listing: MockListing | RealListing): listing is RealListing {
+  return listing.isDemo !== true && "sellerId" in listing;
+}
+
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/listing/[slugId]">): Promise<Metadata> {
   const [{ slugId }, locale] = await Promise.all([params, getLocale()]);
-  const listing = findListingBySlugId(slugId);
+  const listing = await resolveListing(slugId, locale);
   if (!listing) return {};
   const title =
     listing.comingSoon && listing.pricePkr === 0
@@ -82,8 +112,8 @@ export async function generateMetadata({
 
 export default async function ListingPage({ params }: PageProps<"/[locale]/listing/[slugId]">) {
   const { slugId } = await params;
-  const listing = findListingBySlugId(slugId);
   const locale = await getLocale();
+  const listing = await resolveListing(slugId, locale);
   if (!listing) {
     // Old links to Pakfon Store phones now live under /store.
     const storePhone = findStorePhone(slugId);
@@ -101,6 +131,13 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
     getTranslations("DaamStore"),
   ]);
   const priceUnknown = listing.comingSoon === true && listing.pricePkr === 0;
+  const real = isReal(listing) ? listing : null;
+  // Samples are dated against the fixed sample clock; real listings against the request time.
+  let now = mockNow;
+  if (real) {
+    await connection();
+    now = new Date();
+  }
 
   const profile = findProfile(listing.sellerUsername);
   const shop = listing.shopSlug ? (findShop(listing.shopSlug) ?? null) : null;
@@ -110,6 +147,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
   const d = listing.detail;
   // Marketplace listings only: Daam Store phones have one fixed price and never take offers.
   const offersOn =
+    !real &&
     !listing.soldByDaam &&
     !listing.comingSoon &&
     !listing.unavailable &&
@@ -173,21 +211,32 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
               {brandName}
             </Link>
           </li>
-          <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
-          <li>
-            <Link
-              href={`/phones/${listing.brand}/${listing.model}`}
-              className="inline-flex min-h-11 items-center hover:text-foreground"
-            >
-              {listing.modelName}
-            </Link>
-          </li>
+          {listing.model ? (
+            <>
+              <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
+              <li>
+                <Link
+                  href={`/phones/${listing.brand}/${listing.model}`}
+                  className="inline-flex min-h-11 items-center hover:text-foreground"
+                >
+                  {listing.modelName}
+                </Link>
+              </li>
+            </>
+          ) : null}
         </ol>
       </nav>
 
-      <p className="mb-5 rounded-xl border border-border bg-sand/50 px-4 py-3 text-xs text-muted-foreground">
-        {market("demo")}
-      </p>
+      {real ? null : (
+        <p className="mb-5 flex items-start gap-2 rounded-xl border border-border bg-sand/50 px-4 py-3 text-xs text-muted-foreground">
+          <FlaskConical aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+          <span>
+            <span className="font-semibold text-ink">{card("sampleBadge")}</span>
+            {" · "}
+            {realListingsConfigured() ? market("sampleListingNote") : market("demo")}
+          </span>
+        </p>
+      )}
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
         <ListingGallery images={images} title={title} />
 
@@ -224,7 +273,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
                 {listing.area ? card("location", { area: listing.area, city: cityName }) : cityName}
               </span>
               <span>
-                {t("listed", { time: format.relativeTime(new Date(listing.publishedAt), mockNow) })}
+                {t("listed", { time: format.relativeTime(new Date(listing.publishedAt), now) })}
               </span>
               <span className="inline-flex items-center gap-1">
                 <Eye aria-hidden className="size-4" />
@@ -246,27 +295,35 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
             regType={d.ptaRegType}
             checkSource={d.ptaCheckSource}
             checkedAt={d.ptaCheckedAt}
-            now={mockNow}
+            now={now}
             copy={copy}
           />
 
-          <p className="flex items-start gap-2 text-sm">
-            <Fingerprint aria-hidden className="mt-0.5 size-4 shrink-0" />
-            <span>
-              <span className="font-medium">{t("imeiOnFile")}</span>{" "}
-              <bdi dir="ltr" className="font-mono">
-                ••••{d.imeiLast4}
-              </bdi>
-              <span className="block text-muted-foreground">{t("imeiNote")}</span>
-            </span>
-          </p>
+          {d.imeiLast4 ? (
+            <p className="flex items-start gap-2 text-sm">
+              <Fingerprint aria-hidden className="mt-0.5 size-4 shrink-0" />
+              <span>
+                <span className="font-medium">{t("imeiOnFile")}</span>{" "}
+                <bdi dir="ltr" className="font-mono">
+                  ••••{d.imeiLast4}
+                </bdi>
+                <span className="block text-muted-foreground">{t("imeiNote")}</span>
+              </span>
+            </p>
+          ) : null}
 
           <div className="hidden flex-col gap-2 md:flex">
             <h2 className="text-sm font-semibold">{t("contactTitle")}</h2>
-            <ContactActions contact={d.contact} />
-            {offersOn ? <MakeOffer {...offerProps} /> : null}
+            {real ? (
+              <StartChat listingId={real.id} enabled={d.contact.chat && !listing.unavailable} />
+            ) : (
+              <>
+                <ContactActions contact={d.contact} />
+                {offersOn ? <MakeOffer {...offerProps} /> : null}
+              </>
+            )}
           </div>
-          <ReportListingDialog />
+          <ReportListingDialog listingId={real?.id} />
         </div>
       </div>
 
@@ -295,7 +352,30 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
         </div>
 
         <aside className="browse-scroll-in flex flex-col gap-6">
-          {profile ? <SellerCard profile={profile} shop={shop} cityName={cityName} /> : null}
+          {real ? (
+            <section
+              aria-labelledby="seller-title"
+              className="flex items-center gap-3 rounded-card border border-border bg-surface p-5"
+            >
+              <span
+                aria-hidden
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-paper"
+              >
+                <UserRound className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <h2 id="seller-title" className="text-xs font-semibold text-muted-foreground">
+                  {t("sellerTitle")}
+                </h2>
+                <p className="truncate font-semibold">
+                  <bdi>{real.sellerName ?? t("sellerMember")}</bdi>
+                </p>
+                <p className="text-xs text-muted-foreground">{cityName}</p>
+              </div>
+            </section>
+          ) : profile ? (
+            <SellerCard profile={profile} shop={shop} cityName={cityName} />
+          ) : null}
           <SafetyCard
             title={t("checkTitle")}
             intro={copy.get("check_before_pay.intro")}
@@ -332,11 +412,19 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
         </div>
       </section>
 
-      <ContactActions
-        contact={d.contact}
-        variant="bar"
-        offer={offersOn ? <MakeOffer {...offerProps} variant="bar" /> : undefined}
-      />
+      {real ? (
+        <StartChat
+          listingId={real.id}
+          enabled={d.contact.chat && !listing.unavailable}
+          variant="bar"
+        />
+      ) : (
+        <ContactActions
+          contact={d.contact}
+          variant="bar"
+          offer={offersOn ? <MakeOffer {...offerProps} variant="bar" /> : undefined}
+        />
+      )}
     </main>
   );
 }

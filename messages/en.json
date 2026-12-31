@@ -2602,7 +2602,40 @@
     "summaryColour": "Colour",
     "summaryPhoneColour": "Phone colour",
     "summaryText": "Name",
-    "summaryNone": "None"
+    "summaryNone": "None",
+    "calligraphy": {
+      "toggle": "Calligraphy name (gold / silver foil)",
+      "placeholder": "e.g. Ayesha or عائشہ",
+      "styleLabel": "Calligraphy style",
+      "scriptArabic": "Urdu / Arabic styles. Type in English to see English styles.",
+      "scriptLatin": "English styles. Type in Urdu to see Urdu / Arabic styles.",
+      "loading": "Loading calligraphy styles…",
+      "loadFailed": "The calligraphy styles couldn't load. Check your connection and try again.",
+      "retry": "Try again",
+      "noStyles": "No calligraphy style can write this name. Try removing unusual letters.",
+      "finishLabel": "Foil",
+      "finishes": {
+        "gold": "Gold foil",
+        "silver": "Silver foil"
+      },
+      "tooLong": "This name is too long for the case width and will look small. Use a shorter name, or pick a smaller text size.",
+      "notOnMaterial": "{material} is laser-engraved, so it can't take a foil calligraphy name.",
+      "summary": "Calligraphy · {style} · {finish}",
+      "sampleArabic": "نام",
+      "sampleLatin": "Name",
+      "styles": {
+        "nastaliq": "Nastaliq",
+        "gulzar": "Gulzar Nastaliq",
+        "naskh": "Naskh",
+        "ruqah": "Ruqah",
+        "kufi": "Kufic",
+        "lateef": "Lateef",
+        "script": "Script",
+        "pinyon": "Copperplate",
+        "monogram": "Serif monogram",
+        "minimal": "Minimal"
+      }
+    }
   },
   "StorePc": {
     "title": "PC parts",

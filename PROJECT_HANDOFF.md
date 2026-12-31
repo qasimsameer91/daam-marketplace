@@ -625,3 +625,27 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 - Foil is a drawn effect (gradient + edges), not a Muse texture.
 
 **Uncommitted work:** none. **Next:** wire the swatches when they land; carry `callChoice` into the order once custom-case prices are set.
+## 2026-12-31 — agent-couple (Claude Opus 5.5, cloud subagent): couple / matching cases (branch `feat/case-couple`, from `integrate/round3`)
+
+**Changes (3 feature commits + this entry; pushed, no PR):**
+
+- Case studio has a **Single case / Couple set** switch (`components/store/case-studio-modes.tsx`, `?mode=couple`, plus `?left=` / `?right=` phone slugs). Only the chosen studio is mounted (switching modes resets the other one's design). `components/store/case-studio.tsx` itself is unchanged, to keep merges with the gift / calligraphy branches simple.
+- `components/store/case-couple-studio.tsx`: pick two phones (they can be different), a material per case (default "same for both"; only photo-printable materials: glossy, matte, silicone, clear, shockproof), then one picture (upload with the existing background-removal switch, or a ready couple design). Zoom / move sliders. Mobile tabs: Phones / Material / Picture.
+- `components/store/case-couple-stage.tsx`: both cases rendered with the existing photo-like `renderCase` (Muse layers, templates, camera holes per model) at one shared mm scale, bottoms level, a fixed 6 mm gap. "Apart / Together" slides them (transform only, 500 ms, `cubic-bezier(0.2,0,0,1)`); reduced motion (OS or `data-reduced-motion`) fades out and back in instead. The stage is always left→right (`dir="ltr"`) because the picture's left half is the left phone, in Urdu too. On phones the pair scales to ~27svh.
+- `lib/store/case-couple.ts` (pure, tested): spread layout, `splitArtwork` (cover-fit across left case + gap + right case, each half in its own case's shape), `clampPlacement`, `holeBounds` (a template's real camera hole), `coupleCameraWarnings`, `pairPrice` (sum, no discount), cart pair parser + line id, `parseStudioMode`.
+- **Camera warning:** there was no existing camera-overlap warning in the codebase, so one was built: when "Remove background" has a cut-out, the subject box is checked against each case's own camera (template hole, else `CaseShape.camera`) and a warning names the model. Without a cut-out a general hint is shown.
+- `lib/store/case-couple-designs.ts`: typed manifest for Muse's ready designs (`COUPLE_DESIGNS = []`, R2 `cases/couple/<NN>-<slug>.png`); the "Ready couple designs" row is hidden while empty.
+- `lib/store/case-price.ts`: `CUSTOM_CASE_PRICES = {}` + `customCasePrice()`. **No prices were invented**: custom cases have no price yet, so the couple "Add pair to cart" button stays disabled with "Orders open as soon as custom case prices are set", same as the single studio.
+- Cart: `CartItem.pair` (validated on read). Cart and checkout show a pair as one line "Couple set: A + B" with both materials (`hooks/use-case-pair-label.ts`). Price of the line = the two cases' prices added.
+- i18n: new `CaseCouple` namespace in en + ur.
+
+**Checks run (independently, in the worktree):** `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` ✓ (138 files, 1176 tests; new: `lib/store/case-couple.test.ts`, `lib/store/case-couple-designs.test.ts`, `components/store/case-couple-studio.test.tsx`). Local dev server + headless Chromium at 360px (en, ur) and 1440px with an uploaded test picture: picture continues across both cases, Apart/Together works, no horizontal overflow (scrollWidth − clientWidth = 0).
+
+**Open / owner decisions:**
+
+- Set custom case prices (one integer PKR per material in `lib/store/case-price.ts`) to turn ordering on; a couple set will then cost the sum of its two cases.
+- Muse brief mismatch: "3000×2600 wide with two 1500×2600 halves and a 120px gap" doesn't add up (1500 + 120 + 1500 = 3120). The studio cover-fits whatever width arrives, so either works; Muse should confirm which.
+- Print files: the cart keeps only the phones, materials and design id ("upload" or the ready design id); the buyer's photo stays in the browser. Generating two print files at order time needs an upload step (later phase).
+- Pre-existing dev-only warning on `/[locale]/store/cases` ("URL data during prerendering", `searchParams` outside `<Suspense>`) — not caused by this change.
+
+**Next:** when Muse's couple designs land, add entries to `COUPLE_DESIGNS` (the row appears automatically).

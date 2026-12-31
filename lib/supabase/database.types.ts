@@ -701,14 +701,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "account_type": Database["public"]['Enums']["account_type"],"area_id": number | null,"avatar_url": string | null,"bio": string | null,"city_id": number | null,"cnic_last4": string | null,"created_at": string | null,"display_name": string,"id": string,"id_verified_at": string | null,"is_suspended": boolean | null,"last_seen_at": string | null,"locale": string | null,"phone_e164": string,"phone_verified_at": string | null,"rating_avg": number | null,"rating_count": number | null,"role": Database["public"]['Enums']["user_role"],"strikes": number | null,"suspended_reason": string | null,"updated_at": string | null,"username": string | null,"whatsapp_enabled": boolean | null
+                    "account_type": Database["public"]['Enums']["account_type"],"area_id": number | null,"avatar_url": string | null,"bio": string | null,"city_id": number | null,"cnic_last4": string | null,"created_at": string | null,"display_name": string,"id": string,"id_verified_at": string | null,"is_suspended": boolean | null,"last_seen_at": string | null,"locale": string | null,"phone_e164": string | null,"phone_verified_at": string | null,"rating_avg": number | null,"rating_count": number | null,"role": Database["public"]['Enums']["user_role"],"strikes": number | null,"suspended_reason": string | null,"updated_at": string | null,"username": string | null,"whatsapp_enabled": boolean | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_type"?: Database["public"]['Enums']["account_type"],"area_id"?: number | null,"avatar_url"?: string | null,"bio"?: string | null,"city_id"?: number | null,"cnic_last4"?: string | null,"created_at"?: string | null,"display_name": string,"id": string,"id_verified_at"?: string | null,"is_suspended"?: boolean | null,"last_seen_at"?: string | null,"locale"?: string | null,"phone_e164": string,"phone_verified_at"?: string | null,"rating_avg"?: number | null,"rating_count"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"strikes"?: number | null,"suspended_reason"?: string | null,"updated_at"?: string | null,"username"?: string | null,"whatsapp_enabled"?: boolean | null
+                    "account_type"?: Database["public"]['Enums']["account_type"],"area_id"?: number | null,"avatar_url"?: string | null,"bio"?: string | null,"city_id"?: number | null,"cnic_last4"?: string | null,"created_at"?: string | null,"display_name": string,"id": string,"id_verified_at"?: string | null,"is_suspended"?: boolean | null,"last_seen_at"?: string | null,"locale"?: string | null,"phone_e164": string | null,"phone_verified_at"?: string | null,"rating_avg"?: number | null,"rating_count"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"strikes"?: number | null,"suspended_reason"?: string | null,"updated_at"?: string | null,"username"?: string | null,"whatsapp_enabled"?: boolean | null
                   }
                   Update: {
-                    "account_type"?: Database["public"]['Enums']["account_type"],"area_id"?: number | null,"avatar_url"?: string | null,"bio"?: string | null,"city_id"?: number | null,"cnic_last4"?: string | null,"created_at"?: string | null,"display_name"?: string,"id"?: string,"id_verified_at"?: string | null,"is_suspended"?: boolean | null,"last_seen_at"?: string | null,"locale"?: string | null,"phone_e164"?: string,"phone_verified_at"?: string | null,"rating_avg"?: number | null,"rating_count"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"strikes"?: number | null,"suspended_reason"?: string | null,"updated_at"?: string | null,"username"?: string | null,"whatsapp_enabled"?: boolean | null
+                    "account_type"?: Database["public"]['Enums']["account_type"],"area_id"?: number | null,"avatar_url"?: string | null,"bio"?: string | null,"city_id"?: number | null,"cnic_last4"?: string | null,"created_at"?: string | null,"display_name"?: string,"id"?: string,"id_verified_at"?: string | null,"is_suspended"?: boolean | null,"last_seen_at"?: string | null,"locale"?: string | null,"phone_e164"?: string | null,"phone_verified_at"?: string | null,"rating_avg"?: number | null,"rating_count"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"strikes"?: number | null,"suspended_reason"?: string | null,"updated_at"?: string | null,"username"?: string | null,"whatsapp_enabled"?: boolean | null
                   }
                   Relationships: [
                     {
@@ -1135,6 +1135,9 @@ isOneToOne: true
 "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"mark_conversation_read":
+{ Args: { "p_conversation_id": string }; Returns: undefined
+                           },
 "is_moderator":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -1143,6 +1146,23 @@ isOneToOne: true
                            },
 "moderate_report":
 { Args: { "p_note": string,"p_report_id": string,"p_status": Database["public"]['Enums']["report_status"] }; Returns: undefined
+                           },
+"posting_rules":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "allow_cpid_listings": boolean,
+"max_free_listings_individual": number,
+"phone_required": boolean,
+"premoderation": boolean
+            }[]
+                           },
+"review_listing":
+{ Args: { "p_decision": string,"p_listing_id": string,"p_note": string }; Returns: Database["public"]['Enums']["listing_status"]
+                           },
+"set_member_suspended":
+{ Args: { "p_reason": string,"p_suspended": boolean,"p_user_id": string }; Returns: undefined
+                           },
+"start_conversation":
+{ Args: { "p_listing_id": string }; Returns: string
                            },
 "moderation_listing":
 { Args: { "p_listing_id": string }; Returns: {

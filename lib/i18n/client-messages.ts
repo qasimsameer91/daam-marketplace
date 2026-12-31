@@ -5,8 +5,8 @@ import type { Messages } from "next-intl";
  * so long copy (legal pages, profiles, the dev kitchen sink) isn't serialized into every page.
  */
 const SERVER_ONLY = ["Metadata", "Profile", "Shop", "DevDesign", "Brands", "SellerTools"] as const;
-/** `Pages` is server-only except for the two client forms. */
-const CLIENT_PAGES = ["contact", "reportStolen"] as const;
+/** `Pages` is server-only except for the stolen-phone client form. */
+const CLIENT_PAGES = ["reportStolen"] as const;
 const APP_ONLY = [
   "Shell",
   "Sell",

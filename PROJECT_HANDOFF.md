@@ -711,3 +711,27 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 **Uncommitted work:** none (this entry is committed). **Not pushed.**
 
 **Open / owner decisions:** merge + deploy `feat/app-api` so the app's `production` build (`EXPO_PUBLIC_DAAM_DATA_SOURCE=api`) has live data; consider Upstash rate limiting on `/api/app/v1/*` (currently relies on CDN caching); when Supabase replaces the mocks, keep the response schemas as the contract.
+
+## 2026-12-31 — agent-merge-pakfon (Claude Opus 5.5, cloud subagent): main's Pakfon rebrand merged into `integrate/round3`, og:image, honest contact/store copy
+
+**Changes (8 commits on `integrate/round3`, not pushed):**
+
+- **Merge `origin/main` (5b05357)** → `5ab4816`. Conflicts: `store/[slugId]/page.tsx` keeps main's PTA-guide + brand links, drops the case-studio link; `store-home.tsx` keeps integrate's motion hero (no `highlightImages`) with Pakfon wording; the 4 case/leather files main had edited stay deleted (D-16). `next.config.ts` had two `redirects()` (main's host 308s + integrate's case redirects) → merged into one (host rules first); `lib/seo/case-redirects.test.ts` now skips host-only rules. Main's string edits had brought back `CaseHome`, `CaseStudio`, `LeatherCases` and `Sections.cases` in messages → removed again. en/ur key sets identical (2704 each).
+- **Brand leftovers in integrate-only code** (`eda33e2`): `PartSell.errors.accessory_not_allowed`, `PartSell.browse.store` ("a Pakfon price"), `StoreMotion.whyAltSealed/whyAltBacked` (en + ur; the ur copy had Latin "Daam"), `/parts` title, mock shop description, part-sell test. Main's conventions kept: lowercase "daam"/Urdu "دام" where it means price, tagline unchanged, "Pakfon Meter" (main renamed Daam Meter).
+- **og:image** (`54344c3`): `public/og-image.png` 1200×630 from `scripts/generate-og-image.py` (Pillow; colours read from `app/globals.css` night/night-text/lime; Bricolage Grotesque + Inter when found, else DejaVu). `lib/seo/metadata.ts`: `OG_IMAGE`, `defaultOgImage()`, `defaultShareImages()`; root layout and `pageMetadata()` both emit og:image (+width/height/alt) and `twitter:card=summary_large_image`, because a page's own `openGraph` replaces the layout's. Test: `lib/seo/metadata.test.ts`.
+- **Contact** (`9a1ef36`): the preview form is gone (`components/marketplace/contact-form.tsx` deleted; `Pages.contact` no longer sent to the client). New copy: online only, no shop address, online payment only, no cash on delivery, marketplace phones sold by their sellers; links to Help, account (`/dashboard`), Safety, stolen-phone report; "WhatsApp and email: Coming soon". No number, address or email anywhere (none exist in code). e2e test updated.
+- **Structured data** (`b391058`): `productOfferJsonLd` takes `offer: OfferState`. Pakfon Store phones/laptops/PC parts emit **no Offer** while `NEXT_PUBLIC_CARD_GATEWAY` is unset (`storeOfferState()` in `lib/store/checkout.ts`), then InStock/OutOfStock. Sample marketplace listings (`isDemo`) emit no Offer. Price 0 never becomes an Offer. Buy box shows "Orders open soon: card payment isn't live yet…" while the gateway is off.
+- **Counts** (`78c26fa`): `lib/store/store-counts.ts` is the one source. Catalogue (`daamListings`): 1,704 store phones, 454 in stock (not `unavailable`), 1,250 not available (185 of them coming soon). Header "454 phones in stock"; results line/filter bar "454 in stock · 1,704 phones".
+- **Copy** (`cccf176`): brands page drops "Frontend preview · … No live sales yet" for a plain intro; footer says marketplace listings are samples and store orders open with card payment. `Market.demo` (still on listing page + browse drawer) reworded without "Frontend preview".
+- **PTA/safety content blocks** (`5ec1f24`): Daam→Pakfon in `supabase/seed/content_blocks.csv` and the matching rows of `supabase/seed.sql` (8 rows). The "Checked by Pakfon" label itself still shows only for `pta_check_source = 'daam_checked'` (`ptaCheckLabel`).
+
+**Checks run (this agent, verified):** `pnpm install` (lockfile unchanged), `pnpm -s lint` ✓, `pnpm -s typecheck` ✓, `pnpm -s vitest run` → 128 files / 1068 tests ✓. `next build --webpack` with a temporary `postcss.config.mjs` (deleted, not committed) ✓. `next start` + headless Chromium at 360px on /en, /ur, /en/store, /en/contact, /ur/contact, /en/brands, /en/pta-guide, /en/store/laptops, /en/store/pc, a store phone (en + ur) and a listing: no brand "Daam" in visible text, no "Preview only", no horizontal overflow, og:image present (default card, or the product photo on product pages), no InStock JSON-LD, no page errors. Old case URLs 308 to the store; Host `daam-marketplace.vercel.app` 308 → pakfon.com. Server stopped by PID.
+
+**Open / owner decisions:**
+
+- Main's Urdu rebrand turned `DaamStore`/landing "deals: بہترین دام" (best price) into "بہترین پاکفون"; left as main has it — likely should be "بہترین دام" again.
+- Main's store product page has two hard-coded English link labels ("— PTA guide", "{brand} phones"), not via next-intl.
+- If production Supabase has `content_blocks` rows, they still say Daam (the site reads the CSV today). `supabase/seed.sql` is stale against the CSVs in other tables (regenerating it with `scripts/generate_seed.py` changes ~380 lines); not touched.
+- When the card gateway goes live, set `NEXT_PUBLIC_CARD_GATEWAY`: Offers and the buy-box note switch automatically.
+
+**Uncommitted work:** none. **Next:** coordinator pushes `integrate/round3`.

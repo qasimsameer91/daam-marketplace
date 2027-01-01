@@ -1408,7 +1408,7 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: true,
   },
   {
-    name: "Apple Iphone 17 Air",
+    name: "Apple iPhone 17 Air",
     price: 414499,
     brand: "apple",
     available: true,
@@ -1600,19 +1600,19 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: true,
   },
   {
-    name: "Apple Iphone 17",
+    name: "Apple iPhone 17",
     price: 383999,
     brand: "apple",
     available: true,
   },
   {
-    name: "Apple Iphone 17 Pro",
+    name: "Apple iPhone 17 Pro",
     price: 442195,
     brand: "apple",
     available: true,
   },
   {
-    name: "Apple Iphone 17 Pro Max",
+    name: "Apple iPhone 17 Pro Max",
     price: 474395,
     brand: "apple",
     available: true,
@@ -2608,7 +2608,7 @@ export const DAAM_PHONES: DaamPhone[] = [
     available: true,
   },
   {
-    name: "Apple Iphone 17e",
+    name: "Apple iPhone 17e",
     price: 286999,
     brand: "apple",
     available: true,

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Lock, Info } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -23,7 +24,12 @@ async function readTab(searchParams: PageProps["searchParams"]): Promise<"find" 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const ns = (await readTab(searchParams)) === "worth" ? "PhoneDoctor" : "PhoneFinder";
   const t = await getTranslations(ns);
-  return { title: `${t("metaTitle")} | Pakfon`, description: t("metaDescription") };
+  return pageMetadata({
+    locale: await getLocale(),
+    path: "/phone-doctor",
+    title: `${t("metaTitle")} | Pakfon`,
+    description: t("metaDescription"),
+  });
 }
 
 /**

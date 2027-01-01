@@ -5,7 +5,7 @@
 Key facts:
 
 - Pakfon is online only. It has no physical shop or office address.
-- Founder and owner: Muhammad Qasim, 19, from Mandi Bahauddin, Punjab, Pakistan. He studies at the University of the Punjab, Lahore.
+- Founder and CEO: Muhammad Qasim, who owns and runs Pakfon. He is 19, from Mandi Bahauddin, Punjab, Pakistan, and studies at the University of the Punjab, Lahore.
 - Contact: hello@pakfon.com. No phone or WhatsApp number is public yet.
 - App: the Pakfon Android app is coming soon. Until then, use pakfon.com in a mobile browser. Any "Pakfon APK" on another website is not Pakfon's.
 - Pakfon is NOT related to "PakFun" game, earning or betting apps, to eSIM data packages that use a similar name, or to older companies that used the Pakfon name. Pakfon never asks anyone to deposit money in an app.
@@ -23,4 +23,7 @@ Key facts:
 - [PTA guide](https://pakfon.com/en/pta-guide): PTA status explained
 - [Safety](https://pakfon.com/en/safety): avoiding scams when buying or selling a phone
 - [Pakfon Store](https://pakfon.com/en/store): phones, laptops and PC parts
+- [Mobile prices by brand](https://pakfon.com/en/phones/apple): each brand page (for example /en/phones/samsung, /en/phones/xiaomi) lists Pakfon Store prices in Pakistani rupees, cheapest first
+- Phone price pages: /en/phones/<brand>/<model> (for example /en/phones/apple/iphone-15-pro-max) show Pakfon Store's new, PTA approved price and used listings for that model
+- [Laptop prices in Pakistan](https://pakfon.com/en/store/laptops) and [PC parts prices in Pakistan](https://pakfon.com/en/store/pc)
 - [Urdu site](https://pakfon.com/ur): the same pages in Urdu

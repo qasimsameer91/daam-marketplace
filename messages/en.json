@@ -1052,7 +1052,12 @@
       "q3Body": "The Pakfon Meter compares the price with similar phones.",
       "cityTitle": "Starting in Lahore",
       "cityBody": "Listings are open across Pakistan. We are onboarding shops in Hafeez Centre and Hall Road first.",
-      "factsTitle": "Pakfon in short"
+      "factsTitle": "Pakfon in short",
+      "founderTitle": "Founder and CEO",
+      "founderName": "Muhammad Qasim",
+      "founderRole": "Founder and CEO of Pakfon",
+      "founderBody": "Pakfon was founded and is run by Muhammad Qasim, a 19-year-old founder from Mandi Bahauddin, Punjab, who studies at the University of the Punjab, Lahore. He built Pakfon so that buying or selling a phone in Pakistan starts with the facts: PTA status, real condition and a fair price, shown before anyone meets.",
+      "founderContact": "You can reach Pakfon at {email}."
     },
     "contact": {
       "title": "Contact us",
@@ -3766,5 +3771,86 @@
       "no_match": "We couldn't match your location to a city yet. Pick your city from the list below.",
       "failed": "Couldn't get your location right now. Pick your city from the list below."
     }
+  },
+  "BuyerFaq": {
+    "title": "Questions buyers ask",
+    "storePrice": {
+      "q": "What is the price of {name} in Pakistan?",
+      "a": "At Pakfon Store, the new {name} (box packed, PTA approved) is listed at {price}. Prices were last updated on {date} and can change with the market; this page always shows Pakfon's latest price.",
+      "aSoon": "Pakfon Store hasn't set a price for the {name} yet. It is listed as coming soon, and its price will show on this page once it is set."
+    },
+    "storePta": {
+      "q": "Is the {name} at Pakfon Store PTA approved?",
+      "a": "Yes. Pakfon Store lists the {name} as brand new, sealed in its box and PTA approved, so it works with Pakistani SIM cards."
+    },
+    "storeBuy": {
+      "q": "Where can I buy the {name} in Pakistan?",
+      "aSoon": "The new {name} is on Pakfon Store at pakfon.com. Store orders open soon, with card payment only and no cash on delivery. Used ones from individual sellers, when listed, are in the Pakfon marketplace.",
+      "aOpen": "Order the new {name} on Pakfon Store at pakfon.com and pay by card (there is no cash on delivery). Used ones from individual sellers, when listed, are in the Pakfon marketplace."
+    },
+    "specs": {
+      "q": "What are the main specs of the {name}?"
+    },
+    "sell": {
+      "q": "Can I sell my used {name} on Pakfon?",
+      "a": "Yes. Posting on the Pakfon marketplace is free, and individuals can have up to 3 active listings. Add its PTA status, condition and your price, and buyers can message you on Pakfon."
+    },
+    "specLabels": {
+      "chipset": "Chipset",
+      "display": "Display",
+      "ram": "RAM",
+      "storage": "Storage",
+      "main_camera": "Main camera",
+      "battery": "Battery"
+    },
+    "brandList": {
+      "title": "{brand} mobile prices in Pakistan",
+      "intro": "New, box packed and PTA approved {brand} phones in Pakfon Store, cheapest first. Prices updated {date}.",
+      "model": "Model",
+      "price": "Price",
+      "seeAll": "All {brand} phones in Pakfon Store",
+      "shown": "Showing {shown} of {count} models."
+    },
+    "brandRange": {
+      "q": "What is the price range of {brand} phones in Pakistan?",
+      "a": "On Pakfon Store, {count} new {brand} models are in stock, from {min} ({minName}) up to {max} ({maxName}). Prices were updated on {date}."
+    },
+    "brandCheap": {
+      "q": "Which is the cheapest {brand} phone at Pakfon Store?",
+      "a": "The {name} at {price}, new and PTA approved."
+    },
+    "brandTop": {
+      "q": "Which is the most expensive {brand} phone at Pakfon Store?",
+      "a": "The {name} at {price}, new and PTA approved."
+    },
+    "brandUsed": {
+      "q": "Can I buy a used {brand} phone on Pakfon?",
+      "a": "Yes. Sellers list used, refurbished and new {brand} phones in the Pakfon marketplace with PTA status, condition and price shown upfront. Meet in a safe public place, check the phone and its IMEI first, and never pay in advance."
+    },
+    "brandPta": {
+      "q": "Are {brand} phones on Pakfon PTA approved?",
+      "a": "Every phone in Pakfon Store is listed as PTA approved. In the marketplace each listing shows its own PTA status (approved, non PTA or CPID patched), so check it before you buy."
+    },
+    "model": {
+      "storeTitle": "New {name} at Pakfon Store",
+      "storeIntro": "Box packed and PTA approved. Prices updated {date}.",
+      "priceSoon": "Price soon",
+      "notInStock": "Not in stock"
+    },
+    "modelPrice": {
+      "q": "What is the {name} price in Pakistan?",
+      "aStore": "A new, PTA approved {name} is listed on Pakfon Store from {price} (updated {date}). Used ones from sellers, when listed, are on this page with their condition and price.",
+      "aNone": "Pakfon Store doesn't stock the {name} right now. Used ones from sellers, when listed, are on this page with their PTA status, condition and price."
+    },
+    "modelBuy": {
+      "q": "Where can I buy a {name} in Pakistan?",
+      "a": "On Pakfon you can find a new {name} in Pakfon Store when it is stocked, and used ones from individual sellers and shops in the marketplace. For a used phone, meet in a safe public place, check the phone and its IMEI, and never pay in advance."
+    },
+    "modelPta": {
+      "q": "How do I know if a used {name} is PTA approved?",
+      "a": "Each Pakfon listing shows PTA status and network lock as two separate facts. CPID patched, JV or \"server approved\" phones are not PTA approved. Before you pay, check the phone's IMEI on PTA's DIRBS service."
+    },
+    "brandH1": "{brand} phones in Pakistan",
+    "modelH1": "{name} price in Pakistan"
   }
 }

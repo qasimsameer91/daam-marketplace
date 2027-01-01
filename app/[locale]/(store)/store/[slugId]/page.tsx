@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ListingGallery } from "@/components/listing/listing-gallery";
 import { JsonLd } from "@/components/seo/json-ld";
+import { BuyerFaq, storePhoneFaqItems } from "@/components/seo/buyer-faq";
 import { CardPhoto } from "@/components/store/card-photo";
 import { CardSpecLine } from "@/components/store/card-spec-line";
 import { StoreOverview } from "@/components/store/store-overview";
@@ -95,6 +96,14 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
   const variants = variantOptions(optionData, (name) => {
     const sibling = daamListings.find((l) => l.modelName === name);
     return sibling && !sibling.unavailable && sibling.pricePkr > 0 ? sibling.href : null;
+  });
+
+  const faq = await storePhoneFaqItems({
+    name: phone.modelName,
+    pricePkr: phone.pricePkr,
+    priceUnknown,
+    orderable: storeOfferState(available) === "in_stock",
+    specs: full,
   });
 
   const highlights = [
@@ -289,6 +298,8 @@ export default async function StoreProductPage({ params }: PageProps<"/[locale]/
             <p className="mt-4 text-[13px] text-muted-foreground">{t("specsPending")}</p>
           )}
         </section>
+
+        <BuyerFaq items={faq} />
 
         {more.length > 0 ? (
           <section aria-labelledby="store-more" className="ap-pdp-more mt-14">

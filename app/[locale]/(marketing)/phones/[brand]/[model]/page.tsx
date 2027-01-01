@@ -10,6 +10,10 @@ import { PtaBadge } from "@/components/daam/pta-badge";
 import { ConditionChip } from "@/components/daam/condition-chip";
 import { getCatalog } from "@/lib/data/catalog";
 import { isRealAuthMode } from "@/lib/auth/auth-mode";
+import { BuyerFaq, catalogueDate, modelFaqItems } from "@/components/seo/buyer-faq";
+import { formatPKR } from "@/lib/domain/pricing";
+import { Link } from "@/lib/i18n/navigation";
+import { pricedStorePhones, storePhonesForModel } from "@/lib/seo/buyer-content";
 
 /** Each model page gets its own title and description ("<model> price in Pakistan"). */
 export async function generateMetadata({
@@ -46,8 +50,63 @@ export default async function Page({ params }: PageProps<"/[locale]/phones/[bran
   const groups = [...new Set(rows.map((l) => `${l.ptaStatus}:${l.condition}`))].map((key) =>
     rows.filter((l) => `${l.ptaStatus}:${l.condition}` === key),
   );
+  // Buyer searches ("<model> price in Pakistan", "where to buy <model>"): the store's own
+  // variants of this model, and answers built from Pakfon's catalogue only.
+  const [bf, locale] = await Promise.all([getTranslations("BuyerFaq"), getLocale()]);
+  const storeMatches = storePhonesForModel(brand, entry.name);
+  const priced = pricedStorePhones(storeMatches);
+  const faq = await modelFaqItems(entry.name, priced[0]?.pricePkr ?? null);
+  const h1 = bf("modelH1", { name: entry.name });
+  const storeBlock =
+    storeMatches.length > 0 ? (
+      <section
+        aria-labelledby="model-store"
+        className="mx-auto mt-8 w-full max-w-7xl px-4 md:px-6 lg:px-8"
+      >
+        <div className="rounded-card border border-border p-5">
+          <h2 id="model-store" className="text-xl font-semibold">
+            {bf("model.storeTitle", { name: entry.name })}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {bf("model.storeIntro", { date: catalogueDate(locale) })}
+          </p>
+          <ul className="mt-3 divide-y divide-border">
+            {storeMatches.map((p) => (
+              <li key={p.id} className="flex items-center justify-between gap-3">
+                <Link
+                  href={p.href}
+                  prefetch={false}
+                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                >
+                  {p.modelName}
+                </Link>
+                <span className="font-mono text-sm font-semibold whitespace-nowrap">
+                  {p.unavailable
+                    ? bf("model.notInStock")
+                    : p.pricePkr > 0
+                      ? formatPKR(p.pricePkr)
+                      : bf("model.priceSoon")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ) : null;
+  const faqBlock = (
+    <div className="mx-auto mb-12 w-full max-w-7xl px-4 md:px-6 lg:px-8">
+      <BuyerFaq items={faq} />
+    </div>
+  );
   // The price guide is worked out from the sample listings, so real mode leaves it out.
-  if (isRealAuthMode()) return <BrowsePage title={entry.name} scope={{ brand, model }} />;
+  if (isRealAuthMode())
+    return (
+      <>
+        <BrowsePage title={h1} scope={{ brand, model }} />
+        {storeBlock}
+        {faqBlock}
+      </>
+    );
   return (
     <>
       <section className="mx-auto mt-8 w-full max-w-7xl px-4 md:px-6 lg:px-8">
@@ -96,7 +155,9 @@ export default async function Page({ params }: PageProps<"/[locale]/phones/[bran
           </div>
         </div>
       </section>
-      <BrowsePage title={entry.name} scope={{ brand, model }} />
+      <BrowsePage title={h1} scope={{ brand, model }} />
+      {storeBlock}
+      {faqBlock}
     </>
   );
 }

@@ -1,6 +1,7 @@
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import { PcHome } from "@/components/store/pc-home";
 import { PcHomeSwitcher } from "@/components/store/pc-home-switcher";
 import { StoreCardSkeleton } from "@/components/store/store-card-skeleton";
@@ -29,7 +30,12 @@ import { cardImage } from "@/lib/store/card-image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("StorePc");
-  return { title: `${t("seoTitle")} | Pakfon Store`, description: t("intro") };
+  return pageMetadata({
+    locale: await getLocale(),
+    path: "/store/pc",
+    title: `${t("seoTitle")} | Pakfon Store`,
+    description: t("intro"),
+  });
 }
 
 export default async function PcPartsPage({ searchParams }: PageProps<"/[locale]/store/pc">) {

@@ -109,7 +109,12 @@ export function organizationWebsiteJsonLd(locale: string, site: string) {
         disambiguatingDescription:
           "Online phone marketplace and store at pakfon.com. Not related to PakFun game, earning or betting apps, or eSIM data packages.",
         email: SUPPORT_EMAIL,
-        founder: { "@type": "Person", name: "Muhammad Qasim" },
+        founder: {
+          "@type": "Person",
+          "@id": `${site}/#founder`,
+          name: "Muhammad Qasim",
+          jobTitle: "Founder and CEO",
+        },
         areaServed: { "@type": "Country", name: "Pakistan" },
         sameAs: [...PAKFON_PROFILES],
       },
@@ -130,6 +135,25 @@ export function organizationWebsiteJsonLd(locale: string, site: string) {
         },
       },
     ],
+  };
+}
+
+/**
+ * Pakfon's founder, as stated by him (31 Dec 2026 / 1 Jan 2027): Muhammad Qasim, founder and CEO,
+ * from Mandi Bahauddin, studying at the University of the Punjab. Referenced by the Organization
+ * (`founder`) and shown on /about. Age is not put in structured data because it changes.
+ */
+export function founderJsonLd(site: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${site}/#founder`,
+    name: "Muhammad Qasim",
+    jobTitle: "Founder and CEO",
+    worksFor: { "@type": "Organization", "@id": `${site}/#organization`, name: "Pakfon" },
+    homeLocation: { "@type": "Place", name: "Mandi Bahauddin, Punjab, Pakistan" },
+    affiliation: { "@type": "CollegeOrUniversity", name: "University of the Punjab" },
+    nationality: { "@type": "Country", name: "Pakistan" },
   };
 }
 

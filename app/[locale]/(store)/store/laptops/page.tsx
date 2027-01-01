@@ -1,7 +1,8 @@
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Laptop } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import { LaptopsHome } from "@/components/store/laptops-home";
 import { StoreCardSkeleton } from "@/components/store/store-card-skeleton";
 import { SectionGrid, type SectionGridItem } from "@/components/store/section-grid";
@@ -29,7 +30,12 @@ import { cardImage } from "@/lib/store/card-image";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("StoreLaptops");
-  return { title: `${t("seoTitle")} | Pakfon Store`, description: t("intro") };
+  return pageMetadata({
+    locale: await getLocale(),
+    path: "/store/laptops",
+    title: `${t("seoTitle")} | Pakfon Store`,
+    description: t("intro"),
+  });
 }
 
 export default async function LaptopsPage() {

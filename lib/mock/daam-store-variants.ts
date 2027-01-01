@@ -4877,7 +4877,7 @@ export const DAAM_STORE_VARIANTS: Record<string, StoreVariantData> = {
     ],
     priced: "6-128",
   },
-  "Apple Iphone 17 Air": {
+  "Apple iPhone 17 Air": {
     colors: [
       {
         name: "Space Black",
@@ -5674,7 +5674,7 @@ export const DAAM_STORE_VARIANTS: Record<string, StoreVariantData> = {
     ],
     priced: "12-256",
   },
-  "Apple Iphone 17": {
+  "Apple iPhone 17": {
     colors: [
       {
         name: "Black",
@@ -5711,7 +5711,7 @@ export const DAAM_STORE_VARIANTS: Record<string, StoreVariantData> = {
     ],
     priced: "8-256",
   },
-  "Apple Iphone 17 Pro": {
+  "Apple iPhone 17 Pro": {
     colors: [
       {
         name: "Refined Silver",
@@ -5745,7 +5745,7 @@ export const DAAM_STORE_VARIANTS: Record<string, StoreVariantData> = {
     ],
     priced: "12-256",
   },
-  "Apple Iphone 17 Pro Max": {
+  "Apple iPhone 17 Pro Max": {
     colors: [
       {
         name: "Refined Silver",
@@ -9615,7 +9615,7 @@ export const DAAM_STORE_VARIANTS: Record<string, StoreVariantData> = {
     ],
     priced: "16-512",
   },
-  "Apple Iphone 17e": {
+  "Apple iPhone 17e": {
     colors: [
       {
         name: "Black",

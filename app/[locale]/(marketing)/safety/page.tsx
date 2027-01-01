@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo/metadata";
 import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -28,7 +29,12 @@ const SCAMS = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages.safety");
-  return { title: `${t("title")} | Pakfon`, description: t("intro") };
+  return pageMetadata({
+    locale: await getLocale(),
+    path: "/safety",
+    title: `${t("title")} | Pakfon`,
+    description: t("intro"),
+  });
 }
 
 export default async function SafetyPage() {

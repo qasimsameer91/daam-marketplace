@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/lib/i18n/routing";
+import { isR2Png, r2PngWebp } from "@/lib/catalog/catalog-photo";
+import { DAAM_LAPTOP_IMAGES } from "@/lib/mock/daam-laptop-images";
 import { DAAM_LAPTOPS } from "@/lib/mock/daam-laptops";
+import { DAAM_PC_IMAGES } from "@/lib/mock/daam-pc-images";
 import { DAAM_PC_PARTS } from "@/lib/mock/daam-pc-parts";
 import { brands, daamListings } from "@/lib/mock/marketplace";
 import { newsCategoryHref, newsHref } from "@/lib/news/categories";
@@ -51,6 +54,23 @@ export type SitemapPage = {
   priority: number;
 };
 
+/**
+ * Image-search URLs for one product: the photos the page itself shows, in order (studio PNGs are
+ * shown as their `.w1200.webp` copy, so that copy is what goes in the sitemap). At most 5.
+ */
+export function productImages(photos: readonly (string | null | undefined)[]): string[] {
+  const out: string[] = [];
+  for (const src of photos) {
+    if (!src || !src.startsWith("https://")) continue;
+    const url = isR2Png(src) ? r2PngWebp(src) : src;
+    if (!out.includes(url)) out.push(url);
+    if (out.length === 5) break;
+  }
+  return out;
+}
+
+const withImages = (images: string[]) => (images.length ? { images } : {});
+
 /** Every Daam Store page: phones, laptops and PC parts. */
 export function storePages(): SitemapPage[] {
   const pages: SitemapPage[] = [
@@ -85,7 +105,7 @@ export function storePages(): SitemapPage[] {
       lastModified: CATALOGUE_UPDATED.phones,
       changeFrequency: "weekly",
       priority: phone.unavailable ? 0.3 : 0.7,
-      ...(phone.imageUrl ? { images: [phone.imageUrl] } : {}),
+      ...withImages(productImages(phone.gallery ?? [phone.imageUrl])),
     });
   }
   for (const laptop of DAAM_LAPTOPS) {
@@ -94,6 +114,7 @@ export function storePages(): SitemapPage[] {
       lastModified: CATALOGUE_UPDATED.laptops,
       changeFrequency: "weekly",
       priority: laptop.available ? 0.6 : 0.3,
+      ...withImages(productImages(DAAM_LAPTOP_IMAGES[laptop.slug]?.gallery ?? [])),
     });
   }
   for (const part of DAAM_PC_PARTS) {
@@ -102,6 +123,7 @@ export function storePages(): SitemapPage[] {
       lastModified: CATALOGUE_UPDATED.pc,
       changeFrequency: "daily",
       priority: part.available ? 0.6 : 0.3,
+      ...withImages(productImages(DAAM_PC_IMAGES[part.slug]?.gallery ?? [])),
     });
   }
   return pages;

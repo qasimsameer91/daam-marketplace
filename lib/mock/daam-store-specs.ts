@@ -28,7 +28,7 @@ export interface StoreSpecs {
 }
 
 export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
-  "Apple Iphone 17": {
+  "Apple iPhone 17": {
     os: "IOS 26",
     chipset: "Apple A19",
     gpu: "Apple GPU (5-core graphics)",
@@ -50,7 +50,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17",
   },
-  "Apple Iphone 17 Air": {
+  "Apple iPhone 17 Air": {
     os: "IOS 26",
     chipset: "Apple A19 Pro",
     gpu: "Apple GPU (5-core graphics)",
@@ -72,7 +72,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17-air",
   },
-  "Apple Iphone 17 Pro": {
+  "Apple iPhone 17 Pro": {
     os: "IOS 26",
     chipset: "Apple A19 Pro",
     gpu: "Apple GPU (6-core graphics)",
@@ -94,7 +94,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro",
   },
-  "Apple Iphone 17 Pro Max": {
+  "Apple iPhone 17 Pro Max": {
     os: "IOS 26",
     chipset: "Apple A19 Pro",
     gpu: "Apple GPU (6-core graphics)",
@@ -116,7 +116,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max",
   },
-  "Apple Iphone 17e": {
+  "Apple iPhone 17e": {
     os: "iOS 26.3",
     chipset: "Hexa-core",
     gpu: "Apple GPU (4-core graphics)",

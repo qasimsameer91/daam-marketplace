@@ -1,6 +1,7 @@
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Award, Check } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import { PageSection, StaticPage } from "@/components/marketplace/static-page";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +14,12 @@ const VERIFY = ["v1", "v2", "v3", "v4"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Pages.forShops");
-  return { title: `${t("title")} | Pakfon`, description: t("intro") };
+  return pageMetadata({
+    locale: await getLocale(),
+    path: "/for-shops",
+    title: `${t("title")} | Pakfon`,
+    description: t("intro"),
+  });
 }
 
 /** Shop plans (plan §18). Prices are hypotheses, so no prices are shown: every plan is "Coming soon". */

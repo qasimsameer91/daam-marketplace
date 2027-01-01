@@ -3843,7 +3843,7 @@
       "aNone": "Pakfon Store doesn't stock the {name} right now. Used ones from sellers, when listed, are on this page with their PTA status, condition and price."
     },
     "modelBuy": {
-      "q": "Where can I buy a {name} in Pakistan?",
+      "q": "Where can I buy the {name} in Pakistan?",
       "a": "On Pakfon you can find a new {name} in Pakfon Store when it is stocked, and used ones from individual sellers and shops in the marketplace. For a used phone, meet in a safe public place, check the phone and its IMEI, and never pay in advance."
     },
     "modelPta": {

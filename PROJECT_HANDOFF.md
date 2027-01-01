@@ -771,3 +771,18 @@ grid ever feels heavy on filter changes, consider paginating `browse-client` res
 - When the card gateway goes live, set `NEXT_PUBLIC_CARD_GATEWAY`: Offers and the buy-box note switch automatically.
 
 **Uncommitted work:** none. **Next:** coordinator pushes `integrate/round3`.
+
+## 2027-01-02 — Claude Duet thread "Find and build what pakfon.com is missing" (Claude Opus 5.5), branch `feat/marketplace-gaps`
+
+**Gap check:** compared the real (signed-in) marketplace with OLX Pakistan, PakWheels, Swappa and PriceOye. Biggest gaps in the buy/sell loop: real sellers had no way to mark sold, change price, renew or delete; the save star never saved for real listings; no saved searches/alerts; no "exchange possible"; no WhatsApp share on listing pages.
+
+**Built (5 features, not merged, not live):**
+- Seller controls on My listings (real): change price (active only, Rs 1,000–2,000,000), mark sold, renew (active or expired, end date = now + `listing_expiry_days`, once a day), delete (row + photos). `lib/listings/seller-controls.ts` (service role after ownership check, audit_log rows `listing.seller_*`), rules in `seller-control-rules.ts`, UI `components/account/listing-seller-controls.tsx`. No migration needed.
+- Save star persists for real listings (`lib/favorites/*`, user session + existing RLS); signed-out → "Sign in" toast. Also on the listing page.
+- Listing page: Save, WhatsApp share (`wa.me/?text=`), copy link, native share (`components/listing/listing-share-save.tsx`).
+- Saved searches: "Save search" on browse (real sign-in, needs ≥1 filter), `/dashboard/searches` (open, alerts on/off, delete; max 20), alerts: on admin approve or direct-active publish, matching members (not the seller) get one `saved_search_match` notification per listing (`lib/saved-searches/notify.ts`). Uses the existing `saved_searches` table/RLS; no migration.
+- "Exchange possible": sell-form switch, badge on listing page, browse filter `exchange`, saved-search key. **Needs migration `20270102090000_listing_open_to_exchange.sql` (NOT applied).** Reads fall back to the old columns until it is, and the insert only sends the field when on.
+
+**Checks run (verified):** `pnpm typecheck` ✓, `pnpm lint` ✓, `vitest` full run 1,217/1,218 (one known-flaky settings test under load; passes alone) + new tests: seller-controls (11), favorites (3), saved-searches (7).
+
+**Open:** owner OK to apply the migration and merge; `favorite_count` is not incremented on save (no trigger); notifications are in-app only (no email/push).

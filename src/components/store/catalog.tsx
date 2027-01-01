@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import { Check, ChevronDown, Search, ShoppingCart, SlidersHorizontal } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";

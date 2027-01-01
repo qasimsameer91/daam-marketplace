@@ -1,4 +1,4 @@
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import { useState } from "react";
 import {
   FlatList,
@@ -39,6 +39,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
           <View style={[styles.slide, { width: w, height: w }]}>
             <Image
               source={{ uri: item }}
+              width={960}
               style={StyleSheet.absoluteFill}
               contentFit="contain"
               transition={200}

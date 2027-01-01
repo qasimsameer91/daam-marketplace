@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import { Pressable, StyleSheet, View } from "react-native";
 import { PressScale } from "@/components/motion/scroll-motion";
 import { T } from "@/components/t";

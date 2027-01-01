@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import { ChevronRight, Cpu, Grid2x2, Laptop, Stethoscope, type LucideIcon } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";

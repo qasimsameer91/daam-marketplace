@@ -1,4 +1,4 @@
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import { StyleSheet, View } from "react-native";
 import { colors } from "@/lib/theme";
 import { Icon } from "./icon";

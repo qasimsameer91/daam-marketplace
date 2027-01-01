@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import {
   Battery,
   BadgeCheck,
@@ -177,7 +177,7 @@ function PhoneBody({ p }: { p: StorePhoneDetail }) {
           keyExtractor={(u) => u}
           onMomentumScrollEnd={(e) => setShot(Math.round(e.nativeEvent.contentOffset.x / galleryW))}
           renderItem={({ item: uri }) => (
-            <Image source={uri} style={{ width: galleryW, height: galleryW * 1.25 }} contentFit="cover" transition={200} />
+            <Image source={uri} width={960} style={{ width: galleryW, height: galleryW * 1.25 }} contentFit="cover" transition={200} />
           )}
         />
         {p.gallery.length > 1 ? (

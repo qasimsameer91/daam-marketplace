@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { PressScale, ScrollIn, StoreIn } from "@/components/motion/scroll-motion";
 import { ScreenScroll } from "@/components/screen-scroll";

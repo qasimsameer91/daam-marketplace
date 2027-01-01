@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -172,7 +172,7 @@ function ListingBody({ l }: { l: ListingDetail }) {
             showsHorizontalScrollIndicator={false}
             keyExtractor={(u) => u}
             onMomentumScrollEnd={(e) => setShot(Math.round(e.nativeEvent.contentOffset.x / galleryW))}
-            renderItem={({ item }) => <Image source={item} style={{ width: galleryW, height: galleryW * 1.25 }} contentFit="cover" />}
+            renderItem={({ item }) => <Image source={item} width={960} style={{ width: galleryW, height: galleryW * 1.25 }} contentFit="cover" />}
           />
         ) : (
           <View style={styles.noPhoto}>

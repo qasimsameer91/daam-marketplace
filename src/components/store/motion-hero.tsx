@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Image } from "expo-image";
+import { Image } from "@/components/remote-image";
 import { useEffect } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, {

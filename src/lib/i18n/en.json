@@ -103,7 +103,7 @@
     "details": "Details",
     "imeiLast4": "IMEI ends in {last4}",
     "posted": "Posted {date}",
-    "meterTitle": "Daam Meter",
+    "meterTitle": "Pakfon Meter",
     "typicalRange": "Typical price {low} – {high}",
     "cpidTitle": "CPID / patched phone: NOT PTA approved",
     "cpidBody": "This phone's IMEI is not PTA approved. Its SIM can stop working at any time.",
@@ -145,7 +145,7 @@
     "browse": "Browse the store",
     "remove": "Remove from saved",
     "count": "{count} saved",
-    "deviceOnly": "Saved on this device. Syncing with your Pakfon account comes later."
+    "deviceOnly": "Saved on this device. Sign in and saved marketplace listings also go to your Pakfon account."
   },
   "account": {
     "title": "Account",
@@ -166,10 +166,13 @@
       "email": "Enter a valid email address.",
       "code": "Enter the code from the email.",
       "failed": "That didn't work. Check the code and try again.",
-      "network": "Can't reach Pakfon right now. Check your internet and try again."
+      "network": "Can't reach Pakfon right now. Check your internet and try again.",
+      "google": "Google sign-in didn't finish. Try again, or use your email."
     },
     "settings": "Settings",
-    "favouritesNote": "Saved phones stay on this device."
+    "favouritesNote": "When you're signed in, saved marketplace listings are kept in your Pakfon account too.",
+    "google": "Continue with Google",
+    "or": "or"
   },
   "settings": {
     "title": "Settings",
@@ -398,5 +401,26 @@
     "rawalpindi": "Rawalpindi",
     "faisalabad": "Faisalabad",
     "multan": "Multan"
+  },
+  "myListings": {
+    "title": "My listings",
+    "open": "My listings",
+    "empty": "You haven't posted a phone yet.",
+    "sell": "Sell a phone on pakfon.com",
+    "markSold": "Mark as sold",
+    "markSoldDone": "Marked as sold",
+    "failed": "Couldn't update this listing. Try again.",
+    "signIn": "Sign in to see your listings.",
+    "loadFailed": "Couldn't load your listings.",
+    "status": {
+      "draft": "Draft",
+      "pending_review": "Waiting for approval",
+      "on_hold": "On hold for a check",
+      "active": "Live",
+      "sold": "Sold",
+      "expired": "Expired",
+      "rejected": "Not approved",
+      "removed": "Removed"
+    }
   }
 }

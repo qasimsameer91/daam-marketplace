@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import en from "./en.json";
 import ur from "./ur.json";
-import { interpolate, leafKeys, placeholders, translate } from "./translate";
+import { MESSAGES, interpolate, leafKeys, placeholders, translate } from "./translate";
 
 function lookup(dict: unknown, key: string): unknown {
   return key
@@ -47,7 +47,7 @@ describe("en/ur parity", () => {
     for (const file of sourceFiles(root)) {
       const text = readFileSync(file, "utf8");
       for (const m of text.matchAll(/\bt\(\s*"([a-zA-Z0-9_.]+)"/g)) {
-        if (typeof lookup(en, m[1]!) !== "string")
+        if (typeof lookup(MESSAGES.en, m[1]!) !== "string")
           missing.push(`${path.relative(root, file)}: ${m[1]}`);
       }
     }
@@ -72,9 +72,12 @@ describe("ICU plurals (website copy)", () => {
     expect(interpolate(tpl, { count: 1704 })).toBe("Show 1,704 phones");
   });
   it("keeps text around the plural and other placeholders", () => {
-    expect(interpolate("Cart, {count, plural, =0 {empty} other {# items}} for {name}", { count: 3, name: "A" })).toBe(
-      "Cart, 3 items for A",
-    );
+    expect(
+      interpolate("Cart, {count, plural, =0 {empty} other {# items}} for {name}", {
+        count: 3,
+        name: "A",
+      }),
+    ).toBe("Cart, 3 items for A");
   });
   it("reads the website copy under w.*", () => {
     expect(translate("en", "w.DaamStore.inStockCount", { count: 454 })).toBe("454 phones in stock");

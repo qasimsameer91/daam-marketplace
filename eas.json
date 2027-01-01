@@ -14,7 +14,10 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_DAAM_DATA_SOURCE": "auto"
+        "EXPO_PUBLIC_SUPABASE_URL": "https://vicsrmeekghqvqqbuhgl.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_gngZWt78r1C2yJkT2KqPnQ_9F877hYh",
+        "EXPO_PUBLIC_PAKFON_API_URL": "https://pakfon.com",
+        "EXPO_PUBLIC_PAKFON_DATA_SOURCE": "auto"
       }
     },
     "production": {
@@ -23,7 +26,10 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_DAAM_DATA_SOURCE": "api"
+        "EXPO_PUBLIC_SUPABASE_URL": "https://vicsrmeekghqvqqbuhgl.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_gngZWt78r1C2yJkT2KqPnQ_9F877hYh",
+        "EXPO_PUBLIC_PAKFON_API_URL": "https://pakfon.com",
+        "EXPO_PUBLIC_PAKFON_DATA_SOURCE": "api"
       }
     }
   },

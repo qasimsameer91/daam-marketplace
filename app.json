@@ -48,10 +48,17 @@
           "resizeMode": "contain",
           "backgroundColor": "#090909"
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "qzmvs-team",
+    "extra": {
+      "eas": {
+        "projectId": "75130820-e4d7-4478-9502-7bddd11eeeeb"
+      }
     }
   }
 }

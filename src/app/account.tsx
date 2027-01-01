@@ -1,3 +1,5 @@
+import * as Linking from "expo-linking";
+import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import { ScrollView, StyleSheet, TextInput } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,6 +15,25 @@ import { isAuthConfigured } from "@/lib/config";
 import { EMAIL_RE, OTP_RE, supabase } from "@/lib/supabase";
 import { colors, fonts, radius, space, TAP } from "@/lib/theme";
 import { PressableLink } from "@/components/pressable-link";
+
+WebBrowser.maybeCompleteAuthSession();
+
+/** Google sign-in through Supabase (same accounts as pakfon.com), returning to pakfon://auth-callback. */
+async function signInWithGoogle(): Promise<"ok" | "cancel" | "error"> {
+  const redirectTo = Linking.createURL("auth-callback");
+  const { data, error } = await supabase!.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo, skipBrowserRedirect: true },
+  });
+  if (error || !data?.url) return "error";
+  const res = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+  if (res.type !== "success") return "cancel";
+  const params = Linking.parse(res.url).queryParams ?? {};
+  const code = typeof params.code === "string" ? params.code : null;
+  if (!code) return "error";
+  const { error: exchangeError } = await supabase!.auth.exchangeCodeForSession(code);
+  return exchangeError ? "error" : "ok";
+}
 
 function SignInForm() {
   const { t, rtl } = useI18n();
@@ -59,6 +80,19 @@ function SignInForm() {
     }
   };
 
+  const google = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await signInWithGoogle();
+      if (r === "error") setError(t("account.errors.google"));
+    } catch {
+      setError(t("account.errors.network"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const inputStyle = [styles.input, { textAlign: rtl ? ("right" as const) : ("left" as const) }];
   return (
     <Card>
@@ -72,6 +106,17 @@ function SignInForm() {
       </Txt>
       {step === "email" ? (
         <>
+          <Button
+            label={t("account.google")}
+            kind="secondary"
+            icon="google"
+            onPress={() => void google()}
+            disabled={busy}
+            full
+          />
+          <Txt variant="caption" color="slate" style={styles.or}>
+            {t("account.or")}
+          </Txt>
           <Txt variant="label" nativeID="email-label">
             {t("account.email")}
           </Txt>
@@ -150,6 +195,13 @@ export default function AccountScreen() {
             icon="account-check-outline"
             label={t("account.signedInAs", { email: session.user.email ?? "" })}
           />
+          <PressableLink href="/my-listings" accessibilityRole="link" style={styles.row}>
+            <Icon name="format-list-bulleted" size={22} />
+            <Txt variant="bodyBold" style={styles.flex}>
+              {t("myListings.open")}
+            </Txt>
+            <Icon name={rtl ? "chevron-left" : "chevron-right"} />
+          </PressableLink>
           <Button
             label={t("account.signOut")}
             kind="secondary"
@@ -189,6 +241,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.paper,
   },
   code: { fontFamily: fonts.mono, letterSpacing: 4, fontSize: 20 },
+  or: { textAlign: "center" },
   row: {
     minHeight: TAP + 12,
     flexDirection: "row",

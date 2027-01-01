@@ -1,15 +1,15 @@
-# Daam — Android app (v1)
+# Pakfon — Android app (v1)
 
-Daam (دام) is Pakistan's marketplace for used, refurbished and new phones, plus the Daam Store.
+Pakfon (دام) is Pakistan's marketplace for used, refurbished and new phones, plus the Pakfon Store.
 *Sahi phone. Sahi daam.*
 
 This is the mobile app, built with **Expo SDK 58 (React Native 0.88)**, TypeScript (strict) and
 **Expo Router**. Android first; the same code can be built for iOS later.
 
-**v1 scope:** browse the Daam Store (phones, laptops, PC parts) and the marketplace, search,
+**v1 scope:** browse the Pakfon Store (phones, laptops, PC parts) and the marketplace, search,
 favourites saved on the device, email-code sign-in, English/Urdu with RTL.
 **Not in v1:** checkout, posting listings, chat, contact reveal (the app links to the listing on
-the Daam website instead), push notifications ("Price alerts — coming soon").
+the Pakfon website instead), push notifications ("Price alerts — coming soon").
 
 | Package id | App name | Version |
 | --- | --- | --- |
@@ -51,8 +51,8 @@ in them.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `EXPO_PUBLIC_DAAM_API_URL` | `https://daam-marketplace.vercel.app` | Web app that serves `/api/app/v1/*`; "open on website" links use it too |
-| `EXPO_PUBLIC_DAAM_DATA_SOURCE` | `auto` | `auto`, `api` or `fixture` (see below) |
+| `EXPO_PUBLIC_PAKFON_API_URL` | `https://pakfon.com` | Web app that serves `/api/app/v1/*`; "open on website" links use it too |
+| `EXPO_PUBLIC_PAKFON_DATA_SOURCE` | `auto` | `auto`, `api` or `fixture` (see below) |
 | `EXPO_PUBLIC_SUPABASE_URL` | empty | Supabase project URL (same project as the website) |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | empty | Supabase anon / publishable key. `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` also works |
 
@@ -61,7 +61,7 @@ soon"**.
 
 ### Data source: live API vs. bundled snapshot
 
-The app reads a small, read-only JSON API on the Daam website (`/api/app/v1/*`, branch
+The app reads a small, read-only JSON API on the Pakfon website (`/api/app/v1/*`, branch
 `feat/app-api` in the web repo). Until that branch is deployed, the app uses a **bundled
 snapshot** in `assets/fixtures/app-api-snapshot.json` (145 store phones, 60 listings, 24 laptops,
 35 PC parts, generated from the website's own catalogue code) and shows a small
@@ -134,7 +134,7 @@ Builds run in Expo's cloud; no Android Studio needed. A **free Expo account** is
    npx eas-cli@latest build -p android --profile production
    ```
 
-   `production` uses `EXPO_PUBLIC_DAAM_DATA_SOURCE=api`, so deploy the web API first (merge
+   `production` uses `EXPO_PUBLIC_PAKFON_DATA_SOURCE=api`, so deploy the web API first (merge
    `feat/app-api` and check `https://<site>/api/app/v1/brands` returns JSON). The build number
    (`versionCode`) is incremented automatically on Expo's servers.
 
@@ -143,9 +143,9 @@ Builds run in Expo's cloud; no Android Studio needed. A **free Expo account** is
 1. Create a Google Play developer account at <https://play.google.com/console> (one-time
    USD 25 fee, identity verification can take a few days). New **personal** accounts must run
    a closed test before they can publish to production.
-2. **Create app** → name "Daam", default language, App, Free.
-3. Fill **App content**: privacy policy URL `https://daam-marketplace.vercel.app/en/privacy`,
-   account deletion URL `https://daam-marketplace.vercel.app/en/account/delete`, ads (none),
+2. **Create app** → name "Pakfon", default language, App, Free.
+3. Fill **App content**: privacy policy URL `https://pakfon.com/en/privacy`,
+   account deletion URL `https://pakfon.com/en/account/delete`, ads (none),
    content rating questionnaire, target audience (18+ recommended for a marketplace), data
    safety form (email for sign-in; favourites stay on the device; no location, no contacts),
    government/financial features (none).
@@ -164,7 +164,7 @@ Builds run in Expo's cloud; no Android Studio needed. A **free Expo account** is
 src/app/                Expo Router screens
   (tabs)/               Home, Store (phones / laptops / PC parts), Marketplace, Saved, Account
   phone/[slugId]        Store phone detail (gallery, price, PTA + network, specs)
-  listing/[slugId]      Marketplace listing (CPID banner, "Seller says" / "Checked by Daam")
+  listing/[slugId]      Marketplace listing (CPID banner, "Seller says" / "Checked by Pakfon")
   laptop/[slug], part/[slug], search, settings
 src/components/         UI (cards, badges, price tag, skeleton / empty / error states, filters)
 src/hooks/              i18n (en/ur + RTL), favourites, reduced motion, auth session
@@ -179,7 +179,7 @@ scripts/                placeholder icon generator, web-export screenshots
 ## 6. Rules kept from the website
 
 - PTA is two facts (PTA status + network lock), always icon + label. "PTA verified" / "IMEI
-  verified" is never shown; the API's `daam_checked` label shows "Checked by Daam on <date>",
+  verified" is never shown; the API's `daam_checked` label shows "Checked by Pakfon on <date>",
   everything else "Seller says". CPID listings get a red banner (and the API hides them while
   `allow_cpid_listings` is off).
 - Prices: integer PKR, `formatPKR()` → `Rs 125,000`, `formatPKRShort()` → `Rs 1.25 lac`, in

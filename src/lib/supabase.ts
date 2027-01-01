@@ -55,6 +55,8 @@ export const supabase = isAuthConfigured
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,
+        // PKCE: Google sign-in returns a one-time code to pakfon://auth-callback.
+        flowType: "pkce",
       },
     })
   : null;

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "items": [
   {
    "slug": "sapphire-pulse-amd-radeon-rx-6400",
@@ -4954,7 +4954,7 @@
      "Up To 7100MB/s"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 38990,
    "offers": [
     {
@@ -5505,7 +5505,7 @@
     ]
    ],
    "available": true,
-   "market_price": 142499,
+   "market_price": 142500,
    "offers": [
     {
      "shop": "RB Tech & Games",
@@ -6287,7 +6287,7 @@
    "brand": "AMD",
    "category": "cpu",
    "series": null,
-   "price": 53499,
+   "price": 53500,
    "specs": [
     [
      "socket",
@@ -6307,7 +6307,7 @@
     ]
    ],
    "available": true,
-   "market_price": 48499,
+   "market_price": 48500,
    "offers": [
     {
      "shop": "RB Tech & Games",
@@ -8689,7 +8689,7 @@
    "brand": "Thermalright",
    "category": "psu",
    "series": null,
-   "price": 93500,
+   "price": 107900,
    "specs": [
     [
      "wattage",
@@ -8709,7 +8709,7 @@
     ]
    ],
    "available": true,
-   "market_price": 86500,
+   "market_price": 96900,
    "offers": [
     {
      "shop": "Czone",
@@ -9665,7 +9665,7 @@
    "brand": "Thermalright",
    "category": "psu",
    "series": null,
-   "price": 26999,
+   "price": 27499,
    "specs": [
     [
      "wattage",
@@ -9681,7 +9681,7 @@
     ]
    ],
    "available": true,
-   "market_price": 23999,
+   "market_price": 24499,
    "offers": [
     {
      "shop": "RB Tech & Games",
@@ -9790,7 +9790,7 @@
      "ATX 3.1"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 20500,
    "offers": [
     {
@@ -9858,7 +9858,7 @@
      "ATX 3.1"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 19500,
    "offers": [
     {
@@ -11467,7 +11467,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 65400,
+   "price": 63500,
    "specs": [
     [
      "resolution",
@@ -11491,7 +11491,7 @@
     ]
    ],
    "available": true,
-   "market_price": 59400,
+   "market_price": 57500,
    "offers": [
     {
      "shop": "RB Tech & Games",

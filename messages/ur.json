@@ -426,7 +426,12 @@
     "notAvailable": "دستیاب نہیں",
     "chatsCount": "{count, plural, one {# چیٹ} other {# چیٹس}}",
     "bidsCount": "{count, plural, one {# بولی} other {# بولیاں}}",
-    "sampleBadge": "نمونہ"
+    "sampleBadge": "نمونہ",
+    "saveSignIn": "فون اپنے اکاؤنٹ میں محفوظ کرنے کے لیے سائن ان کریں۔",
+    "saveSignInCta": "سائن ان",
+    "saveFailed": "محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔",
+    "savedToast": "محفوظ ہو گیا۔ پسندیدہ میں دیکھیں۔",
+    "removedToast": "پسندیدہ سے ہٹا دیا۔"
   },
   "BrandTile": {
     "listings": "{count, plural, =0 {ابھی کوئی لسٹنگ نہیں} other {# لسٹنگز}}"
@@ -881,7 +886,17 @@
     "reportSubmitReal": "رپورٹ بھیجیں",
     "sampleContactTitle": "یہ ایک نمونہ اشتہار ہے",
     "sampleContactBody": "نمونہ اشتہار صرف مثال ہیں، اس لیے یہاں کوئی بیچنے والا نہیں۔ بیچنے والوں کے اپنے اشتہارات پر چیٹ کا بٹن ہوتا ہے۔",
-    "sampleContactCta": "فون دیکھیں"
+    "sampleContactCta": "فون دیکھیں",
+    "share": {
+      "save": "محفوظ کریں",
+      "saved": "محفوظ ہے",
+      "whatsapp": "واٹس ایپ",
+      "copy": "لنک کاپی کریں",
+      "more": "شیئر",
+      "copied": "لنک کاپی ہو گیا",
+      "copyFailed": "لنک کاپی نہیں ہو سکا",
+      "text": "پاکفون پر {model}، قیمت {price}"
+    }
   },
   "Spec": {
     "brand": "برانڈ",

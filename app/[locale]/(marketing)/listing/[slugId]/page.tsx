@@ -19,6 +19,7 @@ import { SafetyCard } from "@/components/daam/safety-card";
 import { ContactActions } from "@/components/listing/contact-actions";
 import { CpidBanner } from "@/components/listing/cpid-banner";
 import { ListingGallery } from "@/components/listing/listing-gallery";
+import { ListingShareSave } from "@/components/listing/listing-share-save";
 import { ListingViewBeacon } from "@/components/listing/listing-view-beacon";
 import { MakeOffer } from "@/components/listing/make-offer";
 import { PtaSection } from "@/components/listing/pta-section";
@@ -327,6 +328,14 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
               </>
             )}
           </div>
+          <ListingShareSave
+            url={absoluteUrl(appLocale, listing.href)}
+            shareText={t("share.text", {
+              model: title,
+              price: priceUnknown ? store("priceSoon") : formatPKR(listing.pricePkr),
+            })}
+            listingId={real?.id}
+          />
           <ReportListingDialog listingId={real?.id} />
         </div>
       </div>

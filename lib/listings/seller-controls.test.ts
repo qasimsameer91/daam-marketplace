@@ -35,7 +35,7 @@ function setup(listing: Partial<Row> = {}, userId: string | null = SELLER) {
     admin: createFakeClient(state, "admin", null),
     now: NOW,
   };
-  return { state, deps, row: () => state.tables.listings[0] };
+  return { state, deps, row: () => state.tables.listings![0]! };
 }
 
 describe("controlsFor", () => {
@@ -55,7 +55,7 @@ describe("sellerControlCore", () => {
     const res = await sellerControlCore(deps, { action: "price", listingId: LISTING, pricePkr: 110_000 });
     expect(res).toMatchObject({ ok: true, data: { pricePkr: 110_000, status: "active" } });
     expect(row().price_pkr).toBe(110_000);
-    expect(state.tables.audit_log[0]).toMatchObject({ actor_id: SELLER, action: "listing.seller_price" });
+    expect(state.tables.audit_log![0]).toMatchObject({ actor_id: SELLER, action: "listing.seller_price" });
   });
 
   it("rejects prices out of range", async () => {
@@ -82,7 +82,7 @@ describe("sellerControlCore", () => {
       expect(await sellerControlCore(deps, input)).toEqual({ ok: false, error: "not_found" });
     }
     expect(row()).toMatchObject({ status: "active", price_pkr: 120_000 });
-    expect(state.tables.audit_log).toHaveLength(0);
+    expect(state.tables.audit_log!).toHaveLength(0);
   });
 
   it("needs a signed-in user", async () => {
@@ -125,10 +125,10 @@ describe("sellerControlCore", () => {
     const { state, deps } = setup();
     const res = await sellerControlCore(deps, { action: "delete", listingId: LISTING });
     expect(res.ok).toBe(true);
-    expect(state.tables.listings).toHaveLength(0);
-    expect(state.tables.listing_images).toHaveLength(0);
+    expect(state.tables.listings!).toHaveLength(0);
+    expect(state.tables.listing_images!).toHaveLength(0);
     expect(state.files.size).toBe(0);
-    expect(state.tables.audit_log[0]).toMatchObject({ action: "listing.seller_delete" });
+    expect(state.tables.audit_log![0]).toMatchObject({ action: "listing.seller_delete" });
   });
 
   it("rejects a listing in review being sold or renewed", async () => {

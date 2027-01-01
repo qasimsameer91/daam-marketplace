@@ -6,7 +6,7 @@ import {
   type SellerControlResult,
 } from "@/lib/listings/seller-control-rules";
 import { LISTING_IMAGES_BUCKET } from "@/lib/listings/listing-identity";
-import type { Database } from "@/lib/supabase/database.types";
+import type { Database, Json } from "@/lib/supabase/database.types";
 
 /**
  * A seller's own controls on a real listing: mark sold, change price, renew, delete.
@@ -60,7 +60,7 @@ export async function sellerControlCore(
   if (!row || row.seller_id !== sellerId) return { ok: false, error: "not_found" };
   if (!controlsFor(row.status).includes(cmd.action)) return { ok: false, error: "not_allowed" };
 
-  const audit = async (action: string, after: Record<string, unknown>) => {
+  const audit = async (action: string, after: Json) => {
     await deps.admin.from("audit_log").insert({
       actor_id: sellerId,
       action: `listing.seller_${action}`,
@@ -132,7 +132,7 @@ export async function sellerControlCore(
     .select("status, price_pkr, expires_at")
     .maybeSingle();
   if (error || !saved) return { ok: false, error: "save_failed" };
-  await audit(cmd.action, patch as Record<string, unknown>);
+  await audit(cmd.action, patch as Json);
   return {
     ok: true,
     data: { status: saved.status, pricePkr: saved.price_pkr, expiresAt: saved.expires_at },

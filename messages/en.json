@@ -426,7 +426,12 @@
     "notAvailable": "Not available",
     "chatsCount": "{count, plural, one {# chat} other {# chats}}",
     "bidsCount": "{count, plural, one {# bid} other {# bids}}",
-    "sampleBadge": "Sample"
+    "sampleBadge": "Sample",
+    "saveSignIn": "Sign in to save phones to your account.",
+    "saveSignInCta": "Sign in",
+    "saveFailed": "That didn't save. Try again.",
+    "savedToast": "Saved. Find it in Favourites.",
+    "removedToast": "Removed from Favourites."
   },
   "BrandTile": {
     "listings": "{count, plural, =0 {No listings yet} one {# listing} other {# listings}}"
@@ -881,7 +886,17 @@
     "reportSubmitReal": "Send report",
     "sampleContactTitle": "This is a sample listing",
     "sampleContactBody": "Sample listings are examples, so there's no seller to contact. Sellers' own listings have a chat button.",
-    "sampleContactCta": "Browse phones"
+    "sampleContactCta": "Browse phones",
+    "share": {
+      "save": "Save",
+      "saved": "Saved",
+      "whatsapp": "WhatsApp",
+      "copy": "Copy link",
+      "more": "Share",
+      "copied": "Link copied",
+      "copyFailed": "Couldn't copy the link",
+      "text": "{model} for {price} on Pakfon"
+    }
   },
   "Spec": {
     "brand": "Brand",

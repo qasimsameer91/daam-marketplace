@@ -110,6 +110,7 @@ export function ListingCard({
         <SaveStar
           initialSaved={listing.isFavorited}
           onToggle={onFavoriteToggle}
+          listingId={listing.id}
           className="mk-save absolute end-[10px] top-[10px] rounded-full"
         />
         {listing.unavailable ? (

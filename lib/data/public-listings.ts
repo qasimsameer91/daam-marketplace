@@ -32,6 +32,24 @@ const COLUMNS =
   cities(slug, name_en, name_ur), areas(slug, name_en, name_ur),
   listing_images(storage_path, sort_order)`.replace(/\s+/g, " ");
 
+/**
+ * Until the `open_to_exchange` migration is applied, reading that column fails (42703). Then the
+ * pages read without it (no "Exchange possible" badge), so a deploy never depends on the order.
+ */
+const LEGACY_COLUMNS = COLUMNS.replace(" open_to_exchange,", "");
+let exchangeColumn = true;
+async function withColumns<R extends { error: { code?: string; message?: string } | null }>(
+  run: (columns: string) => PromiseLike<R>,
+): Promise<R> {
+  const first = await run(exchangeColumn ? COLUMNS : LEGACY_COLUMNS);
+  const missing =
+    first.error &&
+    (first.error.code === "42703" || /open_to_exchange/.test(first.error.message ?? ""));
+  if (!exchangeColumn || !missing) return first;
+  exchangeColumn = false;
+  return run(LEGACY_COLUMNS);
+}
+
 export type RealListingsResult = { listings: RealListing[]; failed: boolean };
 
 function publicClient() {
@@ -75,12 +93,12 @@ export async function readActiveListingForMatch(
   client: SupabaseClient<Database>,
   ref: { id: string } | { shortId: string },
 ): Promise<RealListing | null> {
-  const base = client.from("listings").select(COLUMNS);
-  const { data, error } = await (
-    "id" in ref ? base.eq("id", ref.id) : base.eq("short_id", ref.shortId)
-  )
-    .eq("status", "active")
-    .maybeSingle();
+  const { data, error } = await withColumns((columns) => {
+    const base = client.from("listings").select(columns);
+    return ("id" in ref ? base.eq("id", ref.id) : base.eq("short_id", ref.shortId))
+      .eq("status", "active")
+      .maybeSingle();
+  });
   if (error || !data) return null;
   return map([data], "en")[0] ?? null;
 }
@@ -94,15 +112,18 @@ export async function getRealListings(locale: string, limit = 200): Promise<Real
   if (!client) return { listings: [], failed: false };
   try {
     const safeLimit = Math.max(1, Math.min(500, Math.trunc(limit) || 200));
-    let query = client
-      .from("listings")
-      .select(COLUMNS)
-      .eq("status", "active")
-      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
-      .order("published_at", { ascending: false, nullsFirst: false })
-      .limit(safeLimit);
-    if (!(await cpidAllowed(client))) query = query.neq("pta_status", "cpid_patched");
-    const { data, error } = await query;
+    const hideCpid = !(await cpidAllowed(client));
+    const { data, error } = await withColumns((columns) => {
+      let query = client
+        .from("listings")
+        .select(columns)
+        .eq("status", "active")
+        .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .limit(safeLimit);
+      if (hideCpid) query = query.neq("pta_status", "cpid_patched");
+      return query;
+    });
     if (error) return { listings: [], failed: true };
     return { listings: map(data ?? [], locale), failed: false };
   } catch {
@@ -122,12 +143,14 @@ export async function getRealListingByShortId(
   const client = publicClient();
   if (!client) return null;
   try {
-    const { data, error } = await client
-      .from("listings")
-      .select(COLUMNS)
-      .eq("short_id", shortId)
-      .in("status", ["active", "sold"])
-      .maybeSingle();
+    const { data, error } = await withColumns((columns) =>
+      client
+        .from("listings")
+        .select(columns)
+        .eq("short_id", shortId)
+        .in("status", ["active", "sold"])
+        .maybeSingle(),
+    );
     if (error || !data) return null;
     const [listing] = map([data], locale);
     if (!listing) return null;

@@ -11,7 +11,8 @@
     "preview": {
       "distribution": "internal",
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "withoutCredentials": true
       },
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://vicsrmeekghqvqqbuhgl.supabase.co",

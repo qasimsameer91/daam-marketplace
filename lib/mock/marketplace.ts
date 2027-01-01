@@ -283,6 +283,56 @@ export function storeHref(slug: string, shortId: string): string {
   return `/store/${slug}-${shortId}`;
 }
 
+/**
+ * A sample's description and condition fields, made from its own card values. The four DETAILS
+ * entries were reused across every generated sample, so a "PTA Approved, Like New, 93%" card could
+ * open on "JV iPhone, not PTA approved. Battery 79%, screen replaced" with "No box" under
+ * "Official import (box pack)". These keep the page in line with the card.
+ */
+function consistentSampleDetail(
+  base: MockListingDetail,
+  s: {
+    ptaStatus: MockListing["ptaStatus"];
+    networkLock: MockListing["networkLock"];
+    condition: MockListing["condition"];
+    batteryHealth: number | null;
+    box: boolean;
+  },
+): MockListingDetail {
+  const likeNew =
+    s.condition === "like_new" || s.condition === "brand_new" || s.condition === "open_box";
+  const clean = likeNew || s.condition === "grade_9";
+  const pta =
+    s.ptaStatus === "pta_approved"
+      ? "PTA approved."
+      : s.ptaStatus === "cpid_patched"
+        ? "Patched (CPID) phone, not PTA approved."
+        : s.networkLock === "jv"
+          ? "JV phone, not PTA approved."
+          : s.ptaStatus === "non_pta"
+            ? "Non-PTA, factory unlocked. A local SIM works for a limited time only."
+            : "PTA status not confirmed.";
+  const looks = likeNew
+    ? "Like new, no scratches."
+    : clean
+      ? "Very clean, light signs of use."
+      : "Used, with small marks on the body.";
+  const battery = s.batteryHealth !== null ? ` Battery health ${s.batteryHealth}%.` : "";
+  const box = s.box ? " Comes with the box." : " No box.";
+  return {
+    ...base,
+    description: `${pta} ${looks}${battery}${box} Check the IMEI on 8484 before you pay.`,
+    screen: likeNew ? "flawless" : clean ? "minor_scratches" : "visible_scratches",
+    body: likeNew ? "flawless" : clean ? "minor_marks" : "visible_marks",
+    boxStatus: s.box ? "box_matching_imei" : "no_box",
+    accessories: s.box ? ["cable"] : [],
+    repairs: ["none"],
+    functionalIssues: ["none"],
+    ptaRegType:
+      s.ptaStatus === "pta_approved" ? (s.box ? "official_import" : "individual_tax_paid") : null,
+  };
+}
+
 const base = sampleListings.map((listing, i): MockListing => {
   const sellerUsername = SELLERS[i % SELLERS.length]!;
   const slug = slugFor(listing.modelName, listing.variantLabel);
@@ -358,11 +408,16 @@ const rawListings: MockListing[] = [
       shopSlug: sellerUsername === "hafeez-mobile-hub" ? "hafeez-mobile-hub" : null,
       publishedAt: new Date(mockNow.getTime() - (i + 1) * 86400000).toISOString(),
       detail: {
-        ...DETAILS[i % 2]!,
+        ...consistentSampleDetail(DETAILS[i % 2]!, {
+          ptaStatus,
+          networkLock: "factory_unlocked",
+          condition: i % 2 ? "grade_8" : "like_new",
+          batteryHealth: source.brand === "apple" ? 84 + (i % 3) * 4 : null,
+          box: i % 2 === 0,
+        }),
         imageCount: 1,
         ptaCheckSource: "seller_declared",
         ptaCheckedAt: null,
-        ptaRegType: ptaStatus === "pta_approved" ? "official_import" : null,
       },
     };
   }),
@@ -372,7 +427,6 @@ const rawListings: MockListing[] = [
     const shortId = shortIdFor(i + 100);
     const sellerUsername = SELLERS[i % SELLERS.length]!;
     const colors = ["black", "silver", "green"] as const;
-    const boxPacked = p.condition === "like_new";
     return {
       id: `extra-${i}`,
       slug,
@@ -381,8 +435,9 @@ const rawListings: MockListing[] = [
       modelName: p.name,
       variantLabel: p.variant,
       pricePkr: p.price,
-      // Roughly half of the box-packed stock is sold by Daam itself.
-      soldByDaam: boxPacked && i % 2 === 0,
+      // Marketplace samples are sellers' listings. Pakfon's own stock lives in the Store
+      // (daamListings); marking these "sold by Daam" hid their Sample badge on the cards.
+      soldByDaam: false,
       daamBand: (["great", "fair", "high"] as const)[i % 3]!,
       ptaStatus: p.pta,
       networkLock: p.lock,
@@ -410,11 +465,16 @@ const rawListings: MockListing[] = [
       sellerUsername,
       shopSlug: sellerUsername === "hafeez-mobile-hub" ? "hafeez-mobile-hub" : null,
       detail: {
-        ...DETAILS[i % DETAILS.length]!,
+        ...consistentSampleDetail(DETAILS[i % DETAILS.length]!, {
+          ptaStatus: p.pta,
+          networkLock: p.lock,
+          condition: p.condition,
+          batteryHealth: p.battery,
+          box: p.condition === "like_new",
+        }),
         imageCount: 1,
         ptaCheckSource: "seller_declared",
         ptaCheckedAt: null,
-        ptaRegType: p.pta === "pta_approved" ? "official_import" : null,
       },
     };
   }),

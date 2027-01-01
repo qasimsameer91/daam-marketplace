@@ -28,8 +28,8 @@ export interface StoreSpecs {
 }
 
 export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
-  "Apple Iphone 17": {
-    os: "IOS 26",
+  "Apple iPhone 17": {
+    os: "iOS 26",
     chipset: "Apple A19",
     gpu: "Apple GPU (5-core graphics)",
     ram: "8GB",
@@ -50,8 +50,8 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17",
   },
-  "Apple Iphone 17 Air": {
-    os: "IOS 26",
+  "Apple iPhone 17 Air": {
+    os: "iOS 26",
     chipset: "Apple A19 Pro",
     gpu: "Apple GPU (5-core graphics)",
     ram: "8GB",
@@ -72,8 +72,8 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17-air",
   },
-  "Apple Iphone 17 Pro": {
-    os: "IOS 26",
+  "Apple iPhone 17 Pro": {
+    os: "iOS 26",
     chipset: "Apple A19 Pro",
     gpu: "Apple GPU (6-core graphics)",
     ram: "12GB",
@@ -94,8 +94,8 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro",
   },
-  "Apple Iphone 17 Pro Max": {
-    os: "IOS 26",
+  "Apple iPhone 17 Pro Max": {
+    os: "iOS 26",
     chipset: "Apple A19 Pro",
     gpu: "Apple GPU (6-core graphics)",
     ram: "12GB",
@@ -116,7 +116,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     launch_date: "2025-09-10",
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max",
   },
-  "Apple Iphone 17e": {
+  "Apple iPhone 17e": {
     os: "iOS 26.3",
     chipset: "Hexa-core",
     gpu: "Apple GPU (4-core graphics)",
@@ -206,7 +206,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-12-pro-max",
   },
   "Apple iPhone 13": {
-    os: "IOS 15",
+    os: "iOS 15",
     chipset: "Apple A15 Bionic (5 nm)",
     gpu: "Apple GPU (4-core graphics)",
     ram: "4GB",
@@ -229,7 +229,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-13",
   },
   "Apple iPhone 13 Pro Max": {
-    os: "IOS 15",
+    os: "iOS 15",
     chipset: "Apple A15 Bionic (5 nm)",
     gpu: "Apple GPU (8-core graphics)",
     ram: "8 GB",
@@ -386,7 +386,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-15-pro-max",
   },
   "Apple iPhone 16": {
-    os: "IOS 18",
+    os: "iOS 18",
     chipset: "Apple A18 (3 nm)",
     gpu: "New 5‑core GPU , New 16‑core Neural Engine",
     ram: "8GB RAM",
@@ -408,7 +408,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-16",
   },
   "Apple iPhone 16 Pro": {
-    os: "IOS 18",
+    os: "iOS 18",
     chipset: "Apple A18 Pro (3 nm)",
     gpu: "Apple GPU (6-core graphics)",
     ram: "8GB",
@@ -430,7 +430,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-16-pro",
   },
   "Apple iPhone 16 Pro Max": {
-    os: "IOS 18",
+    os: "iOS 18",
     chipset: "Apple A18 Pro (3 nm)",
     gpu: "Apple GPU (6-core graphics)",
     ram: "8GB",
@@ -751,7 +751,7 @@ export const DAAM_STORE_SPECS: Record<string, StoreSpecs> = {
     source: "https://priceoye.pk/mobiles/apple/apple-iphone-se",
   },
   "Apple iPhone SE 2022": {
-    os: "IOS 14",
+    os: "iOS 14",
     chipset: "3.1 Ghz Hexa Core",
     gpu: "Apple GPU (4-core graphics)",
     ram: "3 GB",

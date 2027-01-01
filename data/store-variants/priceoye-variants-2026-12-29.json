@@ -1,5 +1,5 @@
 {
-  "Apple Iphone 17": {
+  "Apple iPhone 17": {
     "colors": [
       {
         "hex": "#2F2F2F",
@@ -23,11 +23,11 @@
       }
     ],
     "fetchedAt": "2026-12-29T03:26:52+00:00",
-    "title": "Apple Iphone 17",
+    "title": "Apple iPhone 17",
     "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17",
     "variants": ["256GB", "512GB"]
   },
-  "Apple Iphone 17 Air": {
+  "Apple iPhone 17 Air": {
     "colors": [
       {
         "hex": "#000000",
@@ -47,11 +47,11 @@
       }
     ],
     "fetchedAt": "2026-12-29T03:26:33+00:00",
-    "title": "Apple Iphone 17 Air",
+    "title": "Apple iPhone 17 Air",
     "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17-air",
     "variants": ["256GB - 8GB RAM"]
   },
-  "Apple Iphone 17 Pro": {
+  "Apple iPhone 17 Pro": {
     "colors": [
       {
         "hex": "#BFBDBC",
@@ -67,11 +67,11 @@
       }
     ],
     "fetchedAt": "2026-12-29T03:26:52+00:00",
-    "title": "Apple Iphone 17 Pro",
+    "title": "Apple iPhone 17 Pro",
     "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro",
     "variants": ["256GB", "512GB", "1TB"]
   },
-  "Apple Iphone 17 Pro Max": {
+  "Apple iPhone 17 Pro Max": {
     "colors": [
       {
         "hex": "#BFBDBC",
@@ -87,11 +87,11 @@
       }
     ],
     "fetchedAt": "2026-12-29T03:26:53+00:00",
-    "title": "Apple Iphone 17 Pro Max",
+    "title": "Apple iPhone 17 Pro Max",
     "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max",
     "variants": ["256GB", "512GB", "1TB", "2TB"]
   },
-  "Apple Iphone 17e": {
+  "Apple iPhone 17e": {
     "colors": [
       {
         "hex": "#2F2F2F",
@@ -107,7 +107,7 @@
       }
     ],
     "fetchedAt": "2026-12-29T03:28:30+00:00",
-    "title": "Apple Iphone 17e",
+    "title": "Apple iPhone 17e",
     "url": "https://priceoye.pk/mobiles/apple/apple-iphone-17e",
     "variants": ["256GB - 8GB RAM", "512GB - 8GB RAM"]
   },

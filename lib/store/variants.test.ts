@@ -248,7 +248,7 @@ describe("generated store variant data", () => {
     const inStock = DAAM_PHONES.filter((p) => p.available);
     const withColors = inStock.filter((p) => DAAM_STORE_VARIANTS[p.name]?.colors?.length);
     expect(withColors.length).toBeGreaterThan(400);
-    expect(DAAM_STORE_VARIANTS["Apple Iphone 17"]?.variants?.map(variantLabel)).toEqual([
+    expect(DAAM_STORE_VARIANTS["Apple iPhone 17"]?.variants?.map(variantLabel)).toEqual([
       "8GB / 256GB",
       "8GB / 512GB",
     ]);

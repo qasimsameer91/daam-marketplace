@@ -3,25 +3,25 @@
 // Photos are representative catalog images of the model, not photos of a specific unit.
 
 export const DAAM_STORE_IMAGES: Readonly<Record<string, readonly string[]>> = {
-  "Apple Iphone 17": [
+  "Apple iPhone 17": [
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17/01-hero.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17/02-camera.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17/03-profile.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17/04-pedestal.webp",
   ],
-  "Apple Iphone 17 Air": [
+  "Apple iPhone 17 Air": [
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-air/01-hero.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-air/02-camera.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-air/03-profile.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-air/04-pedestal.webp",
   ],
-  "Apple Iphone 17 Pro": [
+  "Apple iPhone 17 Pro": [
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-pro/01-hero.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-pro/02-camera.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-pro/03-profile.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-pro/04-pedestal.webp",
   ],
-  "Apple Iphone 17 Pro Max": [
+  "Apple iPhone 17 Pro Max": [
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-pro-max/01-hero.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-pro-max/02-camera.webp",
     "https://daam-photos.qzm-daam.workers.dev/phones/new/apple/apple-iphone-17-pro-max/03-profile.webp",
@@ -9388,7 +9388,7 @@ export const DAAM_STORE_IMAGES: Readonly<Record<string, readonly string[]>> = {
     "https://daam-photos.qzm-daam.workers.dev/phones/new2026/apple/apple-iphone-18-pro-max/03-profile.png",
     "https://daam-photos.qzm-daam.workers.dev/phones/new2026/apple/apple-iphone-18-pro-max/04-pedestal.png",
   ],
-  "Apple Iphone 17e": [
+  "Apple iPhone 17e": [
     "https://daam-photos.qzm-daam.workers.dev/phones/new2026/apple/apple-iphone-17e/01-hero.png",
     "https://daam-photos.qzm-daam.workers.dev/phones/new2026/apple/apple-iphone-17e/02-camera.png",
     "https://daam-photos.qzm-daam.workers.dev/phones/new2026/apple/apple-iphone-17e/03-profile.png",

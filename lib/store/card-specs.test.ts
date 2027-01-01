@@ -121,7 +121,7 @@ describe("parseCardSpecs / cardSpecsFor", () => {
   });
 
   it("reads a real store phone", () => {
-    expect(cardSpecsFor("Apple Iphone 17")).toEqual({
+    expect(cardSpecsFor("Apple iPhone 17")).toEqual({
       storage: "256GB",
       battery: "3692 mAh",
       screen: '6.3"',

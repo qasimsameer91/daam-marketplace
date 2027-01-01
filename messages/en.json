@@ -1359,7 +1359,8 @@
       "notifications": "Notifications",
       "verify": "Get verified",
       "shop": "My shop",
-      "settings": "Settings"
+      "settings": "Settings",
+      "searches": "Saved searches"
     },
     "greeting": "Assalam o Alaikum, {name}",
     "overview": {
@@ -1698,7 +1699,8 @@
       "listing_expiring": "Your {title} expires in {days, plural, one {# day} other {# days}}",
       "review_received": "{name} left you a review",
       "verification_result": "Your ID verification was approved",
-      "new_message_generic": "New message"
+      "new_message_generic": "New message",
+      "saved_search_match": "New phone for your saved search: {title}"
     },
     "errorTitle": "Your notifications couldn't be loaded",
     "errorBody": "Check your connection and reload the page."
@@ -3814,5 +3816,37 @@
       "no_match": "We couldn't match your location to a city yet. Pick your city from the list below.",
       "failed": "Couldn't get your location right now. Pick your city from the list below."
     }
+  },
+  "SavedSearches": {
+    "title": "Saved searches",
+    "intro": "We tell you in Notifications when a new phone matches one of your searches.",
+    "save": "Save search",
+    "saved": "Search saved",
+    "toastSaved": "Search saved. We'll tell you when a new phone matches.",
+    "toastExisting": "You already saved this search.",
+    "toastOpen": "See all",
+    "signIn": "Sign in to save searches and get alerts.",
+    "signInCta": "Sign in",
+    "limit": "You can save up to 20 searches. Delete one to add another.",
+    "failed": "That didn't save. Try again.",
+    "alertsOn": "Alerts on",
+    "alertsOff": "Alerts off",
+    "turnOn": "Turn alerts on",
+    "turnOff": "Turn alerts off",
+    "open": "Show phones",
+    "delete": "Delete",
+    "allPhones": "All phones",
+    "under": "under {max}",
+    "over": "over {min}",
+    "between": "{min} to {max}",
+    "emptyTitle": "No saved searches yet",
+    "emptyBody": "Set filters on the phones page, then tap Save search.",
+    "browse": "Browse phones",
+    "signedOutTitle": "Sign in to see your saved searches",
+    "signedOutBody": "Your saved searches live in your Pakfon account.",
+    "errorTitle": "Your saved searches couldn't be loaded",
+    "errorBody": "Check your connection and reload the page.",
+    "demoTitle": "Saved searches need a Pakfon account",
+    "demoBody": "Sign in to save searches and get alerts for new phones."
   }
 }

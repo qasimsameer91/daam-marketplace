@@ -3,6 +3,8 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { getAdminViewer } from "@/lib/data/admin";
 import { PUBLIC_LISTINGS_TAG } from "@/lib/data/public-listings";
+import { notifySavedSearchMatches } from "@/lib/saved-searches/notify";
+import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import {
   memberSuspensionSchema,
   reportDecisionSchema,
@@ -48,6 +50,12 @@ export async function reviewListingAction(input: unknown): Promise<AdminActionRe
     });
     if (error) return fail(error.code === "55000" ? "not_waiting" : "failed");
     updateTag(PUBLIC_LISTINGS_TAG);
+    if (parsed.data.decision === "approve" && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      // Saved-search alerts; never blocks or undoes the approval.
+      await notifySavedSearchMatches(createAdminSupabaseClient(), {
+        id: parsed.data.listingId,
+      }).catch(() => 0);
+    }
     refreshAdmin();
     return ok;
   } catch {

@@ -13,6 +13,7 @@ import {
 } from "@/lib/mock/marketplace";
 import type { Catalog } from "@/lib/data/catalog";
 import { filterListings, type BrowseFilters } from "@/lib/domain/browse";
+import { SaveSearchButton } from "./save-search-button";
 import { mergeRealFirst, realBeforeSample } from "@/lib/listings/public-listing-map";
 import type { MockListing } from "@/lib/mock/marketplace";
 import { countBrandListings } from "@/lib/domain/brand-counts";
@@ -391,6 +392,7 @@ export function BrowseClient({
           <p role="status" aria-live="polite" className="me-auto text-sm text-muted-foreground">
             {t("results", { count: results.length })}
           </p>
+          <SaveSearchButton filters={{ ...query, ...scope }} />
           {active.map((key) => (
             <button
               key={key}

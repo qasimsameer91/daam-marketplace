@@ -5,6 +5,7 @@ import { isRealAuthMode } from "@/lib/auth/auth-mode";
 import { PUBLIC_LISTINGS_TAG } from "@/lib/data/public-listings";
 import type { SellerControlResult } from "./seller-control-rules";
 import { sellerControlCore } from "./seller-controls";
+import { notifySavedSearchMatches } from "@/lib/saved-searches/notify";
 import { loadImeiKeys } from "@/lib/security/imei";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -35,14 +36,16 @@ export async function createListing(input: unknown): Promise<CreateListingResult
     return { ok: false, error: "not_configured" };
   }
   try {
-    return await createListingCore(
-      {
-        user: await createServerSupabaseClient(),
-        admin: createAdminSupabaseClient(),
-        imeiKeys,
-      },
+    const admin = createAdminSupabaseClient();
+    const result = await createListingCore(
+      { user: await createServerSupabaseClient(), admin, imeiKeys },
       input,
     );
+    if (result.ok && result.data.status === "active") {
+      // Live straight away (pre-moderation off): saved-search alerts, never blocking.
+      await notifySavedSearchMatches(admin, { shortId: result.data.shortId }).catch(() => 0);
+    }
+    return result;
   } catch {
     return { ok: false, error: "save_failed" };
   }

@@ -6,6 +6,7 @@ const links = [
   { key: "overview", href: "/dashboard" },
   { key: "listings", href: "/dashboard/listings" },
   { key: "favorites", href: "/dashboard/favorites" },
+  { key: "searches", href: "/dashboard/searches" },
   { key: "messages", href: "/messages" },
   { key: "notifications", href: "/notifications" },
   { key: "verify", href: "/dashboard/verify" },

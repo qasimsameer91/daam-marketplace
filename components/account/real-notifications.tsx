@@ -19,6 +19,9 @@ export function RealNotifications({ result }: { result: AccountResult<MyNotifica
         ? t("types.new_message", { name: note.senderName })
         : t("types.new_message_generic");
     }
+    if (note.type === "saved_search_match") {
+      return t("types.saved_search_match", { title: note.title });
+    }
     return note.title;
   };
 

@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import { listingImageUrl } from "@/lib/data/my-listings";
 import {
@@ -64,6 +64,25 @@ function map(rows: unknown[], locale: string): RealListing[] {
     const listing = toRealListing(row, locale, (path) => listingImageUrl(path));
     return row.status === "sold" ? { ...listing, unavailable: true } : listing;
   });
+}
+
+/**
+ * One listing mapped like the public pages, read with any client (the saved-search alerts use
+ * the service role right after approval). Not cached. Null when it isn't active.
+ */
+export async function readActiveListingForMatch(
+  client: SupabaseClient<Database>,
+  ref: { id: string } | { shortId: string },
+): Promise<RealListing | null> {
+  const base = client.from("listings").select(COLUMNS);
+  const { data, error } = await ("id" in ref
+    ? base.eq("id", ref.id)
+    : base.eq("short_id", ref.shortId)
+  )
+    .eq("status", "active")
+    .maybeSingle();
+  if (error || !data) return null;
+  return map([data], "en")[0] ?? null;
 }
 
 /** Active, unexpired listings, newest first. Cached for 60 s per locale. */

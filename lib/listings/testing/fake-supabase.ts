@@ -185,8 +185,9 @@ class Query implements PromiseLike<unknown> {
     }
 
     if (this.op === "update") {
-      for (const row of matches()) Object.assign(row, this.payload as Row);
-      return { data: null, error: null };
+      const updated = matches();
+      for (const row of updated) Object.assign(row, this.payload as Row);
+      return this.returning ? this.shape(updated) : { data: null, error: null };
     }
 
     const removed = matches();

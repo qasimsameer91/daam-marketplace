@@ -1428,7 +1428,40 @@
         "error": "Your listings couldn't be loaded",
         "errorBody": "Check your connection and reload the page.",
         "newListing": "List a phone",
-        "noPhoto": "No photo"
+        "noPhoto": "No photo",
+        "ends": "Live until {date}",
+        "controls": {
+          "price": "Change price",
+          "sold": "Mark as sold",
+          "renew": "Renew",
+          "delete": "Delete",
+          "priceTitle": "Change the price",
+          "priceBody": "Buyers see the new price right away. Nothing else on the listing changes.",
+          "priceLabel": "New price (Rs)",
+          "priceRange": "Enter a price from Rs 1,000 to Rs 2,000,000.",
+          "priceSave": "Save price",
+          "soldTitle": "Mark this phone as sold?",
+          "soldBody": "The listing shows as sold and buyers can't start new chats about it.",
+          "soldConfirm": "Yes, it's sold",
+          "deleteTitle": "Delete this listing?",
+          "deleteBody": "The listing and its photos are removed for good. This can't be undone.",
+          "deleteConfirm": "Delete listing",
+          "cancel": "Cancel",
+          "done": {
+            "price": "Price updated.",
+            "sold": "Marked as sold.",
+            "renew": "Renewed. The new end date is shown above.",
+            "delete": "Listing deleted."
+          },
+          "errors": {
+            "not_signed_in": "Sign in again, then try once more.",
+            "not_found": "This listing couldn't be found.",
+            "not_allowed": "This can't be done while the listing is in this state.",
+            "invalid": "Check the price and try again.",
+            "too_soon": "You can renew once a day.",
+            "save_failed": "That didn't save. Check your connection and try again."
+          }
+        }
       }
     },
     "favorites": {

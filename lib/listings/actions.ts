@@ -1,6 +1,10 @@
 "use server";
 
+import { revalidatePath, updateTag } from "next/cache";
 import { isRealAuthMode } from "@/lib/auth/auth-mode";
+import { PUBLIC_LISTINGS_TAG } from "@/lib/data/public-listings";
+import type { SellerControlResult } from "./seller-control-rules";
+import { sellerControlCore } from "./seller-controls";
 import { loadImeiKeys } from "@/lib/security/imei";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -39,6 +43,26 @@ export async function createListing(input: unknown): Promise<CreateListingResult
       },
       input,
     );
+  } catch {
+    return { ok: false, error: "save_failed" };
+  }
+}
+
+/** A seller's own listing: mark sold, change price, renew or delete (see seller-controls.ts). */
+export async function sellerControl(input: unknown): Promise<SellerControlResult> {
+  if (!isRealAuthMode() || !supabaseReady() || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return { ok: false, error: "save_failed" };
+  }
+  try {
+    const result = await sellerControlCore(
+      { user: await createServerSupabaseClient(), admin: createAdminSupabaseClient() },
+      input,
+    );
+    if (result.ok) {
+      updateTag(PUBLIC_LISTINGS_TAG);
+      revalidatePath("/[locale]/dashboard/listings", "page");
+    }
+    return result;
   } catch {
     return { ok: false, error: "save_failed" };
   }

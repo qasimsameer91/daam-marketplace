@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { MyListing, MyListingsResult, MyListingTab } from "@/lib/data/my-listings";
 import { Link } from "@/lib/i18n/navigation";
+import { ListingSellerControls } from "./listing-seller-controls";
 
 const TABS: MyListingTab[] = ["active", "pending", "drafts", "sold", "expired", "rejected"];
 
@@ -58,7 +59,18 @@ function ListingRow({ listing }: { listing: MyListing }) {
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <h2 className="font-semibold break-words">{listing.title}</h2>
+        <h2 className="font-semibold break-words">
+          {listing.tab === "active" || listing.tab === "sold" ? (
+            <Link
+              href={`/listing/${listing.slug}-${listing.shortId}`}
+              className="underline-offset-4 hover:underline"
+            >
+              {listing.title}
+            </Link>
+          ) : (
+            listing.title
+          )}
+        </h2>
         <PriceTag amount={listing.pricePkr} />
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5 rounded-chip border border-border px-2 py-0.5 font-medium text-foreground">
@@ -74,9 +86,21 @@ function ListingRow({ listing }: { listing: MyListing }) {
           ) : null}
           <span className="font-mono">{t("photos", { count: listing.imageCount })}</span>
         </p>
+        {listing.tab === "active" && listing.expiresAt ? (
+          <p className="text-sm text-muted-foreground">
+            {t("ends", {
+              date: format.dateTime(new Date(listing.expiresAt), { dateStyle: "medium" }),
+            })}
+          </p>
+        ) : null}
         {listing.tab === "pending" ? (
           <p className="text-sm text-muted-foreground">{t("reviewNote")}</p>
         ) : null}
+        <ListingSellerControls
+          listingId={listing.id}
+          status={listing.status}
+          pricePkr={listing.pricePkr}
+        />
       </div>
     </article>
   );

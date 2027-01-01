@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  isPhoneLine,
   CART_KEY,
   MAX_QTY,
   cartSummary,
@@ -121,5 +122,14 @@ describe("store cart", () => {
       variant: "8GB / 256GB",
     });
     expect(bad).toEqual(item("bad", 10));
+  });
+});
+
+describe("isPhoneLine", () => {
+  it("treats laptop and PC-part lines as non-phones", () => {
+    expect(isPhoneLine({ href: "/store/laptops/dell-15" })).toBe(false);
+    expect(isPhoneLine({ href: "/en/store/pc/rtx-4060" })).toBe(false);
+    expect(isPhoneLine({ href: "/store/samsung-galaxy-a17-box-d00owe2t" })).toBe(true);
+    expect(isPhoneLine({ href: "/ur/store/laptopsx" })).toBe(true);
   });
 });

@@ -45,6 +45,11 @@ export function isRetiredCaseLine(item: Pick<CartItem, "id"> & { href?: unknown 
   return typeof item.href === "string" && /^(\/(en|ur))?\/store\/cases(\/|\?|#|$)/.test(item.href);
 }
 
+/** True for a phone line; laptop and PC-part lines link under /store/laptops or /store/pc. */
+export function isPhoneLine(item: Pick<CartItem, "href">): boolean {
+  return !/^(\/(en|ur))?\/store\/(laptops|pc)(\/|\?|#|$)/.test(item.href);
+}
+
 /** Keep a line's colour/variant only when they're well-formed (older lines have none). */
 function cleanOptions(item: CartItem): CartItem {
   const { color, colorHex, variant, ...rest } = item;

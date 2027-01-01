@@ -23,6 +23,7 @@ import { Link } from "@/lib/i18n/navigation";
 import {
   MAX_QTY,
   cartSummary,
+  isPhoneLine,
   lineTotal,
   removeFromCart,
   restoreCartItem,
@@ -127,7 +128,8 @@ export function StoreCartView({ suggestions }: { suggestions?: ReactNode }) {
           <ul className="flex flex-col gap-2 border-t border-border pt-4 text-[13px] font-semibold">
             {[
               { Icon: PackageCheck, label: t("hlSealed") },
-              { Icon: BadgeCheck, label: t("hlPta") },
+              // PTA only applies to phones; a cart of laptops or PC parts leaves it out.
+              ...(items.some(isPhoneLine) ? [{ Icon: BadgeCheck, label: t("hlPta") }] : []),
               { Icon: ShieldCheck, label: t("hlSoldByDaam") },
             ].map(({ Icon, label }) => (
               <li key={label} className="flex items-center gap-2">

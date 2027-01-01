@@ -222,9 +222,17 @@ const EMPTY_BROWSE: BrowseFilters = {
   sort: "new",
 };
 
-export function listListings(q: ListingsQuery, now: Date): Page<ListingSummary> {
+/**
+ * `real` are the approved listings from the database (lib/data/public-listings.ts), shown first,
+ * exactly like the website; the labelled sample listings follow.
+ */
+export function listListings(
+  q: ListingsQuery,
+  now: Date,
+  real: readonly MockListing[] = [],
+): Page<ListingSummary> {
   const filtered = filterListings(
-    publicListings(),
+    [...real, ...publicListings()],
     {
       ...EMPTY_BROWSE,
       q: q.q ?? "",
@@ -242,9 +250,13 @@ export function listListings(q: ListingsQuery, now: Date): Page<ListingSummary> 
   return paginate(filtered.map(toListingSummary), q.page, q.pageSize);
 }
 
-export function listingDetail(slugId: string, now: Date): ListingDetail | null {
+export function listingDetail(
+  slugId: string,
+  now: Date,
+  real: MockListing | null = null,
+): ListingDetail | null {
   const shortId = slugId.slice(slugId.lastIndexOf("-") + 1);
-  const l = publicListings().find((x) => x.shortId === shortId);
+  const l = real ?? publicListings().find((x) => x.shortId === shortId);
   if (!l || slugIdOf(l) !== slugId) return null;
   const d = l.detail;
   const check = ptaCheckLabel({ source: d.ptaCheckSource, checkedAt: d.ptaCheckedAt, now });

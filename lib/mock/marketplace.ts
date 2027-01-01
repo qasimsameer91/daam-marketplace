@@ -146,6 +146,8 @@ export interface MockListingDetail {
 }
 
 export interface MockListing extends ListingCardData {
+  /** Seller is open to an exchange (badla). Real listings only; samples leave it off. */
+  openToExchange?: boolean;
   slug: string;
   shortId: string;
   brand: string;

@@ -17,7 +17,9 @@ import { queryHref, type SavedQuery } from "@/lib/saved-searches/rules";
 const titleCase = (slug: string) =>
   slug
     .split("-")
-    .map((w) => (w.length <= 2 && /\d/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .map((w) =>
+      w.length <= 2 && /\d/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1),
+    )
     .join(" ");
 
 function useSummary() {
@@ -44,7 +46,8 @@ function useSummary() {
     if (q.storage) parts.push(`${q.storage} GB`);
     if (q.ram) parts.push(`${q.ram} GB RAM`);
     if (q.battery) parts.push(`${market("battery")}: ${q.battery}%`);
-    for (const k of ["warranty", "box", "imei", "checked"] as const) if (q[k]) parts.push(market(k));
+    for (const k of ["warranty", "box", "imei", "checked", "exchange"] as const)
+      if (q[k]) parts.push(market(k));
     if (q.seller) parts.push(`${market("seller")}: ${q.seller}`);
     return parts.length ? parts.join(" · ") : t("allPhones");
   };
@@ -79,7 +82,11 @@ function Row({ search }: { search: SavedSearch }) {
       <div className="min-w-0 flex-1">
         <p className="font-semibold break-words">{summary(search.query)}</p>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-          {notify ? <Bell aria-hidden className="size-4" /> : <BellOff aria-hidden className="size-4" />}
+          {notify ? (
+            <Bell aria-hidden className="size-4" />
+          ) : (
+            <BellOff aria-hidden className="size-4" />
+          )}
           {notify ? t("alertsOn") : t("alertsOff")}
         </p>
       </div>
@@ -90,7 +97,13 @@ function Row({ search }: { search: SavedSearch }) {
             {t("open")}
           </Link>
         </Button>
-        <Button variant="outline" size="sm" disabled={pending} aria-pressed={notify} onClick={toggle}>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={pending}
+          aria-pressed={notify}
+          onClick={toggle}
+        >
           {notify ? t("turnOff") : t("turnOn")}
         </Button>
         <Button variant="ghost" size="sm" disabled={pending} onClick={remove}>
@@ -120,7 +133,14 @@ export function SavedSearchesList({ result }: { result: MySavedSearchesResult })
       />
     );
   } else if (result.kind === "error") {
-    body = <EmptyState variant="error" icon={CircleAlert} title={t("errorTitle")} description={t("errorBody")} />;
+    body = (
+      <EmptyState
+        variant="error"
+        icon={CircleAlert}
+        title={t("errorTitle")}
+        description={t("errorBody")}
+      />
+    );
   } else if (result.searches.length === 0) {
     body = (
       <EmptyState

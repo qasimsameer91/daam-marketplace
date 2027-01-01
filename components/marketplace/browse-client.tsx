@@ -52,7 +52,7 @@ const stringKeys = [
   "sort",
 ] as const;
 const numberKeys = ["storage", "ram", "min", "max", "battery", "days"] as const;
-const boolKeys = ["warranty", "box", "imei", "checked"] as const;
+const boolKeys = ["warranty", "box", "imei", "checked", "exchange"] as const;
 const parsers = {
   q: parseAsString.withDefault(""),
   brand: parseAsString.withDefault(""),
@@ -75,6 +75,7 @@ const parsers = {
   box: parseAsBoolean.withDefault(false),
   imei: parseAsBoolean.withDefault(false),
   checked: parseAsBoolean.withDefault(false),
+  exchange: parseAsBoolean.withDefault(false),
 };
 export type BrowseScope = { brand?: string; model?: string; city?: string };
 type Update = (values: Partial<BrowseFilters> | null) => void;
@@ -252,7 +253,7 @@ function FilterControls({
           <input
             id={`${id}-${key}`}
             type="checkbox"
-            checked={filters[key]}
+            checked={filters[key] === true}
             onChange={(e) => update({ [key]: e.target.checked })}
             className="size-5 accent-foreground"
           />

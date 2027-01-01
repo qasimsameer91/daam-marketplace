@@ -24,8 +24,14 @@ export const savedQuerySchema = z
     city: slug,
     area: slug,
     pta: slug.or(z.string().regex(/^[a-z_]*$/)),
-    lock: z.string().regex(/^[a-z_]*$/).max(40),
-    condition: z.string().regex(/^[a-z0-9_]*$/).max(40),
+    lock: z
+      .string()
+      .regex(/^[a-z_]*$/)
+      .max(40),
+    condition: z
+      .string()
+      .regex(/^[a-z0-9_]*$/)
+      .max(40),
     color: text,
     seller: z.enum(["", "shop", "individual"]),
     storage: num,
@@ -37,6 +43,7 @@ export const savedQuerySchema = z
     box: z.boolean(),
     imei: z.boolean(),
     checked: z.boolean(),
+    exchange: z.boolean(),
   })
   .partial()
   .strip();
@@ -63,6 +70,7 @@ const ORDER = [
   "box",
   "imei",
   "checked",
+  "exchange",
 ] as const;
 
 /** Only the keys that narrow the search (empty strings, zeros and false are dropped). */

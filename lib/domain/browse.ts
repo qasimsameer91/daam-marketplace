@@ -20,6 +20,8 @@ export interface BrowseFilters {
   box: boolean;
   imei: boolean;
   checked: boolean;
+  /** Only sellers open to an exchange (badla). Optional: older callers leave it off. */
+  exchange?: boolean;
   days: number;
   sort: string;
 }
@@ -70,6 +72,7 @@ export function filterListings(
       (!f.box || l.box) &&
       (!f.imei || l.imeiOnFile) &&
       (!f.checked || l.checked) &&
+      (!f.exchange || l.openToExchange === true) &&
       (!f.days || now.getTime() - new Date(l.publishedAt).getTime() <= f.days * 86400000) &&
       (f.sort !== "deals" || (l.ptaStatus !== "cpid_patched" && l.ptaStatus !== "unknown")),
   );

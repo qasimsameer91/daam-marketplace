@@ -35,6 +35,7 @@ export interface PublicListingRow {
   description: string | null;
   price_pkr: number;
   is_negotiable: boolean | null;
+  open_to_exchange?: boolean | null;
   pta_status: PtaStatus;
   network_lock: NetworkLock;
   pta_reg_type: PtaRegType | null;
@@ -149,6 +150,7 @@ export function toRealListing(
     imeiOnFile: Boolean(row.imei_last4),
     // "Checked by Pakfon" only when a moderator checked it on PTA DVS.
     checked: row.pta_check_source === "daam_checked",
+    openToExchange: row.open_to_exchange === true,
     sellerUsername: "",
     shopSlug: null,
     sellerId: row.seller_id,

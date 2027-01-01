@@ -418,6 +418,7 @@ export async function createListingCore(
       description: v.description.trim() || null,
       price_pkr: v.pricePkr,
       is_negotiable: v.isNegotiable,
+      open_to_exchange: v.openToExchange === true,
       pta_status: v.ptaStatus,
       network_lock: v.networkLock,
       pta_reg_type: v.ptaStatus === "pta_approved" ? v.ptaRegType : null,

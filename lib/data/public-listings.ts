@@ -21,7 +21,8 @@ import type { Database } from "@/lib/supabase/database.types";
 
 export const PUBLIC_LISTINGS_TAG = "public-listings";
 
-const COLUMNS = `id, short_id, slug, title, description, price_pkr, is_negotiable, pta_status,
+const COLUMNS =
+  `id, short_id, slug, title, description, price_pkr, is_negotiable, open_to_exchange, pta_status,
   network_lock, pta_reg_type, pta_check_source, pta_checked_at, imei_last4, condition,
   battery_health, screen_condition, body_condition, box_status, accessories, warranty_type,
   warranty_months_left, repair_history, functional_issues, purchase_month, custom_brand,
@@ -75,9 +76,8 @@ export async function readActiveListingForMatch(
   ref: { id: string } | { shortId: string },
 ): Promise<RealListing | null> {
   const base = client.from("listings").select(COLUMNS);
-  const { data, error } = await ("id" in ref
-    ? base.eq("id", ref.id)
-    : base.eq("short_id", ref.shortId)
+  const { data, error } = await (
+    "id" in ref ? base.eq("id", ref.id) : base.eq("short_id", ref.shortId)
   )
     .eq("status", "active")
     .maybeSingle();

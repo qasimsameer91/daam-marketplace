@@ -129,6 +129,8 @@ const baseShape = {
     .min(PRICE_MIN_PKR, code("price_range"))
     .max(PRICE_MAX_PKR, code("price_range")),
   isNegotiable: z.boolean(),
+  /** Exchange (badla) welcome. Optional so older clients (the app) keep working. */
+  openToExchange: z.boolean().optional(),
   citySlug: z.string(code("city_required")).min(1, code("city_required")),
   areaSlug: z.string().nullable(),
   description: z.string().trim().max(MAX_DESCRIPTION, code("description_max")),
@@ -170,6 +172,7 @@ export const STEP_FIELDS = {
   price: [
     "pricePkr",
     "isNegotiable",
+    "openToExchange",
     "citySlug",
     "areaSlug",
     "description",
@@ -318,6 +321,7 @@ export function emptyListingDraft(): Partial<ListingInput> {
     purchaseMonth: null,
     photos: [],
     isNegotiable: true,
+    openToExchange: false,
     areaSlug: null,
     description: "",
     contactChat: true,

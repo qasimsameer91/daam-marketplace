@@ -5,6 +5,7 @@ import {
   Fingerprint,
   FlaskConical,
   MapPin,
+  Repeat,
   UserRound,
 } from "lucide-react";
 import { connection } from "next/server";
@@ -291,6 +292,12 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/listi
             <ConditionChip condition={listing.condition} size="md" />
             {listing.batteryHealth !== null ? (
               <BatteryPill health={listing.batteryHealth} size="md" />
+            ) : null}
+            {listing.openToExchange ? (
+              <span className="inline-flex items-center gap-1.5 rounded-chip border border-border bg-lime/40 px-3 py-1 text-sm font-semibold text-ink">
+                <Repeat aria-hidden className="size-4" />
+                {t("exchange")}
+              </span>
             ) : null}
           </div>
 

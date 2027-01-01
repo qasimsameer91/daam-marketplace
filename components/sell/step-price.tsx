@@ -108,6 +108,14 @@ export function StepPrice() {
           {t("negotiable")}
         </label>
 
+        <label className="flex min-h-11 w-fit cursor-pointer items-center gap-3 text-sm">
+          <Switch
+            checked={!!watch("openToExchange")}
+            onCheckedChange={(v) => setField("openToExchange", v)}
+          />
+          {t("openToExchange")}
+        </label>
+
         <div className="flex flex-col gap-2 rounded-card border border-border p-4">
           <p className="text-sm font-semibold">{t("meterTitle")}</p>
           {range ? (

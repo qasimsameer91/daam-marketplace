@@ -3,6 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
 vi.mock("server-only", () => ({}));
+// No database in unit tests: the routes fall back to the labelled sample listings.
+vi.mock("@/lib/data/public-listings", () => ({
+  getRealListings: async () => ({ listings: [], failed: false }),
+  getRealListingByShortId: async () => null,
+}));
 
 import { GET as brandsGET } from "./brands/route";
 import { GET as listingGET } from "./listings/[slugId]/route";

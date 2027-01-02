@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "items": [
   {
    "slug": "sapphire-pulse-amd-radeon-rx-6400",
@@ -484,7 +484,7 @@
      "180 W"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 177000,
    "offers": [
     {
@@ -1455,7 +1455,7 @@
    "brand": "ASUS",
    "category": "gpu",
    "series": "RTX 50 series",
-   "price": 937500,
+   "price": 875000,
    "specs": [
     [
      "gpu",
@@ -1479,7 +1479,7 @@
     ]
    ],
    "available": true,
-   "market_price": 749999,
+   "market_price": 699999,
    "offers": [
     {
      "shop": "czone.com.pk",
@@ -4102,7 +4102,7 @@
      "DIMM (desktop)"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 31499,
    "offers": [
     {
@@ -4645,7 +4645,7 @@
    "brand": "Kingston",
    "category": "ssd",
    "series": null,
-   "price": 78990,
+   "price": 80900,
    "specs": [
     [
      "capacity",
@@ -4665,7 +4665,7 @@
     ]
    ],
    "available": true,
-   "market_price": 71990,
+   "market_price": 73900,
    "offers": [
     {
      "shop": "Czone",
@@ -4988,7 +4988,7 @@
      "6000MB/s"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 38000,
    "offers": [
     {
@@ -5390,7 +5390,7 @@
      "Up To 2,280MB/s"
     ]
    ],
-   "available": true,
+   "available": false,
    "market_price": 13500,
    "offers": [
     {
@@ -11467,7 +11467,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 63500,
+   "price": 65499,
    "specs": [
     [
      "resolution",
@@ -11491,7 +11491,7 @@
     ]
    ],
    "available": true,
-   "market_price": 57500,
+   "market_price": 59499,
    "offers": [
     {
      "shop": "RB Tech & Games",
@@ -11709,7 +11709,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 41999,
+   "price": 41500,
    "specs": [
     [
      "resolution",
@@ -11733,7 +11733,7 @@
     ]
    ],
    "available": true,
-   "market_price": 37999,
+   "market_price": 37500,
    "offers": [
     {
      "shop": "RB Tech & Games",
@@ -11751,7 +11751,7 @@
    "brand": "MSI",
    "category": "monitor",
    "series": null,
-   "price": 35990,
+   "price": 35999,
    "specs": [
     [
      "resolution",
@@ -11775,7 +11775,7 @@
     ]
    ],
    "available": true,
-   "market_price": 31990,
+   "market_price": 31999,
    "offers": [
     {
      "shop": "RB Tech & Games",
